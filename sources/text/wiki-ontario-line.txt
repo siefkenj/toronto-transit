@@ -1,0 +1,776 @@
+ 
+ Ontario Line - Wikipedia 
+ Jump to content 
+ Main menu 
+ Main menu 
+ move to sidebar 
+ hide 
+ Navigation
+ Main page Contents Current events Random article About Wikipedia Contact us 
+ Contribute
+ Help Learn to edit Community portal Recent changes Upload file Special pages 
+ Search 
+ Search 
+ Appearance 
+ Donate 
+ Create account 
+ Log in 
+ Personal tools 
+ Donate 
+ Create account 
+ Log in 
+ Contents 
+ move to sidebar 
+ hide 
+ (Top) 
+ 1 
+ Project history 
+ Toggle Project history subsection 
+ 1.1 
+ Downtown Relief Line 
+ 1.2 
+ Ontario Line 
+ 1.3 
+ Procurement 
+ 1.3.1 
+ Rolling stock, systems, operations and maintenance (RSSOM) 
+ 1.3.2 
+ Southern civil, stations and tunnel 
+ 1.3.3 
+ Pape tunnel and underground stations 
+ 1.3.4 
+ Elevated guideway and stations 
+ 1.3.5 
+ Joint use corridor 
+ 1.4 
+ Revision of estimates 
+ 1.4.1 
+ Cost 
+ 1.4.2 
+ Opening date 
+ 1.5 
+ Construction 
+ 2 
+ Concerns 
+ 3 
+ Description 
+ Toggle Description subsection 
+ 3.1 
+ Route 
+ 3.2 
+ Maintenance and storage facility 
+ 3.3 
+ Miscellaneous 
+ 4 
+ Stations 
+ Toggle Stations subsection 
+ 4.1 
+ Don Valley 
+ 4.2 
+ Flemingdon Park 
+ 4.3 
+ Thorncliffe Park 
+ 4.4 
+ Cosburn 
+ 4.5 
+ Pape 
+ 4.6 
+ Gerrard 
+ 4.7 
+ Leslieville 
+ 4.8 
+ East Harbour 
+ 4.9 
+ Distillery District 
+ 4.10 
+ Moss Park 
+ 4.11 
+ Queen 
+ 4.12 
+ Osgoode 
+ 4.13 
+ Chinatown 
+ 4.14 
+ King West 
+ 4.15 
+ Exhibition 
+ 5 
+ Possible expansion plans 
+ 6 
+ Notes 
+ 7 
+ References 
+ Toggle References subsection 
+ 7.1 
+ Bibliography 
+ 8 
+ External links 
+ Toggle the table of contents 
+ Ontario Line 
+ 6 languages 
+ Deutsch فارسی Français 한국어 Português 粵語 
+ Edit links 
+ Article 
+ Talk 
+ English 
+ Read 
+ Edit 
+ View history 
+ Save 
+ Tools 
+ Tools 
+ move to sidebar 
+ hide 
+ Actions
+ Read 
+ Edit 
+ View history 
+ Save 
+ General
+ What links here Related changes Upload file Permanent link Page information Cite this page Get shortened URL Switch to legacy parser 
+ Print/export
+ Download as PDF Printable version 
+ In other projects
+ Wikimedia Commons Wikidata item 
+ Appearance 
+ move to sidebar 
+ hide 
+ From Wikipedia, the free encyclopedia 
+ Future rapid transit line in Toronto, Canada 
+ "},"logo":{"wt":"<!-- Don't add logo -->"},"color":{"wt":""},"image":{"wt":"Ontario Line Construction at Exhibition Station, September 19 2026 (06).jpg"},"image_width":{"wt":""},"caption":{"wt":"Construction at Exhibition station in September 2026"},"type":{"wt":"[[Rapid transit]]<!-- Don't bypass redirect per [[WP:NOTBROKEN]] --><ref>{{Cite web |title=Metrolinx's Ontario Line, Toronto, Canada |url=https://www.railway-technology.com/projects/metrolinxs-ontario-line-toronto-canada/ |access-date=April 3, 2022 |website=Railway Technology |language=en-US |quote=Metrolinx's Ontario line is a new, stand-alone, rapid transit line being proposed in Toronto |archive-date=May 18, 2022 |archive-url=https://web.archive.org/web/20220518124505/https://www.railway-technology.com/projects/metrolinxs-ontario-line-toronto-canada/ |url-status=live}}</ref><ref>{{Cite news |last=Feinstein |first=Clarrie |date=March 27, 2022 |title=The province breaks ground on Ontario Line subway |language=en-CA |work=Toronto Star |url=https://www.thestar.com/news/gta/the-province-breaks-ground-on-ontario-line-subway/article_020555bc-0cfb-5196-8cb2-03dd3a70895a.html |access-date=April 3, 2022 |issn=0319-0781 |quote=...which will one day be the ''subway line's'' first stop. |archive-date=April 3, 2022 |url-access=subscription |archive-url=https://web.archive.org/web/20220403213453/https://www.thestar.com/news/gta/2022/03/27/the-province-breaks-ground-on-ontario-line-subway.html |url-status=live}}</ref><ref>{{Cite web |last=Draaisma |first=Muriel |date=March 27, 2022 |title=Ontario premier says construction underway on new Toronto subway line |url=https://www.cbc.ca/news/canada/toronto/ontario-line-official-breaking-ceremony-toronto-doug-ford-john-tory-1.6399282 |access-date=April 3, 2022 |work=CBC News |quote=The subway line is expected to be up and running by 2030 |archive-date=April 3, 2022 |archive-url=https://web.archive.org/web/20220403213453/https://www.cbc.ca/news/canada/toronto/ontario-line-official-breaking-ceremony-toronto-doug-ford-john-tory-1.6399282 |url-status=live}}</ref><ref>{{Cite web |last=Journal |first=Tunnelling |date=December 10, 2021 |title=Bechtel wins Delivery Partner role on Toronto Ontario Line |url=https://tunnellingjournal.com/bechtel-wins-delivery-partner-role-toronto-ontario-line/ |access-date=April 3, 2022 |website=The Tunnelling Journal |language=en-GB |quote=Bechtel, with sub-vendors Bantrel Co. and Comtech Group Inc, will provide resources, experience, and knowledge in preparation for the construction of the 15.6&nbsp;km (9.7 miles) rapid transit line through the city of Toronto, over half of which will be in tunnel. The Ontario Line will be the first new subway line project in 50 years... |archive-date=January 28, 2022 |archive-url=https://web.archive.org/web/20220128080508/https://tunnellingjournal.com/bechtel-wins-delivery-partner-role-toronto-ontario-line/ |url-status=live}}</ref>"},"system":{"wt":"[[Toronto subway]]"},"status":{"wt":"Under construction"},"locale":{"wt":"[[Toronto]], Ontario"},"start":{"wt":"{{plainlist|\n* {{stl|TTC|Don Valley}}\n* {{stl|GO Transit|Exhibition}}\n}}"},"end":{"wt":""},"planopen":{"wt":"Early 2030s<ref name=\"Cbc2026-08-11\" />"},"stations":{"wt":"15"},"routes":{"wt":""},"daily_ridership":{"wt":""},"owner":{"wt":"[[Metrolinx]]"},"operator":{"wt":"[[Transdev|Transdev Canada]] (within Connect 6ix consortium)"},"character":{"wt":""},"stock":{"wt":"[[Hitachi Rail]]"},"linelength_km":{"wt":"15.6<ref name=\"Project_page\">{{cite web |title=Ontario Line – Projects |url=http://www.metrolinx.com/en/greaterregion/projects/ontario-line.aspx |website=Metrolinx |access-date=June 3, 2020 |archive-date=June 17, 2020 |archive-url=https://web.archive.org/web/20200617170215/http://www.metrolinx.com/en/greaterregion/projects/ontario-line.aspx |url-status=live}}</ref>"},"tracklength":{"wt":""},"tracks":{"wt":""},"gauge":{"wt":"{{Track gauge|sg|allk=on}}"},"electrification":{"wt":"{{1,500 V DC|conductor=overhead}}"},"speed":{"wt":"{{convert|80|km/h|abbr=on}}<ref name=\"CP24=2023-03-14\">{{cite web |url=https://www.cp24.com/news/a-look-at-the-driverless-trains-that-will-run-along-the-ontario-line-1.6313366?cache=776 |work=CP24 |title=A look at the driverless trains that will run along the Ontario Line. |date=March 14, 2023}}</ref>"},"elevation":{"wt":""},"website":{"wt":""},"map":{"wt":"{{switcher\n | {{maplink-road|from=Ontario Line.map}}\n | Show interactive map\n | [[File:Ontario Line.svg|275px|Geographic Map of the Ontario Line and all connections. Map by OpenStreetMap.]]\n | Show static map\n | {{Ontario Line}}\n | Show route diagram map\n }}"},"map_state":{"wt":""}},"i":0}}]}'> Ontario Line Construction at Exhibition station in September 2026 Overview Status Under construction Owner Metrolinx Locale Toronto , Ontario Termini 
+ Don Valley 
+ Exhibition 
+ Stations 15 Service Type Rapid transit [ 1 ] [ 2 ] [ 3 ] [ 4 ] System Toronto subway Operator Transdev Canada (within Connect 6ix consortium) Rolling stock Hitachi Rail History Planned opening Early 2030s [ 5 ] Technical Line   length 15.6 [ 6 ]   km (9.7   mi) Track gauge 1,435   mm ( 4   ft   8 + 1 ⁄ 2   in ) standard gauge Electrification Overhead line ,   1,500   V   DC Operating speed 80   km/h (50   mph) [ 7 ] 
+ Route map 
+ Show interactive map 
+ Show static map 
+ Legend 
+ ;</span> MKBHFa<span typeof=\"mw:Entity\" id=\"mwKQ\">;</span> uexhKINTa<span typeof=\"mw:Entity\" id=\"mwKg\">;</span> lHST orange"}'> ;</span> MKBHFa<span typeof=\"mw:Entity\" id=\"mwLA\">;</span> uexhKINTa<span typeof=\"mw:Entity\" id=\"mwLQ\">;</span> lHST orange"}'> ;</span> MKBHFa<span typeof=\"mw:Entity\" id=\"mwLw\">;</span> uexhKINTa<span typeof=\"mw:Entity\" id=\"mwMA\">;</span> lHST orange"}'> ;</span> MKBHFa<span typeof=\"mw:Entity\" id=\"mwMg\">;</span> uexhKINTa<span typeof=\"mw:Entity\" id=\"mwMw\">;</span> lHST orange"}'> 
+ Don Valley 
+ Flemingdon Park 
+ ;</span> uexhSTRc2e"}'> ;</span> uexhSTRc2e"}'> ;</span> MSTR3<span typeof=\"mw:Entity\" id=\"mwNw\">;</span> MSTR<span typeof=\"mw:Entity\" id=\"mwOA\">;</span> uexhABZg3"}'> ;</span> MSTR3<span typeof=\"mw:Entity\" id=\"mwOg\">;</span> MSTR<span typeof=\"mw:Entity\" id=\"mwOw\">;</span> uexhABZg3"}'> ;</span> MSTR3<span typeof=\"mw:Entity\" id=\"mwPQ\">;</span> MSTR<span typeof=\"mw:Entity\" id=\"mwPg\">;</span> uexhABZg3"}'> ;</span> MSTR3<span typeof=\"mw:Entity\" id=\"mwQA\">;</span> MSTR<span typeof=\"mw:Entity\" id=\"mwQQ\">;</span> uexhABZg3"}'> 
+ West Don River 
+ ;</span> lhSTRe@g(l)<span typeof=\"mw:Entity\" id=\"mwQw\">;</span> lhSTRa@f"}'> ;</span> lhSTRe@g(l)<span typeof=\"mw:Entity\" id=\"mwRQ\">;</span> lhSTRa@f"}'> ;</span> lhSTRe@g(l)<span typeof=\"mw:Entity\" id=\"mwRw\">;</span> lhSTRa@f"}'> 
+ Maintenance and storage facility 
+ Thorncliffe Park 
+ Don River 
+ ;</span> MSTR<span typeof=\"mw:Entity\" id=\"mwSQ\">;</span> uexhtSTRa@f"}'> ;</span> MSTR<span typeof=\"mw:Entity\" id=\"mwSw\">;</span> uexhtSTRa@f"}'> ;</span> MSTR<span typeof=\"mw:Entity\" id=\"mwTQ\">;</span> uexhtSTRa@f"}'> 
+ Don Valley Parkway 
+ Cosburn 
+ Pape 
+ Lakeshore East & Stouffville lines 
+ Gerrard 
+ Leslieville 
+ ;</span> lhSTRa@f"}'> ;</span> lhSTRa@f"}'> ;</span> lhSTRa@f"}'> ;</span> lhSTRa@f"}'> 
+ East Harbour 
+ Don Valley Parkway 
+ Don River 
+ ;</span> STRq"}'> ;</span> STRq"}'> ;</span> lhSTRe@g"}'> ;</span> lhSTRe@g"}'> 
+ Richmond Hill line 
+ Distillery District 
+ Moss Park 
+ Queen 
+ Osgoode 
+ Chinatown 
+ King West 
+ ;</span> STRq"}'> ;</span> STRq"}'> 
+ Milton , Kitchener , and Barrie lines 
+ Exhibition 
+ Lakeshore West line 
+ All stations are accessible 
+ This diagram: view talk edit 
+ Show route diagram map 
+ The Ontario Line is a rapid transit line under construction in Toronto , Ontario, Canada. Fifteen new stations will be built along its 15.6-kilometre (9.7   mi) length, six of them connecting to other transit lines. Its northern terminus will be at Eglinton Avenue and Don Mills Road , at Don Valley station , where it will connect with Line 5 Eglinton . Its southern terminus will be at the existing Exhibition GO Station on the Lakeshore West line . 
+ The Ontario Line was announced by the Government of Ontario on April 10, 2019. [ 8 ] [ 9 ] Initially estimated to cost CA$ 10.9   billion with completion by 2027, the line was estimated in 2026 to cost around $34   billion with an estimated opening date in the early 2030s. [ 5 ] A groundbreaking ceremony for the project took place on March 27, 2022. [ 10 ] On April 20, 2026, tunnelling began using two tunnel boring machines . [ 11 ] 
+ Upon opening, the plan is for the line to be designated Line 3 . [ 12 ] This identifier was used by Line 3 Scarborough until its closure in July 2023. [ 13 ] 
+ Project history [ edit ] 
+ Line 1 Yonge–University platform level of Bloor–Yonge station during a service disruption 
+ Downtown Relief Line [ edit ] 
+ See also: Relief Line (Toronto) §   Ontario Line 
+ Plans for an east–west downtown subway line date back to the early 20th century, most of which ran along Queen Street . In the 1980s, plans first emerged for a "Downtown Relief Line" that would provide capacity relief to the Yonge segment of Line 1 and the Bloor–Yonge interchange station, and extend subway service coverage in the city's east end. [ 14 ] Additionally, the Toronto Transit Commission (TTC) initiated measures to increase capacity on Line 1   – including longer, walk-through trains , as well as the transition to automatic train control   – to increase the frequency of service. 
+ In 2012, the TTC completed the Downtown Rapid Transit Expansion Study, which determined that a relief line will be required by the 2030s, given the overcrowding and high demand along the Yonge corridor. The recommended U-shaped concept, with termini northeast and northwest crossing south through downtown, and proposed construction phasing plan, formed the basis for the Ontario Line. [ 15 ] 
+ Since the early 21st century, studies proposed a line that would run south from Line 2 Bloor–Danforth at a point east of the Don River before bending westward along Queen Street into Downtown Toronto . [ 16 ] [ 17 ] The Relief Line was included in the regional transportation plan The Big Move and was noted as one of Metrolinx 's top 15 transit priorities. [ 18 ] [ 19 ] 
+ In the mid-2010s, the City of Toronto developed plans for this line, known as the " Relief Line South ", [ a ] between Pape station on Line 2 Bloor–Danforth and Osgoode station on Line 1 Yonge–University. In August 2018, an alignment was approved by the Ministry of the Environment, Conservation and Parks . It was estimated that the Relief Line South would cost around CA$ 6.8   billion [ 20 ] and open in the late 2020s. [ 21 ] In early 2019, the Ontario government announced its intention to take over subway construction in Toronto from the TTC through Metrolinx. 
+ Ontario Line [ edit ] 
+ In a surprise announcement in April 2019, the Ontario government under Premier Doug Ford presented the Ontario Line proposal, which at that time appeared to incorporate much of the routing and many of the station locations of the Relief Line. [ 22 ] Unlike the city's design, the Ontario Line would be a "standalone" line, one that would use lighter rolling stock and shorter trainsets than the Toronto Transit Commission's existing subway lines . [ 23 ] Members of Toronto City Council expressed their concerns that the new line would set back the delivery of rapid transit and potentially waste money the city had already spent on the Relief Line's design. 
+ Metrolinx prepared the plan for the Ontario Line in just three months based on a proposal by transit consultant Michael Schabas . Metrolinx hired Schabas in December 2018 to lead a team to transform the Relief Line plans into the Ontario Line. Schabas supported using lighter metro vehicles such as those used in London's Docklands Light Railway , as such vehicles were deemed more suitable for steeper grades and elevated structures. A draft plan was ready by January 31, 2019. Doug Ford approved the plan after a February 26 presentation. Metrolinx did not disclose details of the project until the provincial government chose to announce it on April 10. [ 24 ] 
+ As initially announced in April 2019, the route of the Ontario Line seemed to follow much of the route of the Relief Line, beginning either at Exhibition Place or Ontario Place , travelling northeast to King and Bathurst Streets, then northeast to Spadina Avenue and Queen Street. It then proceeded eastward through downtown along Queen Street before turning southeast in the area of Parliament Street south to Eastern Avenue. The line had one station on King Street and Sumach Street, then made an east–west crossing of the Lower Don River to a station at Broadview and Eastern Avenues. The line proceeded northeast to Pape Avenue and Danforth Avenue and continued north along Pape Avenue, making a north–south crossing of the Don River to the Thorncliffe Park neighbourhood. The line continued northeast along Don Mills Road to terminate at Don Mills Road and Eglinton Avenue. [ 25 ] 
+ The initial announcement was ambiguous whether the line would terminate at Ontario Place or Exhibition Place. The Ontario Place alignment stirred controversy, as Ford had spoken of transforming Ontario Place, previously a family-oriented venue, into an adult-oriented casino complex. Some suspected that the plan to extend the line to Ontario Place was aimed at out-of-province gamblers , not Ontarians. [ 26 ] [ 27 ] [ 28 ] [ 29 ] [ 30 ] Ford denied that the extension was related to any casino plans. [ 31 ] The Globe and Mail reported that no previous plan had ever considered making Ontario Place a rapid transit destination and that the announcement surprised everyone, including mayor of Toronto John Tory . [ 28 ] The Ontario government ultimately chose the Exhibition Place alignment. 
+ In July 2019, the Toronto Star obtained and reported on confidential documents from Metrolinx. The documents showed that the proposed route would be markedly different from that of the Relief Line South and involve significant lengths of at-grade or elevated track. The Ontario Place station was eliminated, with an Exhibition station added near the Exhibition GO Station. The section between Queen/Sherbourne and Gerrard stations would come to the surface and mostly follow a railway right-of-way instead of being tunnelled. The new route would substitute a Corktown station about 500 metres (1,600   ft) west of the proposed location for Sumach station on the Relief Line. The Ontario Line would share less than half the planned route of the Relief Line between Osgoode and Pape stations. [ 32 ] 
+ In October 2019, Tory and Ford reached a tentative deal in which the city would endorse the line and the TTC's subway network would not be taken over by the provincial government. [ 33 ] The deal was later approved by Toronto City Council in a 22-to-3 decision. [ 34 ] 
+ Procurement [ edit ] 
+ The Ontario Line project is being delivered through various public–private partnerships (P3), progressive design–build and traditional procurement contracts, which are all being staged accordingly for their successful delivery. The contracts are: [ 35 ] 
+ Rolling stock, systems, operations and maintenance (RSSOM) [ edit ] 
+ On June 2, 2020, Infrastructure Ontario (IO) and Metrolinx issued a request for qualification (RFQ) for rolling stock, systems, operations and maintenance (RSSOM), part of the first phase of procurement for the Ontario Line. [ 36 ] On November 17, 2022, the contract was awarded to Connect 6ix (a consortium led by Hitachi Rail , Transdev Canada , Plenary Americas , and Webuild ) with a projected in-service date of 2031. [ 37 ] The contract was valued at $9   billion, with $2.3   billion of construction costs and $6.7   billion of financing relating to rolling stock and 30 years of operation and maintenance of the line. [ 37 ] 
+ The contract covered the design, construction, operation and ongoing maintenance for the entire Ontario Line, for a 30-year term, including: 
+ Rolling stock, to be designed, supplied, and maintained by consortium member Hitachi Rail and operated by Transdev Canada 
+ An operations, maintenance and storage facility (OMSF) for the rolling stock 
+ An operations control centre (OCC) and backup operations control centre (BOCC), where staff control train operations in coordination with GO Transit and Toronto Transit Commission 
+ Train operations, including an automated unattended train operation system 
+ Systems, including track, communications (e.g. network, Wi-Fi, CCTV, passenger display systems), and traffic control systems 
+ Fare equipment coordination with Presto 
+ Southern civil, stations and tunnel [ edit ] 
+ On June 2, 2020, Infrastructure Ontario (IO) and Metrolinx issued an RFQ for the southern portion, part of the first phase of procurement for the Ontario Line. [ 36 ] On November 9, 2022, the contract was awarded to Ontario Transit Group (a consortium led by Ferrovial and Vinci ), with a projected completion date of 2030. [ 38 ] The contract was valued at $6   billion. [ 38 ] 
+ The contract included the design and construction of: 
+ A 6-kilometre (3.7   mi) tunnel through downtown Toronto from Exhibition GO to Don Yard portal (west of Don River ) 
+ Seven stations, including four new standalone underground stations (King West, Chinatown, Moss Park, Distillery District), two underground interchange stations (Queen–Yonge and Osgoode) and one above-ground station (Exhibition) 
+ Advance civil engineering work (including ground works to build the tunnel and stations, utility and conduit works prior to mechanical and electrical work under RSSOM, guideway structures and facilities prior to trackworks under RSSOM) 
+ Pape tunnel and underground stations [ edit ] 
+ On November 17, 2022, Metrolinx and Infrastructure Ontario issued an RFQ for the northern portion between Gerrard station and the Don Valley Bridge. [ 39 ] On January 17, 2024, the contract was awarded to Pape North Connect (a consortium led by Webuild and FCC Group (formerly Fomento de Construcciones y Contratas)). [ 40 ] In August 2026, it was announced that the contract had been signed, with a value of $4.3   billion. [ 41 ] 
+ The contract included the design and construction of: 
+ 3 kilometres (1.9   mi) of tunnel underneath Pape Avenue from the future Gerrard portal to the Don Valley bridge 
+ Two underground stations – one standalone (Cosburn) and one interchange (Pape) 
+ Advance civil engineering work (including underpinning of the existing Line 2 Pape station , three emergency exit buildings, crossover near Sammon Avenue) prior to mechanical and electrical systems installation under RSSOM 
+ Elevated guideway and stations [ edit ] 
+ On November 17, 2022, Metrolinx and Infrastructure Ontario issued an RFQ for the northern portion between the Don Valley Bridge and Don Valley station. [ 39 ] On February 20, 2024, the contract was awarded to Trillium Guideway Partners (a consortium led by Acciona and AMICO). [ 42 ] As of August   2026 [ update ] , a contract value had not yet been announced. [ 42 ] 
+ The contract included the design and construction of: 
+ 3 kilometres (1.9   mi) of elevated guideway 
+ Five elevated stations (Leslieville, Gerrard, Thorncliffe Park, Flemingdon Park, Don Valley), including connections to Line 5 Eglinton at Don Valley 
+ Advance civil engineering work (including one emergency exit building, sections of Metrolinx-owned rail corridor where the Ontario Line trains will operate emergency exits, and interface with the OMSF and Line 5 Eglinton) before mechanical and electrical systems installation by the RSSOM contract 
+ Joint use corridor [ edit ] 
+ In addition to the above contracts, there will also be a series of early-works projects for bridge, track and other preparatory activities to help advance the delivery of the Ontario Line primarily at two locations: Exhibition GO Station to Strachan portal and Don Yard portal to the future Gerrard Station. These contracts were procured traditionally by Metrolinx and Infrastructure Ontario. [ 43 ] 
+ Revision of estimates [ edit ] 
+ Cost [ edit ] 
+ When the Ontario line was announced in April 2019, initial cost estimates were around $10.9   billion. [ 44 ] This did not include the cost of financing the line, or long-term operation and maintenance costs. [ 22 ] [ 45 ] By November 2022, the estimated cost of the line had nearly doubled to $17 to 19   billion, including not only design and construction but also financing costs, operation, and maintenance. The provincial government claimed that the higher estimate was due to inflation and supply issues. [ 45 ] 
+ In late June 2024, a Metrolinx rapid transit project report showed the cost of the Ontario Line project had risen to $27.2   billion to build and operate, a 43 percent increase from the 2022 estimate. The project had spent $5   billion in construction costs, with almost $600   million spent between January and April 2024. [ 46 ] By June 2026, the cost had risen to $29.8   billion. [ 5 ] 
+ In August 2026, after the awarding of further contracts for tunnelling and station construction, Metrolinx announced the revised estimated cost at $34   billion. [ 5 ] Metrolinx CEO Michael Lindsay attributed the cost increases to "supply chain shocks and trade uncertainty". [ 5 ] 
+ Opening date [ edit ] 
+ When the Ontario line was announced in April 2019, the estimated completion date was 2027. [ 44 ] By December 2020, the completion date had been revised to 2030. Metrolinx said that the original completion date was based on market conditions that since 2019 had changed dramatically. [ 47 ] By November 2022, the completion date was being reported as 2031. [ 45 ] As of August   2026 [ update ] , Metrolinx estimates that the line will open "sometime in the early 2030s". [ 5 ] 
+ Construction [ edit ] 
+ A ground-breaking ceremony attended by Ford, Tory, and other politicians and officials was held on March 27, 2022, at Exhibition Place, despite no major contracts having been awarded at that point. [ 10 ] By the end of August 2022, buildings at the site of the future Corktown station had been demolished to allow for construction to start in 2023. In the meantime, archeologists were allowed on site to document any historical findings. [ 48 ] Following the awarding of major contracts that November, major design and construction work of the rolling stock, systems, operations and maintenance (RSSOM) and southern civil, stations and tunnel contracts were anticipated to commence in 2023. [ 38 ] [ 37 ] By early 2023, preparation work was already in progress at the sites for Exhibition, Queen, Corktown, Osgoode and Moss Park stations, at the Don Yard, in the Lakeshore East rail corridor east of the Don River, and at the future tunnel portal near Pape Avenue and Gerrard Street. [ 49 ] 
+ On May 1, 2023, an estimated 4.5-year closure of Queen Street between Victoria and Bay Streets began to allow construction at Queen station . [ 49 ] In December 2023, Metrolinx noted that construction would "ramp up" in 2024 across the line, including the beginning of tunnelling work, although tunnelling did not actually start until two years later. [ 50 ] [ 11 ] This required Route 501 Queen streetcars to be diverted via new trackage laid on Adelaide and Richmond Streets. [ 51 ] The temporary diversion took effect on November 10, 2024. [ 52 ] 
+ On April 20, 2026, tunnelling began along the line's downtown section using two tunnel boring machines dubbed Libby and Corkie , which worked side-by-side starting at the excavated Exhibition station site. They were named after the Liberty Village and Corktown neighbourhoods, which mark the start and endpoints of the boring work. [ 11 ] 
+ Concerns [ edit ] 
+ After a draft of the Ontario Line's business case was disclosed in July 2019, a number of concerns were raised by transit experts: 
+ Doubts were expressed that the line could be completed within budget and by 2027. Metrolinx plans to start the procurement process in 2020 to allow bidding companies to comment on the feasibility of the 2027 completion date. [ 53 ] The estimated completion had been revised to 2030 by December 2020. [ 47 ] 
+ It may be challenging to fit the Ontario Line along GO Transit's Lakeshore East corridor . The Ontario Line would need to be added to three existing overpasses. [ 53 ] If the Ontario Line requires widening of the Lakeshore East embankment, property acquisitions may be required including nearby houses, businesses and community facilities. [ 54 ] [ 55 ] In September 2020, Metrolinx said the platform area of the former Grand Trunk Railway 's Riverdale railway station gave the rail corridor extra width at Queen Street; thus, the Ontario Line would not affect the adjacent Jimmie Simpson Community Centre. [ 56 ] 
+ Flood mitigation projects and reconstruction of the Gardiner Expressway at Lower Don River may impede Ontario Line construction. [ 53 ] 
+ There are doubts that passengers can alight and board smaller Ontario Line trains quickly enough to achieve the projected 90-second train frequency. Metrolinx insists the frequency can be met by reducing station dwell times. [ 53 ] 
+ Concerns were raised that winter conditions may adversely affect train operations on an elevated track, as they did with the former Line 3 Scarborough , which also had elevated trackage. [ 53 ] 
+ The elevated structures may have a greater environmental impact with respect to noise, vibration and visual presence than with an underground right-of-way. Metrolinx proposes using mitigation strategies involving "systems, maintenance and track design" to reduce noise and vibration, and new community spaces and parks "to offset (the) visual impact and footprint of the elevated structure". [ 57 ] Another design decision Metrolinx must make is whether the elevated structure along Don Mills Road would be above or beside the road. [ 58 ] In September 2020, Metrolinx said it would build noise walls along the rail corridor between Gerrard and East Harbour stations. [ 56 ] 
+ Some of the savings for surface construction may be partially offset by the cost of building surface-to-tunnel transitions at Cherry Street and at Gerrard Street. [ 54 ] 
+ Operating costs for the above-ground sections may be higher due to exposure to the elements. [ 54 ] 
+ Operating the Ontario Line along an elevated Lakeshore East embankment might require slower speeds to navigate grades and curves. [ 54 ] 
+ Residents along the Riverdale portion of the route have reported damage to their homes, including cracked foundations, damaged floors and rat infestations. [ 59 ] Metrolinx expropriated several homes and in August 2024 announced further expropriations, although residents might be able to return to their original homes. [ 60 ] 
+ Description [ edit ] 
+ Route [ edit ] 
+ Schematic map of the Ontario Line indicating stations and connections. Thin lines indicate on-street sections of Line 5 Eglinton . 
+ The following route description is based on a revised plan issued by Metrolinx in September and October 2020, plus a revision published in April 2021. 
+ The northeastern terminus of the Ontario Line would be Don Valley station at Don Mills Road and Eglinton Avenue. This station would be a transfer point for Line 5 Eglinton and TTC buses . The Ontario Line platform would be on an elevated structure above Don Valley station's bus terminal, located north of Eglinton Avenue on the east side of Don Mills Road. [ 61 ] 
+ Continuing south on an elevated structure, the line would cross Eglinton Avenue and then cross to the west side of Don Mills Road, passing through Flemingdon Park station located on a northwest corner opposite Gateway Boulevard. Immediately south of this station, the line would turn west along the Hydro One right-of-way, and cross the Don Valley on a new bridge. Continuing west on the other side of the valley, the line would pass the Ontario Line maintenance and storage facility. The line would jog south to Overlea Boulevard and then jog west on the north side of that street on an elevated structure. The line would pass through Thorncliffe Park station, which would be over the western portion of Thorncliffe Park Boulevard. Continuing west on an elevated structure, the line would curve south over Millwood Road across the Don Valley on a new bridge roughly parallel and west of Leaside Bridge . On the south side of the valley crossing, the line would enter a tunnel under Minton Place. [ 61 ] 
+ Construction of a new bridge over the Don Valley in April 2026 
+ Construction of the second bridge over the Don Valley near the former Ontario Science Centre in August 2026 
+ From Minton Place, the line would continue south under Pape Avenue, passing through Cosburn and Pape stations. The tunnel, mainly under Pape Avenue, would bow slightly to the west at Cosburn station, and slightly to the east at Pape station to avoid digging up the street to construct the station structures. At Pape station, the Ontario Line would connect with Line 2 Bloor–Danforth. [ 61 ] 
+ South from Pape station, the line would travel roughly under Pape Avenue, emerging to the surface just north of Gerrard Street. The line would then enter Gerrard station on an elevated structure over the intersection of Gerrard Street and Carlaw Avenue. South of Gerrard station, the Ontario Line would run along the northwest side of GO Transit's Lakeshore East rail corridor located on an embankment. (The rail corridor has three tracks with provision for a fourth. With the construction of the Ontario Line, the corridor would eventually have six tracks.) The route would continue along the railway right-of-way, passing Leslieville station at Queen Street East and continuing to East Harbour station, east of the Don River, on the south side of Eastern Avenue, where a new GO train station would be built on the surface. The Ontario Line would cross the Don River again on another new bridge located on the north side of the existing rail bridge. After crossing the river, the line would pass the GO Transit Don Yard before descending into a tunnel just east of Cherry Street. [ 62 ] 
+ Construction of the Lower Don Bridge in April 2026 
+ The route would turn north under the east side of Berkeley Street through Distillery District station at King Street. Between King and Queen Streets, the line would make a broad north-to-west curve to run west under Queen Street through Moss Park station (between Shuter and Sherbourne Streets), Queen station (at Yonge Street) and Osgoode station (at University Avenue). The line would continue westward to Chinatown station, then diagonally southwest via King West station to Strachan Avenue. The line would turn westward again, coming to the surface just west of Strachan Avenue on the north side of the railway corridor along Exhibition Place, before arriving at Exhibition station, its southwestern terminus. [ 63 ] [ 64 ] 
+ Maintenance and storage facility [ edit ] 
+ Metrolinx media Plan of proposed OLMSF 
+ The Ontario Line maintenance and storage facility (OLMSF) will occupy a 17.5-hectare (43-acre) site north of Overlea Boulevard, between Beth Nealson Drive and the CPKC Rail North Toronto Corridor. It will be located near the future Thorncliffe Park station. The facility would store 200 trains and have a maximum capacity of 250. [ 61 ] [ 65 ] 
+ Construction of the MSF would require the demolition of an Islamic centre and a shopping plaza that includes local businesses such as the popular Iqbal Halal Foods grocery store, serving the primarily Muslim population of Thorncliffe Park. In December 2021, Metrolinx made a $49.5   million agreement with the Islamic Society of Toronto to move to a larger facility at 20 Overlea Boulevard. Metrolinx also committed to help relocate businesses within Thorncliffe Park. However, Save TPARK, a neighbourhood group, opposed the proposed location of the MSF, calling it an unwelcome encroachment on the community. The group urged Metrolinx to choose another location and offer the community more affordable housing. [ 66 ] 
+ Miscellaneous [ edit ] 
+ In 2019, Metrolinx was considering a means to link Exhibition station to Ontario Place to the south. Options to provide the link included a people mover or cable cars . [ 58 ] 
+ The Government of Ontario plans to use standard-gauge train sets for the Ontario Line that are smaller than those used on the Toronto subway system. [ 31 ] The City of Toronto's Relief Line proposal was expected to use existing heavy-rail rolling stock that is also used on Lines 1, 2, and 4. [ 26 ] [ 67 ] By using driverless trains with automatic train control (ATC), Metrolinx expects the line to match the capacity of the existing heavy rail lines despite using smaller, lighter trains by increasing the frequency. In conjunction with ATC, stations will have platform-edge doors for safety, which would also allow riders to exit and enter trains more quickly. [ 68 ] The government also claims the alternate technology will reduce construction time and cost, as single tunnels rather than dual tunnels could be used. [ citation needed   ] 
+ Most of the proposed stations on the Ontario Line will facilitate transfers between other forms of public transport, and the majority will provide transfers to other rail-based transportation (GO Transit, TTC subway and streetcar ). 
+ According to Metrolinx, the new line will do more than provide relief to overcrowding on Toronto's existing subway system: it will provide new connections to the communities of Flemingdon Park and Thorncliffe Park. [ 6 ] 
+ The Ontario Line is expected to re-use Line 3 Scarborough's number on maps and wayfinding. [ 12 ] The Scarborough line closed permanently in July 2023, several years before the planned opening of the Ontario Line. [ 69 ] [ 13 ] 
+ Stations [ edit ] 
+ The line will have 15 stations, with four connecting to other Toronto subway lines and two stations connecting to GO Transit rail services . Other stations have connections to Toronto Transit Commission streetcar and bus services. Station names and other details are subject to change. [ 61 ] [ 56 ] [ 63 ] [ 64 ] On April 16, 2026, it was announced that the names of four stations in downtown Toronto had been finalized, with King–Bathurst becoming King West , Queen–Spadina becoming Chinatown , Corktown becoming Distillery District and Riverside–Leslieville becoming Leslieville . [ 70 ] 
+ Ontario Line stations (as of April 2026) [ 57 ] [ 70 ] 
+ Station 
+ Type 
+ Neighbourhood 
+ Connections 
+ Notes 
+ Don Valley 
+ Elevated 
+ Flemingdon Park 
+ Eglinton 
+ Integrated with existing station at Don Mills Road and Eglinton Avenue ; formerly known as Science Centre station as it is adjacent to the original site of the Ontario Science Centre 
+ Flemingdon Park 
+ Elevated 
+ Flemingdon Park 
+ West side of Don Mills Road north of Gateway Boulevard 
+ Thorncliffe Park 
+ Elevated 
+ Thorncliffe Park 
+ On Overlea Boulevard over Thorncliffe Park Drive West 
+ Cosburn 
+ Underground 
+ Old East York 
+ At Cosburn Avenue and Pape Avenue 
+ Pape 
+ Underground 
+ Greektown 
+ Bloor–Danforth 
+ Integrated with an existing station at Pape Avenue and Danforth Avenue 
+ Gerrard 
+ Elevated (railway embankment) 
+ Riverdale 
+   506   Carlton 
+ Located at the intersection of Gerrard Street and Carlaw Avenue, along the Lakeshore East and Stouffville GO Transit rail corridors 
+ Leslieville 
+ Elevated (railway embankment) 
+ \n"}},"i":0}}]}'> 
+ Leslieville 
+ South Riverdale 
+   501   Queen 
+   503   Kingston Rd 
+ Located at the intersection of Queen Street East and GO Transit's Lakeshore East / Stouffville rail corridor 
+ East Harbour 
+ Elevated (railway embankment) 
+ Leslieville 
+ South Riverdale 
+ Lakeshore East 
+ Stouffville (expected) 
+ Located along GO Transit's Lakeshore East / Stouffville rail corridor between Eastern Avenue and the Don River 
+ Distillery District 
+ Underground 
+ Corktown 
+ Old Town 
+ Distillery District 
+   504   King 
+ At Berkeley Street and King Street East [ 32 ] 
+ Moss Park [ 71 ] 
+ Underground 
+ Regent Park 
+ Moss Park 
+   501   Queen 
+ Under Queen Street East between George Street and Sherbourne Street 
+ Queen 
+ Underground 
+ Downtown 
+ Yonge–University 
+   501   Queen 
+ Integrated with an existing station at Queen Street and Yonge Street 
+ Osgoode 
+ Underground 
+ Downtown 
+ Yonge–University 
+   501   Queen 
+ Integrated with an existing station at Queen Street West and University Avenue 
+ Chinatown 
+ Underground 
+ Fashion District 
+ Chinatown 
+   501   Queen 
+   510   Spadina 
+ At the intersection of Queen Street West and Spadina Avenue 
+ King West 
+ Underground 
+ Fashion District 
+   504   King 
+   511   Bathurst 
+ At the intersection of King Street West and Bathurst Street 
+ Exhibition 
+ Surface 
+ Liberty Village 
+   509   Harbourfront 
+   511   Bathurst 
+ Lakeshore West 
+ On the north side of the Lakeshore West railway corridor north of Exhibition Place 
+ Don Valley [ edit ] 
+ Don Valley station will serve as the northern terminus of the Ontario Line and connect with Line 5 Eglinton 
+ The Ontario Line will serve Don Valley station at Eglinton Avenue, providing a connection to Line 5 Eglinton. The elevated Ontario Line station will be along Don Mills Road at the northeast corner of its intersection with Eglinton Avenue. Passengers will be able to access rail services from either the station's southwest or northeast entrance as well as from the adjacent bus terminal. The station will have three levels, with the Line 5 platforms below street level, the bus terminal at street level and the Ontario Line platforms above street level. Escalators, elevators and interior corridors will be available to facilitate transfers. It will also have side platforms , [ 72 ] an unusual configuration for rapid transit terminal stations in Toronto, which typically featured centre platforms . Originally named Science Centre , the station was renamed Don Valley in March 2025 given the permanent closure of the Ontario Science Centre 's Don Mills site in June 2024. [ 73 ] [ 74 ] 
+ There will be tail tracks at the north end of the Ontario Line platforms extending north past Wynford Drive. These will be used to store trains and to provide for future northward expansion. [ 72 ] 
+ Flemingdon Park station construction in August 2026 on the grounds of the former Ontario Science Centre 
+ Flemingdon Park [ edit ] 
+ Flemingdon Park station will be located on the west side of Don Mills Road at the north side of its intersection with Gateway Boulevard. It will be constructed at the site of a parking lot. As of June   2021 [ update ] , Metrolinx had not indicated the location of entrances and exits for this station. However, this station would have been closer to the former Ontario Science Centre's main entrance than Science Centre station (later Don Valley station). [ 72 ] 
+ Thorncliffe Park [ edit ] 
+ Thorncliffe Park station will be located on the north side of Overlea Boulevard over Thorncliffe Park Drive. (Overlea Boulevard and Thorncliffe Park Drive intersect at two places within Thorncliffe Park. The station is at the western of the two intersections.) As of June   2021 [ update ] , Metrolinx had not indicated the location of entrances and exits for this station. [ 72 ] 
+ Cosburn [ edit ] 
+ Cosburn station will be located at Cosburn Avenue and have a centre platform. It will be located under the west side of Pape Avenue so as to avoid digging up Pape Avenue itself during construction. As of June   2021 [ update ] , Metrolinx had not indicated the location of entrances and exits for this station. [ 72 ] This station will serve Pape Village . 
+ Pape [ edit ] 
+ Construction at Pape station along Danforth Avenue in October 2025 
+ The Ontario Line will serve the existing Pape station, providing a connection to Line 2 Bloor–Danforth at Danforth Avenue. Running slightly east of Pape Avenue, the Ontario Line will have a centre platform under Line 2 at the station. Metrolinx expects the Ontario Line connection at Pape station will reduce rush-hour congestion at Bloor–Yonge station by 22 percent. [ 72 ] There are plans for an additional station entry directly from Danforth Avenue. [ 75 ] :   1:24:00   This station serves the Greektown neighbourhood. 
+ Gerrard [ edit ] 
+ Construction near Gerrard station site in April 2026 
+ Gerrard will be located diagonally over the intersection of Gerrard Street East and Carlaw Avenue west of the Gerrard Square shopping mall. A retail strip mall with a No Frills supermarket was demolished to make way for the station structure. [ 76 ] 
+ The station structure will be separate from the parallel railway bridge and embankment. The Ontario Line station will have centre platforms and two entrances. One entrance will be on the east side of Carlaw Avenue north of Gerrard Street. A second entrance will be on the south side of Gerrard Street adjacent to Gerrard Carlaw Parkette. [ 62 ] 
+ Leslieville [ edit ] 
+ Initially named Riverside–Leslieville, Leslieville will be located on the railway bridge over Queen Street East on the boundary between the Riverside (west side) and Leslieville (east side) neighbourhoods. The elevated Ontario Line station will have a centre platform and two entrances. One entrance will be on the north side of Queen Street under the bridge. A second entrance will be on the south side of Queen Street at the west side of the railway embankment. The GO Transit rail corridor will be on the east side of the Ontario Line tracks, but there will be no GO Transit railway station here. Metrolinx plans to rebuild the bridge over Queen Street in order to have it rise 5 metres (16   ft) over street level instead of the current 3.9 metres (13   ft) . [ 62 ] 
+ East Harbour [ edit ] 
+ Main article: East Harbour Transit Hub 
+ East Harbour will be a transit hub connecting with GO Transit trains and will be located between Eastern Avenue and the Don River along GO Transit's Lakeshore East / Stouffville rail corridor. It is also a proposed station for SmartTrack service. There is also a future proposal to extend streetcar service south along Broadview Avenue into the Port Lands in the vicinity of East Harbour station. A transit-oriented development will be built near the station on former industrial land. [ 77 ] 
+ East Harbour station will be built along the existing railway embankment. The station would have six tracks passing through it, two tracks for the Ontario Line on the northwest side of the railway embankment plus four tracks for GO trains on its southeast side. At East Harbour, there would be three platforms each serving a pair of tracks: one platform for Ontario Line trains for both directions on both sides of the platform, one for westbound GO trains and another for eastbound GO trains. [ 78 ] [ 79 ] 
+ Distillery District [ edit ] 
+ Initially titled Corktown, Distillery District station will be located at the southeast corner of King and Berkeley Streets straddling the Corktown and Old Town neighbourhoods and also serves the Distillery District . There will be an emergency exit on the north side of Front Street, just east of Berkeley Street. The tunnel will be under the land on the east side of Berkeley Street. The two city blocks bounded by Berkeley, King and Parliament Streets, and north of Parliament Square Park will be razed for tunnel launch shafts. (Construction would not affect the park itself.) The southern city block is the site of the First Parliament , and Metrolinx is allowing archeologists to examine the site for artifacts before it is destroyed by construction. Once the site is prepared, a tunnel-boring machine will launch north and west from the site while another launches south and east towards the Don Yard. [ 80 ] [ 81 ] 
+ Moss Park [ edit ] 
+ Moss Park station will be located at the northwest corner of Queen and Sherbourne Streets next to the Moss Park Arena. At this point, the line will be under the southern edge of Moss Park (where the Moss Park Armoury is located), rather than under Queen Street. Only one entrance is planned, and plans for an emergency exit are not yet known. [ 80 ] [ 81 ] 
+ In February 2023, Metrolinx cut down 61 trees to prepare the station site for construction. The trees were about 70 years old at the time of removal. [ 82 ] 
+ Queen [ edit ] 
+ Yonge and Queen Streets closed for construction at Queen station in April 2026, with an acoustic shelter to reduce noise 
+ The line will serve the existing Queen station, providing a connection to Line 1 Yonge–University at Yonge Street. Running under Queen Street, it will cross under Line 1 at the station; the Lower Queen roughed-in ghost station (a remnant of the never-completed Queen subway line ) will be used for transferring between the two lines. Queen station already has seven entrances, including some in the main section of Toronto Eaton Centre and in the Hudson's Bay Queen Street complex, and no additional entrances are planned. [ 63 ] [ 80 ] [ 81 ] 
+ Because of the urban density near Queen station, in August 2021, Metrolinx proposed closing Queen Street to road traffic between Victoria and Bay Streets and to streetcar traffic between Church and York Streets for 4.5 years for station construction. Road access would still be available to access parking facilities and truck delivery areas. Pedestrian access would also be provided. Metrolinx would construct new eastbound streetcar tracks along York and Adelaide Streets. During the Queen Street closure, westbound 501 Queen streetcars would divert via Church, Richmond and York Streets while eastbound streetcars would divert via York, Adelaide and Church Streets. The diversions would use what would normally be non-revenue streetcar tracks . [ 83 ] [ 84 ] However, this plan had to be delayed because of the discovery of utility conflicts in late 2022; [ 85 ] thus, the plan was revised to divert the 501 Queen streetcar via Dundas Street between Broadview Avenue and McCaul Street for ten months and to operate a bus replacement service to serve bypassed stops along Queen Street. [ 49 ] 
+ Osgoode [ edit ] 
+ Construction at the site of Osgoode station with an acoustic shelter, August 2025 
+ The line will serve the existing Osgoode station, providing a connection to Line 1 Yonge–University. At University Avenue, the Ontario Line will run under Queen Street and cross under Line 1 at the station. The station will have two additional entrances. One entrance will be at the northeast corner of Queen Street and University Avenue. This will be in a corner of the gardens on the Osgoode Hall grounds. A second new entrance will be at the southwest corner of Queen and Simcoe Streets, one block west of University Avenue, where a bank building stands. [ 80 ] [ 81 ] The façade of the bank building will be dismantled and preserved for use on the new station entrance building. [ 86 ] :   25   
+ In May 2022, Mayor John Tory and the Law Society of Ontario objected to placing an entrance on a corner of the Osgoode Hall grounds as this would require the removal of a section of lawn, some large trees that were planted during World War II , [ 87 ] and a section of the cast-iron fence that encloses the grounds. The city preferred that space be taken from the northbound lanes on University Avenue, but Metrolinx said building a shaft there would conflict with Line 1 running below. [ 88 ] A consultant's report, dated February 1, 2023, and commissioned by the City of Toronto, concluded that the corner of the Osgoode Hall grounds was the best site for a headhouse based on various criteria but that the Campbell House grounds was a potentially feasible alternative site. [ 89 ] On February 4, Metrolinx began work to remove eleven trees on the Osgoode Hall site but had to pause work due to court injunctions, one filed by the Law Society of Ontario and later another by the Haudenosaunee Development Institute, an Indigenous organization. On February 21, 2023, the Ontario Divisional Court dismissed the last injunction, allowing Metrolinx to proceed with removing the trees the next day. [ 90 ] 
+ Chinatown [ edit ] 
+ The future Chinatown station is reusing part of an existing bank building through a design approach known as facadism . 
+ Initially titled Queen–Spadina, Chinatown station will be located directly under Queen Street West at its intersection with Spadina Avenue. Station entrances will be located at the southwest and northeast corners of the intersection and Ontario Line riders will be able to transfer to 501 Queen or 510 Spadina streetcars. The station building design will feature heritage attributes by retaining the façade of buildings to be demolished for station construction. [ 91 ] [ 92 ] This station will serve the Fashion District and the southern end of Chinatown . 
+ King West [ edit ] 
+ Initially titled King–Bathurst, King West station will be located at the intersection of King Street West and Bathurst Street. The line will pass diagonally under the southeast corner of the intersection. Station entrances will be located at the northeast and southeast corners of the intersection. Connections to the 504 King and 511 Bathurst streetcars will be available on the surface. [ 91 ] The station building design will feature heritage attributes by retaining the façade of buildings to be demolished for station construction. [ 92 ] This station will serve the Fashion District. 
+ Exhibition [ edit ] 
+ Exhibition station under construction in April 2026 
+ Exhibition station will be located on the north side of Exhibition GO Station along GO Transit's Lakeshore West rail corridor. There will be a shared concourse between the Ontario Line and GO Transit train services. A Metrolinx goal is to reduce congestion at Union Station by 14 percent by encouraging passengers to use the Ontario Line. Riders can also transfer to the 509 and 511 streetcars at Exhibition Loop . [ 91 ] 
+ The portal to the tunnelled portion of the line will be just east of the station platforms. Tail tracks will extend west of the platforms to Dufferin Street for storing and turning back trains and a possible future extension. At Exhibition station, the Ontario Line will have separate arrival and departure platforms with the turnback switches being west of the platforms. 153 Dufferin Street, opposite Dufferin Gate Loop , is planned to be an eventual substation. [ 92 ] [ 93 ] A new station entrance will be built at 1 Atlantic Avenue to serve Liberty Village to the north. [ 48 ] 
+ Possible expansion plans [ edit ] 
+ In February 2022, the Ontario Ministry of Transportation (MTO) released the Connecting the GGH: A Transportation Plan for the Greater Golden Horseshoe to provide a 30-year vision for enhanced mobility within and across the Greater Golden Horseshoe (GGH), including future expansion plans for the Ontario Line. [ 94 ] In the document, the MTO proposed a conceptual cross-regional rapid transit corridor that includes a "transit loop that connects the Ontario Line to new major transit hubs where regional services connect, including Toronto Pearson International Airport in Mississauga and Richmond Hill Centre , and to other subway and GO Rail lines". [ 95 ] 
+ On March 20, 2024, City of Toronto staff presented a report to city council on corridor evaluation results for the prioritization of planned higher-order transit projects, which yielded the following results: [ 96 ] 
+ Ontario Line north extension from Don Valley station to Steeles Avenue (second highest priority) 
+ Ontario Line west extension from Exhibition GO Station / Ontario Place to Dundas West station (lowest priority) 
+ Notes [ edit ] 
+ ↑ The "relief" would be to overcrowding at Bloor–Yonge station and the Yonge Street section of Line 1. 
+ References [ edit ] 
+ <a href=\"./Ontario_Line#cite_note-TheStar2019-04-12a-27\" class=\"mw-selflink-fragment\" id=\"mwBQU\"><span class=\"mw-reflink-text\" id=\"mwBQY\"><span class=\"cite-bracket\" id=\"mwBQc\">[</span>26<span class=\"cite-bracket\" id=\"mwBQg\">]</span></span></a></sup>\n<sup about=\"#mwt452\" class=\"mw-ref reference\" rel=\"dc:references\" typeof=\"mw:Extension/ref\" id=\"mwBQk\" data-mw='{\"name\":\"ref\",\"attrs\":{\"name\":\"TheStar2019-04-11\"},\"body\":{\"id\":\"mw-reference-text-cite_note-TheStar2019-04-11-26\"}}'><a href=\"./Ontario_Line#cite_note-TheStar2019-04-11-26\" class=\"mw-selflink-fragment\" id=\"mwBQo\"><span class=\"mw-reflink-text\" id=\"mwBQs\"><span class=\"cite-bracket\" id=\"mwBQw\">[</span>25<span class=\"cite-bracket\" id=\"mwBQ0\">]</span></span></a></sup>\n<sup about=\"#mwt455\" class=\"mw-ref reference\" rel=\"dc:references\" typeof=\"mw:Extension/ref\" id=\"mwBQ4\" data-mw='{\"name\":\"ref\",\"attrs\":{\"name\":\"theglobeandmail2019-04-10\"},\"body\":{\"id\":\"mw-reference-text-cite_note-theglobeandmail2019-04-10-29\"}}'><a href=\"./Ontario_Line#cite_note-theglobeandmail2019-04-10-29\" class=\"mw-selflink-fragment\" id=\"mwBQ8\"><span class=\"mw-reflink-text\" id=\"mwBRA\"><span class=\"cite-bracket\" id=\"mwBRE\">[</span>28<span class=\"cite-bracket\" id=\"mwBRI\">]</span></span></a></sup>\n<sup about=\"#mwt458\" class=\"mw-ref reference\" rel=\"dc:references\" typeof=\"mw:Extension/ref\" id=\"mwBRM\" data-mw='{\"name\":\"ref\",\"attrs\":{\"name\":\"Cbc2019-04-10\"},\"body\":{\"id\":\"mw-reference-text-cite_note-Cbc2019-04-10-8\"}}'><a href=\"./Ontario_Line#cite_note-Cbc2019-04-10-8\" class=\"mw-selflink-fragment\" id=\"mwBRQ\"><span class=\"mw-reflink-text\" id=\"mwBRU\"><span class=\"cite-bracket\" id=\"mwBRY\">[</span>8<span class=\"cite-bracket\" id=\"mwBRc\">]</span></span></a></sup>\n<sup about=\"#mwt461\" class=\"mw-ref reference\" rel=\"dc:references\" typeof=\"mw:Extension/ref\" id=\"mwBRg\" data-mw='{\"name\":\"ref\",\"attrs\":{\"name\":\"SouthTPAPCompletion\"},\"body\":{\"id\":\"mw-reference-text-cite_note-SouthTPAPCompletion-72\"}}'><a href=\"./Ontario_Line#cite_note-SouthTPAPCompletion-72\" class=\"mw-selflink-fragment\" id=\"mwBRk\"><span class=\"mw-reflink-text\" id=\"mwBRo\"><span class=\"cite-bracket\" id=\"mwBRs\">[</span>71<span class=\"cite-bracket\" id=\"mwBRw\">]</span></span></a></sup>\n<sup about=\"#mwt464\" class=\"mw-ref reference\" rel=\"dc:references\" typeof=\"mw:Extension/ref\" id=\"mwBR0\" data-mw='{\"name\":\"ref\",\"attrs\":{\"name\":\"sun201904\"},\"body\":{\"id\":\"mw-reference-text-cite_note-sun201904-32\"}}'><a href=\"./Ontario_Line#cite_note-sun201904-32\" class=\"mw-selflink-fragment\" id=\"mwBR4\"><span class=\"mw-reflink-text\" id=\"mwBR8\"><span class=\"cite-bracket\" id=\"mwBSA\">[</span>31<span class=\"cite-bracket\" id=\"mwBSE\">]</span></span></a></sup>\n<sup about=\"#mwt467\" class=\"mw-ref reference\" rel=\"dc:references\" typeof=\"mw:Extension/ref\" id=\"mwBSI\" data-mw='{\"name\":\"ref\",\"attrs\":{\"name\":\"newsontario\"},\"body\":{\"id\":\"mw-reference-text-cite_note-newsontario-9\"}}'><a href=\"./Ontario_Line#cite_note-newsontario-9\" class=\"mw-selflink-fragment\" id=\"mwBSM\"><span class=\"mw-reflink-text\" id=\"mwBSQ\"><span class=\"cite-bracket\" id=\"mwBSU\">[</span>9<span class=\"cite-bracket\" id=\"mwBSY\">]</span></span></a></sup>\n<sup about=\"#mwt470\" class=\"mw-ref reference\" rel=\"dc:references\" typeof=\"mw:Extension/ref\" id=\"mwBSc\" data-mw='{\"name\":\"ref\",\"attrs\":{\"name\":\"budgetontario-sec1\"},\"body\":{\"id\":\"mw-reference-text-cite_note-budgetontario-sec1-23\"}}'><a href=\"./Ontario_Line#cite_note-budgetontario-sec1-23\" class=\"mw-selflink-fragment\" id=\"mwBSg\"><span class=\"mw-reflink-text\" id=\"mwBSk\"><span class=\"cite-bracket\" id=\"mwBSo\">[</span>22<span class=\"cite-bracket\" id=\"mwBSs\">]</span></span></a></sup>\n<sup about=\"#mwt473\" class=\"mw-ref reference\" rel=\"dc:references\" typeof=\"mw:Extension/ref\" id=\"mwBSw\" data-mw='{\"name\":\"ref\",\"attrs\":{\"name\":\"budgetontario\"},\"body\":{\"id\":\"mw-reference-text-cite_note-budgetontario-24\"}}'><a href=\"./Ontario_Line#cite_note-budgetontario-24\" class=\"mw-selflink-fragment\" id=\"mwBS0\"><span class=\"mw-reflink-text\" id=\"mwBS4\"><span class=\"cite-bracket\" id=\"mwBS8\">[</span>23<span class=\"cite-bracket\" id=\"mwBTA\">]</span></span></a></sup>\n<sup about=\"#mwt476\" class=\"mw-ref reference\" rel=\"dc:references\" typeof=\"mw:Extension/ref\" id=\"mwBTE\" data-mw='{\"name\":\"ref\",\"attrs\":{\"name\":\"star-keenan\"},\"body\":{\"id\":\"mw-reference-text-cite_note-star-keenan-28\"}}'><a href=\"./Ontario_Line#cite_note-star-keenan-28\" class=\"mw-selflink-fragment\" id=\"mwBTI\"><span class=\"mw-reflink-text\" id=\"mwBTM\"><span class=\"cite-bracket\" id=\"mwBTQ\">[</span>27<span class=\"cite-bracket\" id=\"mwBTU\">]</span></span></a></sup>\n<sup about=\"#mwt479\" class=\"mw-ref reference\" rel=\"dc:references\" typeof=\"mw:Extension/ref\" id=\"mwBTY\" data-mw='{\"name\":\"ref\",\"attrs\":{\"name\":\"cressy-ed\"},\"body\":{\"id\":\"mw-reference-text-cite_note-cressy-ed-30\"}}'><a href=\"./Ontario_Line#cite_note-cressy-ed-30\" class=\"mw-selflink-fragment\" id=\"mwBTc\"><span class=\"mw-reflink-text\" id=\"mwBTg\"><span class=\"cite-bracket\" id=\"mwBTk\">[</span>29<span class=\"cite-bracket\" id=\"mwBTo\">]</span></span></a></sup>\n<sup about=\"#mwt482\" class=\"mw-ref reference\" rel=\"dc:references\" typeof=\"mw:Extension/ref\" id=\"mwBTs\" data-mw='{\"name\":\"ref\",\"attrs\":{\"name\":\"casinoscanada\"},\"body\":{\"id\":\"mw-reference-text-cite_note-casinoscanada-31\"}}'><a href=\"./Ontario_Line#cite_note-casinoscanada-31\" class=\"mw-selflink-fragment\" id=\"mwBTw\"><span class=\"mw-reflink-text\" id=\"mwBT0\"><span class=\"cite-bracket\" id=\"mwBT4\">[</span>30<span class=\"cite-bracket\" id=\"mwBT8\">]</span></span></a></sup>\n<sup about=\"#mwt485\" class=\"mw-ref reference\" rel=\"dc:references\" typeof=\"mw:Extension/ref\" id=\"mwBUA\" data-mw='{\"name\":\"ref\",\"attrs\":{\"name\":\"star-jacksonkelso\"},\"body\":{\"id\":\"mw-reference-text-cite_note-star-jacksonkelso-68\"}}'><a href=\"./Ontario_Line#cite_note-star-jacksonkelso-68\" class=\"mw-selflink-fragment\" id=\"mwBUE\"><span class=\"mw-reflink-text\" id=\"mwBUI\"><span class=\"cite-bracket\" id=\"mwBUM\">[</span>67<span class=\"cite-bracket\" id=\"mwBUQ\">]</span></span></a></sup>\n<sup about=\"#mwt488\" class=\"mw-ref reference\" rel=\"dc:references\" typeof=\"mw:Extension/ref\" id=\"mwBUU\" data-mw='{\"name\":\"ref\",\"attrs\":{\"name\":\"TheStar2019-07-22\"},\"body\":{\"id\":\"mw-reference-text-cite_note-TheStar2019-07-22-33\"}}'><a href=\"./Ontario_Line#cite_note-TheStar2019-07-22-33\" class=\"mw-selflink-fragment\" id=\"mwBUY\"><span class=\"mw-reflink-text\" id=\"mwBUc\"><span class=\"cite-bracket\" id=\"mwBUg\">[</span>32<span class=\"cite-bracket\" id=\"mwBUk\">]</span></span></a></sup>\n<sup about=\"#mwt491\" class=\"mw-ref reference\" rel=\"dc:references\" typeof=\"mw:Extension/ref\" id=\"mwBUo\" data-mw='{\"name\":\"ref\",\"attrs\":{\"name\":\"TheStar-2020-12-17\"},\"body\":{\"id\":\"mw-reference-text-cite_note-TheStar-2020-12-17-48\"}}'><a href=\"./Ontario_Line#cite_note-TheStar-2020-12-17-48\" class=\"mw-selflink-fragment\" id=\"mwBUs\"><span class=\"mw-reflink-text\" id=\"mwBUw\"><span class=\"cite-bracket\" id=\"mwBU0\">[</span>47<span class=\"cite-bracket\" id=\"mwBU4\">]</span></span></a></sup>\n"}}'> ↑ "Metrolinx's Ontario Line, Toronto, Canada" . Railway Technology . Archived from the original on May 18, 2022 . Retrieved April 3, 2022 . Metrolinx's Ontario line is a new, stand-alone, rapid transit line being proposed in Toronto 
+ ↑ Feinstein, Clarrie (March 27, 2022). "The province breaks ground on Ontario Line subway" . Toronto Star . ISSN   0319-0781 . Archived from the original on April 3, 2022 . Retrieved April 3, 2022 . ...which will one day be the subway line's first stop. 
+ ↑ Draaisma, Muriel (March 27, 2022). "Ontario premier says construction underway on new Toronto subway line" . CBC News . Archived from the original on April 3, 2022 . Retrieved April 3, 2022 . The subway line is expected to be up and running by 2030 
+ ↑ Journal, Tunnelling (December 10, 2021). "Bechtel wins Delivery Partner role on Toronto Ontario Line" . The Tunnelling Journal . Archived from the original on January 28, 2022 . Retrieved April 3, 2022 . Bechtel, with sub-vendors Bantrel Co. and Comtech Group Inc, will provide resources, experience, and knowledge in preparation for the construction of the 15.6   km (9.7 miles) rapid transit line through the city of Toronto, over half of which will be in tunnel. The Ontario Line will be the first new subway line project in 50 years... 
+ 1 2 3 4 5 6 Piercey, Olivia (August 11, 2026). "Ontario Line now costs over 3 times more than initially projected" . CBC News . Retrieved August 11, 2026 . around $34   billion, Metrolinx confirmed in a statement to CBC Toronto. [...] Most recently, Metrolinx has said it will be done sometime in the early 2030s. 
+ 1 2 "Ontario Line – Projects" . Metrolinx . Archived from the original on June 17, 2020 . Retrieved June 3, 2020 . 
+ ↑ "A look at the driverless trains that will run along the Ontario Line" . CP24 . March 14, 2023. 
+ ↑ Pelley, Lauren; Crawley, Mike (April 10, 2019). "Doug Ford commits $11.2B for 4 major GTA transit projects, including new 'Ontario Line' " . CBC News . Archived from the original on April 10, 2019 . Retrieved April 10, 2019 . 
+ ↑ "Premier Ford Unveils Transportation Vision: Ontario Announces $28.5   Billion to Get Ontario Moving" . Government of Ontario. April 10, 2019. Archived from the original on April 10, 2019 . Retrieved April 10, 2019 . Joined by Jeff Yurek, Minister of Transportation, and Monte McNaughton, Minister of Infrastructure, Ford announced a $28.5   billion expansion to Ontario's transit network. This is the most money ever invested to get shovels in the ground and get new subways built. 
+ 1 2 Callan, Isaac (March 27, 2022). " 'Game changer': Ford, Tory break ground on Ontario line, vow to protect local businesses" . Global News . Archived from the original on March 27, 2022 . Retrieved March 27, 2022 . 
+ 1 2 3 "Tunnel boring machines, Libby and Corkie, start six-kilometre journey beneath downtown Toronto" . Metrolinx. April 20, 2026 . Retrieved April 23, 2026 . 
+ 1 2 "Future TTC Rapid Transit Map – 2031 Projection" (PDF) . ttc.ca . TTC . February 10, 2021. Archived from the original (PDF) on November 29, 2022 . Retrieved November 29, 2022 . 
+ 1 2 "Scarborough RT officially shut down: TTC" . Canadian Broadcasting Corporation . Retrieved August 24, 2023 . {{ cite news }} : CS1 maint: deprecated archival service ( link ) 
+ ↑ Alcoba, Natalie (March 23, 2012). "TTC chief: Subway expansion for downtown relief line has to be discussed 'right now' " . National Post . Retrieved March 26, 2012 . {{ cite news }} : CS1 maint: deprecated archival service ( link ) 
+ ↑ Downtown Rapid Transit Expansion Study (DRTES) – Phase 1: Strategic Plan (PDF) (Report). Toronto Transit Commission. October 24, 2012 . Retrieved February 11, 2026 . 
+ ↑ Moore, Oliver (July 27, 2017). "City proposes Queen Street route for Toronto's downtown relief line" . The Globe and Mail . Archived from the original on October 6, 2022 . Retrieved October 6, 2022 . 
+ ↑ "Potential Corridors" . City of Toronto. Archived from the original on July 21, 2015 . Retrieved July 20, 2015 . 
+ ↑ "The Big Move" (PDF) . Metrolinx. 2008. Archived (PDF) from the original on March 3, 2016 . Retrieved April 22, 2015 . 
+ ↑ "Approved Changes to The Big Move" (PDF) . Metrolinx. February 14, 2013. Archived (PDF) from the original on March 4, 2016 . Retrieved December 8, 2015 . 
+ ↑ Spurr, Ben; Pagliaro, Jennifer (June 26, 2016). "Mayor John Tory's transit priorities face financial, political challenge: analysis" . Toronto Star . Archived from the original on June 28, 2016 . Retrieved July 20, 2016 . 
+ ↑ "Longtime subway relief line fantasy lurches closer to reality" . Toronto Star . January 17, 2019. Archived from the original on October 6, 2022 . Retrieved October 6, 2022 . 
+ 1 2 "The New "Ontario Line" – Better, Faster, Smarter" . Government of Ontario. Archived from the original on April 16, 2019 . Retrieved May 8, 2019 . 
+ ↑ "Chapter 1, Section B: Putting People First" . Government of Ontario. April 11, 2019. Archived from the original on April 12, 2019 . Retrieved April 11, 2019 . 
+ ↑ Spurr, Ben (February 15, 2020). "How Ford's Ontario Line plan came together in just three months – with secrecy, a shifting route and a consultant" . Toronto Star . Archived from the original on February 16, 2020 . Retrieved February 15, 2020 . 
+ ↑ Ferguson, Rob (April 11, 2019). "Ontario budget reveals locations for downtown relief line subway stations" . Toronto Star . Archived from the original on April 12, 2019 . Retrieved April 10, 2019 . Fedeli's budget included a detailed list of stops for the 15-kilometre project, with stations at Flemingdon Park, Thorncliffe Park, Cosburn, Pape, Gerrard, Leslieville, East Harbour, Sumach, Sherbourne, Queen, Osgoode, Queen/Spadina and King/Bathurst, before the final terminus at Ontario Place/Exhibition. 
+ 1 2 Rider, David (April 12, 2019). "Ontario Place advocates wary of Doug Ford's transit plan" . Toronto Star . Archived from the original on April 27, 2019 . Retrieved April 27, 2019 . Complicating the question is the fact that the exact location of the "Ontario Place/Exhibition" station at the line's southern terminus is, for now, as mysterious as the rail technology proposed to power it. 
+ ↑ Keenan, Edward (April 10, 2019). "Doug Ford's transit plan has good elements. But Ford himself is cause for skepticism" . Toronto Star . Archived from the original on May 5, 2019 . Retrieved April 29, 2019 . Ford's relief line route – rebranded the "Ontario Line" here – is a significant improvement over the first-phase plan from Pape to Osgoode that the city has developed. While the western terminus at Ontario Place will do nothing to quell speculation he has plans to build a casino on the park site, stops in the west end in Liberty Village will be useful, and the Ontario Place/exhibition site has long suffered from less than ideal transit access. 
+ 1 2 Moore, Oliver (April 10, 2019). "Ontario unveils $28.5-billion transit plan, vows to double length of Toronto's downtown relief line" . The Globe and Mail . Archived from the original on April 10, 2019 . Retrieved April 10, 2019 . The province said the relief line would be done as early as 2027. The timeline is contingent on factors including the upload of transit to the province. The announcement comes amid talks between the province and city on the Ontario government's plan to take over ownership of Toronto's subway network and control of expansion planning. 
+ ↑ Gupta, Rahul (April 11, 2019). "Ford transit plan like 'Groundhog Day' for waterfront: Coun. Joe Cressy: Ontario Place must remain public, says Waterfront for All coalition member" . Toronto.com . Archived from the original on May 9, 2019 . Retrieved April 29, 2019 . Ontario Place has long been of interest to the premier dating back to his days as a Toronto city councillor. After his election win last year, Ford promised the tourist attraction will be revitalized, and his government refused to rule out a casino. 
+ ↑ "What Are The Odds of Casino Venue Operation at Ontario Place?" . Casinos Canada . Archived from the original on May 4, 2019 . Retrieved May 4, 2019 . 
+ 1 2 Lilley, Brian (April 11, 2019). "Ford's transit plan takes Toronto forward" . Toronto Sun . Archived from the original on April 12, 2019 . Retrieved April 29, 2019 . 
+ 1 2 Fox, Chris (July 23, 2019). "Ontario Line deviates from relief line more than previously thought: report" . CTV News . Archived from the original on July 24, 2019 . Retrieved July 25, 2019 . 
+ ↑ Spurr, Ben (October 16, 2019). "Mayor John Tory throws support behind Ontario Line as province drops subway upload" . Toronto Star . Archived from the original on October 17, 2019 . Retrieved October 17, 2019 . 
+ ↑ Freeman, Joshua (October 29, 2019). "Council votes to approve transit expansion deal with the province" . CP24 . Archived from the original on October 30, 2019 . Retrieved October 30, 2019 . 
+ ↑ "Ontario Line Subway" . infrastructureontario.ca . Archived from the original on December 4, 2022 . Retrieved November 22, 2022 . 
+ 1 2 "Requests for Qualifications Issued for Ontario Line" . infrastructureontario.ca . Archived from the original on December 5, 2022 . Retrieved November 22, 2022 . 
+ 1 2 3 "Contract Awarded for Ontario Line RSSOM Package" . infrastructureontario.ca . Archived from the original on November 24, 2022 . Retrieved November 22, 2022 . 
+ 1 2 3 "Contract Awarded for Ontario Line South Package" . infrastructureontario.ca . Archived from the original on November 24, 2022 . Retrieved November 22, 2022 . 
+ 1 2 "Requests for Qualifications Issued for Ontario Line North" . infrastructureontario.ca . Archived from the original on November 17, 2022 . Retrieved September 23, 2023 . 
+ ↑ "Agreement Signed for Ontario Line Pape Tunnel and Underground Stations" . infrastructureontario.ca . Retrieved January 17, 2024 . 
+ ↑ "Portion of Ontario Line to be built by Italy's Webuild, Spain's FCC in $4.3B contract" . CBC News . August 5, 2026 . Retrieved August 18, 2026 . 
+ 1 2 "Agreement Signed for Ontario Line Elevated Guideway and Stations" . Infrastructure Ontario . February 20, 2024 . Retrieved February 20, 2024 . 
+ ↑ "Ontario Line Subway" . Infrastructure Ontario . Archived from the original on May 6, 2023 . Retrieved May 6, 2023 . 
+ 1 2 "Ontario budget reveals locations for downtown relief line subway stations" . Toronto Star . April 11, 2019. ISSN   0319-0781 . Archived from the original on December 17, 2023 . Retrieved August 18, 2026 . $10.9-billion line to open by 2027 
+ 1 2 3 "Ontario Line costs nearly double after awarding of latest contracts" . Toronto Star . November 23, 2022. Archived from the original on November 24, 2022 . Retrieved November 24, 2022 . 
+ ↑ "Ontario Line subway project price tag increases by billions of dollars | Globalnews.ca" . Global News . Retrieved August 1, 2024 . 
+ 1 2 Spurr, Ben (December 17, 2020). "GTA $11-billion Ontario Line may not open until 2030, three years later than Ford's initial promise" . Toronto Star . Archived from the original on April 19, 2021 . Retrieved December 18, 2020 . 
+ 1 2 "Exhibition & Corktown ready for future Ontario Line construction" . Metrolinx . August 26, 2022. Archived from the original on February 6, 2023 . Retrieved September 23, 2023 . 
+ 1 2 3 Harvey, Lex (April 29, 2023). " 'All hands on deck': Toronto braces for a decade of traffic turmoil as Ontario Line work shuts city streets" . Toronto Star . Archived from the original on April 30, 2023 . Retrieved April 30, 2023 . 
+ ↑ Westoll, Nick (December 26, 2023). "Ontario Line tunnelling and station work to begin in 2024, new bridge opening at Exhibition" . toronto.citynews.ca . Retrieved February 14, 2024 . 
+ ↑ Westoll, Nick (April 30, 2023). "Ontario Line forces 4.5-year partial closure of Queen Street, TTC launching 2-phase diversion" . toronto.citynews.ca . Retrieved February 14, 2024 . 
+ ↑ "Improvements coming to TTC's 501 Queen streetcar service this weekend" . Toronto Transit Commission . November 6, 2024. Archived from the original on November 9, 2024. 
+ 1 2 3 4 5 Spurr, Ben (July 25, 2019). "Experts cast doubt on deadline, budget in Ontario Line business case" . Toronto Star . Archived from the original on July 26, 2019 . Retrieved July 26, 2019 . 
+ 1 2 3 4 "Attachment 4 – Assessment of Ontario Line" (PDF) . toronto.ca . City of Toronto . October 15, 2019. Archived (PDF) from the original on October 29, 2019 . Retrieved October 29, 2019 . 
+ ↑ "Toronto-Ontario Transit Update" (PDF) . toronto.ca . City of Toronto . October 15, 2019. Archived (PDF) from the original on October 29, 2019 . Retrieved October 29, 2019 . 
+ 1 2 3 "Updated Ontario Line plans from the Don River to Gerrard: Maximizing space within the existing GO rail corridor" . Metrolinx . September 29, 2020. Archived from the original on September 29, 2020 . Retrieved September 29, 2020 . 
+ 1 2 "Ontario Line Initial Business Case – July 2019" (PDF) . Metrolinx . Archived (PDF) from the original on July 27, 2019 . Retrieved July 28, 2019 . 
+ 1 2 Moore, Oliver (July 24, 2019). " 'A greater potential for disruption': Confidential business case details plans for proposed Ontario Line subway project" . The Globe and Mail . Archived from the original on July 26, 2019 . Retrieved July 26, 2019 . 
+ ↑ Amad & Milton 2024 , pp.   52–53. 
+ ↑ Lieberman, Caryn (August 22, 2024). " 'Shell-shocked': Homeowners reeling as Ontario Line gobbles up more Toronto homes" . globalnews.ca . Retrieved August 27, 2024 . 
+ 1 2 3 4 5 "Updated plans for the Ontario Line's North segment: A better fit for the community" . Metrolinx . October 6, 2020. Archived from the original on December 19, 2023 . Retrieved September 24, 2023 . 
+ 1 2 3 "The Ontario Line   – Neighbourhood Updates   – East Segment" . Metrolinx . Archived from the original on June 26, 2021 . Retrieved June 25, 2021 . 
+ 1 2 3 "Zooming in on Ontario Line plans from Osgoode to the Don River – Delivering a line below Toronto's Queen Street that's been anticipated for more than a century" . Metrolinx . September 23, 2020. Archived from the original on September 28, 2020 . Retrieved September 23, 2020 . 
+ 1 2 "Zooming in on Ontario Line plans from Exhibition to Spadina: Travel time savings and heritage protections" . Metrolinx . September 17, 2020. Archived from the original on September 18, 2020 . Retrieved September 23, 2020 . 
+ ↑ "East York site selected for Ontario Line maintenance and storage facility" . Metrolinx . April 8, 2021 . Retrieved April 10, 2021 . {{ cite web }} : CS1 maint: deprecated archival service ( link ) 
+ ↑ Spurr, Ben (December 14, 2021). "Metrolinx signs $50M deal for new Thorncliffe Park Islamic centre amid opposition to Ontario Line rail yard" . Toronto Star . Archived from the original on June 2, 2022 . Retrieved June 2, 2022 . 
+ ↑ Jackson-Kelso, Rhianna; Bensadoun, Emerald (April 10, 2019). "How Doug Ford's $28.5-billion transit overhaul compares with Toronto's existing plans" . Toronto Star . Archived from the original on April 11, 2019 . Retrieved April 11, 2019 . Under the city's plan, the downtown relief line would run 7.4 kilometres connecting Queen and Osgoode stations to Pape station. The latest estimates had put the cost of the line at $7.2   billion. The project had a tentative completion date of 2029 following a recently approved plan to spend $325   million over two years finish more quickly. The environmental assessment for the city's version of the project, one of the final steps before the construction phase, was completed last October. 
+ ↑ "Ontario Line: A world of role models available for subway planners" . Metrolinx . September 17, 2019. Archived from the original on November 24, 2021. 
+ ↑ Westoll, Nick (August 24, 2023). "TTC confirms Line 3 Scarborough RT will permanently shut down on Nov. 19" . CityNews . Rogers Media . Retrieved August 24, 2023 . {{ cite news }} : CS1 maint: deprecated archival service ( link ) 
+ 1 2 "Province Begins Tunnelling Ontario Line" . Metrolinx . Retrieved April 16, 2026 . To make the Ontario Line easier to use and station names more recognizable for riders, the province has finalized names for four downtown stations that better reflect well-known Toronto neighbourhoods. King-Bathurst will now be known as King West, Queen-Spadina as Chinatown, Corktown as Distillery District and Riverside-Leslieville as Leslieville. 
+ ↑ "Notice of Completion – Notice of Completion of Environmental Project Report Relief Line South, City of Toronto and Metrolinx Transit Project Assessment Process" . Relief Line . City of Toronto. August 14, 2018. Archived from the original on August 18, 2018 . Retrieved August 18, 2018 . 
+ 1 2 3 4 5 6 "The Ontario Line   – Neighbourhood Updates   – North Segment" . Metrolinx . Archived from the original on July 9, 2021 . Retrieved June 30, 2021 . 
+ ↑ Colin, D'Mello (April 20, 2023). "Ford government to rename Science Centre subway station in Toronto" . Global News . Retrieved April 20, 2023 . 
+ ↑ Benzie, Robert; Ferguson, Rob (June 21, 2024). "Ford government closing Ontario Science Centre today after report found roof in danger of collapsing" . Toronto Star . Archived from the original on June 21, 2024 . Retrieved June 21, 2024 . 
+ ↑ "The Ontario Line (North) – LIVE Meeting" . Metrolinx . June 30, 2021. Archived from the original on July 9, 2021 . Retrieved July 2, 2021 . 
+ ↑ "People worried about the loss of a No Frills to new Toronto subway station" . Archived from the original on December 14, 2022 . Retrieved December 14, 2022 . 
+ ↑ Benzie, Robert (April 12, 2021). "Province plans new transit hub for Ontario Line, including a 'Union Station to the east' " . Toronto Star . Archived from the original on April 12, 2021 . Retrieved April 12, 2021 . 
+ ↑ "Refined Ontario Line plans will better serve communities of Riverside, Leslieville" . Metrolinx . April 6, 2021. Archived from the original on April 7, 2021 . Retrieved April 7, 2021 . 
+ ↑ Munro, Steve (April 6, 2021). "Ontario Line Design Changes Again (2)" . Steve Munro . Archived from the original on April 7, 2021 . Retrieved April 7, 2021 . 
+ 1 2 3 4 "The Ontario Line   – Neighbourhood Updates   – Downtown" . Metrolinx . Archived from the original on September 23, 2020 . Retrieved June 18, 2021 . 
+ 1 2 3 4 Munro, Steve (June 17, 2021). "Ontario Line Downtown Segment Update" . Steve Munro . Archived from the original on June 18, 2021 . Retrieved June 18, 2021 . 
+ ↑ " 'I hope lessons will be learned from this': Moss Park mourns the loss of 61 trees cut down by Metrolinx" . Toronto Star . February 6, 2023. Archived from the original on February 7, 2023 . Retrieved February 7, 2023 . 
+ ↑ Spurr, Ben (August 17, 2021). "Key downtown stretch of Queen St. could close for nearly five years for Ontario Line construction" . Toronto Star . Archived from the original on August 17, 2021 . Retrieved August 17, 2021 . 
+ ↑ "Metrolinx releases detour plans to keep people moving during Ontario Line Queen Street construction" . Metrolinx . August 17, 2021. Archived from the original on August 17, 2021 . Retrieved August 17, 2021 . 
+ ↑ "Transit Network Expansion Update" (PDF) . Toronto Transit Commission . February 28, 2023. p.   14. Archived (PDF) from the original on February 25, 2023. 
+ ↑ "Ontario Line Downtown Stations   – Temporary Road Closures and Community Impacts" (PDF) . City of Toronto . November 23, 2021. Archived (PDF) from the original on December 4, 2021 . Retrieved December 4, 2021 . 
+ ↑ "Metrolinx ordered to halt tree removal, once again, at Osgoode Hall" . Toronto Star . February 11, 2023. Archived from the original on February 12, 2023 . Retrieved February 12, 2023 . 
+ ↑ Spurr, Ben (May 31, 2022). " 'Hands off Osgoode Hall,' Mayor John Tory warns Metrolinx over proposal to tear up historic site for new Ontario Line station" . Toronto Star . Archived from the original on June 1, 2022 . Retrieved June 1, 2022 . 
+ ↑ "Ontario Line Osgoode Station – Station Headhouse Location Review" (PDF) . City of Toronto / Parsons. Archived (PDF) from the original on February 7, 2023 . Retrieved February 8, 2023 . 
+ ↑ "Osgoode Hall trees can come down; Court refuses to hear Indigenous group's appeal" . Toronto Star . February 21, 2023. Archived from the original on February 24, 2023 . Retrieved February 24, 2023 . 
+ 1 2 3 "The Ontario Line   – Neighbourhood Updates   – West" . Metrolinx . Archived from the original on June 11, 2021 . Retrieved June 10, 2021 . 
+ 1 2 3 "Ontario Line station footprints from Exhibition to Queen and Spadina reveal quick connections to major transit lines" . Metrolinx . August 10, 2021. Archived from the original on June 10, 2021 . Retrieved June 11, 2021 . 
+ ↑ Munro, Steve (June 11, 2021). "Ontario Line West Segment Update" . Steve Munro . Archived from the original on June 12, 2021 . Retrieved June 12, 2021 . 
+ ↑ "Connecting the GGH: A Transportation Plan for the Greater Golden Horseshoe" (PDF) . ontario.ca . Archived from the original on October 18, 2022 . Retrieved October 17, 2022 . 
+ ↑ "Connecting the GGH: A Transportation Plan for the Greater Golden Horseshoe" (PDF) . ontario.ca . p.   21 . Retrieved August 22, 2024 . 
+ ↑ "Agenda Item History" . toronto.ca . Retrieved December 11, 2024 . 
+ Bibliography [ edit ] 
+ Amad, Ali; Milton, Anthony (2024). "Train Wreck" . Toronto Life (September 2024): 52– 58. 
+ External links [ edit ] 
+ Metrolinx Ontario Line project site 
+ Ontario Line: Initial Business Case: July 2019 (PDF) (pdf). Metrolinx. 2019. Archived from the original (PDF) on July 27, 2019 . Retrieved July 26, 2019 . 
+ Portals : Ontario Trains 
+ v t e Toronto Transit Commission Subway 
+   Yonge–University 
+   Bloor–Danforth 
+   Sheppard 
+   Eglinton 
+   Finch West 
+ Ontario Line   † 
+ Public art 
+ Rolling stock 
+ Signals 
+ Stations 
+ Trackage 
+ Streetcars 
+ 501 Queen 
+ 503 Kingston Rd 
+ 504 King 
+ 505 Dundas 
+ 506 Carlton 
+ 507 Long Branch 
+ 508 Lake Shore 
+ 509 Harbourfront 
+ 510 Spadina 
+ 511 Bathurst 
+ 512 St. Clair 
+ King Street Transit Priority Corridor 
+ Loops 
+ Queens Quay station 
+ Rolling stock 
+ Bus 
+ Blue Night Network 
+ Routes 
+ 900 Airport Express 
+ Scarborough busway 
+ Wheel-Trans 
+ York University busway 
+ History 
+ St. Clair Carhouse 
+ Toronto-gauge railways 
+ Extension projects 
+ Yonge subway extension (1974) 
+ Spadina subway line 
+ Toronto–York Spadina subway extension 
+ Yonge North subway extension   † 
+ Eglinton Crosstown west extension   † 
+ Scarborough subway extension   † 
+ Former services 
+ 502 Downtowner 
+ 514 Cherry 
+ 521 Exhibition East 
+ 522 Exhibition West 
+ Gray Coach 
+ Toronto Coach Terminal 
+ Sunnyside Bus Terminal 
+   Line 3 Scarborough 
+ McCowan Yard 
+ Trolley buses 
+ Incidents 
+ 1995 Russell Hill subway accident 
+ 2006 strike 
+ 2008 strike 
+ Defunct proposals & projects 
+ Eglinton West line 
+ Network 2011 
+ Queen subway line 
+ Relief Line 
+ Transit City 
+ Don Mills LRT 
+ Jane LRT 
+ Predecessors 
+ Williams Omnibus Bus Line (1849–1862) 
+ Toronto Street Railway (1861–1891) 
+ Metropolitan line (1885–1904) 
+ Toronto Railway Company (1891–1921) 
+ Toronto and York Radial Railway (1904–1922) 
+ Toronto Civic Railways (1912–1921) 
+ Toronto Transportation Commission (1921–1953) 
+ Hydro-Electric Railways (1922–1927) 
+ Facilities 
+ Davisville Yard 
+ Eglinton MSF 
+ Greenwood Yard 
+ Hillcrest Complex 
+ Keele Yard 
+ Leslie Barns 
+ Roncesvalles Carhouse 
+ Russell Carhouse 
+ William McBrien Building 
+ Wilson Yard 
+ Proposed 
+ Eglinton East LRT 
+ Waterfront East LRT 
+ Waterfront West LRT 
+ Miscellaneous 
+ Accessibility 
+ Fares 
+ Presto card 
+ Metrolinx 
+ Personnel 
+ Transit Enforcement Unit 
+ Typeface 
+ Projects under construction are listed in italics and with a dagger (†) 
+ v t e Passenger railways of Canada Intercity 
+ Via Rail 
+ Corridor 
+ Canadian 
+ Ocean 
+ Jasper – Prince Rupert 
+ Montréal–Jonquière 
+ Montréal–Senneterre 
+ Sudbury – White River 
+ Winnipeg–Churchill 
+ Amtrak 
+ Cascades 
+ Maple Leaf 
+ Adirondack 
+ Keewatin Railway 
+ Ontario Northland Railway 
+ Northlander (opening 2026) 
+ Polar Bear Express 
+ Tshiuetin Rail Transportation 
+ Alto (proposed) 
+ Sightseeing 
+ Agawa Canyon Tour Train 
+ Alberta Prairie Railway Excursions 
+ Port Stanley Terminal Rail 
+ Rocky Mountaineer 
+ Royal Canadian Pacific 
+ Train de Charlevoix 
+ White Pass and Yukon Route 
+ Commuter rail 
+ GO Transit 
+ Greater Toronto 
+ Union Pearson Express 
+ Greater Toronto 
+ Exo 
+ Greater Montreal 
+ West Coast Express 
+ Greater Vancouver 
+ Urban rail 
+ CTrain 
+ Calgary 
+ Edmonton LRT 
+ Ion 
+ Waterloo Region 
+ Montreal Metro 
+ O-Train 
+ Ottawa 
+ Réseau express métropolitain 
+ Montreal 
+ SkyTrain 
+ Greater Vancouver 
+ Toronto subway 
+ Under construction 
+ Blue line extension 
+ Montreal 
+ Broadway extension 
+ Vancouver 
+ Capital Line South 
+ Edmonton 
+ Green Line 
+ Calgary 
+ Hurontario LRT 
+ Peel Region 
+ Eglinton west extension 
+ Toronto 
+ Ontario Line 
+ Toronto 
+ O-Train Stage 2 
+ Ottawa 
+ REM airport branch 
+ Montreal 
+ Scarborough subway extension 
+ Toronto 
+ Surrey–Langley extension 
+ Greater Vancouver 
+ Valley Line West 
+ Edmonton 
+ Yonge North subway extension 
+ Greater Toronto 
+ Quebec City tramway 
+ Quebec City 
+ Planned 
+ Eglinton East LRT 
+ Toronto 
+ Gatineau tramway 
+ Gatineau 
+ Hamilton LRT 
+ Hamilton 
+ Ion Stage 2 
+ Waterloo Region – Cambridge 
+ Closed 
+ Expo Express 
+ Montreal 
+ Line 3 Scarborough 
+ Toronto 
+ Unbuilt or cancelled 
+ Pink Line 
+ Montreal 
+ REM de l'Est 
+ Montreal 
+ Jane LRT 
+ Toronto 
+ Sheppard East LRT 
+ Toronto 
+ Surrey LRT 
+ Surrey 
+ Victoria LRT 
+ Victoria 
+ Streetcar 
+ Toronto streetcar system 
+ Railbus 
+ Tsal'alh Seton Train 
+ People mover 
+ Terminal Link 
+ Toronto 
+ Heritage tramways 
+ High Level Bridge Streetcar 
+ Edmonton 
+ Nelson Electric Tramway 
+ Whitehorse Waterfront Trolley 
+ See also 
+ Urban rail transit in Canada 
+ Streetcars in North America 
+ Heritage railways in Canada 
+ Canada railways template 
+ Canada short line railways template 
+ Retrieved from " https://en.wikipedia.org/w/index.php?title=Ontario_Line&oldid=1387544198 " 
+ Categories : Toronto rapid transit Rapid transit systems under construction Transport infrastructure under construction in Canada Public–private partnership projects in Canada Hidden categories: Articles with short description Short description is different from Wikidata Use Canadian English from January 2020 All Wikipedia articles written in Canadian English Use mdy dates from November 2026 Pages with non-numeric formatnum arguments CS1 maint: deprecated archival service Articles containing potentially dated statements from August 2026 All articles containing potentially dated statements All articles with unsourced statements Articles with unsourced statements from July 2019 Articles containing potentially dated statements from June 2021 Pages using the Kartographer extension 
+ This page was last edited on 24 November 2026, at 12:48  (UTC) . 
+ Page was rendered with Parsoid . 
+ Text is available under the Creative Commons Attribution-ShareAlike 4.0 License ;
+additional terms may apply. By using this site, you agree to the Terms of Use and Privacy Policy . Wikipedia® is a registered trademark of the Wikimedia Foundation, Inc. , a non-profit organization. 
+ Privacy policy 
+ About Wikipedia 
+ Disclaimers 
+ Contact Wikipedia 
+ Legal & safety contacts 
+ Code of Conduct 
+ Developers 
+ Statistics 
+ Cookie statement 
+ Mobile view 
+ Search 
+ Search 
+ Toggle the table of contents 
+ Ontario Line 
+ 6 languages 
+ Add topic 
+ 

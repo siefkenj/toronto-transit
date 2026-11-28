@@ -1,0 +1,20 @@
+{
+  "name": "toronto-transit",
+  "private": true,
+  "description": "Builds the web page and PDF of the report. The report itself only needs Typst and Python.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "data": "python3 model.py > /dev/null && python3 backtest.py > /dev/null",
+    "build": "npm run typecheck && npm run data && site/build.sh && vite build --config site/vite.config.ts",
+    "dev": "vite --config site/vite.config.ts",
+    "preview": "vite preview --config site/vite.config.ts",
+    "typecheck": "tsc --noEmit -p site",
+    "pdf": "typst compile --ignore-system-fonts --font-path fonts line2-vs-401-cost-per-rider.typ"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "typescript": "5.9.3",
+    "vite": "6.4.6"
+  }
+}

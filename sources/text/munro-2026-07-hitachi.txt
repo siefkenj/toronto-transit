@@ -1,0 +1,382 @@
+
+
+July 15, 2026 – Steve Munro
+
+Steve Munro
+
+Transit & Politics
+
+Menu
+
+Skip to content
+
+A Grand Plan
+
+LRT Projects
+
+Don Mills LRT
+
+Eglinton LRT
+
+Jane LRT
+
+Finch West LRT
+
+Scarborough-Malvern LRT
+
+Sheppard East LRT
+
+Waterfront
+
+Subways
+
+Downtown Relief/Ontario Line
+
+Scarborough RT/LRT/Subway
+
+Sheppard Subway
+
+Spadina Subway
+
+Commuter Rail
+
+GO Transit
+
+Electrification
+
+SmartTrack
+
+Union Station
+
+Finance
+
+Fares & Fare Collection
+
+Service Cost and Quality
+
+Service Analysis
+
+Accessibility
+
+Bathurst Bus
+
+Bathurst Car
+
+Bay Bus
+
+Carlton Car
+
+Cherry Car
+
+Curran Hall
+
+Dawes Road Bus
+
+Don Mills Bus
+
+Dufferin Bus
+
+Dundas Car
+
+Finch East Bus
+
+Finch West Bus
+
+Harbourfront Car
+
+Highland Creek Bus
+
+Jane Bus
+
+Keele Bus
+
+King Car
+
+Kingston Road
+
+Lawrence East Bus
+
+Main Bus
+
+McCowan Bus
+
+Morningside Bus
+
+Neilson Bus
+
+Night Service
+
+Nugget Bus
+
+O’Connor Bus
+
+Pape Bus
+
+Parliament Bus
+
+Queen Car
+
+Queens Quay East
+
+Scarborough Bus
+
+Sheppard East Bus
+
+Spadina Car
+
+St. Clair Car
+
+STC Express Bus
+
+Steeles East Bus
+
+Steeles West Bus
+
+Victoria Park Bus
+
+Wellesley Bus
+
+Weston Road North Bus
+
+Wilson Bus
+
+York Mills Bus
+
+Vehicles
+
+Buses
+
+Streetcars
+
+Subway Cars
+
+Beyond 416
+
+Hamilton
+
+Hurontario-Main LRT
+
+Kitchener-Waterloo
+
+Ottawa
+
+Vancouver
+
+York Region
+
+Urban Affairs
+
+Elections
+
+Fantasy
+
+Jane’s Walk
+
+Looking Back
+
+About
+
+About Me
+
+Email
+
+Reviews
+
+Reference Material
+
+TTC Report Index 2025-2026
+
+TTC Report Index 2020-2024
+
+TTC “Transit Planning” Archive
+
+TTC Scheduled Service Summaries
+
+Understanding TTC Service Analysis Charts: A Primer
+
+Methodology For Analysis of TTC’s Vehicle Tracking Data
+
+A History of Toronto Transit / November 4, 2022
+
+Finch LRT Documents
+
+Jane LRT Documents
+
+Scarborough LRT 2010 Environmental Assessment
+
+Scarborough-Malvern LRT EA Documents
+
+Waterfront West Reference Material
+
+Yonge North Subway Extension Reference Material
+
+GO Transit Expansion: February 2020 Documents
+
+					Day: 
+July 15, 2026
+
+July 15, 2026
+ by 
+Steve
+
+TTC Chooses Hitachi for Line 2 Automatic Train Control
+
+On July 15, the TTC 
+announced
+ that it would award the contract for implementation of Automatic Train Control (ATC) on subway Line 2 (Bloor-Danforth). This will include the Scarborough extension now under construction.
+
+Updated July 17 at 8:30am: The value of the contract with Hitachi is $407.7-million according to the 
+summary of contract awards
+ (p. 2).
+
+Between the New Subway Train (NST) contract already awarded to Alstom and the Hitachi signalling contract, both companies will be involved in supplying the TTC for a decade and more.
+
+The NST contract includes trains for:
+
+Replacement of the existing fleet of T-1 trains on Line 2 which are approaching end-of-life;
+
+Supply of additional Line 2 trains both for the Scarborough extension and for future service improvements;
+
+Supply of additional Line 1 trains both for the Richmond Hill extension and for future service improvements.
+
+The ATC contract will cover replacement of the existing block signal system on Line 2. It is linked to the NST contract in the sense that the existing Line 2 fleet cannot be modified for ATC operation. New signalling requires new trains.
+
+The choice of a different ATC technology has implications for the TTC’s fleets and operations:
+
+The Line 1 and Line 2 fleets will not be able to operate in “foreign” territory where the signalling system does not match the on-train equipment. Line 1 uses Alstom’s Urbalis system, while Line 2 will use Hitachi’s Seltrac sytem. Any trains which would operate on both lines must have ATC gear for both technologies.
+
+The TTC has no intention to interoperate Lines 1 and 2 (e.g. the short lived “integrated” service in 1966 or any variation of that), and regards “Crossline Train Operation” (CTO) as unneeded in the spec for reasons explained later in this article.
+
+Any equipment which will operate regularly on both lines (e.g. work trains) will require interfaces to both systems for protection from other traffic.
+
+Although “foreign” trains could be moved if needed (e.g. to take trains to another line’s carhouse), this would have to be done off hours under rules for unprotected, manual train operation. Trains could not be “borrowed” or rerouted off of their home lines.
+
+Although the Line 2 trains will be fitted with Hitachi gear, the added trains for Line 1 will have to carry Alstom equipment. Moreover, the Line 1 trains will have to be managed as six-car sets because that is the configuration the Alstom system is designed to support. (See TTC report quote below.)
+
+With a cutover date to ATC on Line 2, this also sets the earliest date for Platform Edge Doors (PEDs) assuming that the TTC regards ATC as a pre-requisite. Yonge Station on Line 2 might be rebuilt with provision for PEDs but it will be over a decade before the signal system is able to support them.
+
+There is a somewhat surreal aspect to all of this given the timelines. Installation of Line 2 ATC will occur in phases up to 2037 based on the assumption that the existing Line 2 fleet will be retired soon before that. The line cannot be switched to automatic operation with a mix of old and new trains. By extension, any service improvements from ATC operation (closer train spacing, service more frequent than 2’20”) are a decade away, and even that depends on increasing the fleet beyond basic requirements to open the SSE.
+
+Part of this extended timeline can be laid at the feet of former management who felt they could keep the existing trains and signals system running much longer than their planned retirement date. That attitude changed with the ongoing signalling problems on Line 1 before ATC conversion, but years were lost in procurement both of ATC equipment and new trains that could use it.
+
+A September 2024 
+report on Line 2 modernization
+ stated:
+
+The RFP for Line 2 ATC does not include a Crossline Train Operation (CTO) feature for trains to move between Line 1 and Line 2. The requirement for CTO has been reviewed based on existing and future service plans, and operational needs assessment. It has been determined that CTO is not a requirement for day-to-day service for Line 1 and Line 2. There are also technical challenges that arise with CTO on the revenue fleet with one of the main constraints being that the trains on Line 1 are a permanent six car consist with a fixed ATC Train-Borne equipment configuration, whereas the expected new trains for Line 2 will consist of three married pair cars that will be dynamically configured. The dynamic configuration for the Line 2 ATC Train-Borne equipment is not supported by the ATC Line 1 system architecture. It should be noted that to support the CTO feature, additional funding would be required to redesign and upgrade the existing Line 1 ATC system to accommodate CTO. [pp16-17]
+
+It is clear that the TTC would never return to integration of service between lines, but the need to move trains onto “foreign” territory has come up in the past as a way to deal with major disruptions. That option will be foreclosed. I have asked the TTC for clarification of their intent re emergency operations, carhouse moves and work cars, and will add their reply here when it comes in.
+
+Replacing aging signals and trains is “good news”, but the benefits will not materialize soon for riders.
+
+				Posted in 
+Subways
+
+ | 
+
+11 Comments
+
+The overview of streetcar diversions for coming months is available here:
+
+Where Is My Streetcar: Fall-Winter 2026 Edition
+.
+
+Updated November 26, 2026 at 7:00am
+
+The index to TTC Board Reports now runs from 2020 to 2026 in two segments. Reports residing on the TTC's own site are in 
+the 2020-2024 index
+ which runs to mid-January 2025. From there forward, reports are stored in the City's Meeting Management System (TMMIS) and they are in the 
+2025-2026 index
+ as of August 23, 2026. This index now covers all Board meetings up to July 2026.
+
+Search
+
+Search
+
+								Type your email…							
+
+								Subscribe							
+
+RSS - Posts
+RSS - Comments
+
+July 2026
+
+S
+
+M
+
+T
+
+W
+
+T
+
+F
+
+S
+
+1
+2
+3
+4
+
+5
+6
+7
+8
+9
+10
+11
+
+12
+13
+14
+15
+16
+17
+18
+
+19
+20
+21
+22
+23
+24
+25
+
+26
+27
+28
+29
+30
+31
+
+« Jun
+
+Aug »
+
+A WordPress.com Website
+.
+
+Subscribe
+
+Subscribed
+
+Steve Munro
+
+Join 1,069 other subscribers
+
+Sign me up
+
+											Have a WordPress.com account? 
+Log in now.
+
+Steve Munro
+View site in Reader
+Manage subscriptions
+Sign up
+Log in
+Report this content
+Collapse this bar
+

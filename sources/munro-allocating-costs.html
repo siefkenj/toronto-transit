@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width" />
+<link rel="profile" href="http://gmpg.org/xfn/11" />
+<link rel="pingback" href="https://stevemunro.ca/xmlrpc.php" />
+<!--[if lt IE 9]>
+<script src="https://s0.wp.com/wp-content/themes/pub/misty-lake/js/html5.js?m=1354305289i" type="text/javascript"></script>
+<![endif]-->
+
+<title>Allocating Transit Costs and Revenues &#8211; Steve Munro</title>
+<meta name='robots' content='max-image-preview:large' />
+
+<!-- Async WordPress.com Remote Login -->
+<script id="wpcom_remote_login_js">
+var wpcom_remote_login_extra_auth = '';
+function wpcom_remote_login_remove_dom_node_id( element_id ) {
+	var dom_node = document.getElementById( element_id );
+	if ( dom_node ) { dom_node.parentNode.removeChild( dom_node ); }
+}
+function wpcom_remote_login_remove_dom_node_classes( class_name ) {
+	var dom_nodes = document.querySelectorAll( '.' + class_name );
+	for ( var i = 0; i < dom_nodes.length; i++ ) {
+		dom_nodes[ i ].parentNode.removeChild( dom_nodes[ i ] );
+	}
+}
+function wpcom_remote_login_final_cleanup() {
+	wpcom_remote_login_remove_dom_node_classes( "wpcom_remote_login_msg" );
+	wpcom_remote_login_remove_dom_node_id( "wpcom_remote_login_key" );
+	wpcom_remote_login_remove_dom_node_id( "wpcom_remote_login_validate" );
+	wpcom_remote_login_remove_dom_node_id( "wpcom_remote_login_js" );
+	wpcom_remote_login_remove_dom_node_id( "wpcom_request_access_iframe" );
+	wpcom_remote_login_remove_dom_node_id( "wpcom_request_access_styles" );
+}
+
+// Watch for messages back from the remote login
+window.addEventListener( "message", function( e ) {
+	if ( e.origin === "https://r-login.wordpress.com" ) {
+		var data = {};
+		try {
+			data = JSON.parse( e.data );
+		} catch( e ) {
+			wpcom_remote_login_final_cleanup();
+			return;
+		}
+
+		if ( data.msg === 'LOGIN' ) {
+			// Clean up the login check iframe
+			wpcom_remote_login_remove_dom_node_id( "wpcom_remote_login_key" );
+
+			var id_regex = new RegExp( /^[0-9]+$/ );
+			var token_regex = new RegExp( /^.*|.*|.*$/ );
+			if (
+				token_regex.test( data.token )
+				&& id_regex.test( data.wpcomid )
+			) {
+				// We have everything we need to ask for a login
+				var script = document.createElement( "script" );
+				script.setAttribute( "id", "wpcom_remote_login_validate" );
+				script.src = '/remote-login.php?wpcom_remote_login=validate'
+					+ '&wpcomid=' + data.wpcomid
+					+ '&token=' + encodeURIComponent( data.token )
+					+ '&host=' + window.location.protocol
+					+ '//' + window.location.hostname
+					+ '&postid=9165'
+					+ '&is_singular=1';
+				document.body.appendChild( script );
+			}
+
+			return;
+		}
+
+		// Safari ITP, not logged in, so redirect
+		if ( data.msg === 'LOGIN-REDIRECT' ) {
+			window.location = 'https://wordpress.com/log-in?redirect_to=' + window.location.href;
+			return;
+		}
+
+		// Safari ITP, storage access failed, remove the request
+		if ( data.msg === 'LOGIN-REMOVE' ) {
+			var css_zap = 'html { -webkit-transition: margin-top 1s; transition: margin-top 1s; } /* 9001 */ html { margin-top: 0 !important; } * html body { margin-top: 0 !important; } @media screen and ( max-width: 782px ) { html { margin-top: 0 !important; } * html body { margin-top: 0 !important; } }';
+			var style_zap = document.createElement( 'style' );
+			style_zap.type = 'text/css';
+			style_zap.appendChild( document.createTextNode( css_zap ) );
+			document.body.appendChild( style_zap );
+
+			var e = document.getElementById( 'wpcom_request_access_iframe' );
+			e.parentNode.removeChild( e );
+
+			document.cookie = 'wordpress_com_login_access=denied; path=/; max-age=31536000';
+
+			return;
+		}
+
+		// Safari ITP
+		if ( data.msg === 'REQUEST_ACCESS' ) {
+			console.log( 'request access: safari' );
+
+			// Check ITP iframe enable/disable knob
+			if ( wpcom_remote_login_extra_auth !== 'safari_itp_iframe' ) {
+				return;
+			}
+
+			// If we are in a "private window" there is no ITP.
+			var private_window = false;
+			try {
+				var opendb = window.openDatabase( null, null, null, null );
+			} catch( e ) {
+				private_window = true;
+			}
+
+			if ( private_window ) {
+				console.log( 'private window' );
+				return;
+			}
+
+			var iframe = document.createElement( 'iframe' );
+			iframe.id = 'wpcom_request_access_iframe';
+			iframe.setAttribute( 'scrolling', 'no' );
+			iframe.setAttribute( 'sandbox', 'allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-top-navigation-by-user-activation' );
+			iframe.src = 'https://r-login.wordpress.com/remote-login.php?wpcom_remote_login=request_access&origin=' + encodeURIComponent( data.origin ) + '&wpcomid=' + encodeURIComponent( data.wpcomid );
+
+			var css = 'html { -webkit-transition: margin-top 1s; transition: margin-top 1s; } /* 9001 */ html { margin-top: 46px !important; } * html body { margin-top: 46px !important; } @media screen and ( max-width: 660px ) { html { margin-top: 71px !important; } * html body { margin-top: 71px !important; } #wpcom_request_access_iframe { display: block; height: 71px !important; } } #wpcom_request_access_iframe { border: 0px; height: 46px; position: fixed; top: 0; left: 0; width: 100%; min-width: 100%; z-index: 99999; background: #23282d; } ';
+
+			var style = document.createElement( 'style' );
+			style.type = 'text/css';
+			style.id = 'wpcom_request_access_styles';
+			style.appendChild( document.createTextNode( css ) );
+			document.body.appendChild( style );
+
+			document.body.appendChild( iframe );
+		}
+
+		if ( data.msg === 'DONE' ) {
+			wpcom_remote_login_final_cleanup();
+		}
+	}
+}, false );
+
+// Inject the remote login iframe after the page has had a chance to load
+// more critical resources
+window.addEventListener( "DOMContentLoaded", function( e ) {
+	var iframe = document.createElement( "iframe" );
+	iframe.style.display = "none";
+	iframe.setAttribute( "scrolling", "no" );
+	iframe.setAttribute( "id", "wpcom_remote_login_key" );
+	iframe.src = "https://r-login.wordpress.com/remote-login.php"
+		+ "?wpcom_remote_login=key"
+		+ "&origin=aHR0cHM6Ly9zdGV2ZW11bnJvLmNh"
+		+ "&wpcomid=77218757"
+		+ "&time=" + Math.floor( Date.now() / 1000 );
+	document.body.appendChild( iframe );
+}, false );
+</script>
+<link rel='dns-prefetch' href='//s0.wp.com' />
+<link rel='dns-prefetch' href='//wordpress.com' />
+<link rel='dns-prefetch' href='//fonts-api.wp.com' />
+<link rel="alternate" type="application/rss+xml" title="Steve Munro &raquo; Feed" href="https://stevemunro.ca/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Steve Munro &raquo; Comments Feed" href="https://stevemunro.ca/comments/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Steve Munro &raquo; Allocating Transit Costs and&nbsp;Revenues Comments Feed" href="https://stevemunro.ca/2014/01/30/allocating-transit-costs-and-revenues/feed/" />
+	<script type="text/javascript">
+		/* <![CDATA[ */
+		function addLoadEvent(func) {
+			var oldonload = window.onload;
+			if (typeof window.onload != 'function') {
+				window.onload = func;
+			} else {
+				window.onload = function () {
+					oldonload();
+					func();
+				}
+			}
+		}
+		/* ]]> */
+	</script>
+	<script type="application/ld+json">{"@context":"https:\/\/schema.org","@graph":[{"@type":"Person","@id":"https:\/\/stevemunro.ca\/author\/stevemunrotoronto\/#person","name":"Steve","image":"https:\/\/secure.gravatar.com\/avatar\/14bf60dcf2a48a771f56ea0e06e23b55544d4f7ebe609e5178c9c8226a369057?s=512&d=blank&r=g","description":"Advocate and commentator on transit issues since 1972, and blogger since 2006. Winner of the Jane Jacobs Prize in 2005 as an \"unsung hero\" of Toronto's citizen activism.","url":"http:\/\/stevemunro.ca","worksFor":{"@id":"https:\/\/stevemunro.ca\/#organization"}},{"@type":"Article","headline":"Allocating Transit Costs and Revenues","datePublished":"2014-01-30T07:17:24+00:00","dateModified":"2014-01-30T07:17:24+00:00","mainEntityOfPage":{"@type":"WebPage","@id":"https:\/\/stevemunro.ca\/2014\/01\/30\/allocating-transit-costs-and-revenues\/"},"description":"This post arises from a discussion at Toronto Council's budget debates in which the question of the profitability of various parts of the system came up.  This triggered a Twitter thread in which I eventually said \"2 big 4 tweets\", and offered to write about this issue here. Please note that this discussion will be","publisher":{"@id":"https:\/\/stevemunro.ca\/#organization"},"author":{"@id":"https:\/\/stevemunro.ca\/author\/stevemunrotoronto\/#person"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https:\/\/stevemunro.ca\/"},{"@type":"ListItem","position":2,"name":"Allocating Transit Costs and Revenues"}]}]}</script><style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<link crossorigin='anonymous' rel='stylesheet' id='all-css-2-1' href='/wp-content/mu-plugins/likes/jetpack-likes.css?m=1792747087i&cssminify=yes' type='text/css' media='all' />
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#3858e9;--wp-admin-theme-color--rgb:56,88,233;--wp-admin-theme-color-darker-10:#2145e6;--wp-admin-theme-color-darker-10--rgb:33.0384615385,68.7307692308,230.4615384615;--wp-admin-theme-color-darker-20:#183ad6;--wp-admin-theme-color-darker-20--rgb:23.6923076923,58.1538461538,214.3076923077;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}body.admin-color-fresh{--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){body.admin-color-fresh{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}:root .has-inline-color,:root .has-link-color a,:root .has-text-color{-webkit-text-fill-color:currentColor}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;overflow-wrap:normal!important;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}@supports (not (-webkit-backdrop-filter:blur(1px))) and (not (-moz-appearance:none)){mtd[columnalign=right]{text-align:-webkit-right}mtd[columnalign=left]{text-align:-webkit-left}menclose[notation~=top]{border-top:.065em solid;padding-top:.1em}menclose[notation~=bottom]{border-bottom:.065em solid;padding-bottom:.1em}}
+
+/*# sourceURL=/wp-content/plugins/gutenberg-core/v24.5.0/build/styles/block-library/common.min.css */
+</style>
+<style id="wp-block-paragraph-inline-css">
+.is-small-text{font-size:.875em}.is-regular-text{font-size:1em}.is-large-text{font-size:2.25em}.is-larger-text{font-size:3em}.has-drop-cap:not(:focus):first-letter{float:inline-start;font-size:8.4em;font-style:normal;font-weight:100;line-height:.68;margin:.05em 0 0;margin-inline-end:.1em;text-transform:uppercase}p.has-drop-cap.has-background{overflow:hidden}:root :where(p.has-background){padding:var(--wp--style--block-background-padding,1.25em 2.375em)}:where(p.has-text-color:not(.has-link-color)) a{color:inherit}p.has-text-align-left[style*="writing-mode:vertical-lr"],p.has-text-align-right[style*="writing-mode:vertical-rl"]{rotate:180deg}
+/*# sourceURL=/wp-content/plugins/gutenberg-core/v24.5.0/build/styles/block-library/paragraph/style.min.css */
+</style>
+<style id="wp-block-library-inline-css-extra">
+.has-text-align-justify {
+	text-align:justify;
+}
+.has-text-align-justify{text-align:justify;}
+/*# sourceURL=wp-block-library-inline-css */
+</style>
+
+<style id="classic-theme-styles-inline-css">
+.wp-block-button__link{background-color:#32373c;border-radius:9999px;box-shadow:none;color:#fff;font-size:1.125em;padding:calc(.667em + 2px) calc(1.333em + 2px);text-decoration:none}.wp-block-file__button{background:#32373c;color:#fff}.wp-block-accordion-heading{margin:0}.wp-block-accordion-heading__toggle{background-color:inherit!important;color:inherit!important}.wp-block-accordion-heading__toggle:not(:focus-visible){outline:none}.wp-block-accordion-heading__toggle:focus,.wp-block-accordion-heading__toggle:hover{background-color:inherit!important;border:none;box-shadow:none;color:inherit;padding:var(--wp--preset--spacing--20,1em) 0;text-decoration:none}.wp-block-accordion-heading__toggle:focus-visible{outline:auto;outline-offset:0}.wp-block-tab-list button:not(.has-text-color){color:inherit!important}.wp-block-tab-list button:not(.has-background){background-color:inherit!important}.wp-block-tab-list button:focus,.wp-block-tab-list button:hover{text-decoration:none}.wp-block-tab-list button:focus-visible{outline:auto;outline-offset:0}
+/*# sourceURL=/wp-content/plugins/gutenberg-core/v24.5.0/build/styles/block-library/classic.min.css */
+</style>
+
+<style id="coblocks-inline-format-inline-css">
+.uppercase{text-transform:uppercase}
+/*# sourceURL=coblocks-inline-format-inline-css */
+</style>
+<link crossorigin='anonymous' rel='stylesheet' id='all-css-12-1' href='/_static/??/wp-content/mu-plugins/core-compat/wp-mediaelement.css,/wp-content/mu-plugins/wpcom-bbpress-premium-themes.css?m=1432920480j&cssminify=yes' type='text/css' media='all' />
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--font-family--albert-sans: 'Albert Sans', sans-serif;--wp--preset--font-family--alegreya: Alegreya, serif;--wp--preset--font-family--arvo: Arvo, serif;--wp--preset--font-family--bodoni-moda: 'Bodoni Moda', serif;--wp--preset--font-family--bricolage-grotesque: 'Bricolage Grotesque', sans-serif;--wp--preset--font-family--cabin: Cabin, sans-serif;--wp--preset--font-family--chivo: Chivo, sans-serif;--wp--preset--font-family--commissioner: Commissioner, sans-serif;--wp--preset--font-family--cormorant: Cormorant, serif;--wp--preset--font-family--courier-prime: 'Courier Prime', monospace;--wp--preset--font-family--crimson-pro: 'Crimson Pro', serif;--wp--preset--font-family--dm-mono: 'DM Mono', monospace;--wp--preset--font-family--dm-sans: 'DM Sans', sans-serif;--wp--preset--font-family--dm-serif-display: 'DM Serif Display', serif;--wp--preset--font-family--domine: Domine, serif;--wp--preset--font-family--eb-garamond: 'EB Garamond', serif;--wp--preset--font-family--epilogue: Epilogue, sans-serif;--wp--preset--font-family--fahkwang: Fahkwang, sans-serif;--wp--preset--font-family--figtree: Figtree, sans-serif;--wp--preset--font-family--fira-sans: 'Fira Sans', sans-serif;--wp--preset--font-family--fjalla-one: 'Fjalla One', sans-serif;--wp--preset--font-family--fraunces: Fraunces, serif;--wp--preset--font-family--gabarito: Gabarito, system-ui;--wp--preset--font-family--ibm-plex-mono: 'IBM Plex Mono', monospace;--wp--preset--font-family--ibm-plex-sans: 'IBM Plex Sans', sans-serif;--wp--preset--font-family--ibarra-real-nova: 'Ibarra Real Nova', serif;--wp--preset--font-family--instrument-serif: 'Instrument Serif', serif;--wp--preset--font-family--inter: Inter, sans-serif;--wp--preset--font-family--josefin-sans: 'Josefin Sans', sans-serif;--wp--preset--font-family--jost: Jost, sans-serif;--wp--preset--font-family--libre-baskerville: 'Libre Baskerville', serif;--wp--preset--font-family--libre-franklin: 'Libre Franklin', sans-serif;--wp--preset--font-family--literata: Literata, serif;--wp--preset--font-family--lora: Lora, serif;--wp--preset--font-family--merriweather: Merriweather, serif;--wp--preset--font-family--montserrat: Montserrat, sans-serif;--wp--preset--font-family--newsreader: Newsreader, serif;--wp--preset--font-family--noto-sans-mono: 'Noto Sans Mono', sans-serif;--wp--preset--font-family--nunito: Nunito, sans-serif;--wp--preset--font-family--open-sans: 'Open Sans', sans-serif;--wp--preset--font-family--overpass: Overpass, sans-serif;--wp--preset--font-family--pt-serif: 'PT Serif', serif;--wp--preset--font-family--petrona: Petrona, serif;--wp--preset--font-family--piazzolla: Piazzolla, serif;--wp--preset--font-family--playfair-display: 'Playfair Display', serif;--wp--preset--font-family--plus-jakarta-sans: 'Plus Jakarta Sans', sans-serif;--wp--preset--font-family--poppins: Poppins, sans-serif;--wp--preset--font-family--raleway: Raleway, sans-serif;--wp--preset--font-family--roboto: Roboto, sans-serif;--wp--preset--font-family--roboto-slab: 'Roboto Slab', serif;--wp--preset--font-family--rubik: Rubik, sans-serif;--wp--preset--font-family--rufina: Rufina, serif;--wp--preset--font-family--sora: Sora, sans-serif;--wp--preset--font-family--source-sans-3: 'Source Sans 3', sans-serif;--wp--preset--font-family--source-serif-4: 'Source Serif 4', serif;--wp--preset--font-family--space-mono: 'Space Mono', monospace;--wp--preset--font-family--syne: Syne, sans-serif;--wp--preset--font-family--texturina: Texturina, serif;--wp--preset--font-family--urbanist: Urbanist, sans-serif;--wp--preset--font-family--work-sans: 'Work Sans', sans-serif;--wp--preset--text-shadow--light: 0.05em 0.05em 0.1em rgba(0, 0, 0, 0.3);--wp--preset--text-shadow--strong: 0.1em 0.1em 0.25em rgba(0, 0, 0, 0.5);--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}.has-albert-sans-font-family{font-family: var(--wp--preset--font-family--albert-sans) !important;}.has-alegreya-font-family{font-family: var(--wp--preset--font-family--alegreya) !important;}.has-arvo-font-family{font-family: var(--wp--preset--font-family--arvo) !important;}.has-bodoni-moda-font-family{font-family: var(--wp--preset--font-family--bodoni-moda) !important;}.has-bricolage-grotesque-font-family{font-family: var(--wp--preset--font-family--bricolage-grotesque) !important;}.has-cabin-font-family{font-family: var(--wp--preset--font-family--cabin) !important;}.has-chivo-font-family{font-family: var(--wp--preset--font-family--chivo) !important;}.has-commissioner-font-family{font-family: var(--wp--preset--font-family--commissioner) !important;}.has-cormorant-font-family{font-family: var(--wp--preset--font-family--cormorant) !important;}.has-courier-prime-font-family{font-family: var(--wp--preset--font-family--courier-prime) !important;}.has-crimson-pro-font-family{font-family: var(--wp--preset--font-family--crimson-pro) !important;}.has-dm-mono-font-family{font-family: var(--wp--preset--font-family--dm-mono) !important;}.has-dm-sans-font-family{font-family: var(--wp--preset--font-family--dm-sans) !important;}.has-dm-serif-display-font-family{font-family: var(--wp--preset--font-family--dm-serif-display) !important;}.has-domine-font-family{font-family: var(--wp--preset--font-family--domine) !important;}.has-eb-garamond-font-family{font-family: var(--wp--preset--font-family--eb-garamond) !important;}.has-epilogue-font-family{font-family: var(--wp--preset--font-family--epilogue) !important;}.has-fahkwang-font-family{font-family: var(--wp--preset--font-family--fahkwang) !important;}.has-figtree-font-family{font-family: var(--wp--preset--font-family--figtree) !important;}.has-fira-sans-font-family{font-family: var(--wp--preset--font-family--fira-sans) !important;}.has-fjalla-one-font-family{font-family: var(--wp--preset--font-family--fjalla-one) !important;}.has-fraunces-font-family{font-family: var(--wp--preset--font-family--fraunces) !important;}.has-gabarito-font-family{font-family: var(--wp--preset--font-family--gabarito) !important;}.has-ibm-plex-mono-font-family{font-family: var(--wp--preset--font-family--ibm-plex-mono) !important;}.has-ibm-plex-sans-font-family{font-family: var(--wp--preset--font-family--ibm-plex-sans) !important;}.has-ibarra-real-nova-font-family{font-family: var(--wp--preset--font-family--ibarra-real-nova) !important;}.has-instrument-serif-font-family{font-family: var(--wp--preset--font-family--instrument-serif) !important;}.has-inter-font-family{font-family: var(--wp--preset--font-family--inter) !important;}.has-josefin-sans-font-family{font-family: var(--wp--preset--font-family--josefin-sans) !important;}.has-jost-font-family{font-family: var(--wp--preset--font-family--jost) !important;}.has-libre-baskerville-font-family{font-family: var(--wp--preset--font-family--libre-baskerville) !important;}.has-libre-franklin-font-family{font-family: var(--wp--preset--font-family--libre-franklin) !important;}.has-literata-font-family{font-family: var(--wp--preset--font-family--literata) !important;}.has-lora-font-family{font-family: var(--wp--preset--font-family--lora) !important;}.has-merriweather-font-family{font-family: var(--wp--preset--font-family--merriweather) !important;}.has-montserrat-font-family{font-family: var(--wp--preset--font-family--montserrat) !important;}.has-newsreader-font-family{font-family: var(--wp--preset--font-family--newsreader) !important;}.has-noto-sans-mono-font-family{font-family: var(--wp--preset--font-family--noto-sans-mono) !important;}.has-nunito-font-family{font-family: var(--wp--preset--font-family--nunito) !important;}.has-open-sans-font-family{font-family: var(--wp--preset--font-family--open-sans) !important;}.has-overpass-font-family{font-family: var(--wp--preset--font-family--overpass) !important;}.has-pt-serif-font-family{font-family: var(--wp--preset--font-family--pt-serif) !important;}.has-petrona-font-family{font-family: var(--wp--preset--font-family--petrona) !important;}.has-piazzolla-font-family{font-family: var(--wp--preset--font-family--piazzolla) !important;}.has-playfair-display-font-family{font-family: var(--wp--preset--font-family--playfair-display) !important;}.has-plus-jakarta-sans-font-family{font-family: var(--wp--preset--font-family--plus-jakarta-sans) !important;}.has-poppins-font-family{font-family: var(--wp--preset--font-family--poppins) !important;}.has-raleway-font-family{font-family: var(--wp--preset--font-family--raleway) !important;}.has-roboto-font-family{font-family: var(--wp--preset--font-family--roboto) !important;}.has-roboto-slab-font-family{font-family: var(--wp--preset--font-family--roboto-slab) !important;}.has-rubik-font-family{font-family: var(--wp--preset--font-family--rubik) !important;}.has-rufina-font-family{font-family: var(--wp--preset--font-family--rufina) !important;}.has-sora-font-family{font-family: var(--wp--preset--font-family--sora) !important;}.has-source-sans-3-font-family{font-family: var(--wp--preset--font-family--source-sans-3) !important;}.has-source-serif-4-font-family{font-family: var(--wp--preset--font-family--source-serif-4) !important;}.has-space-mono-font-family{font-family: var(--wp--preset--font-family--space-mono) !important;}.has-syne-font-family{font-family: var(--wp--preset--font-family--syne) !important;}.has-texturina-font-family{font-family: var(--wp--preset--font-family--texturina) !important;}.has-urbanist-font-family{font-family: var(--wp--preset--font-family--urbanist) !important;}.has-work-sans-font-family{font-family: var(--wp--preset--font-family--work-sans) !important;}.has-light-text-shadow{text-shadow: var(--wp--preset--text-shadow--light) !important;}.has-strong-text-shadow{text-shadow: var(--wp--preset--text-shadow--strong) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<link crossorigin='anonymous' rel='stylesheet' id='all-css-14-1' href='/_static/??/wp-content/mu-plugins/comment-likes/css/comment-likes.css,/i/noticons/noticons.css,/wp-content/themes/pub/misty-lake/style.css?m=1795547176j&cssminify=yes' type='text/css' media='all' />
+<link rel='stylesheet' id='mistylake-open-sans-css' href='https://fonts-api.wp.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic,700,700italic&#038;subset=latin,latin-ext' media='all' />
+<link rel='stylesheet' id='mistylake-droid-serif-css' href='https://fonts-api.wp.com/css?family=Droid+Serif:400,400italic,400bold&#038;subset=latin&#038;ver=7.2-beta4-65336' media='all' />
+<link crossorigin='anonymous' rel='stylesheet' id='all-css-20-1' href='/_static/??-eJzTLy/QTc7PK0nNK9HPLdUtyClNz8wr1i9KTcrJTwcy0/WTi5G5ekCujj52Temp+bo5+cmJJZn5eSgc3bScxMwikFb7XFtDE1NLExMLc0OTLACohS2q&cssminify=yes' type='text/css' media='all' />
+<link crossorigin='anonymous' rel='stylesheet' id='print-css-21-1' href='/wp-content/mu-plugins/global-print/global-print.css?m=1465851035i&cssminify=yes' type='text/css' media='print' />
+<style id="jetpack-global-styles-frontend-style-inline-css">
+:root { --font-headings: unset; --font-base: unset; --font-headings-default: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif; --font-base-default: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif;}
+/*# sourceURL=jetpack-global-styles-frontend-style-inline-css */
+</style>
+<link crossorigin='anonymous' rel='stylesheet' id='all-css-24-1' href='/_static/??-eJyNjcsKAjEMRX/ImhmUURfip0inLW3GNCmmQfx7H7gRN+7ugcs5cGsuCPfEHaq5RpaRFZbUmw+XD4MaQ5VolBS0+GuKPsb7eyLndVBdwd+iM3KA2ZAiqAT05Eiy6Bf8KHtJ9RkvW8gks6fX4VSP426/mQ7TMA7LA38FSqA=&cssminify=yes' type='text/css' media='all' />
+<script id="wpcom-actionbar-placeholder-js-extra">
+var actionbardata = {"siteID":"77218757","postID":"9165","siteURL":"https://stevemunro.ca","xhrURL":"https://stevemunro.ca/wp-admin/admin-ajax.php","nonce":"d738fc1453","isLoggedIn":"","statusMessage":"","statusSubscribed":"","subsEmailDefault":"instantly","proxyScriptUrl":"https://s0.wp.com/wp-content/js/wpcom-proxy-request.js?m=1513050504i&amp;ver=20211021","shortlink":"https://wp.me/p5e07P-2nP","i18n":{"followedText":"New posts from this site will now appear in your \u003Ca href=\"https://wordpress.com/reader\"\u003EReader\u003C/a\u003E","foldBar":"Collapse this bar","unfoldBar":"Expand this bar","shortLinkCopied":"Copied to clipboard."}};
+//# sourceURL=wpcom-actionbar-placeholder-js-extra
+</script>
+<script id="jetpack-mu-wpcom-settings-js-before">
+var JETPACK_MU_WPCOM_SETTINGS = {"assetsUrl":"https://s0.wp.com/wp-content/mu-plugins/jetpack-mu-wpcom-plugin/sun/jetpack_vendor/automattic/jetpack-mu-wpcom/src/build/"};
+//# sourceURL=jetpack-mu-wpcom-settings-js-before
+</script>
+<script crossorigin='anonymous' type='text/javascript'  src='/_static/??-eJzTLy/QTc7PK0nNK9HPKtYvyinRLSjKr6jUyyrW0QfKZeYl55SmpBaDJLMKS1OLKqGUXm5mHkFFurmZ6UWJJalQxfa5tobmliYWJmbGhpZZACdpLJ0='></script>
+<script id="rlt-proxy-js-after">
+	rltInitialize( {"token":null,"iframeOrigins":["https:\/\/widgets.wp.com"]} );
+//# sourceURL=rlt-proxy-js-after
+</script>
+<link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://swanboatsteve.wordpress.com/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress.com" />
+<link rel="canonical" href="https://stevemunro.ca/2014/01/30/allocating-transit-costs-and-revenues/" />
+<link rel='shortlink' href='https://wp.me/p5e07P-2nP' />
+<link rel="alternate" type="application/json+oembed" href="https://public-api.wordpress.com/oembed/?format=json&amp;url=https%3A%2F%2Fstevemunro.ca%2F2014%2F01%2F30%2Fallocating-transit-costs-and-revenues%2F&amp;for=wpcom-auto-discovery" /><link rel="alternate" type="application/xml+oembed" href="https://public-api.wordpress.com/oembed/?format=xml&amp;url=https%3A%2F%2Fstevemunro.ca%2F2014%2F01%2F30%2Fallocating-transit-costs-and-revenues%2F&amp;for=wpcom-auto-discovery" />
+<!-- Jetpack Open Graph Tags -->
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Allocating Transit Costs and Revenues" />
+<meta property="og:url" content="https://stevemunro.ca/2014/01/30/allocating-transit-costs-and-revenues/" />
+<meta property="og:description" content="This post arises from a discussion at Toronto Council&#8217;s budget debates in which the question of the profitability of various parts of the system came up.  This triggered a Twitter thread in w…" />
+<meta property="article:published_time" content="2014-01-30T07:17:24+00:00" />
+<meta property="article:modified_time" content="2014-01-30T07:17:24+00:00" />
+<meta property="og:site_name" content="Steve Munro" />
+<meta property="og:image" content="https://secure.gravatar.com/blavatar/9baf8663bdbcdd4e5d169156f7008c467c6b50641cfd7f840c716974d449a137?s=200&#038;ts=1795878471" />
+<meta property="og:image:width" content="200" />
+<meta property="og:image:height" content="200" />
+<meta property="og:image:alt" content="" />
+<meta property="og:locale" content="en_US" />
+<meta property="article:publisher" content="https://www.facebook.com/WordPresscom" />
+<meta name="twitter:text:title" content="Allocating Transit Costs and&nbsp;Revenues" />
+<meta name="twitter:image" content="https://secure.gravatar.com/blavatar/9baf8663bdbcdd4e5d169156f7008c467c6b50641cfd7f840c716974d449a137?s=200&amp;ts=1795878471" />
+<meta name="twitter:card" content="summary" />
+
+<!-- End Jetpack Open Graph Tags -->
+<link rel="shortcut icon" type="image/x-icon" href="https://secure.gravatar.com/blavatar/9baf8663bdbcdd4e5d169156f7008c467c6b50641cfd7f840c716974d449a137?s=32" sizes="16x16" />
+<link rel="icon" type="image/x-icon" href="https://secure.gravatar.com/blavatar/9baf8663bdbcdd4e5d169156f7008c467c6b50641cfd7f840c716974d449a137?s=32" sizes="16x16" />
+<link rel="apple-touch-icon" href="https://secure.gravatar.com/blavatar/9baf8663bdbcdd4e5d169156f7008c467c6b50641cfd7f840c716974d449a137?s=114" />
+<link rel='openid.server' href='https://stevemunro.ca/?openidserver=1' />
+<link rel='openid.delegate' href='https://stevemunro.ca/' />
+<link rel="search" type="application/opensearchdescription+xml" href="https://stevemunro.ca/osd.xml" title="Steve Munro" />
+<link rel="search" type="application/opensearchdescription+xml" href="https://s1.wp.com/opensearch.xml" title="WordPress.com" />
+<meta name="theme-color" content="#048900" />
+		<style type="text/css">
+			.recentcomments a {
+				display: inline !important;
+				padding: 0 !important;
+				margin: 0 !important;
+			}
+
+			table.recentcommentsavatartop img.avatar, table.recentcommentsavatarend img.avatar {
+				border: 0px;
+				margin: 0;
+			}
+
+			table.recentcommentsavatartop a, table.recentcommentsavatarend a {
+				border: 0px !important;
+				background-color: transparent !important;
+			}
+
+			td.recentcommentsavatarend, td.recentcommentsavatartop {
+				padding: 0px 0px 1px 0px;
+				margin: 0px;
+			}
+
+			td.recentcommentstextend {
+				border: none !important;
+				padding: 0px 0px 2px 10px;
+			}
+
+			.rtl td.recentcommentstextend {
+				padding: 0px 10px 2px 0px;
+			}
+
+			td.recentcommentstexttop {
+				border: none;
+				padding: 0px 0px 0px 10px;
+			}
+
+			.rtl td.recentcommentstexttop {
+				padding: 0px 10px 0px 0px;
+			}
+		</style>
+		<meta name="description" content="This post arises from a discussion at Toronto Council&#039;s budget debates in which the question of the profitability of various parts of the system came up.  This triggered a Twitter thread in which I eventually said &quot;2 big 4 tweets&quot;, and offered to write about this issue here. Please note that this discussion will be&hellip;" />
+<style id="custom-background-css">
+body.custom-background { background-color: #048900; }
+</style>
+<style type="text/css" id="custom-colors-css">	.header-search input {
+		background: rgba( 0, 0, 0, 0.3 );
+		color: rgba( 255, 255, 255, 0.8 );
+	}
+input[type="text"], input[type="email"], textarea { color: #000000;}
+.site-main, .main-navigation ul li a { border-color: #E5E5E5;}
+.site-description, .site-info { color: #000000;}
+body { background-color: #048900;}
+a, a:visited, .post-label, .page-links { color: #265E15;}
+.site-title a, .site-info a { color: #000000;}
+.widget a { color: #265E15;}
+body { border-top-color: #000000;}
+.sticky { border-bottom-color: #265E15;}
+.bypostauthor .comment .avatar { border-color: #265E15;}
+a:hover, a:focus, a:active { color: #8C0005;}
+.site-title a:hover, .site-info:hover { color: #000000;}
+.widget a:hover { color: #8C0005;}
+.main-navigation ul li a { color: #4F4F4F;}
+.entry-title, #respond h3, .comments-title { color: #444444;}
+.widget-title { color: #444444;}
+</style>
+			<link rel="stylesheet" id="custom-css-css" type="text/css" href="https://s0.wp.com/?custom-css=1&#038;csblog=5e07P&#038;cscache=6&#038;csrev=23" />
+			<style id="jetpack-block-subscriptions-inline-css">
+.is-style-compact .is-not-subscriber :is(.wp-block-button__link,.wp-block-jetpack-subscriptions__button){border-end-start-radius:0!important;border-start-start-radius:0!important;margin-inline-start:0!important}.is-style-compact .is-not-subscriber .components-text-control__input,.is-style-compact .is-not-subscriber p#subscribe-email input[type=email]{border-end-end-radius:0!important;border-start-end-radius:0!important}.is-style-compact:not(.wp-block-jetpack-subscriptions__use-newline) .components-text-control__input{border-inline-end-width:0!important}.wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions__supports-newline .wp-block-jetpack-subscriptions__form-container{display:flex;flex-direction:column}.wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions__supports-newline:not(.wp-block-jetpack-subscriptions__use-newline) .is-not-subscriber .wp-block-jetpack-subscriptions__form-elements{align-items:flex-start;display:flex}.wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions__supports-newline:not(.wp-block-jetpack-subscriptions__use-newline) p#subscribe-submit{display:flex;justify-content:center}.wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions__supports-newline .wp-block-jetpack-subscriptions__form .wp-block-jetpack-subscriptions__button,.wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions__supports-newline .wp-block-jetpack-subscriptions__form .wp-block-jetpack-subscriptions__textfield .components-text-control__input,.wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions__supports-newline .wp-block-jetpack-subscriptions__form button,.wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions__supports-newline .wp-block-jetpack-subscriptions__form input[type=email],.wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions__supports-newline form .wp-block-jetpack-subscriptions__button,.wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions__supports-newline form .wp-block-jetpack-subscriptions__textfield .components-text-control__input,.wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions__supports-newline form button,.wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions__supports-newline form input[type=email]{box-sizing:border-box;cursor:pointer;line-height:1.3;min-width:auto!important;white-space:nowrap!important}.wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions__supports-newline .wp-block-jetpack-subscriptions__form input[type=email]::placeholder,.wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions__supports-newline .wp-block-jetpack-subscriptions__form input[type=email]:disabled,.wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions__supports-newline form input[type=email]::placeholder,.wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions__supports-newline form input[type=email]:disabled{color:currentColor;opacity:.5}.wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions__supports-newline .wp-block-jetpack-subscriptions__form .wp-block-jetpack-subscriptions__button,.wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions__supports-newline .wp-block-jetpack-subscriptions__form button,.wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions__supports-newline form .wp-block-jetpack-subscriptions__button,.wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions__supports-newline form button{border-color:#0000;border-style:solid}.wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions__supports-newline .wp-block-jetpack-subscriptions__form .wp-block-jetpack-subscriptions__textfield,.wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions__supports-newline .wp-block-jetpack-subscriptions__form p#subscribe-email,.wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions__supports-newline form .wp-block-jetpack-subscriptions__textfield,.wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions__supports-newline form p#subscribe-email{background:#0000;flex-grow:1}.wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions__supports-newline .wp-block-jetpack-subscriptions__form .wp-block-jetpack-subscriptions__textfield .components-base-control__field,.wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions__supports-newline .wp-block-jetpack-subscriptions__form .wp-block-jetpack-subscriptions__textfield .components-text-control__input,.wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions__supports-newline .wp-block-jetpack-subscriptions__form .wp-block-jetpack-subscriptions__textfield input[type=email],.wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions__supports-newline .wp-block-jetpack-subscriptions__form p#subscribe-email .components-base-control__field,.wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions__supports-newline .wp-block-jetpack-subscriptions__form p#subscribe-email .components-text-control__input,.wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions__supports-newline .wp-block-jetpack-subscriptions__form p#subscribe-email input[type=email],.wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions__supports-newline form .wp-block-jetpack-subscriptions__textfield .components-base-control__field,.wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions__supports-newline form .wp-block-jetpack-subscriptions__textfield .components-text-control__input,.wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions__supports-newline form .wp-block-jetpack-subscriptions__textfield input[type=email],.wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions__supports-newline form p#subscribe-email .components-base-control__field,.wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions__supports-newline form p#subscribe-email .components-text-control__input,.wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions__supports-newline form p#subscribe-email input[type=email]{height:auto;margin:0;width:100%}.wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions__supports-newline .wp-block-jetpack-subscriptions__form p#subscribe-email,.wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions__supports-newline .wp-block-jetpack-subscriptions__form p#subscribe-submit,.wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions__supports-newline form p#subscribe-email,.wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions__supports-newline form p#subscribe-submit{line-height:0;margin:0;padding:0}.wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions__supports-newline.wp-block-jetpack-subscriptions__show-subs .wp-block-jetpack-subscriptions__subscount{font-size:16px;margin:8px 0;text-align:end}.wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions__supports-newline.wp-block-jetpack-subscriptions__use-newline .wp-block-jetpack-subscriptions__form-elements{display:block}.wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions__supports-newline.wp-block-jetpack-subscriptions__use-newline .wp-block-jetpack-subscriptions__button,.wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions__supports-newline.wp-block-jetpack-subscriptions__use-newline button{display:inline-block;max-width:100%}.wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions__supports-newline.wp-block-jetpack-subscriptions__use-newline .wp-block-jetpack-subscriptions__subscount{text-align:start}#subscribe-submit.is-link{text-align:center;width:auto!important}#subscribe-submit.is-link a{margin-left:0!important;margin-top:0!important;width:auto!important}@keyframes jetpack-memberships_button__spinner-animation{to{transform:rotate(1turn)}}.jetpack-memberships-spinner{display:none;height:1em;margin:0 0 0 5px;width:1em}.jetpack-memberships-spinner svg{height:100%;margin-bottom:-2px;width:100%}.jetpack-memberships-spinner-rotating{animation:jetpack-memberships_button__spinner-animation .75s linear infinite;transform-origin:center}.is-loading .jetpack-memberships-spinner{display:inline-block}body.jetpack-memberships-modal-open{overflow:hidden}dialog.jetpack-memberships-modal{opacity:1}dialog.jetpack-memberships-modal,dialog.jetpack-memberships-modal iframe{background:#0000;border:0;bottom:0;box-shadow:none;height:100%;left:0;margin:0;padding:0;position:fixed;right:0;top:0;width:100%}dialog.jetpack-memberships-modal::backdrop{background-color:#000;opacity:.7;transition:opacity .2s ease-out}dialog.jetpack-memberships-modal.is-loading,dialog.jetpack-memberships-modal.is-loading::backdrop{opacity:0}
+/*# sourceURL=/wp-content/mu-plugins/jetpack-plugin/sun/_inc/blocks/subscriptions/view.css?minify=false */
+</style>
+
+</head>
+
+<body class="wp-singular post-template-default single single-post postid-9165 single-format-standard custom-background wp-theme-pubmisty-lake customizer-styles-applied jetpack-reblog-enabled custom-colors">
+<div id="page" class="hfeed site">
+		<header id="masthead" class="site-header" role="banner">
+		<div class="site-branding">
+			<h1 class="site-title"><a href="https://stevemunro.ca/" title="Steve Munro" rel="home">Steve Munro</a></h1>
+			<h2 class="site-description">Transit &amp; Politics</h2>
+		</div>
+
+		<nav id="nav" role="navigation" class="site-navigation main-navigation">
+			<h1 class="assistive-text screen-reader-text">Menu</h1>
+			<div class="assistive-text skip-link screen-reader-text"><a href="#content" title="Skip to content">Skip to content</a></div>
+
+			<div class="menu-steve-container"><ul id="menu-steve" class="menu"><li id="menu-item-10748" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-has-children menu-item-10748"><a href="https://stevemunro.ca/category/transit/a-grand-plan/">A Grand Plan</a>
+<ul class="sub-menu">
+	<li id="menu-item-15490" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-has-children menu-item-15490"><a href="https://stevemunro.ca/category/transit/lrt-projects/">LRT Projects</a>
+	<ul class="sub-menu">
+		<li id="menu-item-10749" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-10749"><a href="https://stevemunro.ca/category/transit/lrt-projects/don-mills-lrt/">Don Mills LRT</a></li>
+		<li id="menu-item-10750" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-10750"><a href="https://stevemunro.ca/category/transit/lrt-projects/eglinton-lrt/">Eglinton LRT</a></li>
+		<li id="menu-item-10754" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-10754"><a href="https://stevemunro.ca/category/transit/lrt-projects/jane-lrt/">Jane LRT</a></li>
+		<li id="menu-item-10751" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-10751"><a href="https://stevemunro.ca/category/transit/lrt-projects/finch-west-lrt/">Finch West LRT</a></li>
+		<li id="menu-item-10756" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-10756"><a href="https://stevemunro.ca/category/transit/lrt-projects/scarborough-malvern-lrt/">Scarborough-Malvern LRT</a></li>
+		<li id="menu-item-10757" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-10757"><a href="https://stevemunro.ca/category/transit/lrt-projects/sheppard-east-lrt/">Sheppard East LRT</a></li>
+		<li id="menu-item-10762" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-10762"><a href="https://stevemunro.ca/category/transit/lrt-projects/waterfront/">Waterfront</a></li>
+	</ul>
+</li>
+	<li id="menu-item-10788" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-has-children menu-item-10788"><a href="https://stevemunro.ca/category/transit/a-grand-plan/subways/">Subways</a>
+	<ul class="sub-menu">
+		<li id="menu-item-35017" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-35017"><a href="https://stevemunro.ca/category/transit/a-grand-plan/subways/downtown-relief-ontario-line/">Downtown Relief/Ontario Line</a></li>
+		<li id="menu-item-15493" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-15493"><a href="https://stevemunro.ca/category/transit/a-grand-plan/subways/scarborough-rtlrtsubway/">Scarborough RT/LRT/Subway</a></li>
+		<li id="menu-item-10798" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-10798"><a href="https://stevemunro.ca/category/transit/a-grand-plan/subways/sheppard-subway/">Sheppard Subway</a></li>
+		<li id="menu-item-10787" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-10787"><a href="https://stevemunro.ca/category/transit/a-grand-plan/subways/spadina-subway/">Spadina Subway</a></li>
+	</ul>
+</li>
+	<li id="menu-item-15488" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-has-children menu-item-15488"><a href="https://stevemunro.ca/category/transit/commuter-rail/">Commuter Rail</a>
+	<ul class="sub-menu">
+		<li id="menu-item-10752" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-10752"><a href="https://stevemunro.ca/category/transit/a-grand-plan/commuter-rail-a-grand-plan/go-transit/">GO Transit</a></li>
+		<li id="menu-item-15489" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-15489"><a href="https://stevemunro.ca/category/transit/a-grand-plan/commuter-rail-a-grand-plan/electrification/">Electrification</a></li>
+		<li id="menu-item-13597" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-13597"><a href="https://stevemunro.ca/category/transit/a-grand-plan/commuter-rail-a-grand-plan/smarttrack/">SmartTrack</a></li>
+	</ul>
+</li>
+	<li id="menu-item-10763" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-10763"><a href="https://stevemunro.ca/category/transit/union-station/">Union Station</a></li>
+</ul>
+</li>
+<li id="menu-item-10761" class="menu-item menu-item-type-taxonomy menu-item-object-category current-post-ancestor current-menu-parent current-post-parent menu-item-has-children menu-item-10761"><a href="https://stevemunro.ca/category/transit/finance/">Finance</a>
+<ul class="sub-menu">
+	<li id="menu-item-10760" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-10760"><a href="https://stevemunro.ca/category/transit/finance/fares-fare-collection/">Fares &amp; Fare Collection</a></li>
+	<li id="menu-item-10769" class="menu-item menu-item-type-taxonomy menu-item-object-category current-post-ancestor current-menu-parent current-post-parent menu-item-10769"><a href="https://stevemunro.ca/category/transit/finance/service-cost-and-quality/">Service Cost and Quality</a></li>
+</ul>
+</li>
+<li id="menu-item-10768" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-has-children menu-item-10768"><a href="https://stevemunro.ca/category/transit/service-analysis/">Service Analysis</a>
+<ul class="sub-menu">
+	<li id="menu-item-10778" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-10778"><a href="https://stevemunro.ca/category/transit/accessibility/">Accessibility</a></li>
+	<li id="menu-item-10817" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-10817"><a href="https://stevemunro.ca/category/transit/service-analysis/bathurst-bus/">Bathurst Bus</a></li>
+	<li id="menu-item-10813" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-10813"><a href="https://stevemunro.ca/category/transit/service-analysis/bathurst-car/">Bathurst Car</a></li>
+	<li id="menu-item-15021" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-15021"><a href="https://stevemunro.ca/category/transit/service-analysis/bay-bus/">Bay Bus</a></li>
+	<li id="menu-item-12862" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-12862"><a href="https://stevemunro.ca/category/transit/service-analysis/carlton-car/">Carlton Car</a></li>
+	<li id="menu-item-15699" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-15699"><a href="https://stevemunro.ca/category/transit/service-analysis/cherry-car/">Cherry Car</a></li>
+	<li id="menu-item-73485" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-73485"><a href="https://stevemunro.ca/category/transit/service-analysis/curran-hall/">Curran Hall</a></li>
+	<li id="menu-item-47537" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-47537"><a href="https://stevemunro.ca/category/transit/service-analysis/dawes-road-bus/">Dawes Road Bus</a></li>
+	<li id="menu-item-29627" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-29627"><a href="https://stevemunro.ca/category/transit/service-analysis/don-mills-bus/">Don Mills Bus</a></li>
+	<li id="menu-item-10764" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-10764"><a href="https://stevemunro.ca/category/transit/service-analysis/dufferin-bus/">Dufferin Bus</a></li>
+	<li id="menu-item-10814" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-10814"><a href="https://stevemunro.ca/category/transit/service-analysis/dundas-car/">Dundas Car</a></li>
+	<li id="menu-item-17560" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-17560"><a href="https://stevemunro.ca/category/transit/service-analysis/finch-east-bus/">Finch East Bus</a></li>
+	<li id="menu-item-17561" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-17561"><a href="https://stevemunro.ca/category/transit/service-analysis/finch-west-bus/">Finch West Bus</a></li>
+	<li id="menu-item-32353" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-32353"><a href="https://stevemunro.ca/category/transit/service-analysis/harbourfront-car/">Harbourfront Car</a></li>
+	<li id="menu-item-48512" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-48512"><a href="https://stevemunro.ca/category/transit/service-analysis/highland-creek-bus/">Highland Creek Bus</a></li>
+	<li id="menu-item-28006" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-28006"><a href="https://stevemunro.ca/category/transit/service-analysis/jane-bus/">Jane Bus</a></li>
+	<li id="menu-item-17562" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-17562"><a href="https://stevemunro.ca/category/transit/service-analysis/keele-bus/">Keele Bus</a></li>
+	<li id="menu-item-10765" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-10765"><a href="https://stevemunro.ca/category/transit/service-analysis/king-car/">King Car</a></li>
+	<li id="menu-item-10766" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-10766"><a href="https://stevemunro.ca/category/transit/service-analysis/kingston-road/">Kingston Road</a></li>
+	<li id="menu-item-10815" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-10815"><a href="https://stevemunro.ca/category/transit/service-analysis/lawrence-east-bus/">Lawrence East Bus</a></li>
+	<li id="menu-item-47382" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-47382"><a href="https://stevemunro.ca/category/transit/service-analysis/main-bus/">Main Bus</a></li>
+	<li id="menu-item-29369" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-29369"><a href="https://stevemunro.ca/category/transit/service-analysis/mccowan-bus/">McCowan Bus</a></li>
+	<li id="menu-item-17563" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-17563"><a href="https://stevemunro.ca/category/transit/service-analysis/morningside-bus/">Morningside Bus</a></li>
+	<li id="menu-item-60531" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-60531"><a href="https://stevemunro.ca/category/transit/service-analysis/neilson-bus/">Neilson Bus</a></li>
+	<li id="menu-item-36220" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-36220"><a href="https://stevemunro.ca/category/transit/service-analysis/night-service/">Night Service</a></li>
+	<li id="menu-item-60532" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-60532"><a href="https://stevemunro.ca/category/transit/service-analysis/nugget-bus/">Nugget Bus</a></li>
+	<li id="menu-item-24884" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-24884"><a href="https://stevemunro.ca/category/transit/service-analysis/oconnor-bus/">O&#8217;Connor Bus</a></li>
+	<li id="menu-item-40672" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-40672"><a href="https://stevemunro.ca/category/transit/service-analysis/pape-bus/">Pape Bus</a></li>
+	<li id="menu-item-40330" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-40330"><a href="https://stevemunro.ca/category/transit/service-analysis/parliament-bus/">Parliament Bus</a></li>
+	<li id="menu-item-10767" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-10767"><a href="https://stevemunro.ca/category/transit/service-analysis/queen-car/">Queen Car</a></li>
+	<li id="menu-item-63093" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-63093"><a href="https://stevemunro.ca/category/transit/service-analysis/queens-quay-east/">Queens Quay East</a></li>
+	<li id="menu-item-17564" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-17564"><a href="https://stevemunro.ca/category/transit/service-analysis/scarborough-bus/">Scarborough Bus</a></li>
+	<li id="menu-item-17565" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-17565"><a href="https://stevemunro.ca/category/transit/service-analysis/sheppard-east-bus/">Sheppard East Bus</a></li>
+	<li id="menu-item-10770" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-10770"><a href="https://stevemunro.ca/category/transit/service-analysis/spadina-car/">Spadina Car</a></li>
+	<li id="menu-item-10771" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-10771"><a href="https://stevemunro.ca/category/transit/service-analysis/st-clair-car/">St. Clair Car</a></li>
+	<li id="menu-item-60533" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-60533"><a href="https://stevemunro.ca/category/transit/service-analysis/stc-express-bus/">STC Express Bus</a></li>
+	<li id="menu-item-29368" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-29368"><a href="https://stevemunro.ca/category/transit/service-analysis/steeles-east-bus/">Steeles East Bus</a></li>
+	<li id="menu-item-21341" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-21341"><a href="https://stevemunro.ca/category/transit/service-analysis/steeles-west-bus/">Steeles West Bus</a></li>
+	<li id="menu-item-29626" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-29626"><a href="https://stevemunro.ca/category/transit/service-analysis/victoria-park-bus/">Victoria Park Bus</a></li>
+	<li id="menu-item-15020" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-15020"><a href="https://stevemunro.ca/category/transit/service-analysis/wellesley-bus/">Wellesley Bus</a></li>
+	<li id="menu-item-15491" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-15491"><a href="https://stevemunro.ca/category/transit/service-analysis/weston-road-north-bus/">Weston Road North Bus</a></li>
+	<li id="menu-item-15492" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-15492"><a href="https://stevemunro.ca/category/transit/service-analysis/wilson-bus/">Wilson Bus</a></li>
+	<li id="menu-item-17566" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-17566"><a href="https://stevemunro.ca/category/transit/service-analysis/york-mills-bus/">York Mills Bus</a></li>
+</ul>
+</li>
+<li id="menu-item-10773" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-has-children menu-item-10773"><a href="https://stevemunro.ca/category/vehicles/">Vehicles</a>
+<ul class="sub-menu">
+	<li id="menu-item-14504" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-14504"><a href="https://stevemunro.ca/category/vehicles/buses/">Buses</a></li>
+	<li id="menu-item-14505" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-14505"><a href="https://stevemunro.ca/category/vehicles/streetcars/">Streetcars</a></li>
+	<li id="menu-item-14506" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-14506"><a href="https://stevemunro.ca/category/vehicles/subway-cars/">Subway Cars</a></li>
+</ul>
+</li>
+<li id="menu-item-10772" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-has-children menu-item-10772"><a href="https://stevemunro.ca/category/beyond-416/">Beyond 416</a>
+<ul class="sub-menu">
+	<li id="menu-item-10753" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-10753"><a href="https://stevemunro.ca/category/beyond-416/hamilton/">Hamilton</a></li>
+	<li id="menu-item-12505" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-12505"><a href="https://stevemunro.ca/category/beyond-416/hurontario-main-lrt/">Hurontario-Main LRT</a></li>
+	<li id="menu-item-10774" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-10774"><a href="https://stevemunro.ca/category/beyond-416/kitchener-waterloo/">Kitchener-Waterloo</a></li>
+	<li id="menu-item-10775" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-10775"><a href="https://stevemunro.ca/category/beyond-416/ottawa/">Ottawa</a></li>
+	<li id="menu-item-10776" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-10776"><a href="https://stevemunro.ca/category/beyond-416/vancouver/">Vancouver</a></li>
+	<li id="menu-item-10777" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-10777"><a href="https://stevemunro.ca/category/beyond-416/york-region/">York Region</a></li>
+</ul>
+</li>
+<li id="menu-item-10782" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-has-children menu-item-10782"><a href="https://stevemunro.ca/category/urban-affairs/">Urban Affairs</a>
+<ul class="sub-menu">
+	<li id="menu-item-10779" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-10779"><a href="https://stevemunro.ca/category/urban-affairs/elections/">Elections</a></li>
+	<li id="menu-item-10786" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-10786"><a href="https://stevemunro.ca/category/transit/fantasy/">Fantasy</a></li>
+	<li id="menu-item-10780" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-10780"><a href="https://stevemunro.ca/category/urban-affairs/janes-walk/">Jane&#8217;s Walk</a></li>
+	<li id="menu-item-10801" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-10801"><a href="https://stevemunro.ca/category/urban-affairs/looking-back/">Looking Back</a></li>
+</ul>
+</li>
+<li id="menu-item-10783" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-has-children menu-item-10783"><a href="https://stevemunro.ca/category/site-news/">About</a>
+<ul class="sub-menu">
+	<li id="menu-item-10784" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-10784"><a href="https://stevemunro.ca/category/site-news/about-me/">About Me</a></li>
+	<li id="menu-item-10785" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-10785"><a href="https://stevemunro.ca/category/site-news/email/">Email</a></li>
+	<li id="menu-item-10781" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-10781"><a href="https://stevemunro.ca/category/reviews/">Reviews</a></li>
+</ul>
+</li>
+<li id="menu-item-15905" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-has-children menu-item-15905"><a href="https://stevemunro.ca/category/transit/reference-material/">Reference Material</a>
+<ul class="sub-menu">
+	<li id="menu-item-73723" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-73723"><a href="https://stevemunro.ca/ttc-report-index-2025/">TTC Report Index 2025-2026</a></li>
+	<li id="menu-item-58570" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-58570"><a href="https://stevemunro.ca/ttc-report-index-2020-2024/">TTC Report Index 2020-2024</a></li>
+	<li id="menu-item-46121" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-46121"><a href="https://stevemunro.ca/ttc-transit-planning-archive/">TTC “Transit Planning” Archive</a></li>
+	<li id="menu-item-15698" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-15698"><a href="https://stevemunro.ca/ttc-scheduled-service-summaries/">TTC Scheduled Service Summaries</a></li>
+	<li id="menu-item-29072" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29072"><a href="https://stevemunro.ca/understanding-ttc-service-analysis-charts-a-primer/">Understanding TTC Service Analysis Charts: A Primer</a></li>
+	<li id="menu-item-15696" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-15696"><a href="https://stevemunro.ca/methodology-for-analysis-of-ttcs-vehicle-tracking-data/">Methodology For Analysis of TTC’s Vehicle Tracking Data</a></li>
+	<li id="menu-item-49360" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-49360"><a href="https://stevemunro.ca/a-history-of-toronto-transit-november-4-2022/">A History of Toronto Transit / November 4, 2022</a></li>
+	<li id="menu-item-23216" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-23216"><a href="https://stevemunro.ca/finch-lrt-documents/">Finch LRT Documents</a></li>
+	<li id="menu-item-21082" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-21082"><a href="https://stevemunro.ca/jane-lrt-documents/">Jane LRT Documents</a></li>
+	<li id="menu-item-15904" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-15904"><a href="https://stevemunro.ca/scarborough-lrt-2010-environmental-assessment/">Scarborough LRT 2010 Environmental Assessment</a></li>
+	<li id="menu-item-18997" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-18997"><a href="https://stevemunro.ca/scarborough-malvern-lrt-ea-documents/">Scarborough-Malvern LRT EA Documents</a></li>
+	<li id="menu-item-35878" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-35878"><a href="https://stevemunro.ca/waterfront-west-reference-material/">Waterfront West Reference Material</a></li>
+	<li id="menu-item-34308" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-34308"><a href="https://stevemunro.ca/yonge-north-subway-extension-reference-material/">Yonge North Subway Extension Reference Material</a></li>
+	<li id="menu-item-31509" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-31509"><a href="https://stevemunro.ca/go-transit-expansion-february-2020-documents/">GO Transit Expansion: February 2020 Documents</a></li>
+</ul>
+</li>
+</ul></div>		</nav><!-- .site-navigation .main-navigation -->
+	</header><!-- #masthead .site-header -->
+
+	<div id="main" class="site-main">
+
+					<div class="header-image">
+				<a href="https://stevemunro.ca/" title="Steve Munro" rel="home">
+					<img src="https://stevemunro.ca/wp-content/uploads/2014/12/img_1753_c.jpg" width="1015" height="276" alt="" />
+				</a>
+			</div>
+		
+	<div id="primary" class="content-area">
+		<div id="content" class="site-content" role="main">
+
+		
+			
+<article id="post-9165" class="post-9165 post type-post status-publish format-standard hentry category-finance category-service-cost-and-quality category-transit">
+	<header class="entry-header">
+		<div class="entry-meta">
+			<a href="https://stevemunro.ca/2014/01/30/allocating-transit-costs-and-revenues/" title="2:17 am" rel="bookmark"><time class="entry-date" datetime="2014-01-30T02:17:24-05:00" pubdate>January 30, 2014</time></a><span class="byline"> by <span class="author vcard"><a class="url fn n" href="https://stevemunro.ca/author/stevemunrotoronto/" title="View all posts by Steve" rel="author">Steve</a></span></span>		</div><!-- .entry-meta -->
+		<h1 class="entry-title">Allocating Transit Costs and&nbsp;Revenues</h1>	</header><!-- .entry-header -->
+
+	<div class="entry-content">
+		<p>This post arises from a discussion at Toronto Council&#8217;s budget debates in which the question of the profitability of various parts of the system came up.  This triggered a Twitter thread in which I eventually said &#8220;2 big 4 tweets&#8221;, and offered to write about this issue here.</p>
+<p>Please note that this discussion will be theoretical, not a specific examination of TTC or any other system&#8217;s costs because (a) I don&#8217;t have the raw data, and (b) the level of analysis needed to ferret out the level of info needed is something requiring inside knowledge of each agency&#8217;s accounting practices.</p>
+<p>In effect, this article is a caveat:  anyone who tells you they can produce a profit and loss statement on a line-by-line basis in a system where fares and costs cannot be accurately subdivided between system components is, to be gentle, full of hot air.  Politicians and bureaucrats love metrics, numbers that purport to allow comparison between portions of a system, between cities, etc, in the elusive search for a &#8220;more efficient&#8221; operation.  They have wet dreams about metrics that can reduce a complex universe to a single dimensional value with a &#8220;traffic light&#8221; to indicate current status.</p>
+<p>This misses the point that &#8220;value&#8221; can be a subjective measurement depending on your goals.  For example, an 80% farebox cost recovery number is boy-scout-badge-worthy if your goal is to provide the most service at the lowest net cost, but it could mask the rejection of any new services that would not contribute to the target level of recovery.  Services that might be desirable for other benefits such as time of day or geographic coverage could be rejected because they will spoil the overall system numbers.  Moreover, a metric might have a different target depending on the type of service it measures &#8212; we expect far more from a subway line because of its high capital cost than we do from a local bus route.</p>
+<p><span id="more-9165"></span></p>
+<p><em>Cost Allocation</em></p>
+<p>The Operating Budget covers the day-to-day cost of providing service and managing the system.  Within this, costs can be subdivided by mode (to the extent that they are incurred by each fleet and type of infrastructure within the system), with a left over component for general management.</p>
+<p>Once upon a time, transit systems including the TTC boiled all of this down to a cost per vehicle mile.  This is a very misleading value because the lion&#8217;s share of costs do not actually vary with the distance a vehicle travels, but rather with the amount it is used, typically expressed in vehicle hours.  On a system where most routes run at similar speeds, miles and hours are interchangeable, but if there are wide variations, distortions in the quoted cost arise.</p>
+<p>The simplest example is the cost of the driver which is roughly the same for all modes (I will explain &#8220;roughly&#8221; later).  Drivers are paid in hours, not miles, and if they are on a slow streetcar or bus route their cost per vehicle mile is higher than on a fast suburban route.  This is not an inherent advantage of buses, but of where they are used.  Similarly, the crew on a subway line with widely spaced stations will cost &#8220;less&#8221; per train mile than a crew on the older part of the system with stations close together and heavy demand that adds to dwell time.</p>
+<p>I said &#8220;roughly&#8221; above because some distortion is introduced in allocated costs by the relative popularity of transit modes among operators.  The proportion of lower-paid junior operators may vary by mode depending on the relative popularity of parts of the system, and so the actual hourly rate paid for a bus driver hour may not be the same as for a streetcar driver hour.  Other factors that can come in are the ratio of driving time plus various allowances to actual in service time.  If vehicles spends a lot of time going to and from the garage (a rush hour tripper for example), the cost per hour of service provided is higher than a route where most vehicles stay in service throughout the day.</p>
+<p>Fleet and infrastructure contribute a lot to costs, but this too can be distorted.  Some types of maintenance are performed on a calendar cycle, the simplest being a daily cleaning (leaving aside the question of whether this actually occurs for some of the TTC&#8217;s fleet).  It does not matter whether a bus does a few trips in the rush hour on a slow route, or is out all day on a fast one, it requires some basic cleaning and servicing at the garage.  Buses run on faster routes, accumulate more mileage per day, and so dilute the fixed costs relative to streetcars running on slower routes.  The fact that buses running on streetcar routes would be at least as slow is often missed in mode-to-mode comparisons.  (This is a matter of record for routes the TTC has converted.)</p>
+<p>Some costs are more-or-less fixed and will be incurred regardless of how much service is operated.  This includes facilities costs (buildings, yards, tunnels, stations), the cost of station operations (power, elevating device maintenance, station staffing, ventillation, etc) and the cost of a the small army of standby mechanics and technicians who are available to fix whatever breaks on a timely basis.</p>
+<p>In practice, costs can be boiled down, within each mode, to:</p>
+<ul>
+<li>per hour costs (mainly drivers plus some aspects of vehicle operation)</li>
+<li>per vehicle kilometre costs</li>
+<li>per vehicle costs</li>
+<li>per route kilometer costs</li>
+<li>per station costs</li>
+<li>fixed costs</li>
+</ul>
+<p>Each of these will include varying proportions of labour costs (materials and utilities are other major areas), and overheads such as benefits apply only to the labour component.</p>
+<p>Finally, there is the overhead of system management that is generally not sensitive to the scale of operations unless there is a very large addition to or removal of service.</p>
+<p>Costs for new services (or the savings from removing existing services) should be calculated on a marginal basis based on the actual amount of resources in each category that are added or removed by the change.</p>
+<p>When the TTC reports the daily cost of a route&#8217;s operation, this is based on almost entirely on vehicle hours, vehicle miles and peak vehicles.  It is very important to note that there is no charge against operations for capital.  This can distort ongoing costs for modes, notably the subway, where a substantial amount of ongoing &#8220;maintenance&#8221; is capitalized and therefore not included in the operating cost base.  Furthermore, even though interest on capital debt is properly an &#8220;operating&#8221; expense, it is charged to the City&#8217;s accounts (for debt raised on the TTC&#8217;s behalf), not to the TTC&#8217;s accounts (where it would have to be offset by a subsidy or by higher fares).</p>
+<p>The TTC does not now report daily operating costs for its rapid transit modes, only for the surface routes.</p>
+<p>(This is a &#8220;costing 101&#8221; overview to which much more detail could be added, but for the purpose of this discussion, those are the main points.)</p>
+<p><em>Allocating Revenue</em></p>
+<p>Let me start by saying that this is almost impossible, especially for the TTC&#8217;s fare structure.  I will review various attempts that have been made to allocate revenues and why each scheme produces distortions in reported results.</p>
+<p>First a very simple counter example from another system, GO Transit.</p>
+<p>Fares on GO are charged, loosely speaking, by distance although there are systemic biases in these values with shorter trips charged a higher cost per kilometre travelled.  Leaving a discussion of whether that is &#8220;fair&#8221; to riders aside, the basic point is that each leg of a GO journey attracts its own fare, and therefore the revenue can be directly allocated to the service that &#8220;earns&#8221; it.</p>
+<p>As GO Transit&#8217;s service pattern and integration with other networks becomes complex, the allocation of GO fare revenue will become trickier even if trips are tracked in detail via the Presto system.  The reasons will be clear when we look at TTC fares.</p>
+<p>A TTC rider either:</p>
+<ul>
+<li>pays a cash fare</li>
+<li>uses a ticket or token</li>
+<li>swipes/waves a daily, weekly or monthly pass</li>
+</ul>
+<p>In the first two cases, counting fares is easy, and in the case of passes, the TTC (through surveys) learns what the average usage of each type of pass is and converts this back to &#8220;trips&#8221;.  Discussions of pass pricing always turn on whether the discount given to riders who get a lower fare per trip is justified in some cosmic sense of &#8220;fairness&#8221; in revenue generation.  The most recent fare increase included a bump in adult Metropass pricing to compensate for alleged increase in pass usage and the premise that passholders are employed and &#8220;could afford it&#8221;.</p>
+<p>One way or another, the TTC boils all of its income and fare media used down to a count of trips, and hence an average fare.  It is not clear whether this is valid across the entire system (do more riders pay by pass on downtown routes than in the suburbs, for example), but the assumption is that each trip generates the same average revenue.</p>
+<p>When TTC management were first asked to produce profitability statements for routes, they had to come up with a way to allocate fares and the scheme was based on distance travelled.  Here is how it worked:</p>
+<ul>
+<li>It is possible to calculate an average trip length from travel survey data, and it works out that a TTC &#8220;trip&#8221; is, on average, around 8-9km.</li>
+<li>Divide the average fare by, say, 8.5 to get a revenue per km travelled.</li>
+<li>The average occupancy of vehicles on a route can be calculated from detailed riding counts.  If a bus has an average load of 10 and the bus travels 100km, then this represents 1,000 passenger km.</li>
+<li>Revenue was allocated to routes based on the estimated amount of travel on them.</li>
+</ul>
+<p>There were a few major problems with this scheme, of which the most basic is that a very long trip will allocate far more revenue to the routes it uses than the rider actually pays.  A very short trip will allocate far less.  This distorted revenue allocations toward routes that served long trip segments.</p>
+<p>The second attempt tried to correct for part of the problem by estimating the proportion of &#8220;one seat rides&#8221; each route used.  For example, if half of the riders on the King car made trips from one point to another on that route, they would allocate a full fare to the route regardless of the trip length.  Revenue for all remaining trips was allocated as in the original scheme.</p>
+<p>This arrangement still didn&#8217;t work very well and perpetuated the problem that long trips would allocate much more revenue overall (and thereby make the affected routes more profitable on paper) than short trips, unless no transfer was involved.</p>
+<p>The third scheme got rid of distance (a complicated number to deal with anyhow) and shifted to &#8220;boardings&#8221;.  Transit trips consists of many &#8220;links&#8221;, individual sub-trips taken on one or more routes that together make up one journey.  Fare revenue is allocated per boarding, although the subway network is considered one &#8220;boarding&#8221; even though a transfer move might be involved.  In practice, the average number of boardings per trip for TTC riders is about 2 &#8212; the average rider transfers once in a journey.  Obviously some don&#8217;t transfer at  all, and others transfer more than once.</p>
+<p>Again this system distorts revenue allocation because a one-seat ride will only allocate half a fare, while a three-seat ride will allocate 1.5 fares.  Again, long trips (which are more likely to include multiple transfers) overallocate fare revenue while short trips underallocate.  This can be partly compensated for via the &#8220;one seat ride&#8221; adjustment described above, but that was not done in practice, and it still does not really fix the problem.</p>
+<p>Because the amount of revenue allocated has nothing to do with the amount of service consumed on a route (a trip for one stop allocates the same as a trip halfway across town), this produces a peculiar effect.  Short routes always make a profit.  The reason for this is that long trips are impossible, and so the allocated revenue relative to the service consumed is always high.  Routes like Main, Wellesley and Coxwell always did spectacularly well by this measure, although it did not encourage the TTC to improve service on them.  (These routes also have strong demands both ways, and in some cases, multiple major destinations with their own local traffic along the route.)</p>
+<p>For the sake of argument, assume that we knew the complete details of everyone&#8217;s transit trip through a smart card.  Should we allocate revenue based on distance travelled or time used?  In each case we are not even dealing with the same fare value depending on the type of fare a rider is using.  Should pass revenue be distributed over a month&#8217;s usage, or allocated based on an &#8220;average&#8221; value for all pass use?</p>
+<p>Presuming that such a scheme were practical, it would have the reverse effect of earlier allocations in that long trips would contribute much less revenue per unit of service consumed, and it would be impossible for trips with multiple links to overallocate revenue.  This would have a profound effect on the &#8220;profitability&#8221; of routes serving those long trips, and yet it is precisely this type of trip where private autos give the TTC the most competition.  As a matter of public policy, should we be encouraging long transit rides through the subsidy mechanism of a flat fare?  Should service levels be based on encouraging riding, even at a loss, through convenience and lower crowding levels?  If there is a &#8220;loss&#8221;, what are we buying for that expenditure?</p>
+<p><em>Major System Changes</em></p>
+<p>In cases where there is a large-scale change in the system such as opening a new subway line (and reorganizing feeder routes), or changing service standards to increase or decrease the acceptable load on vehicles, the change in operating costs is big enough that it can be calculated for the system as a whole.</p>
+<p>For example, when the Sheppard Subway opened, the cost of operating and maintaining the subway was a net new cost, and the reorganized bus network had gains and losses from discontinued parallel services and the addition or improvement of feeder routes.  Some new riding generated offsetting revenue.  At the time, it was estimated that the net cost per ride on that line was about $10.  This number has fallen as riding improved, but is likely still well above the cost/ride on other parts of the subway system.</p>
+<p>The problem we have, however, is that Sheppard is now an integrated part of the whole, and we cannot recoup those costs simply by running fewer trains, or even closing the line.  A similar problem faces the TTC when the Spadina extension opens to Vaughan in 2016.  The cost of doing business will go up disproportionately to the additional revenue.  Many riders will simply be redirected from existing TTC services, but will get a higher quality of service on the new subway.  The projected number of new TTC riders will not generate enough new fare revenue to offset the subway&#8217;s operating cost.</p>
+<p>As subways age, they start to incur major maintenance costs.  Some of these affect the operating budget (routine fix-ups) and some affect capital.  Therefore, in the short term, the marginal cost of a new subway is understated.  Opening day and life-cycle costs are not the same.</p>
+<p>Changes in service standards trigger effects in two areas.  One is the cost (or saving) from service added or removed (or the avoided cost of a service increase where more riders are stuffed onto the same buses).  The other is from capital costs in the need for a given fleet size to serve a given demand across the system.  This can show up as one-time savings in the year in which service standards get worse, but this is not repeatable once all of the &#8220;extra&#8221; space has been tuned out of the service.</p>
+<p><em>Conclusion</em></p>
+<p>Trying to estimate the &#8220;profitability&#8221; of any part of the system is a game for politicians (and sycophantic bureaucrats) who cannot get beyond a nose-in-the-books attitude to the provision of public service.  The real questions are &#8220;are people riding the system&#8221; and &#8220;do we provide service at a level that is attractive across the network&#8221;.</p>
+<p>As I discussed here, it is almost impossible to create an allocation system that will accurately reflect how any one part of the system behaves.  Moreover, just because the Yonge line might be wildly profitable, we cannot simply chop off services that don&#8217;t do as well (or, worse, contemplate giving the most &#8220;profitable&#8221; pieces to another agency) because each route, each segment is part of a network and contributes to the overall system.</p>
+<p>Exercises in cost and revenue accounting lead us down a blind alley where we will get meaningless numbers and bad policy decisions.</p>
+<p>This is not to say that we should provide service without caring about the cost &#8212; at some point the demand is too low to justify using buses for a handful of riders.  That said, there is more to do both in terms of managing the service that is operated, and providing resources to improve service capacity and quality to retain and attract riders.</p>
+<div id="jp-post-flair" class="sharedaddy sd-like-enabled sd-sharing-enabled"><div class="sharedaddy sd-sharing-enabled"><div class="robots-nocontent sd-block sd-social sd-social-icon-text sd-sharing"><h3 class="sd-title">Share this:</h3><div class="sd-content"><ul><li class="share-twitter"><a rel="nofollow noopener noreferrer"
+				data-shared="sharing-twitter-9165"
+				class="share-twitter sd-button share-icon"
+				href="https://stevemunro.ca/2014/01/30/allocating-transit-costs-and-revenues/?share=twitter"
+				target="_blank"
+				aria-labelledby="sharing-twitter-9165"
+				>
+				<span id="sharing-twitter-9165" hidden>Share on X (Opens in new window)</span>
+				<span>X</span>
+			</a></li><li class="share-facebook"><a rel="nofollow noopener noreferrer"
+				data-shared="sharing-facebook-9165"
+				class="share-facebook sd-button share-icon"
+				href="https://stevemunro.ca/2014/01/30/allocating-transit-costs-and-revenues/?share=facebook"
+				target="_blank"
+				aria-labelledby="sharing-facebook-9165"
+				>
+				<span id="sharing-facebook-9165" hidden>Share on Facebook (Opens in new window)</span>
+				<span>Facebook</span>
+			</a></li><li class="share-end"></li></ul></div></div></div><div class='sharedaddy sd-block sd-like jetpack-likes-widget-wrapper jetpack-likes-widget-unloaded' id='like-post-wrapper-77218757-9165-6b0aee47e32e0' data-src='//widgets.wp.com/likes/index.html?ver=20261128#blog_id=77218757&amp;post_id=9165&amp;origin=swanboatsteve.wordpress.com&amp;obj_id=77218757-9165-6b0aee47e32e0&amp;domain=stevemunro.ca' data-name='like-post-frame-77218757-9165-6b0aee47e32e0' data-title='Like or Reblog'><div class='likes-widget-placeholder post-likes-widget-placeholder' style='height: 55px;'><span class='button'><span>Like</span></span> <span class='loading'>Loading...</span></div><span class='sd-text-color'></span><a class='sd-link-color'></a></div></div>			</div><!-- .entry-content -->
+
+	<footer class="entry-meta">
+		This entry was posted in <a href="https://stevemunro.ca/category/transit/finance/" rel="category tag">Finance</a>, <a href="https://stevemunro.ca/category/transit/finance/service-cost-and-quality/" rel="category tag">Service Cost and Quality</a>, <a href="https://stevemunro.ca/category/transit/" rel="category tag">Transit</a>. Bookmark the <a href="https://stevemunro.ca/2014/01/30/allocating-transit-costs-and-revenues/" title="Permalink to Allocating Transit Costs and&nbsp;Revenues" rel="bookmark">permalink</a>.
+			</footer><!-- .entry-meta -->
+</article><!-- #post-## -->
+
+				<nav role="navigation" id="nav-below" class="site-navigation post-navigation">
+		<h1 class="assistive-text screen-reader-text">Post navigation</h1>
+
+	
+		<div class="nav-previous"><a href="https://stevemunro.ca/2014/01/28/complaining-about-crappy-service/" rel="prev"><span class="meta-nav">&larr;</span> Complaining About Crappy&nbsp;Service</a></div>		<div class="nav-next"><a href="https://stevemunro.ca/2014/01/31/eight-years-on/" rel="next">Eight Years On <span class="meta-nav">&rarr;</span></a></div>
+	
+	</nav><!-- #nav-below -->
+	
+			
+<div id="comments" class="comments-area">
+
+			<h2 class="comments-title">
+			9 thoughts on &ldquo;<span>Allocating Transit Costs and&nbsp;Revenues</span>&rdquo;		</h2>
+
+		
+		<ol class="commentlist">
+				<li class="comment even thread-even depth-1" id="li-comment-33385">
+		<article id="comment-33385" class="comment">
+			<footer>
+				<div class="comment-author vcard">
+					<img referrerpolicy="no-referrer" alt='Bob Brent&#039;s avatar' src='https://1.gravatar.com/avatar/19763ba6425408091fea88a1b5d60947c7f7e4274e2e0a31404de73a2e5b9ad2?s=50&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G' srcset='https://1.gravatar.com/avatar/19763ba6425408091fea88a1b5d60947c7f7e4274e2e0a31404de73a2e5b9ad2?s=50&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 1x, https://1.gravatar.com/avatar/19763ba6425408091fea88a1b5d60947c7f7e4274e2e0a31404de73a2e5b9ad2?s=75&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 1.5x, https://1.gravatar.com/avatar/19763ba6425408091fea88a1b5d60947c7f7e4274e2e0a31404de73a2e5b9ad2?s=100&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 2x, https://1.gravatar.com/avatar/19763ba6425408091fea88a1b5d60947c7f7e4274e2e0a31404de73a2e5b9ad2?s=150&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 3x, https://1.gravatar.com/avatar/19763ba6425408091fea88a1b5d60947c7f7e4274e2e0a31404de73a2e5b9ad2?s=200&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 4x' class='avatar avatar-50' height='50' width='50' decoding='async' />					<cite class="fn"><a href="https://dl.dropbox.com/u/88331870/TTC_Fares_%26_Factsheet/Welcome.html" class="url" rel="ugc external nofollow">Bob Brent</a></cite> |
+					<span class="comment-meta commentmetadata">
+						<a href="https://stevemunro.ca/2014/01/30/allocating-transit-costs-and-revenues/#comment-33385"><time pubdate datetime="2014-01-30T09:03:32-05:00">
+						January 30, 2014 at 9:03 am						</time></a>
+											</span><!-- .comment-meta .commentmetadata -->
+
+				</div><!-- .comment-author .vcard -->
+							</footer>
+
+			<div class="comment-content"><p>Hi Steve,</p>
+<p>In conclusion, the TTC is forced to make many assumptions to not only allocate costs &amp; revenue by mode &amp; route; but also in its calculation of daily rides (TTC Armed Revenue Staff in armored cars collect the &#8220;fare boxes&#8221; from each bus, streetcar, RT station each night, after close, transports them to secure facility where staff dump them out on a conveyor belt &amp; count the cash, tickets, tokens they contain. These daily (or sometimes weekend receipts) are then sent to HO where Finance Staff analyze them and using a huge dollop of experience &amp; judgment calculate the daily rides (after applying trip multiples derived from a periodic surveys (Day, Weekly, GTA Weekly passes) or a small number of monthly diary panels for MP (Adult, Senior, SStudent, UStudent, VIP, MDP{A,S,S,SS,US}, Bulk…), a sample size that is too small to attribute different rides to each MP class (so more TTC judgment is applied).</p>
+<p>So any rev/ride, any costs/ride as well as same for individual routes &amp; modes incur double jeopardy in that the TTC doesn&#8217;t actually have a real total count or realtime data to determine the revenue, costs, or rides on a daily basis (and therefore weekly, monthly &amp; annual basis as well) so any calculation of them has a much greater margin of error than the TTC admits to. </p>
+<p>For example, TTC Executives when queried, tell the Commission &#8220;Our counts&#8221; show our ride forecasts are very accurate, within 1%). That&#8217;s patently absurd — that 22 &#8220;Checkers&#8221; in Service Planning who periodically audit or count a route, subway or station (sometimes counts are years old) can possibly represent the dynamics &amp; variations in daily rides across a city plagued by frequent &amp; constantly changing congestion &amp; delays. It&#8217;s presently impossible for the TTC to do a daily system-wide &#8220;count&#8221; with just 22 checkers tasked with simultaneously counting rides on 2,804 vehicles on 152 routes with 69 RT stations with multiple entrances.</p>
+<p>I have yet to hear a Commissioner question the veracity of Staff&#8217;s 1% ridership accuracy claim, they simply don&#8217;t have the experience, expertise, knowledge or confidence to rock the boat and challenge Staff. They don&#8217;t realize just how manual, how judgmental the TTC projections are, and will continue to be until real time data is finally available to them.</p>
+<p>The PRESTOcard, second generation should have the on chip memory to provide tap-on data that will finally give the TTC the real time data that will allow them to fine-tune service to where the ride demand is, not in 10 board periods, but weekly, daily, even hourly. The revenue, cost, rides and allocations will then be much more accurate than is possible in today&#8217;s manual count/calculation system.</p>
+<p>A minor quibble on &#8220;1. Pays a Cash fare. …counting fares is easy&#8221; </p>
+<p>It&#8217;s easy to count TOTAL cash, but, judgment still has to be exercised by TTC Staff to break the total cash number into rides by: Adults ($3.00), Seniors ($2.00), Students ($2.00), Child (75¢). I&#8217;m not sure how the TTC handles accounting of cash used to pay for other fare media (eg. MP, S/S tickets, tokens, DayPass, etc.)</p>
+<p><em>Steve:  With vehicles equipped with automatic passenger counters, getting detailed riding counts does not depend only on the service checkers.  The real challenge for farebox based counts is that it does not include the over 50% of trips that do not pay a fare on board (passes, transfers).  Overall ridership can be calculated from revenue, but route level counts need on board details either from checkers or APCs.</em></p>
+<p id="comment-like-33385" data-liked=comment-not-liked class="comment-likes comment-not-liked"><a href="https://stevemunro.ca/2014/01/30/allocating-transit-costs-and-revenues/?like_comment=33385&#038;_wpnonce=66748d3b27" class="comment-like-link needs-login" rel="nofollow" data-blog="77218757"><span>Like</span></a><span id="comment-like-count-33385" class="comment-like-feedback">Like</span></p>
+</div>
+
+			<div class="reply">
+							</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+	<li class="comment odd alt thread-odd thread-alt depth-1" id="li-comment-33386">
+		<article id="comment-33386" class="comment">
+			<footer>
+				<div class="comment-author vcard">
+					<img referrerpolicy="no-referrer" alt='DavidC&#039;s avatar' src='https://1.gravatar.com/avatar/7b392da68bc5100510b5349632bb4753e8cc096874ea5ca096412e6895658644?s=50&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G' srcset='https://1.gravatar.com/avatar/7b392da68bc5100510b5349632bb4753e8cc096874ea5ca096412e6895658644?s=50&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 1x, https://1.gravatar.com/avatar/7b392da68bc5100510b5349632bb4753e8cc096874ea5ca096412e6895658644?s=75&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 1.5x, https://1.gravatar.com/avatar/7b392da68bc5100510b5349632bb4753e8cc096874ea5ca096412e6895658644?s=100&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 2x, https://1.gravatar.com/avatar/7b392da68bc5100510b5349632bb4753e8cc096874ea5ca096412e6895658644?s=150&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 3x, https://1.gravatar.com/avatar/7b392da68bc5100510b5349632bb4753e8cc096874ea5ca096412e6895658644?s=200&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 4x' class='avatar avatar-50' height='50' width='50' decoding='async' />					<cite class="fn">DavidC</cite> |
+					<span class="comment-meta commentmetadata">
+						<a href="https://stevemunro.ca/2014/01/30/allocating-transit-costs-and-revenues/#comment-33386"><time pubdate datetime="2014-01-30T09:13:23-05:00">
+						January 30, 2014 at 9:13 am						</time></a>
+											</span><!-- .comment-meta .commentmetadata -->
+
+				</div><!-- .comment-author .vcard -->
+							</footer>
+
+			<div class="comment-content"><p>Steve:  Even for you this is a remarkably thoughtful and informative posting.  Thank you.  Perhaps you should send a copy to all Commissioners and all Councillors?</p>
+<p><em>Steve:  Some days I can be very mellow.  The Commissioners and Councillors who care already read my blog (or their staff do to flag interesting bits).  The rest would consider this well beyond their attention span.</p>
+<p>You should have heard the debate about timed fares at the Commission meeting where it was clear that some members of the Board did not have the faintest idea of how fares work now or would work in the future.</em></p>
+<p id="comment-like-33386" data-liked=comment-not-liked class="comment-likes comment-not-liked"><a href="https://stevemunro.ca/2014/01/30/allocating-transit-costs-and-revenues/?like_comment=33386&#038;_wpnonce=334de5ef07" class="comment-like-link needs-login" rel="nofollow" data-blog="77218757"><span>Like</span></a><span id="comment-like-count-33386" class="comment-like-feedback">Like</span></p>
+</div>
+
+			<div class="reply">
+							</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+	<li class="comment even thread-even depth-1" id="li-comment-33387">
+		<article id="comment-33387" class="comment">
+			<footer>
+				<div class="comment-author vcard">
+					<img referrerpolicy="no-referrer" alt='Calvin Henry-Cotnam&#039;s avatar' src='https://0.gravatar.com/avatar/c3dbcf236ac761c6df783623cf17f7c4966774acb289514a9cebc747222c3f0f?s=50&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G' srcset='https://0.gravatar.com/avatar/c3dbcf236ac761c6df783623cf17f7c4966774acb289514a9cebc747222c3f0f?s=50&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 1x, https://0.gravatar.com/avatar/c3dbcf236ac761c6df783623cf17f7c4966774acb289514a9cebc747222c3f0f?s=75&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 1.5x, https://0.gravatar.com/avatar/c3dbcf236ac761c6df783623cf17f7c4966774acb289514a9cebc747222c3f0f?s=100&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 2x, https://0.gravatar.com/avatar/c3dbcf236ac761c6df783623cf17f7c4966774acb289514a9cebc747222c3f0f?s=150&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 3x, https://0.gravatar.com/avatar/c3dbcf236ac761c6df783623cf17f7c4966774acb289514a9cebc747222c3f0f?s=200&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 4x' class='avatar avatar-50' height='50' width='50' decoding='async' />					<cite class="fn"><a href="http://lrt.daxack.ca" class="url" rel="ugc external nofollow">Calvin Henry-Cotnam</a></cite> |
+					<span class="comment-meta commentmetadata">
+						<a href="https://stevemunro.ca/2014/01/30/allocating-transit-costs-and-revenues/#comment-33387"><time pubdate datetime="2014-01-30T10:08:36-05:00">
+						January 30, 2014 at 10:08 am						</time></a>
+											</span><!-- .comment-meta .commentmetadata -->
+
+				</div><!-- .comment-author .vcard -->
+							</footer>
+
+			<div class="comment-content"><p>Steve wrote:</p>
+<blockquote><p>
+&#8230; anyone who tells you they can produce a profit and loss statement on a line-by-line basis in a system where fares and costs cannot be accurately subdivided between system components is, to be gentle, full of hot air.
+</p></blockquote>
+<p>Your kind flavour of diplomacy made me smile &#8211; we all understand what they are really full of. 😉</p>
+<p id="comment-like-33387" data-liked=comment-not-liked class="comment-likes comment-not-liked"><a href="https://stevemunro.ca/2014/01/30/allocating-transit-costs-and-revenues/?like_comment=33387&#038;_wpnonce=c5abb081c3" class="comment-like-link needs-login" rel="nofollow" data-blog="77218757"><span>Like</span></a><span id="comment-like-count-33387" class="comment-like-feedback">Like</span></p>
+</div>
+
+			<div class="reply">
+							</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+	<li class="comment odd alt thread-odd thread-alt depth-1" id="li-comment-33388">
+		<article id="comment-33388" class="comment">
+			<footer>
+				<div class="comment-author vcard">
+					<img referrerpolicy="no-referrer" alt='stephen&#039;s avatar' src='https://1.gravatar.com/avatar/a22d875b0b39e391899a5ce7655beb474f24534137e031d8baae41d9c0a63456?s=50&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G' srcset='https://1.gravatar.com/avatar/a22d875b0b39e391899a5ce7655beb474f24534137e031d8baae41d9c0a63456?s=50&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 1x, https://1.gravatar.com/avatar/a22d875b0b39e391899a5ce7655beb474f24534137e031d8baae41d9c0a63456?s=75&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 1.5x, https://1.gravatar.com/avatar/a22d875b0b39e391899a5ce7655beb474f24534137e031d8baae41d9c0a63456?s=100&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 2x, https://1.gravatar.com/avatar/a22d875b0b39e391899a5ce7655beb474f24534137e031d8baae41d9c0a63456?s=150&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 3x, https://1.gravatar.com/avatar/a22d875b0b39e391899a5ce7655beb474f24534137e031d8baae41d9c0a63456?s=200&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 4x' class='avatar avatar-50' height='50' width='50' loading='lazy' decoding='async' />					<cite class="fn">stephen</cite> |
+					<span class="comment-meta commentmetadata">
+						<a href="https://stevemunro.ca/2014/01/30/allocating-transit-costs-and-revenues/#comment-33388"><time pubdate datetime="2014-01-30T14:15:30-05:00">
+						January 30, 2014 at 2:15 pm						</time></a>
+											</span><!-- .comment-meta .commentmetadata -->
+
+				</div><!-- .comment-author .vcard -->
+							</footer>
+
+			<div class="comment-content"><p>What&#8217;s a &#8216;tripper&#8217;? Google does not know this term.</p>
+<p><em>Steve:  Oxford English Dictionary, Complete Edition.  One who goes on a trip, or short journey.  By extension, a &#8220;tripper&#8221; is a car (or route) that operates limited service, typically in the peak, on a different route from the regular service.  See &#8220;503 Kingston Road Tripper&#8221;.</em></p>
+<p id="comment-like-33388" data-liked=comment-not-liked class="comment-likes comment-not-liked"><a href="https://stevemunro.ca/2014/01/30/allocating-transit-costs-and-revenues/?like_comment=33388&#038;_wpnonce=b98ba5b52a" class="comment-like-link needs-login" rel="nofollow" data-blog="77218757"><span>Like</span></a><span id="comment-like-count-33388" class="comment-like-feedback">Like</span></p>
+</div>
+
+			<div class="reply">
+							</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+	<li class="comment even thread-even depth-1" id="li-comment-33389">
+		<article id="comment-33389" class="comment">
+			<footer>
+				<div class="comment-author vcard">
+					<img referrerpolicy="no-referrer" alt='TorontoStreetcars&#039;s avatar' src='https://0.gravatar.com/avatar/c9eb2bcedf74ef623b4e1a06d4f8cd066e31317ca5772f710b9c907d2294e959?s=50&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G' srcset='https://0.gravatar.com/avatar/c9eb2bcedf74ef623b4e1a06d4f8cd066e31317ca5772f710b9c907d2294e959?s=50&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 1x, https://0.gravatar.com/avatar/c9eb2bcedf74ef623b4e1a06d4f8cd066e31317ca5772f710b9c907d2294e959?s=75&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 1.5x, https://0.gravatar.com/avatar/c9eb2bcedf74ef623b4e1a06d4f8cd066e31317ca5772f710b9c907d2294e959?s=100&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 2x, https://0.gravatar.com/avatar/c9eb2bcedf74ef623b4e1a06d4f8cd066e31317ca5772f710b9c907d2294e959?s=150&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 3x, https://0.gravatar.com/avatar/c9eb2bcedf74ef623b4e1a06d4f8cd066e31317ca5772f710b9c907d2294e959?s=200&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 4x' class='avatar avatar-50' height='50' width='50' loading='lazy' decoding='async' />					<cite class="fn"><a href="http://torontostreetcars.wordpress.com/" class="url" rel="ugc external nofollow">TorontoStreetcars</a></cite> |
+					<span class="comment-meta commentmetadata">
+						<a href="https://stevemunro.ca/2014/01/30/allocating-transit-costs-and-revenues/#comment-33389"><time pubdate datetime="2014-01-30T19:05:40-05:00">
+						January 30, 2014 at 7:05 pm						</time></a>
+											</span><!-- .comment-meta .commentmetadata -->
+
+				</div><!-- .comment-author .vcard -->
+							</footer>
+
+			<div class="comment-content"><p>Steve, isn&#8217;t part of the problem with travel time, distance, etc. that commuters may not use one bus or streetcar to get from Point A to Point B?  This can make it more difficult to apply revenue (the fare the person paid) to the cover costs, as there may be several routes involved.</p>
+<p><em>Steve:  That&#8217;s the nub of the problem.  Multiple routes/vehicles are involved in a trip.  If total system revenue is allocated either by distance or time consumed, or by number of vehicles, this will always over-allocate for longer trips with multiple transfers and under-allocate for everything else.  If trips were actually tracked individually and there were some way to allocate the actual revenue among the trip segments, then routes that serve long trips will suddenly not be as &#8220;profitable&#8221; as they were under the other schemes.</p>
+<p>What is far more basic is the actual usage of a route &#8212; how much travel is the TTC serving by operating &#8220;x&#8221; amount of bus or streetcar hours.  Policy factors such as maximum headways and allowable low loads may preserve some not very productive services, but that&#8217;s what the policies are all about.</em></p>
+<p id="comment-like-33389" data-liked=comment-not-liked class="comment-likes comment-not-liked"><a href="https://stevemunro.ca/2014/01/30/allocating-transit-costs-and-revenues/?like_comment=33389&#038;_wpnonce=9503da312f" class="comment-like-link needs-login" rel="nofollow" data-blog="77218757"><span>Like</span></a><span id="comment-like-count-33389" class="comment-like-feedback">Like</span></p>
+</div>
+
+			<div class="reply">
+							</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+	<li class="comment odd alt thread-odd thread-alt depth-1" id="li-comment-33390">
+		<article id="comment-33390" class="comment">
+			<footer>
+				<div class="comment-author vcard">
+					<img referrerpolicy="no-referrer" alt='Kevin Love&#039;s avatar' src='https://1.gravatar.com/avatar/d0516255d220c3090118ebaabd31a6c1aa84bcaee45084e18a3ffde40275ac53?s=50&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G' srcset='https://1.gravatar.com/avatar/d0516255d220c3090118ebaabd31a6c1aa84bcaee45084e18a3ffde40275ac53?s=50&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 1x, https://1.gravatar.com/avatar/d0516255d220c3090118ebaabd31a6c1aa84bcaee45084e18a3ffde40275ac53?s=75&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 1.5x, https://1.gravatar.com/avatar/d0516255d220c3090118ebaabd31a6c1aa84bcaee45084e18a3ffde40275ac53?s=100&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 2x, https://1.gravatar.com/avatar/d0516255d220c3090118ebaabd31a6c1aa84bcaee45084e18a3ffde40275ac53?s=150&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 3x, https://1.gravatar.com/avatar/d0516255d220c3090118ebaabd31a6c1aa84bcaee45084e18a3ffde40275ac53?s=200&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 4x' class='avatar avatar-50' height='50' width='50' loading='lazy' decoding='async' />					<cite class="fn">Kevin Love</cite> |
+					<span class="comment-meta commentmetadata">
+						<a href="https://stevemunro.ca/2014/01/30/allocating-transit-costs-and-revenues/#comment-33390"><time pubdate datetime="2014-01-30T20:26:47-05:00">
+						January 30, 2014 at 8:26 pm						</time></a>
+											</span><!-- .comment-meta .commentmetadata -->
+
+				</div><!-- .comment-author .vcard -->
+							</footer>
+
+			<div class="comment-content"><p>As a professional Accountant, this is not only my area of expertise, but I find it quite fascinating.  In theory, one can set up a theoretical model for allocating costs and revenues in the TTC.  But actually implementing this model is very, very difficult.</p>
+<p>So, here goes with the theory for allocation revenues.</p>
+<p>The way to allocate revenues is to look at all of the social benefits produced by the TTC, as well as any possible disbenefits or harms.  Then we weight each benefit by its social utility.  Next we analyse how each TTC operation generates these benefits.  Finally, we allocate revenue accordingly.</p>
+<p>This is, of course, much easier to write than it is to do.  Let me give a few examples.  </p>
+<p>How do we weight the value of a short trip vs. a long one?  Perhaps a trip should be valued with a fixed per trip revenue plus a variable distance-based allocated revenue.</p>
+<p>Do we give a higher value for a trip that was practical for the passenger to use an automobile instead?  Perhaps we should invest more in operations where we are luring people out of cars and less in operations where passengers are essentially a captive market with little competition.  </p>
+<p>One example of a social benefit is providing transportation for disabled persons.  In allocating revenue, should we put a higher weight upon a trip taken by a disabled person? </p>
+<p>The current paradigm of disability accommodation is an engineering one based upon minimum standards.  How do we decide when demand is high enough to exceed those standards?  For example, in our cost/benefit analysis, what level of demand justifies the cost of a second elevator in a high-demand location?  How do we weight other users of the elevator such as cyclists or parents with baby strollers?  Does the disabled user &#8220;count more&#8221; in deciding if there is enough demand to cost justify that second elevator?</p>
+<p>Revenues need to be matched to the social benefits generated by TTC operations in order to do a proper cost/benefit analysis for proposed spending.  And these are the sort of questions that need to be asked when allocating revenues.  There are no easy answers to these questions, but this is the approach that should be taken when deciding how to invest our limited resources.</p>
+<p>Otherwise&#8230; sigh&#8230; we have only raw politics and who can scream the loudest for what they want.  Which, most unfortunately, is how far too much of our limited resources have been misallocated.</p>
+<p><em>Steve:  As I said in a previous reply, all of this accounting is a nice exercise (you can probably tell that I have been wrestling with it for years), but the important question is whether service is actually being used and what benefit the service provides.  We can get so hung up on the cost and revenue accounting that we forget that the job of the TTC is to move people.  Some of that work is easy and cheap to do, other trips consume a lot of resources.  The policies on the quality of service we want to provide should come first, not an abstract and almost certainly flawed accounting exercise.</p>
+<p>We can definitely cost things like the marginal cost or saving of some change such as setting a maximum headway of 20 minutes, or revising loading standards to reduce crowding.  But those are system level costs that are the accumulation of effects on many routes, and the delta is big enough to (a) calculate and (b) be part of a meaningful policy decision.  Things fall apart at the individual route level where the degree to which service is used (including questions about why it isn&#8217;t used more) should take precedence.</em></p>
+<p id="comment-like-33390" data-liked=comment-not-liked class="comment-likes comment-not-liked"><a href="https://stevemunro.ca/2014/01/30/allocating-transit-costs-and-revenues/?like_comment=33390&#038;_wpnonce=5e9baaffc6" class="comment-like-link needs-login" rel="nofollow" data-blog="77218757"><span>Like</span></a><span id="comment-like-count-33390" class="comment-like-feedback">Like</span></p>
+</div>
+
+			<div class="reply">
+							</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+	<li class="comment even thread-even depth-1" id="li-comment-33391">
+		<article id="comment-33391" class="comment">
+			<footer>
+				<div class="comment-author vcard">
+					<img referrerpolicy="no-referrer" alt='Moaz Yusuf Ahmad&#039;s avatar' src='https://0.gravatar.com/avatar/c89936daa0a203752bbeb70bf6db4353e792e8f6f19c91f931cf0e092f6c3b4f?s=50&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G' srcset='https://0.gravatar.com/avatar/c89936daa0a203752bbeb70bf6db4353e792e8f6f19c91f931cf0e092f6c3b4f?s=50&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 1x, https://0.gravatar.com/avatar/c89936daa0a203752bbeb70bf6db4353e792e8f6f19c91f931cf0e092f6c3b4f?s=75&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 1.5x, https://0.gravatar.com/avatar/c89936daa0a203752bbeb70bf6db4353e792e8f6f19c91f931cf0e092f6c3b4f?s=100&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 2x, https://0.gravatar.com/avatar/c89936daa0a203752bbeb70bf6db4353e792e8f6f19c91f931cf0e092f6c3b4f?s=150&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 3x, https://0.gravatar.com/avatar/c89936daa0a203752bbeb70bf6db4353e792e8f6f19c91f931cf0e092f6c3b4f?s=200&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 4x' class='avatar avatar-50' height='50' width='50' loading='lazy' decoding='async' />					<cite class="fn"><a href="http://twitter.com/gtamovenetwork" class="url" rel="ugc external nofollow">Moaz Yusuf Ahmad</a></cite> |
+					<span class="comment-meta commentmetadata">
+						<a href="https://stevemunro.ca/2014/01/30/allocating-transit-costs-and-revenues/#comment-33391"><time pubdate datetime="2014-01-30T20:51:34-05:00">
+						January 30, 2014 at 8:51 pm						</time></a>
+											</span><!-- .comment-meta .commentmetadata -->
+
+				</div><!-- .comment-author .vcard -->
+							</footer>
+
+			<div class="comment-content"><blockquote><p>Bob Brent said:</p>
+<p>The PRESTOcard, second generation should have the on chip memory to provide tap-on data that will finally give the TTC the real time data that will allow them to fine-tune service to where the ride demand is, not in 10 board periods, but weekly, daily, even hourly. The revenue, cost, rides and allocations will then be much more accurate than is possible in today’s manual count/calculation system.</p></blockquote>
+<p>The data will be a fine thing to have &#8230; and the accuracy improvements will be great &#8230; but it reminds me of a little routine my son and I have when reading. At a particularly interesting point in the story, before I turn the page I always &#8220;what do you think happens?&#8221; if the story is new or &#8220;and then what happens?&#8221; if he&#8217;s familiar with it. His response for the second is always &#8220;uh oh!&#8221;</p>
+<p>So I feel like I&#8217;ve heard the story before &#8230; with GPS-tracking of buses. Lots of data but TTC doesn&#8217;t appear to be doing much with it to improve the level of service and dealing with line management issues. As far as I can tell the only thing the TTC appears to be doing with those data (at the moment) is paying them over to Steve for his analysis and nothing more. (Uh oh!) </p>
+<p>I don&#8217;t even know if they are using his analysis of those data for anything constructive. (Uh oh! again) Now to be fair to the TTC if they are doing anything please let us know about it and I&#8217;ll be the first to stand corrected. </p>
+<p>In the meantime &#8230; Steve, do you think it will be long before you are analyzing Presto Card data passed over to you by the TTC?</p>
+<p>Cheers, Moaz</p>
+<p><em>Steve:  Actually, the TTC is now doing some analyses of its own using the GPS data, but I don&#8217;t know if it is as extensive as my work.  I have been repeatedly asked about meeting with TTC staff, but they never, ever get around to actually organizing such a get together.  The background article explaining how my processes work was written explicitly to give the folks who are doing the work some insight into my own methods in lieu of us actually getting together.</p>
+<p>I have a lot of unpublished analyses, but don&#8217;t have (nor do I ask for) anywhere near 100% of the system.  That would be a huge set of data just for one month, and frankly, I am only interested in a few major routes as examples of general, repeatable behaviour patterns and longitudinal tracking.  Some day, I want to push more of these out of the door, but there are other transit issues to cover, and my own life has a lot more to it than writing about transit.</p>
+<p>Presto data?  No thanks.  The volume would be enormous, and I actually do not want the TTC to implement a system where they can track every trip beginning to end (i.e. tap in and out for all trip segments).  This is passenger inconvenience in the name of a management tool hardly anyone will ever use.  The TTC has buses (and eventually streetcars) with automatic passenger counters, and these can be deployed on various routes as needed to get counts.  Presto has nothing to do with this capability, and passenger tracking has been used as a &#8220;sales pitch&#8221; by Presto vendors to people who should know better.</p>
+<p>Yes, with Presto you can get the linked trips rather than simply the usage at individual points, but do you honestly expect the TTC will restructure its system around travel patterns?  The routes generally form a grid for a reason.</em></p>
+<p id="comment-like-33391" data-liked=comment-not-liked class="comment-likes comment-not-liked"><a href="https://stevemunro.ca/2014/01/30/allocating-transit-costs-and-revenues/?like_comment=33391&#038;_wpnonce=ec8e1d12e3" class="comment-like-link needs-login" rel="nofollow" data-blog="77218757"><span>Like</span></a><span id="comment-like-count-33391" class="comment-like-feedback">Like</span></p>
+</div>
+
+			<div class="reply">
+							</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+	<li class="comment odd alt thread-odd thread-alt depth-1" id="li-comment-33392">
+		<article id="comment-33392" class="comment">
+			<footer>
+				<div class="comment-author vcard">
+					<img referrerpolicy="no-referrer" alt='Benny Cheung&#039;s avatar' src='https://1.gravatar.com/avatar/7372baa69474c82a4cb1524a9352a0f5965ed4b8eecdeb690d7e95250a0de3f2?s=50&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G' srcset='https://1.gravatar.com/avatar/7372baa69474c82a4cb1524a9352a0f5965ed4b8eecdeb690d7e95250a0de3f2?s=50&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 1x, https://1.gravatar.com/avatar/7372baa69474c82a4cb1524a9352a0f5965ed4b8eecdeb690d7e95250a0de3f2?s=75&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 1.5x, https://1.gravatar.com/avatar/7372baa69474c82a4cb1524a9352a0f5965ed4b8eecdeb690d7e95250a0de3f2?s=100&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 2x, https://1.gravatar.com/avatar/7372baa69474c82a4cb1524a9352a0f5965ed4b8eecdeb690d7e95250a0de3f2?s=150&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 3x, https://1.gravatar.com/avatar/7372baa69474c82a4cb1524a9352a0f5965ed4b8eecdeb690d7e95250a0de3f2?s=200&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 4x' class='avatar avatar-50' height='50' width='50' loading='lazy' decoding='async' />					<cite class="fn">Benny Cheung</cite> |
+					<span class="comment-meta commentmetadata">
+						<a href="https://stevemunro.ca/2014/01/30/allocating-transit-costs-and-revenues/#comment-33392"><time pubdate datetime="2014-01-31T15:43:56-05:00">
+						January 31, 2014 at 3:43 pm						</time></a>
+											</span><!-- .comment-meta .commentmetadata -->
+
+				</div><!-- .comment-author .vcard -->
+							</footer>
+
+			<div class="comment-content"><p>Even if we can allocate the exact cost through the use of IC cards, it would still be a pointless exercise. Most of the TTC rides originate from a bus or tram service and then feed to the metro system. Without the feed from buses, the metro system would probably not be as well used. Buses have the highest cost per seat mile and additional seat miles. But the metro network is already a sunk cost and it costs money just to maintain (like tunnel liners) whether it is one passenger or a billion passengers. It makes sense for the TTC to use the bus network to feed passengers at a substantial cost. </p>
+<p>A return ticket from YYZ to YHZ costs about $600 in Y on Air Canada. Yet, for a trip from YYZ to NRT, it costs only about $1150. From YHZ to NRT via YYZ only cost $1271. This is about a $120 difference versus buying the ticket separately. AC sells the tag on at less than cost price just to attract a customer to fly on their trunk route. Keep in mind that the cost per seat mile on the YHZ to YYZ leg costs substantially more than the YYZ to NRT leg due to the use of regional jets. </p>
+<p>If that passenger books a flight with UA or AA, it is lost revenue for AC. Large planes like the Boeing 777-300ER needs to be filled to be profitable. Like the TTC&#8217;s metro, AC cannot simply not fly to NRT because it is unprofitable. They will lose the slot if they do not fly there. Likewise, the TTC for whatever reason needs to run its metro system from 5AM to past midnight in six car trainsets at every five minutes. Then it should be prepared to subsidized the feeders to feed it. Does that mean routes like 167 should be scale back because it is unprofitable? No, without it, there will be less passengers at Warden Station using the metro.</p>
+<p id="comment-like-33392" data-liked=comment-not-liked class="comment-likes comment-not-liked"><a href="https://stevemunro.ca/2014/01/30/allocating-transit-costs-and-revenues/?like_comment=33392&#038;_wpnonce=8044618897" class="comment-like-link needs-login" rel="nofollow" data-blog="77218757"><span>Like</span></a><span id="comment-like-count-33392" class="comment-like-feedback">Like</span></p>
+</div>
+
+			<div class="reply">
+							</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+	<li class="comment even thread-even depth-1" id="li-comment-33393">
+		<article id="comment-33393" class="comment">
+			<footer>
+				<div class="comment-author vcard">
+					<img referrerpolicy="no-referrer" alt='Nathanael&#039;s avatar' src='https://0.gravatar.com/avatar/68c4a8c5284ddb455954ffc76fc4282b695be21ca4bb6432c57226cd8a4e7458?s=50&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G' srcset='https://0.gravatar.com/avatar/68c4a8c5284ddb455954ffc76fc4282b695be21ca4bb6432c57226cd8a4e7458?s=50&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 1x, https://0.gravatar.com/avatar/68c4a8c5284ddb455954ffc76fc4282b695be21ca4bb6432c57226cd8a4e7458?s=75&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 1.5x, https://0.gravatar.com/avatar/68c4a8c5284ddb455954ffc76fc4282b695be21ca4bb6432c57226cd8a4e7458?s=100&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 2x, https://0.gravatar.com/avatar/68c4a8c5284ddb455954ffc76fc4282b695be21ca4bb6432c57226cd8a4e7458?s=150&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 3x, https://0.gravatar.com/avatar/68c4a8c5284ddb455954ffc76fc4282b695be21ca4bb6432c57226cd8a4e7458?s=200&#038;d=https%3A%2F%2Fs0.wp.com%2Fi%2Fmu.gif&#038;r=G 4x' class='avatar avatar-50' height='50' width='50' loading='lazy' decoding='async' />					<cite class="fn">Nathanael</cite> |
+					<span class="comment-meta commentmetadata">
+						<a href="https://stevemunro.ca/2014/01/30/allocating-transit-costs-and-revenues/#comment-33393"><time pubdate datetime="2014-02-03T18:38:54-05:00">
+						February 3, 2014 at 6:38 pm						</time></a>
+											</span><!-- .comment-meta .commentmetadata -->
+
+				</div><!-- .comment-author .vcard -->
+							</footer>
+
+			<div class="comment-content"><p>Similar issues apply with any transportation network.  The arguments over Amtrak&#8217;s accounting have gone on for four decades, and are no closer to a &#8220;conclusion&#8221;. </p>
+<p>The &#8220;change in the bottom line&#8221; from deleting a route or adding a route is possible to estimate, more or less.  But you can&#8217;t just list these out and add them up, because there are synergies (economies of scale, network effects) between routes.  </p>
+<p>Add route A and your bottom line gets worse by $X; add route B and your bottom line gets worse by $Y; but add both route A and route B and suddenly your bottom line get *better* by $Z.</p>
+<p>This sort of stuff happens all the time in transportation networks (and probably communications networks too).  You have to look at them holistically to get meaningful results.</p>
+<p id="comment-like-33393" data-liked=comment-not-liked class="comment-likes comment-not-liked"><a href="https://stevemunro.ca/2014/01/30/allocating-transit-costs-and-revenues/?like_comment=33393&#038;_wpnonce=607cd30892" class="comment-like-link needs-login" rel="nofollow" data-blog="77218757"><span>Like</span></a><span id="comment-like-count-33393" class="comment-like-feedback">Like</span></p>
+</div>
+
+			<div class="reply">
+							</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+		</ol><!-- .commentlist -->
+
+		
+	
+			<p class="nocomments">Comments are closed.</p>
+	
+	
+</div><!-- #comments .comments-area -->
+
+		
+		</div><!-- #content .site-content -->
+	</div><!-- #primary .content-area -->
+
+
+<div id="secondary" class="updateable widget-area" role="complementary">
+		<aside id="block-50" class="widget widget_block widget_text">
+<p class="wp-block-paragraph">The overview of streetcar diversions for coming months is available here:<strong><br> <a href="https://stevemunro.ca/where-is-my-streetcar-fall-winter-2026-edition/" target="_blank" rel="noopener">Where Is My Streetcar: Fall-Winter 2026 Edition</a>.</strong><br> <strong>Updated November 26, 2026 at 7:00am</strong></p>
+</aside><aside id="block-49" class="widget widget_block widget_text">
+<p class="wp-block-paragraph">The index to TTC Board Reports now runs from 2020 to 2026 in two segments. Reports residing on the TTC's own site are in <a href="https://stevemunro.ca/ttc-report-index-2020-2024/" target="_blank" rel="noreferrer noopener"><strong>the 2020-2024 index</strong></a> which runs to mid-January 2025. From there forward, reports are stored in the City's Meeting Management System (TMMIS) and they are in the <a href="https://stevemunro.ca/ttc-report-index-2025/" target="_blank" rel="noreferrer noopener"><strong>2025-2026 index</strong></a> as of August 23, 2026. This index now covers all Board meetings up to July 2026.</p>
+</aside><aside id="search-4" class="widget widget_search"><h1 class="widget-title">Search</h1>	<form method="get" id="searchform" action="https://stevemunro.ca/" role="search">
+		<label for="s" class="assistive-text screen-reader-text">Search</label>
+		<input type="text" class="field" name="s" value="" id="s" placeholder="Search &hellip;" />
+		<input type="submit" class="submit" name="submit" id="searchsubmit" value="Search" />
+	</form>
+</aside><aside id="block-46" class="widget widget_block">	<div class="wp-block-jetpack-subscriptions__supports-newline wp-block-jetpack-subscriptions">
+		<div class="wp-block-jetpack-subscriptions__container is-not-subscriber">
+							<form
+					action="https://wordpress.com/email-subscriptions"
+					method="post"
+					accept-charset="utf-8"
+					data-blog="77218757"
+					data-post_access_level="everybody"
+					data-subscriber_email=""
+					id="subscribe-blog"
+				>
+					<div class="wp-block-jetpack-subscriptions__form-elements">
+												<p id="subscribe-email">
+							<label
+								id="subscribe-field-label"
+								for="subscribe-field"
+								class="screen-reader-text"
+							>
+								Type your email…							</label>
+							<input
+									aria-required="true"
+									type="email"
+									name="email"
+									autocomplete="email"
+									class="no-border-radius "
+									style="font-size: 16px;padding: 15px 23px 15px 23px;border-radius: 0px;border-width: 1px;"
+									placeholder="Type your email…"
+									value=""
+									id="subscribe-field"
+									
+								/>						</p>
+												<p id="subscribe-submit"
+													>
+							<input type="hidden" name="action" value="subscribe"/>
+							<input type="hidden" name="blog_id" value="77218757"/>
+							<input type="hidden" name="source" value="https://stevemunro.ca/2014/01/30/allocating-transit-costs-and-revenues/"/>
+							<input type="hidden" name="sub-type" value="subscribe-block"/>
+							<input type="hidden" name="app_source" value=""/>
+							<input type="hidden" name="redirect_fragment" value="subscribe-blog"/>
+							<input type="hidden" name="lang" value="en"/>
+							<input type="hidden" id="_wpnonce" name="_wpnonce" value="775137e56e" /><input type="hidden" name="_wp_http_referer" value="/2014/01/30/allocating-transit-costs-and-revenues/" /><input type="hidden" name="post_id" value="9165"/>							<button type="submit"
+																	class="wp-block-button__link no-border-radius"
+																									style="font-size: 16px;padding: 15px 23px 15px 23px;margin: 0; margin-left: 10px;border-radius: 0px;border-width: 1px;"
+																name="jetpack_subscriptions_widget"
+							>
+								Subscribe							</button>
+						</p>
+					</div>
+				</form>
+								</div>
+	</div>
+	</aside><aside id="rss_links-2" class="widget widget_rss_links"><ul><li><a href="https://stevemunro.ca/feed/" title="Subscribe to Posts">RSS - Posts</a></li><li><a href="https://stevemunro.ca/comments/feed/" title="Subscribe to Comments">RSS - Comments</a></li></ul>
+</aside><aside id="calendar-2" class="widget widget_calendar"><div id="calendar_wrap" class="calendar_wrap"><table id="wp-calendar" class="wp-calendar-table">
+	<caption>January 2014</caption>
+	<thead>
+	<tr>
+		<th scope="col" aria-label="Sunday">S</th>
+		<th scope="col" aria-label="Monday">M</th>
+		<th scope="col" aria-label="Tuesday">T</th>
+		<th scope="col" aria-label="Wednesday">W</th>
+		<th scope="col" aria-label="Thursday">T</th>
+		<th scope="col" aria-label="Friday">F</th>
+		<th scope="col" aria-label="Saturday">S</th>
+	</tr>
+	</thead>
+	<tbody>
+	<tr>
+		<td colspan="3" class="pad">&nbsp;</td><td>1</td><td>2</td><td><a href="https://stevemunro.ca/2014/01/03/" aria-label="Posts published on January 3, 2014">3</a></td><td>4</td>
+	</tr>
+	<tr>
+		<td>5</td><td>6</td><td><a href="https://stevemunro.ca/2014/01/07/" aria-label="Posts published on January 7, 2014">7</a></td><td><a href="https://stevemunro.ca/2014/01/08/" aria-label="Posts published on January 8, 2014">8</a></td><td>9</td><td>10</td><td>11</td>
+	</tr>
+	<tr>
+		<td>12</td><td><a href="https://stevemunro.ca/2014/01/13/" aria-label="Posts published on January 13, 2014">13</a></td><td>14</td><td>15</td><td><a href="https://stevemunro.ca/2014/01/16/" aria-label="Posts published on January 16, 2014">16</a></td><td>17</td><td>18</td>
+	</tr>
+	<tr>
+		<td>19</td><td><a href="https://stevemunro.ca/2014/01/20/" aria-label="Posts published on January 20, 2014">20</a></td><td><a href="https://stevemunro.ca/2014/01/21/" aria-label="Posts published on January 21, 2014">21</a></td><td><a href="https://stevemunro.ca/2014/01/22/" aria-label="Posts published on January 22, 2014">22</a></td><td><a href="https://stevemunro.ca/2014/01/23/" aria-label="Posts published on January 23, 2014">23</a></td><td>24</td><td><a href="https://stevemunro.ca/2014/01/25/" aria-label="Posts published on January 25, 2014">25</a></td>
+	</tr>
+	<tr>
+		<td>26</td><td>27</td><td><a href="https://stevemunro.ca/2014/01/28/" aria-label="Posts published on January 28, 2014">28</a></td><td>29</td><td><a href="https://stevemunro.ca/2014/01/30/" aria-label="Posts published on January 30, 2014">30</a></td><td><a href="https://stevemunro.ca/2014/01/31/" aria-label="Posts published on January 31, 2014">31</a></td>
+		<td class="pad" colspan="1">&nbsp;</td>
+	</tr>
+	</tbody>
+	</table><nav aria-label="Previous and next months" class="wp-calendar-nav">
+		<span class="wp-calendar-nav-prev"><a href="https://stevemunro.ca/2013/12/">&laquo; Dec</a></span>
+		<span class="pad">&nbsp;</span>
+		<span class="wp-calendar-nav-next"><a href="https://stevemunro.ca/2014/02/">Feb &raquo;</a></span>
+	</nav></div></aside></div><!-- #secondary .widget-area -->
+
+	</div><!-- #main .site-main -->
+
+	<footer id="colophon" class="site-footer" role="contentinfo">
+		<div class="site-info">
+						<a href="https://wordpress.com/?ref=footer_custom_acom" rel="nofollow">A WordPress.com Website</a>.
+			
+					</div><!-- .site-info -->
+	</footer><!-- #colophon .site-footer -->
+</div><!-- #page .hfeed .site -->
+
+<!--  -->
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/files/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/pub/misty-lake/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script id="grofiles-cards-js" src="//0.gravatar.com/js/hovercards/hovercards.min.js?ver=202648fffb5f6f8dc7a9c7ad08f16ba2e694fddff32cc1793b3fe3b32aaa232a52550e"></script>
+<script id="wpgroho-js-extra">
+var WPGroHo = {"my_hash":""};
+//# sourceURL=wpgroho-js-extra
+</script>
+<script crossorigin='anonymous' type='text/javascript'  src='/wp-content/mu-plugins/gravatar-hovercards/wpgroho.js?m=1795391107i'></script>
+
+	<script>
+		// Initialize and attach hovercards to all gravatars
+		( function() {
+			function init() {
+				if ( typeof Gravatar === 'undefined' ) {
+					return;
+				}
+
+				if ( typeof Gravatar.init !== 'function' ) {
+					return;
+				}
+
+				Gravatar.profile_cb = function ( hash, id ) {
+					WPGroHo.syncProfileData( hash, id );
+				};
+
+				Gravatar.my_hash = WPGroHo.my_hash;
+				Gravatar.init(
+					'body',
+					'#wp-admin-bar-my-account',
+					{
+						i18n: {
+							'Edit your profile →': 'Edit your profile →',
+							'View profile →': 'View profile →',
+							'Contact': 'Contact',
+							'Send money': 'Send money',
+							'Sorry, we are unable to load this Gravatar profile.': 'Sorry, we are unable to load this Gravatar profile.',
+							'Gravatar not found.': 'Gravatar not found.',
+							'Too Many Requests.': 'Too Many Requests.',
+							'Internal Server Error.': 'Internal Server Error.',
+							'Is this you?': 'Is this you?',
+							'Claim your free profile.': 'Claim your free profile.',
+							'Email': 'Email',
+							'Home Phone': 'Home Phone',
+							'Work Phone': 'Work Phone',
+							'Cell Phone': 'Cell Phone',
+							'Contact Form': 'Contact Form',
+							'Calendar': 'Calendar',
+						},
+					}
+				);
+			}
+
+			if ( document.readyState !== 'loading' ) {
+				init();
+			} else {
+				document.addEventListener( 'DOMContentLoaded', init );
+			}
+		} )();
+	</script>
+
+		<div style="display:none">
+	<div class="grofile-hash-map-2715887a881ca3ffad60f330a66d5a76">
+	</div>
+	<div class="grofile-hash-map-cb75fb57466c395506ba09ba6c79f6a4">
+	</div>
+	<div class="grofile-hash-map-6d0bb805f637cdac01a0ac87d129284b">
+	</div>
+	<div class="grofile-hash-map-b9a007613136889523a5805711b5fba1">
+	</div>
+	<div class="grofile-hash-map-a538c2f15ba2f71758f45f281cf0210b">
+	</div>
+	<div class="grofile-hash-map-cc5b77addc70e6c5138d0e6d130eaac9">
+	</div>
+	<div class="grofile-hash-map-0780d6e2c04cd233b4c75f3ba34988d6">
+	</div>
+	<div class="grofile-hash-map-86033aeeae2ca4d5ffb53d77f221a948">
+	</div>
+	<div class="grofile-hash-map-6c5c5c27b2d41d6a4003bb4b4267ecb7">
+	</div>
+	</div>
+			<div id="actionbar" dir="ltr" style="display: none;"
+				class="actnbr-pub-misty-lake" role="region" aria-label="Site actions">
+			<span class="actnbr-live" aria-live="polite"></span>
+			<ul>
+										<li class="actnbr-btn">
+							<a class="actnbr-action actnbr-actn-reblog" href="" role="button">
+								<svg class="actnbr-icon actnbr-icon-reusable-block" width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="currentColor"><path d="M7 7.2h8.2L13.5 9l1.1 1.1 3.6-3.6-3.5-4-1.1 1 1.9 2.3H7c-.9 0-1.7.3-2.3.9-1.4 1.5-1.4 4.2-1.4 5.6v.2h1.5v-.3c0-1.1 0-3.5 1-4.5.3-.3.7-.5 1.2-.5zm13.8 4V11h-1.5v.3c0 1.1 0 3.5-1 4.5-.3.3-.7.5-1.3.5H8.8l1.7-1.7-1.1-1.1L5.9 17l3.5 4 1.1-1-1.9-2.3H17c.9 0 1.7-.3 2.3-.9 1.5-1.4 1.5-4.2 1.5-5.6z"/></svg><span>Reblog</span>
+							</a>
+						</li>
+											<li class="actnbr-btn actnbr-hidden">
+										<a class="actnbr-action actnbr-actn-follow " href="" role="button" aria-haspopup="dialog" aria-expanded="false">
+				<svg class="actnbr-icon actnbr-icon-bell" width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M17 11.5c0 1.353.17 2.368.976 3 .266.209.602.376 1.024.5v1H5v-1c.422-.124.757-.291 1.024-.5.806-.632.976-1.647.976-3V9c0-2.8 2.2-5 5-5s5 2.2 5 5v2.5ZM15.5 9v2.5c0 .93.066 1.98.515 2.897l.053.103H7.932a4.018 4.018 0 0 0 .053-.103c.449-.917.515-1.967.515-2.897V9c0-1.972 1.528-3.5 3.5-3.5s3.5 1.528 3.5 3.5Zm-5.492 9.008c0-.176.023-.346.065-.508h3.854A1.996 1.996 0 0 1 12 20c-1.1 0-1.992-.892-1.992-1.992Z"/></svg>				<span>Subscribe</span>
+			</a>
+			<a class="actnbr-action actnbr-actn-following  no-display" href="" role="button">
+				<svg class="actnbr-icon actnbr-icon-check" width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="fill: none" stroke="currentColor" stroke-width="1.5"><path d="M7 12L10 15L17 8" vector-effect="non-scaling-stroke"/></svg>				<span>Subscribed</span>
+			</a>
+																<div class="actnbr-popover actnbr-panel actnbr-notice" id="follow-bubble" role="dialog" aria-label="Subscribe to Steve Munro">
+								<div class="actnbr-follow-bubble">
+								<div class="actnbr-panel__group"><a class="actnbr-menu__item actnbr-sitename" href="https://stevemunro.ca"><img loading='lazy' alt='' src='https://secure.gravatar.com/blavatar/9baf8663bdbcdd4e5d169156f7008c467c6b50641cfd7f840c716974d449a137?s=50&#038;d=https%3A%2F%2Fs-ssl.wordpress.com%2Fi%2Flogo%2Fwpcom-gray-white.png' srcset='https://secure.gravatar.com/blavatar/9baf8663bdbcdd4e5d169156f7008c467c6b50641cfd7f840c716974d449a137?s=50&#038;d=https%3A%2F%2Fs-ssl.wordpress.com%2Fi%2Flogo%2Fwpcom-gray-white.png 1x, https://secure.gravatar.com/blavatar/9baf8663bdbcdd4e5d169156f7008c467c6b50641cfd7f840c716974d449a137?s=75&#038;d=https%3A%2F%2Fs-ssl.wordpress.com%2Fi%2Flogo%2Fwpcom-gray-white.png 1.5x, https://secure.gravatar.com/blavatar/9baf8663bdbcdd4e5d169156f7008c467c6b50641cfd7f840c716974d449a137?s=100&#038;d=https%3A%2F%2Fs-ssl.wordpress.com%2Fi%2Flogo%2Fwpcom-gray-white.png 2x, https://secure.gravatar.com/blavatar/9baf8663bdbcdd4e5d169156f7008c467c6b50641cfd7f840c716974d449a137?s=150&#038;d=https%3A%2F%2Fs-ssl.wordpress.com%2Fi%2Flogo%2Fwpcom-gray-white.png 3x, https://secure.gravatar.com/blavatar/9baf8663bdbcdd4e5d169156f7008c467c6b50641cfd7f840c716974d449a137?s=200&#038;d=https%3A%2F%2Fs-ssl.wordpress.com%2Fi%2Flogo%2Fwpcom-gray-white.png 4x' class='avatar avatar-50' height='50' width='50' /><span class="actnbr-menu__label">Steve Munro</span></a></div>																	<div class="actnbr-panel__group">
+										<div class="actnbr-message no-display" aria-live="polite"></div>
+										<form method="post" action="https://subscribe.wordpress.com" accept-charset="utf-8" class="no-display">
+																							<div class="actnbr-follow-count">Join 1,069 other subscribers</div>
+																							<input type="email" name="email" placeholder="Want updates? Enter your email" class="actnbr-email-field" aria-label="Email address" />
+											<input type="hidden" name="action" value="subscribe" />
+											<input type="hidden" name="blog_id" value="77218757" />
+											<input type="hidden" name="source" value="https://stevemunro.ca/2014/01/30/allocating-transit-costs-and-revenues/" />
+											<input type="hidden" name="sub-type" value="actionbar-follow" />
+											<input type="hidden" id="_wpnonce" name="_wpnonce" value="775137e56e" />											<button type="submit" class="actnbr-button">Sign me up</button>
+										</form>
+										<p class="actnbr-login-nudge">
+											Have a WordPress.com account? <a href="https://wordpress.com/log-in?redirect_to=https%3A%2F%2Fr-login.wordpress.com%2Fremote-login.php%3Faction%3Dlink%26back%3Dhttps%253A%252F%252Fstevemunro.ca%252F2014%252F01%252F30%252Fallocating-transit-costs-and-revenues%252F">Log in now.</a>										</p>
+									</div>
+																	</div>
+							</div>
+						</li>
+									<li class="actnbr-ellipsis actnbr-hidden">
+					<button type="button" class="actnbr-more-toggle" aria-haspopup="true" aria-expanded="false" aria-label="More options">
+						<svg class="actnbr-icon actnbr-icon-more-horizontal" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="currentColor"><path d="M11 13h2v-2h-2v2zm-6 0h2v-2H5v2zm12-2v2h2v-2h-2z"/></svg>					</button>
+					<div class="actnbr-popover actnbr-menu" role="menu" aria-label="Site options">
+						<div class="actnbr-menu__group" role="group"><a role="menuitem" class="actnbr-menu__item actnbr-sitename" href="https://stevemunro.ca"><img loading='lazy' alt='' src='https://secure.gravatar.com/blavatar/9baf8663bdbcdd4e5d169156f7008c467c6b50641cfd7f840c716974d449a137?s=50&#038;d=https%3A%2F%2Fs-ssl.wordpress.com%2Fi%2Flogo%2Fwpcom-gray-white.png' srcset='https://secure.gravatar.com/blavatar/9baf8663bdbcdd4e5d169156f7008c467c6b50641cfd7f840c716974d449a137?s=50&#038;d=https%3A%2F%2Fs-ssl.wordpress.com%2Fi%2Flogo%2Fwpcom-gray-white.png 1x, https://secure.gravatar.com/blavatar/9baf8663bdbcdd4e5d169156f7008c467c6b50641cfd7f840c716974d449a137?s=75&#038;d=https%3A%2F%2Fs-ssl.wordpress.com%2Fi%2Flogo%2Fwpcom-gray-white.png 1.5x, https://secure.gravatar.com/blavatar/9baf8663bdbcdd4e5d169156f7008c467c6b50641cfd7f840c716974d449a137?s=100&#038;d=https%3A%2F%2Fs-ssl.wordpress.com%2Fi%2Flogo%2Fwpcom-gray-white.png 2x, https://secure.gravatar.com/blavatar/9baf8663bdbcdd4e5d169156f7008c467c6b50641cfd7f840c716974d449a137?s=150&#038;d=https%3A%2F%2Fs-ssl.wordpress.com%2Fi%2Flogo%2Fwpcom-gray-white.png 3x, https://secure.gravatar.com/blavatar/9baf8663bdbcdd4e5d169156f7008c467c6b50641cfd7f840c716974d449a137?s=200&#038;d=https%3A%2F%2Fs-ssl.wordpress.com%2Fi%2Flogo%2Fwpcom-gray-white.png 4x' class='avatar avatar-50' height='50' width='50' /><span class="actnbr-menu__label">Steve Munro</span></a></div><div class="actnbr-menu__group" role="group"><a role="menuitem" class="actnbr-menu__item actnbr-shortlink" href="https://wp.me/p5e07P-2nP"><span class="actnbr-menu__label actnbr-shortlink__text">Copy shortlink</span><span class="actnbr-menu__icon actnbr-shortlink__icon"><svg class="actnbr-icon actnbr-icon-copy" width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M5 4.5h11a.5.5 0 0 1 .5.5v11a.5.5 0 0 1-.5.5H5a.5.5 0 0 1-.5-.5V5a.5.5 0 0 1 .5-.5ZM3 5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5Zm17 3v10.75c0 .69-.56 1.25-1.25 1.25H6v1.5h12.75a2.75 2.75 0 0 0 2.75-2.75V8H20Z"/></svg></span><span class="actnbr-menu__icon actnbr-shortlink__icon-copied"><svg class="actnbr-icon actnbr-icon-check" width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="fill: none" stroke="currentColor" stroke-width="1.5"><path d="M7 12L10 15L17 8" vector-effect="non-scaling-stroke"/></svg></span></a><a role="menuitem" class="actnbr-menu__item actnbr-reader" href="https://wordpress.com/reader/blogs/77218757/posts/9165"><span class="actnbr-menu__label">View post in Reader</span></a></div><div class="actnbr-menu__group" role="group"><a role="menuitem" class="actnbr-menu__item actnbr-subs" href="https://subscribe.wordpress.com/"><span class="actnbr-menu__label">Manage subscriptions</span></a><a role="menuitem" class="actnbr-menu__item actnbr-signup" href="https://wordpress.com/start/"><span class="actnbr-menu__label">Sign up</span></a><a role="menuitem" class="actnbr-menu__item actnbr-login" href="https://wordpress.com/log-in?redirect_to=https%3A%2F%2Fr-login.wordpress.com%2Fremote-login.php%3Faction%3Dlink%26back%3Dhttps%253A%252F%252Fstevemunro.ca%252F2014%252F01%252F30%252Fallocating-transit-costs-and-revenues%252F"><span class="actnbr-menu__label">Log in</span></a></div><div class="actnbr-menu__group" role="group"><a role="menuitem" class="actnbr-menu__item flb-report" href="https://wordpress.com/abuse/?report_url=https://stevemunro.ca/2014/01/30/allocating-transit-costs-and-revenues/" target="_blank" rel="noopener noreferrer"><span class="actnbr-menu__label">Report this content</span><span class="actnbr-menu__icon"><svg class="actnbr-icon actnbr-icon-external" width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="currentColor"><path d="M19.5 4.5h-7V6h4.44l-5.97 5.97 1.06 1.06L18 7.06v4.44h1.5v-7Zm-13 1a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3H17v3a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h3V5.5h-3Z"/></svg></span></a></div><div class="actnbr-menu__group" role="group"><a role="menuitem" class="actnbr-menu__item actnbr-fold" href=""><span class="actnbr-menu__label">Collapse this bar</span></a></div>					</div>
+				</li>
+			</ul>
+		</div>
+		<script>
+window.addEventListener( "DOMContentLoaded", function () {
+				var link = document.createElement( "link" );
+				link.href = "\/wp-content\/mu-plugins\/jetpack-plugin\/sun\/jetpack_vendor\/automattic\/jetpack-newsletter\/src\/..\/build\/action-bar.css?ver=53f8c839663979c89a1c";
+				link.rel = "stylesheet";
+				document.head.appendChild( link );
+
+				var script = document.createElement( "script" );
+				script.src = "\/wp-content\/mu-plugins\/jetpack-plugin\/sun\/jetpack_vendor\/automattic\/jetpack-newsletter\/src\/..\/build\/action-bar.js?ver=53f8c839663979c89a1c";
+				document.body.appendChild( script );
+			} );
+</script>
+
+	<script type="text/javascript">
+		window.WPCOM_sharing_counts = {"https://stevemunro.ca/2014/01/30/allocating-transit-costs-and-revenues/":9165};
+	</script>
+				
+	<script type="text/javascript">
+		(function () {
+			var wpcom_reblog = {
+				source: 'toolbar',
+
+				toggle_reblog_box_flair: function (obj_id, post_id) {
+
+					// Go to site selector. This will redirect to their blog if they only have one.
+					const postEndpoint = `https://wordpress.com/post`;
+
+					// Ideally we would use the permalink here, but fortunately this will be replaced with the 
+					// post permalink in the editor.
+					const originalURL = `${ document.location.href }?page_id=${ post_id }`; 
+					
+					const url =
+						postEndpoint +
+						'?url=' +
+						encodeURIComponent( originalURL ) +
+						'&is_post_share=true' +
+						'&v=5';
+
+					const redirect = function () {
+						if (
+							! window.open( url, '_blank' )
+						) {
+							location.href = url;
+						}
+					};
+
+					if ( /Firefox/.test( navigator.userAgent ) ) {
+						setTimeout( redirect, 0 );
+					} else {
+						redirect();
+					}
+				},
+			};
+
+			window.wpcom_reblog = wpcom_reblog;
+		})();
+	</script>
+<script id="comment-like-js-extra">
+var comment_like_text = {"loading":"Loading...","swipeUrl":"https://s0.wp.com/wp-content/mu-plugins/comment-likes/js/lib/swipe.js?m=1382645497i&amp;ver=20131008"};
+//# sourceURL=comment-like-js-extra
+</script>
+<script id="jetpack-blocks-assets-base-url-js-before">
+var Jetpack_Block_Assets_Base_Url="https://s0.wp.com/wp-content/mu-plugins/jetpack-plugin/sun/_inc/blocks/";
+//# sourceURL=jetpack-blocks-assets-base-url-js-before
+</script>
+<script crossorigin='anonymous' type='text/javascript'  src='/_static/??-eJxty9EOgjAMQNEfohQC0fhg+JY5G9lox7BriH/viG/E15t7cM/g11QoFRSDzPYKSZHDQoqbkdHs0pPp3UZt8P/sV5Ga4IfiKZxhmUnqlu2BErR8gN1Ch1JxzFChVTLJvb/ehsvYjd0Qv4WkPO8='></script>
+<script id="wp-dom-ready-js" src="/wp-content/plugins/gutenberg-core/v24.5.0/build/scripts/dom-ready/index.min.js?m=1795640164i&#038;ver=7c19e6b6a12ac287517e"></script>
+<script data-wp-strategy="defer" defer id="jetpack-block-subscriptions-js" src="/wp-content/mu-plugins/jetpack-plugin/sun/_inc/blocks/subscriptions/view.js?m=1795604916i&#038;minify=false&#038;ver=16.5-a.6"></script>
+<script id="sharing-js-js-extra">
+var sharing_js_options = {"lang":"en","counts":"1","is_stats_active":"1"};
+//# sourceURL=sharing-js-js-extra
+</script>
+<script crossorigin='anonymous' type='text/javascript'  src='/wp-content/mu-plugins/jetpack-plugin/sun/_inc/build/sharedaddy/sharing.min.js?m=1795088731i'></script>
+<script id="sharing-js-js-after">
+window.WPCOM_sharing_popups = window.WPCOM_sharing_popups || {};
+window.WPCOM_sharing_popups[ "twitter" ] = "menubar=1,resizable=1,width=600,height=350";
+window.WPCOM_sharing_popups = window.WPCOM_sharing_popups || {};
+window.WPCOM_sharing_popups[ "facebook" ] = "menubar=1,resizable=1,width=600,height=400";
+//# sourceURL=sharing-js-js-after
+</script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s0.wp.com/wp-content/mu-plugins/wpcom-smileys/twemoji/2/72x72/","ext":".png","svgUrl":"https://s0.wp.com/wp-content/mu-plugins/wpcom-smileys/twemoji/2/svg/","svgExt":".svg","source":{"concatemoji":"/wp-includes/js/wp-emoji-release.min.js?m=1794848738i&ver=7.2-beta4-65336"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const o=JSON.parse(t.text),s=(window._wpemojiSettings=o,"wpEmojiSettingsSupports"),i=["flag","emoji"];function c(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function p(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function f(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\udec8")}}function l(e,t,n,r){let a;if(!(a=("undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0})))throw new Error("Unable to obtain a 2D context for the emoji support tests.");a.textBaseline="top",a.font="600 32px Arial";const o={};return e.forEach(e=>{o[e]=t(a,e,n,r)}),o}function g(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}o.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{var e=function(){try{var e=sessionStorage.getItem(s);if(null===e)return null;var t=JSON.parse(e);if("object"==typeof t&&"number"==typeof t.timestamp&&(new Date).valueOf()<t.timestamp+604800&&"object"==typeof t.supportTests)return t.supportTests}catch(e){}return null}();if(e)t(e);else{if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&"function"==typeof URL.createObjectURL&&"undefined"!=typeof Blob)try{var n="postMessage("+l.toString()+"("+[JSON.stringify(i),u.toString(),p.toString(),f.toString()].join(",")+"));",r=new Blob([n],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{c(e.data),a.terminate(),t(e.data)})}catch(e){}e=l(i,u,p,f);c(e),t(e)}}).then(e=>{for(const a in e){var t=a,n=e[t];o.supports[t]=n,o.supports.everything=o.supports.everything&&n,"flag"!==t&&(o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&n)}var r;o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&!o.supports.flag,o.supports.everything||((r=o.source||{}).concatemoji?g(r.concatemoji):r.wpemoji&&r.twemoji&&(g(r.twemoji),g(r.wpemoji)))});
+//# sourceURL=/wp-includes/js/wp-emoji-loader.min.js
+</script>
+	<iframe src='https://widgets.wp.com/likes/master.html?ver=20261128#ver=20261128' scrolling='no' id='likes-master' name='likes-master' style='display:none;'></iframe>
+	<div id='likes-other-gravatars' role="dialog" aria-hidden="true" tabindex="-1"><div class="likes-text"><span>%d</span></div><ul class="wpl-avatars sd-like-gravatars"></ul></div>
+	<script src="//stats.wp.com/w.js?71" defer></script> <script type="text/javascript">
+_tkq = window._tkq || [];
+_stq = window._stq || [];
+_tkq.push(['storeContext', {'blog_id':'77218757','blog_tz':'-5','user_lang':'en','blog_lang':'en','user_id':'0'}]);
+		// Prevent sending pageview tracking from WP-Admin pages.
+		_stq.push(['view', {'blog':'77218757','v':'wpcom','tz':'-5','user_id':'0','post':'9165','subd':'swanboatsteve'}]);
+		_stq.push(['extra', {'crypt':'UE5tW3cvZGRRRWN1LTZlQVFwJTNwRkNDVTE4TjFnNjUmVzImMjhnd104LW4zcG1Kam43WXdYWz1FR1AmL1JqSEJpMGMwbTYsLEp6WHh2dkszdkJmL3pbUkZJSkJ8Wk9BTy1YemZoP2R6YVNLbml0WT9JY212QWN2bk1pUllTbWJHKy13P2xhbldfQVJXbVVNTltEbS0tNi9MYmVhbUV0QTY4YVszT0JLUDksJndoVVAxcG1DflNyeis5cU41T1luUEdSeCt+P1E0bmZuW284WUViQ2tPMDc/Mi0vXX5ucDV2P05iVF0vRXQ2ayZrbXpvJllMTXdG'}]);
+_stq.push([ 'clickTrackerInit', '77218757', '9165' ]);
+</script>
+<noscript><img src="https://pixel.wp.com/b.gif?v=noscript" style="height:1px;width:1px;overflow:hidden;position:absolute;bottom:1px;" alt="" /></noscript>
+<meta id="bilmur" property="bilmur:data" content="" data-provider="wordpress.com" data-service="simple" data-site-tz="America/Toronto" data-custom-props="{&quot;font_type&quot;:&quot;unknown&quot;,&quot;enq_jquery&quot;:&quot;1&quot;,&quot;logged_in&quot;:&quot;0&quot;,&quot;wptheme&quot;:&quot;pub\/misty-lake&quot;,&quot;wptheme_is_block&quot;:&quot;0&quot;}"   >
+		<script defer src="/wp-content/js/bilmur.min.js?i=22&amp;m=202648"></script> 	
+</body>
+</html>

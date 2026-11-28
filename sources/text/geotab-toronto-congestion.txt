@@ -1,0 +1,149 @@
+
+
+Skip to Main Content
+Loading article…
+Gardiner Traffic Slowdowns Are Impacting Business Productivity, Altitude by Geotab Analysis Reveals | Altitude by Geotab
+Request a demo
+Platform
+Platform
+Platform Overview
+Products
+Regional Travel Metrics
+Regional Domicile Analytics
+Route Analytics
+Origin & Destination
+Stop Analytics
+Traffic Analytics
+Features
+AADT
+Custom Zones
+Expansion Factors
+API
+Solutions
+Industries
+Public Administration
+Utilities Services and Infrastructure
+Petroleum and Gas
+Warehousing
+Real Estate
+Transportation Maintenance and Repair
+Use Cases
+Support Freight Planning
+Effective Freight Parking
+Precision Site Selection
+Improve Road Safety
+Alternative Fuels & Charging
+Grid Impact Planning
+Partners
+Work with Altitude
+Consultants
+Platform Partners
+Associations, Research Institutes, and NPOs
+Partnership Ecosystem
+Resources
+Resource Center
+News & Releases
+Insights & Customer Stories
+Product Resources
+Product Demo
+Interactive Map
+Company
+About Altitude
+About Us
+Data Privacy
+Connect
+Contact
+Request a Demo
+Become a Partner
+Altitude Help Center
+Request a demo
+Search
+Gardiner Traffic Slowdowns Are Impacting Business Productivity, Altitude by Geotab Analysis Reveals
+Travel times have increased 250% in the morning rush hour period
+Toronto, Ontario (June 6, 2024) – 
+The latest construction project on the Gardiner Expressway — a major transportation route which is traveled by approximately 140,000 vehicles each day — has already made an impact on driving time and emissions. An 
+Altitude by Geotab
+ study on commercial vehicle traffic on the Gardiner reveals that recent slowdowns due to construction are having an impact on business productivity in Toronto:
+Travel times on the Gardiner have increased up to 250% in the morning rush hour and 230% in the afternoon rush hour.
+Commercial drivers are spending 80% more time driving per day on the Gardiner.
+Emissions have increased 23% due to the extra driving time--an additional 1,200 kg of CO2 per day.
+The amount of traffic traveling less than 25km/hr has doubled.
+The top three alternate roads have seen an average traffic increase of 43%.
+Significant increase in travel time during commuting hours
+Since construction began on March 25, 2024, commercial vehicle drivers are spending more time on the road. Travel time in some areas of the Gardiner has doubled. Altitude by Geotab found that the average time to travel from the Humber River to Strachan Ave. increased from 8 minutes to 20 minutes, and the typical time to travel the 5 km stretch between Jarvis St. and Dufferin St. is now 25 minutes instead of 11 minutes.
+During the morning rush hour, from 7-10 am, travel times on the Gardiner increased by up to 250% on the westbound lanes, as compared to pre-construction traffic. Travel times also increased by up to 230% on the Gardiner eastbound during the afternoon rush hour. Average drive times were most impacted around 8 am, as well as the 3 pm and 4 pm commuting hours.
+Slowdown adds pressure to last mile delivery
+On the Gardiner, commercial vehicle drivers are spending 80% more time driving per day on average compared to the pre-construction period. The rise in travel time is impacting business productivity. The increased drive time adds pressure particularly to last mile delivery companies, which are already facing demand challenges due to the growth in 
+e-commerce
+. 
+The Toronto Region Board of Trade reports that traffic congestion costs 
+over $11 billion
+ in productivity losses each year, and impacts trade and productivity in the city. In 2023, there were 19 million annual commercial trips in the Toronto Core, representing 151 million kilometers driven. 
+Geotab’s recent 
+State of Commercial Transportation
+ examined overall productivity and looked at both the average number of trips per day, average driving duration per day and trip to hours ratio as proxies for gained (or lost) productivity by fleets. In this context, we see that commercial fleets have experienced decreased productivity due to the Gardiner closure. For commercial fleets, in addition to the potential impact to service, spending more time in traffic can add up in fuel costs. For every hour of idling, an engine wastes 
+3 litres of fuel
+.
+Vehicle emissions increased
+Longer drive times on the Gardiner are increasing CO2 emissions from commercial vehicles. 
+I
+ncreased driving time led to a 23% increase in emissions
+, equating to approximately an extra 1,200 kg of CO2 daily from the vehicles in the study — the same as the 
+carbon footprint of a premium 
+roundtrip flight
+ from Toronto to Vancouver. As well, Altitude by Geotab
+ identified a 26% increase in commercial vehicle idling time.
+Traffic-related air pollution (TRAP) from cars, trucks and other vehicles is the 
+largest source
+ of air pollution in Toronto. Air pollution can have a 
+negative impact on health
+ and has been linked to respiratory and cardiovascular diseases and cancer, and increased levels of air pollution from traffic reaches up to 250 meters from a major road.
+Traffic shifts to secondary roads
+Other Toronto roadways have seen increased commercial traffic as drivers seek alternative routes. The top three roads most impacted by commercial 
+traffic congestion, with an average increase of 43%,
+ are:
+Harbour St. (72% increase in travel time)
+Lakeshore Blvd. (30% increase in travel time)
+Cherry St. (27% increase in travel time)
+About the traffic study
+Data insights were derived from 
+Altitude
+, the aggregate transportation analytics platform from Altitude by Geotab, which provides contextualized insights on fleet and freight vehicle movement in an aggregate micro and macro picture. The analysis was based on over 10,000 commercial vehicles.
+The Altitude platform provides crucial insights based on real-world trips to support safer, more efficient and more livable cities. Context-added transportation data is valuable because it provides deeper insight into overall regional vehicle movement, ultimately helping planners better understand vehicles’ diverse purposes and travel tendencies.
+About
+Altitude by Geotab
+Our team of data science, AI, software engineering and user experience specialists has one purpose – helping transportation data stakeholders understand and act on the context behind their traffic data. Altitude by Geotab’s vision is to develop safer, more sustainable and equitable transportation networks for all through the intrinsic power of contextual commercial vehicle insights. We work closely with a variety of organizations in both the public and private sectors to help them achieve their transportation infrastructure and policy goals. Altitude by Geotab’s promotes economic prosperity and streamlined people and goods movement by supplying trustworthy, high-quality transportation insights.
+We are dedicated to providing aggregate observed, real-world data so you can make more informed decisions to improve efficiency, sustainability, profitability and safety. For more information on Altitude by Geotab and the Altitude Platform, 
+visit: 
+altitude.geotab.com
+ and follow us on 
+LinkedIn
+.
+Media contact
+Nicole Riddle
+Senior Specialist, Strategic Communications
+pr@geotab.com
+Recent news & releases
+Blog
+Which states have the worst truck parking shortage?
+Discover which states have the worst truck parking shortages, with data on ramp-parking activity, freight hotspots, and where truck parking demand exceeds available supply.
+View 
+blog
+: 
+Which states have the worst truck parking shortage?
+Blog
+3 freight metrics for city planners to see beyond the curb
+Discover 3 freight metrics for city planners that reveal emerging delivery demand, network pressure and freight activity beyond the curb.
+View 
+blog
+: 
+3 freight metrics for city planners to see beyond the curb
+Press Release
+Altitude by Geotab selected as vendor for Washington statewide traffic data analysis contract
+Altitude by Geotab enters a statewide contract with Washington State DES, giving public agencies streamlined access to advanced traffic data and mobility analysis.
+View 
+press release
+: 
+Altitude by Geotab selected as vendor for Washington statewide traffic data analysis contract
+←
+→

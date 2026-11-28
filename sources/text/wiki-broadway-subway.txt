@@ -1,0 +1,451 @@
+ 
+ Millennium Line - Wikipedia 
+ Jump to content 
+ Main menu 
+ Main menu 
+ move to sidebar 
+ hide 
+ Navigation
+ Main page Contents Current events Random article About Wikipedia Contact us 
+ Contribute
+ Help Learn to edit Community portal Recent changes Upload file Special pages 
+ Search 
+ Search 
+ Appearance 
+ Donate 
+ Create account 
+ Log in 
+ Personal tools 
+ Donate 
+ Create account 
+ Log in 
+ Contents 
+ move to sidebar 
+ hide 
+ (Top) 
+ 1 
+ Route 
+ 2 
+ History 
+ Toggle History subsection 
+ 2.1 
+ Early proposals 
+ 2.2 
+ Phase I: Columbia to Commercial Drive (2002) 
+ 2.3 
+ Lake City Way and extension to VCC–Clark (2003–2006) 
+ 2.4 
+ Phase II: Evergreen Extension (2016) 
+ 3 
+ Expansion plans 
+ Toggle Expansion plans subsection 
+ 3.1 
+ Broadway extension 
+ 3.1.1 
+ Construction 
+ 3.2 
+ University of British Columbia extension 
+ 3.3 
+ Port Coquitlam extension 
+ 4 
+ Stations 
+ 5 
+ See also 
+ 6 
+ Notes 
+ 7 
+ References 
+ 8 
+ External links 
+ Toggle the table of contents 
+ Millennium Line 
+ 10 languages 
+ Deutsch Esperanto فارسی Français 日本語 한국어 Kurdî Nederlands اردو 中文 
+ Edit links 
+ Article 
+ Talk 
+ English 
+ Read 
+ Edit 
+ View history 
+ Save 
+ Tools 
+ Tools 
+ move to sidebar 
+ hide 
+ Actions
+ Read 
+ Edit 
+ View history 
+ Save 
+ General
+ What links here Related changes Upload file Permanent link Page information Cite this page Get shortened URL Switch to legacy parser 
+ Print/export
+ Download as PDF Printable version 
+ In other projects
+ Wikimedia Commons Wikidata item 
+ Appearance 
+ move to sidebar 
+ hide 
+ Route map : 
+ From Wikipedia, the free encyclopedia 
+ (Redirected from Broadway Subway Project ) 
+ Rapid transit line in Metro Vancouver, Canada 
+ {{rail-interchange|vancouver|millennium|size=25}}</div>"},"logo":{"wt":"Millenniumline.svg"},"logo_width":{"wt":"250px"},"image":{"wt":"M Line - Lafarge Lake.jpg"},"image_width":{"wt":""},"caption":{"wt":"A train at Lafarge Lake–Douglas station"},"type":{"wt":"[[Rapid transit]]"},"system":{"wt":"[[SkyTrain (Vancouver)|SkyTrain]]"},"locale":{"wt":"[[Metro Vancouver]], British Columbia"},"start":{"wt":"[[VCC–Clark station|VCC–Clark]]"},"end":{"wt":"[[Lafarge Lake–Douglas station|Lafarge Lake–Douglas]]"},"stations":{"wt":"17 (6 under construction)"},"daily_ridership":{"wt":"321,800 (2025){{efn|Combined with Expo Line}}<ref>{{cite web|title=TransLink 2025 Transit Performance Review |url=https://www.translink.ca/-/media/translink/documents/plans-and-projects/managing-the-transit-network/tspr/2025_transit_service_performance_review.pdf| work= TransLink|accessdate=November 27, 2026}}</ref>"},"open":{"wt":"{{Start date and age|2002|01|07}}"},"lastextension":{"wt":"2016"},"close":{"wt":""},"owner":{"wt":"[[TransLink (British Columbia)|TransLink]] (South Coast British Columbia Transportation Authority)"},"operator":{"wt":"British Columbia Rapid Transit Company"},"character":{"wt":""},"stock":{"wt":"[[SkyTrain (Vancouver) rolling stock#Bombardier ART Mark II|ART Mark II]], 2 cars per trainset"},"linelength":{"wt":"{{convert|25.5|km|abbr=on}}{{citation needed lead|date=November 2018}}"},"tracklength":{"wt":""},"tracks":{"wt":"2"},"gauge":{"wt":"{{RailGauge|ussg|first=metric}}"},"electrification":{"wt":"[[Third rail]] ([[linear motor]])"},"speed":{"wt":"{{convert|80|km/h|abbr=on}}"},"map":{"wt":"{{switcher\n| {{maplink-road|from=Millennium Line.map}} Millennium Line highlighted in yellow <hr />\n| Show interactive map\n| {{Millennium Line|inline=yes}}\n| Show route diagram\n}}"}},"i":0}}]}'> Millennium Line A train at Lafarge Lake–Douglas station Overview Owner TransLink (South Coast British Columbia Transportation Authority) Locale Metro Vancouver , British Columbia Termini VCC–Clark Lafarge Lake–Douglas Stations 17 (6 under construction) Service Type Rapid transit System SkyTrain Operator British Columbia Rapid Transit Company Rolling stock ART Mark II , 2 cars per trainset Daily ridership 321,800 (2025) [ a ] [ 1 ] History Opened January   7, 2002 ; 24 years ago   ( 2002-01-07 ) Last   extension 2016 Technical Line   length 25.5   km (15.8   mi) [ not verified in body ] Number</span>"}]]}'>Num   of   tracks 2 Track gauge 1,435   mm ( 4   ft   8 + 1 ⁄ 2   in ) Electrification Third rail ( linear motor ) Operating speed 80   km/h (50   mph) 
+ Route map 
+ Millennium Line highlighted in yellow 
+ Show interactive map 
+ Legend 
+ Potential extension to UBC 
+ Arbutus 
+ South Granville 
+ Oak–VGH 
+ ;</span> exlINT-3"}'> ;</span> exlINT-3"}'> 
+ Broadway–City Hall 
+ ;</span> utINTq"}'> ;</span> utINTq"}'> ;</span> exlINT-c4"}'> ;</span> exlINT-c4"}'> 
+ Canada Line to Richmond & Airport │to Waterfront 
+ Mount Pleasant 
+ Great Northern Way–Emily Carr 
+ Future extension (under construction, 2027) 
+ ;</span> hPORTALg"}'> ;</span> hPORTALg"}'> 
+ VCC–Clark 
+ ;</span> MSTR3+l<span typeof=\"mw:Entity\" id=\"mwHg\">;</span> uhSTR3+l"}'> ;</span> MSTR3+l<span typeof=\"mw:Entity\" id=\"mwIA\">;</span> uhSTR3+l"}'> ;</span> MSTR3+l<span typeof=\"mw:Entity\" id=\"mwIg\">;</span> uhSTR3+l"}'> 
+ Expo Line to Waterfront 
+ ;</span> lINT-L"}'> ;</span> lINT-L"}'> ;</span> MSTRc4<span typeof=\"mw:Entity\" id=\"mwJg\">;</span> uhSTRc4<span typeof=\"mw:Entity\" id=\"mwJw\">;</span> lINT-R"}'> ;</span> MSTRc4<span typeof=\"mw:Entity\" id=\"mwKQ\">;</span> uhSTRc4<span typeof=\"mw:Entity\" id=\"mwKg\">;</span> lINT-R"}'> ;</span> MSTRc4<span typeof=\"mw:Entity\" id=\"mwLA\">;</span> uhSTRc4<span typeof=\"mw:Entity\" id=\"mwLQ\">;</span> lINT-R"}'> ;</span> MSTRc4<span typeof=\"mw:Entity\" id=\"mwLw\">;</span> uhSTRc4<span typeof=\"mw:Entity\" id=\"mwMA\">;</span> lINT-R"}'> 
+ Commercial–Broadway 
+ ;</span> MFADE3+1"}'> ;</span> MFADE3+1"}'> 
+ Renfrew 
+ Rupert 
+ Highway   1 ( Trans-Canada Highway ) 
+ Vancouver Zone 1 Burnaby Zone 2 
+ Gilmore 
+ Brentwood Town Centre 
+ Holdom 
+ Sperling–Burnaby Lake 
+ Lake City Way 
+ Production Way–University 
+ ;</span> MFADEg"}'> ;</span> MFADEg"}'> 
+ Lougheed Town Centre 
+ Expo Line 
+ +</span>d<span typeof=\"mw:Entity\" id=\"mwNg\">;</span> hbv3STR~LLq"}'> 
+ Burnaby Zone 2 Coquitlam Zone 3 
+ Burquitlam 
+ Coquitlam Port Moody 
+ Queens 
+ ;</span> STRc2<span typeof=\"mw:Entity\" id=\"mwOA\">;</span> lhSTRa@f"}'> ;</span> STRc2<span typeof=\"mw:Entity\" id=\"mwOg\">;</span> lhSTRa@f"}'> ;</span> STRc2<span typeof=\"mw:Entity\" id=\"mwPA\">;</span> lhSTRa@f"}'> 
+ Moody Centre 
+ West Coast Express to Mission │ to Waterfront 
+ ;</span> STRc4<span typeof=\"mw:Entity\" id=\"mwPg\">;</span> lhSTRe@g"}'> ;</span> STRc4<span typeof=\"mw:Entity\" id=\"mwQA\">;</span> lhSTRe@g"}'> ;</span> STRc4<span typeof=\"mw:Entity\" id=\"mwQg\">;</span> lhSTRe@g"}'> 
+ Inlet Centre 
+ Port Moody Coquitlam 
+ Falcon 
+ ;</span> lhSTRa@f"}'> ;</span> lhSTRa@f"}'> 
+ Vehicle storage facility 
+ Potential extension to Port Coquitlam 
+ Coquitlam Central 
+ Lincoln 
+ Lafarge Lake–Douglas 
+ All stations are accessible 
+ This diagram: view talk edit 
+ Show route diagram 
+ The Millennium Line is the second line of the SkyTrain rapid transit system in the Metro Vancouver region of British Columbia , Canada. The line is owned and operated by BC Rapid Transit Company, a subsidiary of TransLink , and links the cities of Vancouver , Burnaby , Coquitlam and Port Moody . The line was opened in 2002 and was named in recognition of the new millennium . 
+ Route [ edit ] 
+ The Millennium Line operates from VCC–Clark station in Vancouver to Lafarge Lake–Douglas station in Coquitlam. The line is elevated to Burquitlam station , where it then goes through a 2-kilometre (1.2   mi) bored tunnel to the city of Port Moody . In Port Moody, the line runs at grade level, rising to cross railway tracks. From Coquitlam Central station , the line is elevated to the terminus at Lafarge Lake–Douglas station. 
+ When the Evergreen Extension opened in late 2016, eastbound trains crossed the westbound tracks to access the new northernmost platform (Platform 3) at Lougheed Town Centre station. Trains then operated left-track running to a crossover junction just before Burquitlam Station, where trains crossed back to right-track running. Westbound Millennium Line trains crossed over to left-hand running just south of Burquitlam station, which allowed them to access westbound Platform 2 at Lougheed Town Centre station. This unusual service design allowed same-platform interchange for Expo Line passengers arriving at Lougheed Town Centre and continuing west towards VCC–Clark station on the Millennium Line. 
+ On June 25, 2018, service patterns were changed to eliminate all left-track running. This change meant passengers arriving westbound at Lougheed on the Expo Line who wished to continue towards VCC–Clark could either change platforms at Lougheed or remain on their Expo Line train until its terminus at the next station, Production Way–University , where they could make a same-platform transfer to a westbound Millennium Line train. For passengers arriving eastbound at Lougheed, transfers between eastbound Millennium and Expo Line trains were now same-platform. TransLink stated the change to traditional right-track running would provide faster and more reliable trips for passengers as the many track changes the initial service pattern required had resulted in delays. [ 2 ] [ 3 ] 
+ History [ edit ] 
+ Early proposals [ edit ] 
+ When the Expo Line was opened in 1985, an extension to Lougheed Mall in east Burnaby was proposed. The most likely junction point for the spur to Lougheed Mall would have been from Royal Oak station , up Edmonds Street to Lougheed Mall, although early SkyTrain route maps also suggested an extension northeast from New Westminster . [ 4 ] [ 5 ] Neither plan was realized, although the extension of Expo Line tracks to Columbia Station in 1989 and the completion of the SkyBridge to Surrey in 1990 resulted in a short spur east of Columbia station, which was later incorporated into the new Millennium Line. 
+ Phase I: Columbia to Commercial Drive (2002) [ edit ] 
+ Commercial Drive station under construction in September 2001 
+ In 1995, the British Columbia government announced that an entirely new line, a street-level light rail line, would be built along Broadway and Lougheed Highway to Lougheed Mall (served by Lougheed Town Centre station ), as the first phase of the "T"-Line [ 6 ] (one of three Intermediate Capacity Transit System lines) outlined in the Metro Vancouver's Livable Region Strategic Plan that extended into Coquitlam . [ 7 ] An 18-month review of rapid transit was scheduled and started in January 1998 but was cut short by the government's announcement of its choice of an elevated SkyTrain line in June 1998. [ 8 ] This meant that the first phase of the line would have to connect to the existing Expo Line to use its maintenance yard. Connecting the two lines at Broadway station was deemed impracticable, so the lines were connected in New Westminster. Switches to the Millennium Line were installed on the Expo Line just east of Columbia station. Expo Line service was reduced to a single track over the SkyBridge during the installation of these switches. The main contractor for the project was SAR Transit, a joint venture of SC Infrastructure, Agra Monenco, and Rizzani de Eccher Inc. [ 9 ] 
+ The Millennium Line opened for revenue service on January 7, 2002 (a preview for SkyTrain passengers took place on the prior two days), [ 10 ] with trains operating between Waterfront station on the Expo Line and Braid station in eastern New Westminster. 
+ For the second phase, service was extended to Commercial Drive station (since merged with Broadway station to form Commercial–Broadway ) on August 31, 2002 (with full integration with the bus network occurring on September 3, 2002). [ 11 ] [ 12 ] 
+ Lake City Way and extension to VCC–Clark (2003–2006) [ edit ] 
+ Map of the Millennium Line configuration (in yellow) used until 2016 
+ Lake City Way station , located between Sperling–Burnaby Lake and Production Way–University stations, opened on November 21, 2003. [ 13 ] Three years later, the line was extended to its present terminus, VCC–Clark station , on January 6, 2006. [ 14 ] The Millennium Line was now completed at a cost of $1.2   billion, $40   million under budget. [ 8 ] :   51   
+ In 2007, the non-interlined portion of the Millennium Line served an average of 70,000 passengers per day. Of these, 14,000 passengers arrived on trains travelling from Expo Line stations west of Columbia station, and 7,000 transferred from the Surrey section of the Expo Line. [ 15 ] In 2009, it was estimated that ridership had grown to at least 80,000 passengers per day. [ 16 ] 
+ Initially, the Millennium Line service followed the Expo Line from Waterfront to Columbia stations, then looped back into Vancouver via the new route, passing through Commercial–Broadway again at a different platform, and terminating at VCC–Clark station. After a reconfiguration on October 22, 2016, in preparation for the opening of the Evergreen Extension , the Millennium Line ran between VCC–Clark station in the west to Lougheed Town Centre station in the east. Transfers to the Expo Line were now made possible at Production Way–University and Lougheed Town Centre stations. Braid and Sapperton stations were reassigned to the Expo Line. [ 17 ] 
+ Phase II: Evergreen Extension (2016) [ edit ] 
+ Main article: Evergreen Extension 
+ The second phase of the Millennium Line was to be an extension from Lougheed Mall to Coquitlam (then known as the Port Moody–Coquitlam (PMC) Line), [ 18 ] which would have provided a "one-seat ride" from Coquitlam to VCC–Clark station. A short spur [ 19 ] and switches to the PMC Line were installed to the east of Lougheed Town Centre station and a third platform was roughed-in in anticipation of the extension. Phase II was placed on hold following a change in provincial government. 
+ A SkyTrain extension from Lougheed Town Centre station to Coquitlam Town Centre was proposed when the original Millennium Line was built and the necessary junction tracks for such an extension were built at the station during its initial construction. At one point prior to 2008, the mode planned for the extension was changed to light rail instead of SkyTrain, which meant that the junction tracks would have remained unused. However, in February 2008, plans reverted to the use of SkyTrain technology for the extension, to facilitate higher ridership, shorten travel times and to integrate seamlessly with the existing SkyTrain network. As a result, the junction tracks and roughed-in third platform at Lougheed Town Centre station were used as part of the Evergreen Extension. [ 20 ] 
+ Construction of the Evergreen Extension began in 2013 and was completed in late 2016. The extension opened for revenue service on December 2, 2016. [ 21 ] [ 22 ] 
+ Expansion plans [ edit ] 
+ Broadway extension [ edit ] 
+ A map showing the extension along Broadway in relation to existing lines and surface streets 
+ Staging pit for the tunnel boring machine at the site of Great Northern Way–Emily Carr station in April 2022 
+ "Traffic decks" were built atop station construction sites to avoid road closures. 
+ On March 16, 2018, the provincial government approved the construction of the "Broadway Subway Project", an initiative which will extend the Millennium Line west to Arbutus Street and add six new stations. [ 23 ] The extension will be 5.7 kilometres (3.5   mi) long, all but 700 metres (2,300   ft) of which will be underground, and cost an estimated $2.83   billion. Originally scheduled for a 2025 opening, the expected opening was pushed back to early 2026 in November 2022. [ 24 ] [ 25 ] [ 26 ] The delay was caused by a labour dispute involving concrete workers which started in June 2022. [ 26 ] On May 24, 2024, the province revealed that the project would be delayed further, to the fourth quarter of 2027. [ 27 ] 
+ While six new stations are confirmed for the Broadway extension, one will become part of the existing Broadway–City Hall Canada Line station, which is scheduled to be upgraded as part of the project: [ b ] [ 28 ] [ 29 ] 
+ Great Northern Way–Emily Carr station , at Great Northern Way and Thornton Street adjacent to the Emily Carr University 
+ Mount Pleasant station , at Main Street and East Broadway 
+ Broadway–City Hall station, at Cambie Street and West Broadway. The existing Broadway–City Hall station on the Canada Line, originally designed with a "knock-out" panel to accommodate a connection to a future Millennium Line extension, will be upgraded and connected to the extension. An adjacent development was required by the City of Vancouver to provide space for an additional entrance to the Millennium Line portion of the station. 
+ Oak–VGH station , at Laurel Street and West Broadway near Vancouver General Hospital (VGH) 
+ South Granville station , at Granville Street and West Broadway 
+ Arbutus station , at Arbutus Street and West Broadway. The 99 B-Line bus route, which follows much of the extension's route, will be truncated to terminate at this station. 
+ Construction [ edit ] 
+ Beginning in late January 2026, construction of Mount Pleasant station required the closure of Broadway between Main and Quebec Streets for approximately 4 months starting (February 2026) 
+ Preliminary work on the extension began on February 19, 2019, with the installation of trolley poles and wires on 12th Avenue between Arbutus and Granville Streets that were required in order to reroute trolley buses off of Broadway for the duration of the construction of the subway. [ 30 ] [ 31 ] On June 22, 2020, trolleybuses were removed from Broadway. [ 32 ] The provincial government initially had a plan to have a contractor selected by April 2020 to allow for construction to begin later that year. [ 33 ] On July 17, 2020, the provincial Ministry of Transportation announced that Acciona Infrastructure , a Spanish conglomerate, and Ghella , an Italian company, would be in charge of construction. [ 34 ] Demolition of buildings, to make room for station entrances and construction staging areas, began in February 2021. [ 35 ] 
+ Major construction on the extension began on May 13, 2021. [ 24 ] [ 36 ] "Traffic decks" began to be installed over Mount Pleasant, Broadway–City Hall, Oak–VGH, South Granville, and Arbutus stations, to avoid closing Broadway while station construction takes place underneath. Construction of the elevated guideway at the eastern end of the extension began on December 13, 2021. This 700-metre-long (2,300   ft) guideway is the only above-ground portion of the extension and connects the existing VCC–Clark station to a tunnel portal adjacent to the Emily Carr University of Art and Design . [ 37 ] 
+ The tunnel boring machines for the project were delivered to Vancouver between April and June 2022. Two identical machines, each 6 metres (20   ft) in diameter and 150 metres (490   ft) in length, would dig about 18 metres (59   ft) of tunnel per day, at a depth of 15 to 20 metres (49 to 66   ft) below the surface. [ 38 ] [ 39 ] The two machines were named Elsie and Phyllis, honouring two influential Vancouver residents: aeronautical engineer Elsie MacGill and mountaineer Phyllis Munday . Elsie began tunnelling the eastbound tunnel from Great Northern Way–Emily Carr station in October 2022, with Phyllis beginning work on the westbound tunnel in late November. Both machines had reached Broadway–City Hall station by May 26, 2023, [ 40 ] [ 41 ] and South Granville station by February 8, 2024. [ 42 ] Phyllis completed boring at Arbutus station on March 20, 2024, and the tunnel boring phase was fully completed when Elsie reached Arbutus on April 26, 2024. [ 43 ] 
+ In May 2026, the project advanced to a dynamic testing phase, where SkyTrain trains are run on the newly built section through 2027. The phase allows crews to confirm that the trains, safety, and signalling components operate safely together. Testing is conducted in phases, including train clearance, positioning, and multiple trains on the same tracks. Additional construction and installation of electrical and mechanical equipment occurs in parallel, while train testing involves manually controlled trains starting from VCC–Clark station before continuing towards Arbutus station. [ 44 ] [ 45 ] On September 24, 2026, the provincial government announced that the construction project reached a major milestone with all the running, power, and LIM rails installed from its eastern to western terminus. [ 46 ] 
+ University of British Columbia extension [ edit ] 
+ On January 14, 2008, the Government of British Columbia announced a commitment to the expansion of the Millennium Line to the University of British Columbia (UBC) by 2020 as part of a $14-billion transit spending package to address global warming . It was not clear what route the new line would take, but it was hinted that there would be less use of cut-and-cover tunnelling to minimize disruption to businesses along Broadway and avoid the same problems seen during the Canada Line construction along Cambie Street . [ 47 ] This expansion failed to materialize. 
+ On February 15, 2019, the TransLink Mayors' Council again approved an extension of the line to the UBC campus, although funding for this continuation past Arbutus Street had not yet been secured. [ 48 ] In 2022, TransLink unveiled a proposed route for the extension: the line would continue west under Broadway, with stations at Macdonald and Alma Streets. It would then deviate slightly north to a station serving the redevelopment at the Jericho Lands . In the University Endowment Lands , the line would either take an elevated route following University Boulevard, or a tunnelled route underneath the University Golf Club , to get to UBC at a station under the University Boulevard bus loop. [ 49 ] The station locations at Macdonald Street, Alma Street, and the Jericho Lands were approved by the Vancouver City Council in March 2022. [ 50 ] 
+ Port Coquitlam extension [ edit ] 
+ When the Evergreen Extension was built, the first few metres of track and a track switch to allow for an eventual eastward extension to Port Coquitlam were built at Coquitlam Central station . This would create two branches where trains would alternate between going east to Lafarge Lake–Douglas station or to Port Coquitlam. A feasibility study was conducted, started during early 2020 and running for about six months. Port Coquitlam mayor Brad West, the Port Coquitlam city council, and the Coquitlam City Council all voiced support for the extension. However, as of 2026 , [ update ] no funding had been secured nor a formal plan created. [ 51 ] 
+ Stations [ edit ] 
+ Station 
+ City 
+ Connections 
+ Location 
+ VCC–Clark Vancouver East 6th Avenue at Clark Drive 
+ Commercial–Broadway Commercial Drive at Broadway 
+ Renfrew Grandview Highway at Renfrew Street 
+ Rupert Broadway at Rupert Street 
+ Gilmore Burnaby Lougheed Highway at Gilmore Avenue 
+ Brentwood Town Centre Lougheed Highway at Willingdon Avenue 
+ Holdom Lougheed Highway at Holdom Avenue 
+ Sperling–Burnaby Lake Lougheed Highway at Sperling Avenue; near Burnaby Lake 
+ Lake City Way Lougheed Highway at Lake City Way 
+ Production Way–University SFU Lougheed Highway at Production Way 
+ Lougheed Town Centre Lougheed Highway at Austin; adjacent to the City of Lougheed shopping centre 
+ Burquitlam Coquitlam Clarke Road at Smith Avenue 
+ Moody Centre Port Moody Barnet Highway at Williams Street 
+ Inlet Centre Barnet Highway at Ioco Road 
+ Coquitlam Central Coquitlam Barnet Highway at Pinetree Way 
+ Lincoln Pinetree Way at Lincoln Avenue 
+ Lafarge Lake–Douglas Pinetree Way at Guilford Way; adjacent to Lafarge Lake 
+ See also [ edit ] 
+ SkyTrain (Vancouver) rolling stock 
+ Notes [ edit ] 
+ ↑ Combined with Expo Line 
+ ↑ All locations are approximate, with final station locations within one block of the given intersections. 
+ References [ edit ] 
+ ↑ "TransLink 2025 Transit Performance Review" (PDF) . TransLink . Retrieved November 27, 2026 . 
+ ↑ "New platforms for Millennium Line at Lougheed Town Centre Station starting on June 25" . The Buzzer blog . June 11, 2018 . Retrieved November 9, 2018 . 
+ ↑ "Platform change at Lougheed SkyTrain Station begins Monday" . vancouversun . June 22, 2018 . Retrieved November 9, 2018 . 
+ ↑ Charles, Michael (May 14, 2019). "A SkyTrain historical footnote: The Edmonds-Cariboo extension" . orangeraisin.wordpress.com . Archived from the original on July 15, 2019 . Retrieved July 15, 2019 . 
+ ↑ Skytrain Extension To Coquitlam Transit Planning Study Summary Report (Report). BC Transit SkyTrain Project. September 25, 1986. 
+ ↑ "Richmond-Airport-Vancouver Rapid Transit Project/Northeast Sector Rapid Transit Alternatives" . burnaby.civicweb.net . City of Burnaby. April 23, 2003 . Retrieved February 24, 2016 . [ permanent dead link ] 
+ ↑ "Livable Region Strategic Plan" (PDF) . pmh1project.com . GVRD. April 28, 2000. Archived from the original (PDF) on March 5, 2016 . Retrieved February 23, 2016 . 
+ 1 2 "TransLink History Nov 2008" (PDF) . translink.ca . TransLink. November 20, 2008. Archived from the original (PDF) on November 10, 2018 . Retrieved February 23, 2013 . 
+ ↑ Koehl, Stefan (November 27, 2000). "SkyTrain project racing down the tracks: designers and contractors push to meet schedule for rapid transit line" . Journal of Commerce . 89 (94): 11. ProQuest   215179578 . 
+ ↑ "Bus service comes to the new Braid Millennium Station January 7, 2002" . translink.ca . TransLink. December 28, 2001. Archived from the original on March 9, 2016 . Retrieved February 23, 2016 . 
+ ↑ "TransLink Prepares for September Service Enhancements" . translink.ca . TransLink. June 20, 2002. Archived from the original on March 9, 2016 . Retrieved February 23, 2016 . 
+ ↑ "The Millennium Line turns 10!" . The Buzzer blog . September 6, 2012 . Retrieved February 23, 2016 . 
+ ↑ "TransLink celebrates opening of Lake City Way station" . translink.ca . TransLink. November 20, 2003. Archived from the original on March 9, 2016 . Retrieved February 23, 2016 . 
+ ↑ "History of SkyTrain" . translink.ca . TransLink. Archived from the original on November 10, 2018 . Retrieved February 23, 2016 . 
+ ↑ "Millennium Line celebrates five-year anniversary with growing ridership" . Translink. August 3, 2007. Archived from the original on October 27, 2009. 
+ ↑ "SkyTrain in Vancouver" . UBC SkyTrain Group. 2009. 
+ ↑ "Changes Coming to SkyTrain October 22" . TransLink . September 19, 2016 . Retrieved September 19, 2016 . 
+ ↑ "Audited Financial Statements of Rapid Transit Project 2000 Ltd" (PDF) . fin.gov.bc.ca . Government of British Columbia. June 4, 2007. Archived from the original (PDF) on November 25, 2022 . Retrieved November 25, 2022 . 
+ ↑ Stone, Todd (December 19, 2013). "Evergreen Line spurs new travel choices and development | BC Gov News" . news.gov.bc.ca . Archived from the original on February 2, 2017 . Retrieved February 24, 2016 . 
+ ↑ "Evergreen Line Rapid Transit Project Business Case" (PDF) . BC Ministry of Transportation. February 19, 2008. Archived from the original (PDF) on February 2, 2017 . Retrieved November 3, 2016 . 
+ ↑ "Delayed Evergreen Line to open Dec. 2" . CBC News . Retrieved November 8, 2016 . 
+ ↑ Brown, Scott (November 7, 2016). "TransLink will open Evergreen Line on Dec. 2" . Vancouver Sun . Retrieved November 7, 2016 . 
+ ↑ "Broadway Subway Project" . translink.ca . TransLink. Archived from the original on March 25, 2019 . Retrieved April 12, 2019 . 
+ 1 2 Chan, Kenneth (May 13, 2021). "Major construction now officially underway on $2.8-billion Broadway Subway" . Daily Hive . Retrieved August 18, 2022 . 
+ ↑ "FAQ" . Broadway Subway Project . Government of British Columbia. August 22, 2020 . Retrieved May 15, 2021 . 
+ 1 2 Chan, Kenneth (November 24, 2022). "Broadway Subway opening delayed to 2026" . Daily Hive Vancouver . Archived from the original on November 25, 2022 . Retrieved November 25, 2022 . 
+ ↑ "Two major infrastructure projects reach milestones" . Ministry of Transportation. May 24, 2024. 
+ ↑ Chan, Kenneth (July 3, 2019). "These are the proposed station names for SkyTrain's Broadway Extension" . Daily Hive . Archived from the original on July 4, 2019 . Retrieved July 9, 2019 . 
+ ↑ Chan, Kenneth (March 22, 2018). "These are the 6 stations of the Broadway Subway in Vancouver (VISUALS)" . Daily Hive . Archived from the original on March 24, 2018 . Retrieved July 9, 2019 . 
+ ↑ "Early Works – Broadway Subway" . Government of British Columbia . Retrieved April 13, 2019 . 
+ ↑ Chan, Kenneth (March 25, 2019). "TransLink releases map of trolley reroutes during Broadway Subway construction" . Daily Hive . Archived from the original on March 26, 2019 . Retrieved July 11, 2019 . 
+ ↑ Lazaruk, Susan (June 10, 2020). "TransLink taking trolley buses off busy Broadway for next five years" . Vancouver Sun . Archived from the original on June 10, 2020 . Retrieved June 10, 2020 . 
+ ↑ Chan, Kenneth (February 15, 2019). "BC launches bidding process for $2.8-billion Broadway Subway to Arbutus" . Daily Hive . Retrieved July 11, 2019 . 
+ ↑ Little, Simon (July 17, 2020). "B.C. government picks construction group to build Vancouver's Broadway subway" . globalnews.ca . Retrieved July 18, 2020 . 
+ ↑ Chan, Kenneth (February 2, 2021). "Demolition begins ahead of Broadway Subway's major construction work" . Daily Hive . Retrieved August 18, 2022 . 
+ ↑ "Broadway Subway Project reaches major construction phase" . BC Gov News | Transportation and Infrastructure . May 13, 2021 . Retrieved April 27, 2022 . 
+ ↑ Chan, Kenneth (December 13, 2021). "Construction begins on Broadway Subway's elevated track" . Daily Hive . Retrieved August 18, 2022 . 
+ ↑ Little, Simon (April 23, 2022). "Broadway subway: Tunneling to start this summer as machine parts arrive in Vancouver" . Global News . Retrieved August 18, 2022 . 
+ ↑ Menteth, Thames (June 16, 2022). "Final TBM parts arrive for Vancouver's Broadway Subway" . Ground Engineering . Retrieved August 18, 2022 . 
+ ↑ Chan, Kenneth (May 26, 2023). "New subway's second tunnel-boring machine reaches Broadway-City Hall Station" . Daily Hive . Retrieved October 6, 2023 . 
+ ↑ Rush, Jim (May 30, 2023). "Second TBM Breaks Through at Vancouver's Broadway-City Hall Station" . Tunnel Business Magazine . Retrieved October 6, 2023 . 
+ ↑ Chan, Kenneth (February 10, 2024). "Second tunnel boring machine for Broadway Subway reaches South Granville Station" . Daily Hive . Retrieved February 11, 2024 . 
+ ↑ Chan, Kenneth (April 29, 2024). "Breakthrough! Tunnel boring for Broadway Subway reaches full completion" . Daily Hive . Retrieved May 1, 2024 . 
+ ↑ "Broadway Subway project advances as train testing gets underway" . Government of Canada . May 29, 2026 . Retrieved May 30, 2026 . 
+ ↑ Weichel, Andrew (May 29, 2026). "Testing underway on Broadway SkyTrain extension in Vancouver" . CTV News . Retrieved May 30, 2026 . 
+ ↑ Chan, Kenneth (September 24, 2026). "Broadway Subway track installation reached 100% completion this week" . Daily Hive . Retrieved September 28, 2026 . 
+ ↑ Palmer, Vaughn (January 15, 2008). "Less than meets the eye, and light on details" . Vancouver Sun . CanWest MediaWorks Publications . Archived from the original on November 3, 2012 . Retrieved January 15, 2008 . 
+ ↑ "Metro Vancouver mayors vote yes on SkyTrain extension to UBC" . CBC News . February 15, 2019 . Retrieved February 16, 2019 . 
+ ↑ McDonald, Elizabeth (May 2, 2022). "TransLink presents two potential routes for SkyTrain to UBC project" . The Ubyssey . Retrieved August 21, 2022 . 
+ ↑ Britten, Liam (March 30, 2022). "Vancouver council picks spots for 3 stations on proposed SkyTrain extension to UBC" . CBC News . Retrieved August 21, 2022 . 
+ ↑ "Port Coquitlam to launch feasibility study on Skytrain Extension" . Daily Hive . November 28, 2019 . Retrieved November 28, 2019 . 
+ External links [ edit ] 
+ '''Route map''': </span>"}}'/> 
+ KML file ( edit · help ) 
+ Template:Attached KML/Millennium Line KML is from Wikidata 
+ TransLink – The organization that owns SkyTrain 
+ v t e TransLink services in Metro Vancouver SkyTrain History – Stations – Rolling stock Expo Line   
+ Waterfront ■ ■ ■ ■ 
+ Burrard ■ 
+ Granville 
+ Stadium–Chinatown 
+ Main Street–Science World 
+ Commercial–Broadway ■ ■ 
+ Nanaimo 
+ 29th Avenue 
+ Joyce–Collingwood ■ 
+ Patterson 
+ Metrotown ■ 
+ Royal Oak 
+ Edmonds 
+ 22nd Street 
+ New Westminster 
+ Columbia ■ 
+ Scott Road ■ 
+ Gateway 
+ Surrey Central ■ 
+ King George ■ 
+ Lougheed branch 
+ Columbia ■ 
+ Sapperton 
+ Braid 
+ Lougheed Town Centre ■ 
+ Production Way–University ■ 
+ Surrey–Langley extension (future) 
+ Green Timbers 
+ 152 Street 
+ Fleetwood 
+ Bakerview–166 Street 
+ Hillcrest–184 Street 
+ Clayton 
+ Willowbrook 
+ Langley City Centre 
+ Millennium Line   
+ VCC–Clark 
+ Commercial–Broadway ■ ■ 
+ Renfrew 
+ Rupert 
+ Gilmore 
+ Brentwood Town Centre ■ 
+ Holdom 
+ Sperling–Burnaby Lake 
+ Lake City Way 
+ Production Way–University ■ 
+ Lougheed Town Centre ■ 
+ Burquitlam 
+ Moody Centre ■ 
+ Inlet Centre 
+ Coquitlam Central ■ ■ 
+ Lincoln 
+ Lafarge Lake–Douglas 
+ Broadway extension (future) 
+ Arbutus 
+ South Granville 
+ Oak–VGH 
+ Broadway–City Hall ■ 
+ Mount Pleasant 
+ Great Northern Way–Emily Carr 
+ Canada Line   
+ Waterfront ■ ■ ■ ■ 
+ Vancouver City Centre 
+ Yaletown–Roundhouse 
+ Olympic Village 
+ Broadway–City Hall ■ 
+ King Edward 
+ Oakridge–41st Avenue ■ 
+ Langara–49th Avenue 
+ Marine Drive 
+ Bridgeport ■ 
+ Capstan 
+ Aberdeen 
+ Lansdowne 
+ Richmond–Brighouse 
+ Airport branch 
+ Bridgeport ■ 
+ Templeton 
+ Sea Island Centre 
+ YVR–Airport 
+ Passenger ferry and commuter rail SeaBus   
+ Waterfront ■ ■ ■ ■ 
+ Lonsdale Quay ■ 
+ West Coast Express   
+ Waterfront ■ ■ ■ ■ 
+ Moody Centre ■ 
+ Coquitlam Central ■ ■ 
+ Port Coquitlam 
+ Pitt Meadows 
+ Maple Meadows 
+ Port Haney 
+ Mission City 
+ Bus routes and transit exchanges B-Line   
+ 99 B-Line 
+ RapidBus   
+ R1 King George Blvd 
+ R2 Marine–Willingdon 
+ R3 Lougheed Hwy 
+ R4 41st Ave 
+ R5 Hastings St 
+ R6 Scott Rd 
+ Exchanges 
+ Blanca Loop 
+ Capilano University Exchange 
+ Carvolth Exchange 
+ Dunbar Loop 
+ Guildford Exchange 
+ Haney Place Exchange 
+ Kootenay Loop 
+ Ladner Exchange 
+ Langley Centre 
+ Lonsdale Quay 
+ Marpole Loop 
+ Newton Exchange 
+ Park Royal Exchange 
+ Phibbs Exchange 
+ Scottsdale Exchange 
+ SFU Exchange 
+ South Delta Exchange 
+ South Surrey Park and Ride 
+ Stanley Park Loop 
+ Steveston Exchange 
+ UBC Exchange 
+ White Rock Centre 
+ General 
+ Coast Mountain Bus Company 
+ Trolley buses in Vancouver 
+ West Vancouver Municipal Transit 
+ Former B-Line 
+ 97 B-Line 
+ 98 B-Line 
+ Exchanges 
+ Airport station 
+ Matthews Exchange 
+ Miscellaneous Cycling 
+ BC Parkway 
+ Central Valley Greenway 
+ Fares 
+ Compass card 
+ U-Pass BC 
+ Other 
+ Metro Vancouver Transit Police 
+ Surrey LRT 
+ Stations ordered inbound → outbound 
+ ■ ■ ■ ■ ■ ■ ■ indicate connections 
+ Future stations or routes italicized Category 
+ Retrieved from " https://en.wikipedia.org/w/index.php?title=Millennium_Line&oldid=1388427016#Broadway_extension " 
+ Categories : Millennium Line Railway lines opened in 2002 2002 establishments in British Columbia Transport in Burnaby Transport in Coquitlam Rapid transit lines in Canada 650 V DC railway electrification Hidden categories: Articles with short description Short description matches Wikidata Use Canadian English from April 2024 All Wikipedia articles written in Canadian English Use mdy dates from April 2024 All articles with unsourced statements Articles with unsourced statements from November 2018 All articles with dead external links Articles with dead external links from February 2018 Articles with permanently dead external links Articles containing potentially dated statements from 2026 All articles containing potentially dated statements Pages using gadget WikiMiniAtlas Articles using KML from Wikidata Pages using the Kartographer extension 
+ This page was last edited on 28 November 2026, at 04:19  (UTC) . 
+ Page was rendered with Parsoid . 
+ Text is available under the Creative Commons Attribution-ShareAlike 4.0 License ;
+additional terms may apply. By using this site, you agree to the Terms of Use and Privacy Policy . Wikipedia® is a registered trademark of the Wikimedia Foundation, Inc. , a non-profit organization. 
+ Privacy policy 
+ About Wikipedia 
+ Disclaimers 
+ Contact Wikipedia 
+ Legal & safety contacts 
+ Code of Conduct 
+ Developers 
+ Statistics 
+ Cookie statement 
+ Mobile view 
+ Search 
+ Search 
+ Toggle the table of contents 
+ Millennium Line 
+ 10 languages 
+ Add topic 
+ 

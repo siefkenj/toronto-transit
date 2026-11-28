@@ -1,0 +1,1040 @@
+Ontario Electricity Emissions
+Factors and Guidelines
+Accurate emissions factors are the backbone
+of climate action strategy
+
+
+
+
+Oct 2025 Edition | The Atmospheric Fund
+TAF is a regional climate agency that invests in low-
+carbon solutions for the Greater Toronto and Hamilton
+Area and helps scale them up for broad implementation.
+
+We are experienced leaders and collaborate with                          The Atmospheric Fund
+stakeholders in the private, public, and non-profit                      Union Station, 61 Front St. W, East Wing
+sectors who have ideas and opportunities for reducing                    Toronto, ON M5J 1E6
+carbon emissions.
+
+Supported by endowment funds, we advance the most
+promising concepts by investing, providing grants,
+influencing policies, and running programs.
+
+We’re particularly interested in ideas that offer benefits
+beyond carbon reduction such as improving people’s
+health, creating local green jobs, boosting urban
+resiliency, and contributing to a fair society.
+
+
+
+
+   Follow along by subscribing
+   taf.ca/signup
+
+
+
+
+TAF acknowledges that the land on which we work is part of the Treaty Lands and Territory of the Mississaugas of the Credit. The area
+also encompasses traditional territories of the Huron-Wendat, Haudenosaunee, Erie, Neutral, Anishinaabe, Mississaugas of Scugog
+Island First Nation, Chippewas of Georgina Island First Nation, and the Mississaugas of the Credit First Nations.
+
+
+©2025 THE ATMOSPHERIC FUND                                                                         PHOTO BY CHONG WEI, UNSPLASH
+Contents
+
+
+Introduction                           4
+
+Regulatory Recommendations             6
+
+Guidelines                             7
+Decision Aids
+
+
+Methodology                            11
+Overview
+
+Historical Average Emissions Factors
+
+Forecasted Emissions Factors
+
+Marginal Emissions Factors
+
+Electricity Generation
+Introduction
+
+Accurate emissions factors are the backbone
+of climate action strategy
+
+Electricity emissions factors are used to               In Ontario, 84% of electricity is produced carbon-free
+                                                        from hydro, nuclear, wind, and solar. But the remainder
+quantify the carbon impact of projects,
+                                                        comes from natural gas plants, especially during peak
+programs, and policies that affect                      hours as they are usually the generating resource
+electricity consumption and generation.                 responding to short-term changes in demand. In 2024,
+Best practices in carbon emissions                      electricity emissions in the Greater Toronto and
+                                                        Hamilton Area (GTHA) increased significantly, nearly
+quantification, including accurate
+                                                        doubling since 2020. Between January and July 2025,
+emissions factors, are crucial in                       the use of natural gas to provide baseload power
+advancing decarbonizing strategies                      increased by 10%, further increasing emissions from
+across all sectors of the economy.                      electricity generation. Although data for the second
+                                                        half of the year is not yet available, we expect this trend
+                                                        to continue given the current fuel mix and operational
+The Atmospheric Fund (TAF) has
+                                                        patterns.
+developed a range of electricity
+emissions factors for such planning                     This year, the National Inventory Report (NIR) has
+                                                        adjusted its historical electricity emissions factors,
+purposes. This 2025 guideline
+                                                        which are now aligned with TAF's methodology. This
+summarizes the factors, outlines the                    correction strengthens consistency across reporting
+methodology and data sources used,                      and provides a more reliable picture of historical
+and provides recommendations on which                   emissions in Ontario.
+
+emissions factors are appropriate for                   Looking ahead, the IESO’s 2025 Annual Planning
+different purposes.                                     Outlook (APO) introduces important changes compared
+                                                        to the 2024 outlook, particularly how Ontario expects
+This guideline is especially helpful for                to meet the emerging supply-demand gap. The updated
+                                                        forecast places greater reliance on low- and non-
+Ontario’s provincial and municipal
+                                                        emitting sources—such as nuclear refurbishments,
+policymakers, engineers, scientists,                    hydro, imports, and renewables—rather than defaulting
+electricity industry professionals, and                 to natural gas.
+practitioners involved in quantifying
+                                                        However, in the short term, emissions are projected to
+carbon emissions.                                       increase as natural gas continues to balance the grid,
+                                                        especially during peak periods. If Ontario expands the
+                                                        use of natural gas plants, electricity emissions could,
+                                                        again, double by 2030, seriously undermining
+                                                        electrification and carbon reduction efforts in other
+                                                        sectors. This highlights the critical need to invest in
+                                                        non-carbon-emitting generation, demand-side
+                                                        management, distributed energy resources (DERs), and
+                                                        storage solutions to reduce gas reliance and support a
+                                                        resilient, low-carbon electricity system.
+
+
+  2025 | Electricity Emissions Factors and Guidelines                                                            4
+Introduction
+
+Conventional methods to quantify emissions                  The lack of historical and real-time data on which
+can oversimplify and distort the data.                      resource is on the margin in any given hour, combined
+                                                            with limited policy certainty and forecast information,
+Looking specifically at electricity systems, outdated and
+                                                            continues to create challenges in estimating both short-
+inaccurate emissions factors can result in poor
+                                                            and long-term marginal emissions factors.
+decision-making such as underinvesting in
+conservation, delaying grid improvements, or shifting to    Given these challenges, TAF continues to recommend
+renewables, and underestimating the climate impacts of      using average emissions factors as a proxy for
+carbon-intensive electricity generation like natural gas.   quantifying and forecasting long-term demand changes,
+                                                            reserving the use of marginal emissions factors for
+2025 Edition Updates                                        short-term demand changes.
+Based on the most reliable information available and
+                                                            This year, we are providing more granular historical
+valuable feedback received from other practitioners,
+                                                            marginal emissions factors, based on the amount of
+this guideline provides an update to our 2024 release.
+                                                            natural gas on the margin provided by the IESO. These
+Key updates include:                                        factors can be applied in specific use cases, such as
+                                                            evaluating changes in short-term demand, including
+• New electricity emissions factors for 2024, including     load shifting, battery storage, and demand response
+ annual and hourly average factors;                         programs, where responsiveness to the marginal
+• Expanded marginal emissions factors, with guidelines      resource is critical.
+ on use cases;
+                                                            TAF is also providing forecasted marginal emissions
+• Updates on forecasted factors, based on IESO’s 2025       factors, also based on data provided by the IESO. These
+ Annual Planning Outlook; and                               factors can be used to estimate forecasted short-term
+                                                            operational changes and the carbon impacts of flexible
+• An expanded electricity generation section, including
+ developments on electricity emissions forecasts.           loads and load aggregators.
+
+
+
+
+                                                               Maryam Shekarrizfard
+                                                               Manager, Research and Innovation
+                                                               mshekarrizfard@taf.ca
+
+
+
+
+  2025 | Electricity Emissions Factors and Guidelines                                                               5
+Regulatory Recommendations
+To address data gaps and growing emissions from the electricity grid,
+TAF recommends the following:
+
+
+
+  1.   That the IESO publish                            Identifying which resource is on the margin (e.g., whether a fossil
+       historical marginal resource                     fuel or non-emitting resource is setting the market clearing price)
+       data and future projections                      continues to be challenging using currently published data.
+       to enable better
+                                                        This in turn makes it challenging to accurately evaluate the benefits
+       understanding of the carbon
+                                                        of shifting loads or using battery storage to mitigate carbon
+       impacts of load shifting.
+                                                        emissions.
+
+                                                        We strongly suggest publishing disaggregated historical data of
+                                                        resources that are on the margin for any given hour on the IESO’s
+                                                        public data portal. We also suggest publishing future projections of
+                                                        which resources will be on the margin, enabling practitioners to
+                                                        better predict these changes in demand.
+
+
+
+  2.   That the Ontario Ministry of                     While electricity generation emissions are projected to decline in
+       Energy and Electrification                       the long term, there is considerable uncertainty in this forecast.
+       direct the IESO to                               Recent IESO procurements are fuel-neutral, making it difficult to
+       accelerate the procurement                       predict how much new gas capacity versus non-emitting supply will
+       and development of new                           be procured.
+       non-emitting generation.
+                                                        Expanding the use of gas-fired generation in Ontario in the short
+                                                        term will undermine the benefits of electrification associated with
+                                                        switching to electric space and water heating, vehicles, and
+                                                        industrial processes. New gas plants also represent a long-term
+                                                        investment that creates a “lock-in” effect, making long-term
+                                                        emissions reductions much more difficult to achieve.
+
+                                                        If Ontario instead commits to meeting all new demand with non-
+                                                        emitting generation, the marginal electricity emissions associated
+                                                        with electrification efforts will effectively be zero, enabling
+                                                        significant carbon reductions through fuel switching. Such a
+                                                        commitment would boost investor confidence in the province,
+                                                        ensuring that capital spent on projects that create new electricity
+                                                        demand would not result in additional grid-related emissions.
+
+
+
+
+  2025 | Electricity Emissions Factors and Guidelines                                                                           6
+Guidelines
+
+Quantifying carbon emissions enables practitioners to:
+
+1.   Understand current or historical                                                Quantifying current or historical emissions from
+                                                                                     electricity involves determining the quantity of energy
+     emissions (such as a carbon1 inventory
+                                                                                     consumed and multiplying it by the average carbon
+     for an organization or city).                                                   intensity of the electricity supply.
+
+2. Evaluate the carbon impacts of an                                                 Quantifying the carbon impact of a change (current or
+                                                                                     proposed) is more complex. In addition to
+     actual or potential change
+                                                                                     understanding the quantity of electricity consumed,
+     (such as a project, policy, or                                                  conserved, or generated because of the change, this
+     infrastructure decision), including:                                            process also requires considering the marginal impact
+                                                                                     on the electricity system. In other words, it requires
+     • Building electrification and energy                                           consideration of which generating resource (hydro,
+        efficiency retrofits;                                                        nuclear, renewables, or natural gas) is expected to
+                                                                                     respond to the change in electricity demand.
+     • Deployment and use of electric
+                                                                                     Quantification is further complicated when considering
+        vehicle (EV) charging infrastructure;
+                                                                                     whether an action leads to short-term changes in
+     • Shifts in electricity consumption                                             demand (e.g., a gas-fired plant increases or decreases
+                                                                                     its output) or long-term change in demand (e.g., the
+        patterns (e.g., time-of-use rates or
+                                                                                     province secures new supply to support electrification
+        load shifting strategies);                                                   efforts).
+
+     • Adoption of distributed energy                                                Although the resource in question-- electricity-- is the
+        resources (DERs) such as solar,                                              same, different types of electricity emissions factors
+                                                                                     should be used for different quantification purposes.
+        battery storage, or district energy;
+        and                                                                          Four key categories are discussed on the following page (8):.
+
+
+     • Transportation mode shifts
+        and electrification of fleets.
+
+
+
+
+1 TAF uses the term Carbon to refer to CO2 equivalent, regardless of the specific greenhouse gases involved.
+
+
+
+     2025 | Electricity Emissions Factors and Guidelines                                                                                             7
+Guidelines
+
+1. To prepare an inventory:                                                            3. To evaluate the impact of a short-term
+TAF recommends using Average Emissions Factors
+                                                                                       change in demand:
+(AEFs) When quantifying current or historical                                          TAF recommends using Marginal Emissions Factors
+emissions resulting from electricity consumption (e.g.,                                (MEFs). Annual and monthly/seasonal MEFs are
+within an organization or a city).                                                     sufficient for most purposes. Specific use cases include:
+
+ Annual AEFs are sufficient for most purposes. However,
+                                                                                       • Load shifting (e.g., smart appliances, smart heating
+                                                                                         systems, electric vehicle charging)
+hourly AEFs can be applied where more precision is
+needed, and specifically, where hourly consumption                                     • Energy or battery storage
+data is available for analysis. Historic annual and hourly
+AEFs can also be used to assess year-to-year changes in                                To assist in evaluating the carbon emissions of short-term
+electricity consumption and related emissions over                                     changes in demand, TAF is providing historical and forecasted
+specific periods of time.                                                              annual MEFs as well as historical monthly/seasonal MEFs. These
+                                                                                       factors are based on the amount of natural gas on the margin,
+                                                                                       using data provided by the IESO
+2. To evaluate the impact of a long-term
+change in demand:
+TAF recommends using Average Emissions Factors
+                                                                                       4. To evaluate the impact of new electricity
+(AEFs) as a proxy for long-run marginal emissions
+                                                                                       generation:
+factors. For use cases that result in long-term changes                                Best practices suggest using a combination of 'short-
+in demand on the grid, including fuel switching to                                     run' and 'long-run' marginal emissions factors for new,
+electricity, energy efficiency projects, or new electricity                            non-emitting, and grid-connected generation.
+demand.
+                                                                                       In lieu of being able to develop such factors at this time, TAF is
+AEFs can be applied to current and forecasted                                          providing a method for evaluation in Example 5.
+
+electricity consumption, making them suitable for
+estimating emissions impacts over time. This approach
+reflects the best available option given current and
+forecasted conditions in Ontario. TAF will continue to
+revisit this recommendation as more detailed policy
+signals and data become available.
+
+
+Best practices continue to recommend using ‘long-run’ marginal
+emissions factors (MEFs) to estimate the emission impacts of
+long-term demand changes234.
+
+However, the development of such factors in Ontario is hindered
+by the current absence of policy certainty (e.g., a carbon or
+renewables target) and publicly available granular data5. In this
+absence, TAF recommends the use of AEFs to estimate the
+impact of long-term demand changes.
+
+
+
+
+2 Short-run marginal emission rates omit important impacts of electric-sector interventions | PNAS
+
+3 22-18 Projected Emission Factors for New York Grid Electricity | NYSERDA
+
+4 Planning for the evolution of the electric grid with a long-run marginal emission rate | PMC (nih.gov)
+
+5 Granular historical and forecasted marginal resource data is needed to determine which resource is on the margin (e.g., gas or non-carbon emitting).
+
+
+
+
+    2025 | Electricity Emissions Factors and Guidelines                                                                                                     8
+Guidelines
+
+Decision Aids
+                                                                                       This guideline includes four types of electricity emissions
+                                                                                       factors:
+The following table can assist in determining which
+specific emissions factors should be used in common                                   Average Emissions            Annual          Historic + Forecasted
+scenarios. The factors presented in this guideline                                    Factors (AEFs)
+account only for direct (combustion) emissions, and                                                                Hourly          Historic
+thus can underestimate the global impact of
+                                                                                      Short-run Marginal           Annual          Historic + Forecasted
+interventions.6                                                                       Emissions Factors
+                                                                                      (MEFs)                       Monthly         Historic
+
+                                                                                                                   Seasonal        Forecasted
+
+
+
+
+                                                                                                                                    Recommended
+  Type                               Applications
+                                                                                                                                    Emissions Factors
+
+
+  Preparing an inventory             • Annual reporting of a city / organization’s carbon emissions footprint                       Annual AEF
+  / Assessing a footprint              (e.g., annual corporate inventory or ESG reporting)
+                                                                                                                                    ✓ Historical and/or
+                                     • Long-term planning or policy analysis of climate targets (e.g., forecasting                  ✓ Forecast factors
+                                       municipal emissions under a new 10-year climate action plan, estimating
+                                       grid emissions for a given year)
+
+
+                                     • Carbon accounting for variable-load operations (e.g., calculating a data                     Hourly AEF
+                                       center’s electricity footprint considering fluctuating computing power)
+                                                                                                                                    ✓ Historical factors
+                                     • Estimating emissions from specific time-bound activities (e.g., calculating
+                                       the total emissions from charging a fleet of EVs over one year)
+                                     • Analysis of the real-time carbon intensity of electricity consumption (e.g.,
+                                       correlating hourly grid carbon intensity with public health outcomes)
+                                     • Assessing diurnal patterns of grid emissions
+
+  Evaluating the impact              • Estimating annual emissions savings from building retrofits and energy                       Annual AEF6
+  of long-term changes                 efficiency projects (e.g., energy audits, feasibility studies, decarbonization
+                                                                                                                                    ✓ Historical and/or
+  in demand                            studies, assessing HVAC and lighting upgrades)
+                                                                                                                                    ✓ Forecast factors
+                                     • Feasibility studies for behind-the-meter generation (e.g., carbon impacts
+                                       of a proposed rooftop solar PV system
+                                     • Assessing the impact of policies that change the grid’s generation (e.g.,
+                                       evaluating the emission reductions from the phase-out of gas-fired power
+                                       plants)
+                                     • Estimating the effect of large-scale electrification (e.g., electrification of
+                                       buses, buildings across a portfolio)
+                                     • Assessing the impact of long-term renewable energy contracts and
+                                       compliance with standards (e.g., power purchase agreement for a new
+                                       renewable energy facility)
+                                     • Capacity expansion decisions (e.g., impact of permanent loads like new
+                                       data centers)
+
+
+
+6 In the absence of policy certainty and publicly available granular data, TAF recommends the use of AEFs for these types of long-term changes in demand.
+
+
+
+    2025 | Electricity Emissions Factors and Guidelines                                                                                                     9
+Guidelines
+
+                                                                                                             Recommended
+ Type                          Applications
+                                                                                                             Emissions Factors
+
+
+ Evaluating the impact         • Estimating impacts of incremental load changes or load shifting             Annual MEF
+ of short-term changes           strategies (e.g., evaluating the effectiveness of smart systems for peak-
+                                                                                                             ✓ Historical and/or
+ in demand                       hour reduction like thermostats, smart heating systems and appliances)
+                                                                                                             limited forecast
+                               • Calculating the carbon value of demand response programs                    factors
+                               • Informing real-time dispatch decisions (e.g., turning on large industrial
+                                 machines or load balancing)
+
+
+                               • Estimating avoided emissions through battery storage discharges or          Hourly MEF
+                                 high-resolution load shifts (e.g., EV charging at low-carbon times)
+                                                                                                             ✓ Historical factors
+
+
+ Evaluating the impact         • Assessing emissions from the addition of new renewable or fossil            Annual MEF
+ of new electricity              generation                                                                  + Annual AEF
+ generation
+                                                                                                             ✓ Historical and/or
+                                                                                                             ✓ Forecast factors
+
+
+
+
+  2025 | Electricity Emissions Factors and Guidelines                                                                               10
+Methodology
+
+Overview
+
+Sources                                                                             Exclusions
+All data used to generate electricity emissions factors                             • Lifecycle impacts, including emissions associated with
+comes from publicly available reports, including                                       the construction, maintenance, and eventual
+historical electricity generation data from the IESO. The                              decommissioning of power plants or renewable
+data also references natural gas emission intensity of                                 energy facilities;
+gas plants and transmission and distribution loss
+                                                                                    • Location of the consumption or generation of
+factors from the National Inventory Report.                                            electricity, and consequently, the effect that
+                                                                                       transmission bottlenecks might have on emissions;
+The forecasted average emissions factors are based on
+the IESO’s 2025 Annual Planning Outlook (APO)                                       • Upstream emissions from natural gas production and
+forecasts for electricity supply and demand. The                                       transmission as well as uranium mining and
+historical and forecasted marginal electricity emissions                               processing; and
+factors are estimated using the percentage of gas on                                • Emissions generated from imported electricity7. TAF's
+the margin provided by IESO.                                                           analysis treats these imports (e.g., from Hydro-
+                                                                                       Québec) as having zero emissions. Other approaches
+A more detailed description of the sources of information and
+                                                                                       (e.g., from WattTime8), assign imports to Ontario as
+methodology is presented in the Appendix.
+                                                                                       having the marginal impact of natural gas, since they
+                                                                                       reduce exports to U.S. markets which then need to be
+                                                                                       backfilled by gas generation
+
+
+
+
+  Emissions Factor                                                  Methodology
+
+
+  Average                      Annual                               The total emissions from electricity production in Ontario divided by the
+                                                                    total electricity produced in any given year.
+
+
+                               Hourly                               The total emissions from electricity production in Ontario divided by the
+                                                                    total electricity produced in a specific hour of the day, averaged over the
+                                                                    year.
+
+
+  Marginal                     Annual                               The percentage of time natural gas is on the margin multiplied by the
+                                                                    natural gas emissions intensity in any given year.
+
+
+                               Monthly/ Seasonal                    The percentage of time natural gas is on the margin multiplied by the
+                                                                    natural gas emissions intensity in each month/season.
+
+
+
+
+7 71% of 2024 Ontario’s imports came from Quebec and Manitoba; sources associated with very low or zero emissions. Imports from these provinces dropped
+
+from 93% in 2022 to 71% in 2024. Overall, the total amount of electricity Ontario imports has decreased significantly (8,708 GWh in 2021 to 1,599 GWh in 2024). |
+IESO
+8 WattTime Methodology
+
+
+
+    2025 | Electricity Emissions Factors and Guidelines                                                                                                        11
+Methodology
+
+Historical Average Emissions Factors
+
+Annual Average Emissions Factor
+                                                                                       Example 1: Estimate the electricity emissions
+The Annual Average Emissions Factors (Annual AEFs)                                     generated by a low-rise multi-family building in 2024.
+are a measure of the average amount of carbon                                          Multiply the total electricity consumption of the building
+emissions produced per kilowatt-hour (kWh) of                                          over the entire year (kWh) by the AEF value for the given
+electricity consumed in Ontario each year. They are                                    year.
+estimated using a combination of IESO’s electricity                                    If the total consumption of electricity in the building is
+generation outputs9 and Canada’s National Inventory                                    estimated to be 880,000 kWh/year, the total generation
+Reports (NIR)’s estimation of natural gas plants                                       emissions are 64 tCO2eq:
+
+emissions intensity10.
+                                                                                       880,000 kWh x 73 gCO2eq per kWh
+Annual AEFs are intended for calculating emissions
+from current or historical electricity consumption (such                               = 64,240,000 gCO2eq (approx. 64 tCO2eq)
+as an inventory) and, in lieu of long-run marginal
+emissions factors when quantifying long-term demand
+changes (such as fuel switching, energy efficiency                                     Example 2: Estimate the impact of changes in
+projects).                                                                             electricity consumption from fuel switching.
+                                                                                       For this type of simplified analysis, we can use historical
+Annual AEFs are provided as a separate, downloadable data file.                        average emissions factors. For cases where it is
+                                                                                       important to understand the impact of fuel switching
+                                                                                       well into the future, over the lifetime of specific
+  Annual AEF (gCO2eq/kWh): The total                                                   equipment, for example, forecasted factors should be
+  emissions from electricity production in                                             used. See examples in the forecast section for more
+  Ontario (gCO2eq) divided by the total                                                information.
+  electricity produced (kWh) in any given year.
+                                                                                       A building electrification feasibility study assessed the
+                                                                                       impacts of replacing the existing gas boilers with a high-
+ 2024                          73
+                                                                                       efficiency electric heat pump system.
+
+ 2023                          59                                                      Electrifying the building heating system will save 47.0
+                                                                                       tCO2e/year:
+ 2022                          49
+                                                                                       • Decrease in natural gas consumption from the gas
+ 2021                          43                                                        boilers: 30,000 m3/year
+                                                                                       • Increase in electricity consumption the heat pump
+ 2020                          35                                                        system: 150,000 kWh/year
+
+ 2019                          29                                                      Electrifying the building heating system will save
+                                                                                       47.0 tCO2e/year:
+ 2018                          29
+
+ 2017                          18                                                      (150,000 kWh/year x 73 gCO2eq/kWh x 0.000001
+                                                                                       tCO2eq/gCO2eq) – (30,000 m3/year x 0.001931
+ 2016                          40                                                      tCO2eq/m3)
+
+ 2015                          46                                                      = - 47.0 tCO2eq/year
+
+
+
+
+9 Generator Output Fuel Type Monthly Report |IESO
+
+10 IESO’s generation data are based on settlement purposes, whereas NIR reports data derived from StatsCan’s facility owner survey data. TAF used IESO
+
+electricity generation data.
+
+    2025 | Electricity Emissions Factors and Guidelines                                                                                                  12
+Methodology
+
+Hourly Average Emissions Factors
+                                                                Hourly AEF (gCO2eq/kWh): The total emissions from
+Hourly Average Emissions Factors (Hourly AEFs) are              electricity production in Ontario divided by the total
+similar to the Annual AEFs but reflect the average              electricity produced in a specific hour of the day, averaged
+carbon intensity of electricity consumed in Ontario             over the year.
+during any given hour, averaged across the year.
+                                                                Hour      2024       2023      2022       2021       2020
+They can be used to calculate emissions from current
+or historical electricity consumption as a proxy for               1      49         34         24        19         15
+
+quantifying long-term demand changes where a greater              2       44         30         23        18         14
+degree of precision is needed.
+                                                                  3       44         30         23        19         15
+TAF recommends the use of hourly AEFs over annual
+                                                                  4       46         33         25        22         17
+AEFs, for cases where granular consumption data is
+available and where greater precision is required (e.g.,          5       52         38         30        26         21
+
+when estimating emissions from specific time-bound                6       60         45         35        31         25
+activities or conducting carbon accounting for variable-
+                                                                  7       67         52         42        35         28
+load operations).
+                                                                  8       72         57         47        39         31
+Complete hourly AEFs are provided as a separate, downloadable
+data file.                                                        9       75         61         51        43         34
+
+                                                                  10      77         64         53        45         37
+
+                                                                  11      78         65         55        48         40
+
+                                                                  12      79         65         55        49         41
+
+                                                                  13      80         66         55        50         43
+
+                                                                  14      80         66         56        51         44
+
+                                                                  15      80         67         57        52         45
+
+                                                                  16      82         69         60        53         46
+
+                                                                  17      86         71         62        55         47
+
+                                                                  18      88         73         64        56         47
+
+                                                                  19      88         73         64        55         46
+
+                                                                 20       87         72         62        51         43
+
+                                                                  21      86         70         59        47         39
+
+                                                                 22       80         64         51        39         32
+
+                                                                  23      69         53         40        30         25
+
+                                                                 24       58         43         30        23         18
+
+
+
+
+   2025 | Electricity Emissions Factors and Guidelines                                                                         13
+Methodology
+
+ Example 3: Estimate the total emissions associated              Example 3 (continued):
+ with charging several electric vehicles (EVs) in a multi-       This disaggregated hourly consumption data is then
+ family residential building across an entire year.              aggregated across the entire year and multiplied by hourly
+ Hourly electricity emissions associated with charging EVs       AEFs to estimate the total annual emissions as follows:
+ can be estimated using hourly AEFs. In this example, we
+ are not considering load shifting or time-of-use strategies      Hour Total Consumption      2023 AEF        Total
+ where the use of MEFs would be more appropriate. Instead,       Ending (kWh)                 (gCO2eq/kWh)    Emissions (t)
+ the focus is on estimating total emissions by applying
+ hourly AEFs to the total electricity consumed in each hour        1     10,950               49              0.54
+ over a given year.
+                                                                   2     11,680               44              0.51
+ Example hourly consumption data in 2024 from connected
+ EV chargers in the building are available in the following        3     9,855                44              0.43
+ format:                                                           4     9,125                46              0.42
+
+                                                                   5     5,475                52              0.28
+                                   Hour      Total
+Date/Time Ending
+                                  Ending     Consumption (kWh)     6     7,665                60              0.46
+
+01/01/2023 01:00                      1     41.3                   7     3,650                67              0.24
+
+01/01/2023 02:00                     2      37.4                   8     5,110                72              0.37
+
+01/01/2023 03:00                     3      36.8                   9     5,475                75              0.41
+
+01/01/2023 04:00                     4      36.2                  10     5,110                77              0.39
+
+…                                    …      …                      11    5,110                78              0.40
+
+12/31/2023 20:00                     20     28.3                  12     4,745                79              0.37
+
+12/31/2023 21:00                     21     29.2                  13     4,380                80              0.35
+
+12/31/2023 22:00                     22     33.7                  14     4,745                80              0.38
+
+12/31/2023 23:00                     23     37.4                  15     5,110                80              0.41
+
+01/01/2024 00:00                     24     38.3                  16     5,110                82              0.42
+
+                                                                   17    5,840                86              0.50
+
+                                                                  18     5,475                88              0.48
+
+                                                                  19     7,665                88              0.67
+
+                                                                  20     9,855                87              0.86
+
+                                                                  21     9,490                86              0.82
+
+                                                                  22     11,315               80              0.91
+
+                                                                  23     10,220               69              0.71
+
+                                                                  24     8,760                58              0.51
+
+
+                                                                 Total   171,915              -               11.85
+
+
+
+
+    2025 | Electricity Emissions Factors and Guidelines                                                                       14
+Methodology
+
+Forecasted Emissions Factors
+
+In many cases, it is important to assess the long-term
+                                                                           Example 4: Estimate the total emissions associated
+impact of changes in electricity consumption (e.g., over
+                                                                           with two proposed retrofit options for a large
+the operational life of a heat pump). A common practice                    residential building using forecasted emission factors.
+is to carry forward the most recent year’s emissions
+                                                                           Baseline consumption and two retrofit scenarios (fuel
+factor; however, forecasted emissions factors—based on                     switching and comprehensive retrofit) are summarized
+IESO data—are likely to offer greater accuracy. Those                      below, with their estimated natural gas and electricity use.
+factors also help avoid underestimating the impact of                      Emissions are estimated using forecasted AEFs through
+future interventions, as changes in consumption will                       2050 and natural gas emissions factors.
+have increasing effects over time.
+                                                                                                                Building Energy
+TAF used the IESO’s 2025 Annual Planning Outlook                                                               Consumption (kWh)
+
+(APO)11 energy forecast scenario to estimate AEFs                          Scenario                        Electricity     Natural Gas
+through 2050. This scenario is based on simulations                                                        Consumption     Consumption
+                                                                                                           (kWh)           (m3)
+from the Capacity Expansion model, which identifies
+the least-cost supply mix to meet Ontario’s resource                       Baseline Performance:
+adequacy needs. It reflects one illustrative pathway for                   Natural gas boilers, hydronic   1,600,000       323,810
+                                                                           baseboard heaters
+meeting future electricity demand, rather than a
+definitive procurement plan.                                               Option 1 Fuel Switching:
+                                                                           Improved lighting and
+IESO forecasts evolve with policy and technological                        appliances, heat pumps for      3,300,000       9,524
+                                                                           space heating and hot water,
+developments, with uncertainty increasing over longer                      double-glazed windows)
+time horizons. While such changes may affect
+outcomes, the most current and reliable data have been                     Option 2 Comprehensive
+                                                                           Retrofit: Improved lighting
+used to generate the projected factors in this report.                     and appliances, heat pumps
+                                                                                                           2,950,000       -
+                                                                           for space heating and hot
+Complete forecasted emissions factors are available as a                   water, over cladding, triple-
+separate data file.                                                        glazed windows, solar panels
+
+                                                                           Electricity consumption is multiplied by the annual AEFs
+                                                                           for each year from 2025 to 2050. Natural gas
+     Forecasted AEFs (gCO2eq/kWh)                                          consumption is multiplied by the natural gas emissions
+                                                                           factor (1931.3 g/m³). These values are then aggregated to
+     2025*                   75
+                                                                           estimate the total emissions for the building from 2024 to
+     2026                    81                                            2050 for each scenario:
+
+     2027                    124                                           Scenario                        Total Building Emissions (t)
+                                             * The 2025 value is                                           2025-2050
+     2028                    113
+                                             calculated using the actual
+     2029                    113             2025 IESO electricity         Baseline Performance            18,438
+                                             generation outputs for the
+     2030                    106             first half of the year.       Option 1
+                                                                                                           4,972
+                                                                           Fuel Switching
+
+                                                                           Option 2
+                                                                                                           4,017
+                                                                           Comprehensive Retrofit
+
+
+
+
+11   2025 Annual Planning Outlook | IESO
+
+       2025 | Electricity Emissions Factors and Guidelines                                                                                15
+Methodology
+
+Marginal Emissions Factors
+In Ontario, natural gas power plants are frequently used   Using forecasts of the percentage of natural gas on the
+to respond to changes in demand because of their           margin provided to us by the IESO, TAF is also
+ability to increase and decrease production. In other      publishing an expanded list of MEFs. These include
+words, they are the resource primarily driving marginal    forecasted annual and forecasted seasonal factors. We
+emissions.                                                 recommend applying these factors in situations like
+                                                           load shifting, battery storage, and local generation,
+This guideline includes historical annual and monthly      where using AEFs can misrepresent carbon impacts.
+MEFs calculated using IESO’s percentage of natural gas
+on the margin. Historical annual MEFs are summarized
+                                                             Forecasted MEFs (gCO2eq/kWh):
+in the table below, and historical monthly MEFs are
+provided as a separate, downloadable data file.                        Winter          Shoulder          Summer
+
+                                                                   On   Mid  Off      Mid  Off     On   Mid  Off
+  Historical Annual MEF (gCO2eq/kWh):                       Year
+                                                                   Peak Peak Peak     Peak Peak    Peak Peak Peak
+  The percentage of times natural gas is on
+  the margin multiplied by natural gas
+  emissions intensity in a given year.                     2025 49      --      --    --     --    --     --      --
+
+ 2015                     190
+                                                           2026 349     356     356   356    349   342    345     352
+ 2016                     143
+                                                           2027 434     434     434   434    434   434    434     434
+ 2017                     84
+                                                           2028 442     442     442   442    442   442    442     442
+ 2018                     181
+                                                           2029 382     382     382   382    382   382    382     382
+ 2019                     178
+                                                           2030 397     397     397   397    393   393    393     397
+ 2020                     180
+                                                           2031 366     366     366   366    362   362    362     366
+ 2021                     241
+                                                           2032 307     311     311   311    301   304    301     307
+ 2022                     288
+                                                           2033 294     300     300   300    297   294    300     279
+ 2023                     312
+                                                           2034 268     282     285   285    251   253    253     262
+ 2024                     343
+                                                           2035 352     371     374   374    336   340    336     336
+
+                                                           2036 364     392     396   396    368   368    372     321
+
+                                                           2037 382     402     402   406    361   378    378     349
+
+                                                           2038 370     390     394   394    374   374    382     339
+
+                                                           2039 380     392     392   392    388   380    388     361
+
+                                                           2040 314     340     367   344    302   287    306     284
+
+
+
+
+   2025 | Electricity Emissions Factors and Guidelines                                                                  16
+Methodology
+
+To help address some of the complexity in using these
+                                                                 A. Estimating the blended short-run MEFs for
+limited factors in practice, TAF is providing a proxy
+                                                                 operational impact.
+method for evaluating the impacts of solar generation
+                                                                 Using an estimated solar production profile mapped
+in Example 5.
+                                                                 against the provided short-run MEFs, we estimated the
+                                                                 blended short-run factors for 2024 and 2030. Note that
+Calculation details and a user-modifiable example are provided
+                                                                 the Solar Production Allocation factors are below are for
+as a separate, downloadable data file.
+                                                                 demonstration purposes only and should be replaced with
+                                                                 a practitioner’s own estimates of production during each
+                                                                 period.
+  Example 5: Estimate the impact of installing a
+  residential rooftop solar photovoltaic system.                                         Short-Run MEF
+                                                                                          (gCO2e/kWh)
+  Avoided carbon emissions are calculated based on the
+  installation of a 10 kW solar panel over the next 10 years,                                        …            Solar
+  starting in 2026.                                              Type                 2026    2027   2035      Production
+  The adoption of residential rooftop solar, like most new,                                                    Allocation
+  distributed generation, impacts emissions from the grid in
+                                                                 Summer On Peak       345     434     336         30%
+  two ways. First, it reduces the operating output of the
+  resource on the margin (such as short-run MEF). Second, it
+                                                                 Summer Mid Peak      349     434     336          15%
+  impacts the build-out of additional generation capacity
+  (e.g., the decision to build new supply is influenced by the
+                                                                 Summer Off Peak      342     434     340          5%
+  adoption of incremental new solar in aggregate).
+  The International Financial Institution (IFI)'s approach to    Shoulder Mid Peak    352     434     336         20%
+  renewable energy projects advocates for estimating
+  avoided grid emissions based on a weighted average of          Shoulder off Peak    349     430     348
+  75% operating margin (such as short-run MEF) and 25%
+  build margin (such as long-run MEF). This example builds       Winter On Peak       356     434     374          10%
+  on this approach, with the following assumptions:
+                                                                 Winter Mid Peak      356     434     371          15%
+
+  A. Estimating the blended short-run MEFs for operational       Winter Off Peak      356     434     374          5%
+     impact
+                                                                 Blended Short-
+                                                                                      350     434     347           --
+                                                                 Run MEF*
+  B. Use the forecasted AEFs in lieu of long-run MEFs to
+     estimate impact on avoided new generation capacity.
+                                                                 * These values differ slightly from the average annual MEF
+                                                                 due to the specifics of the solar adoption example.
+  C. Use a weighted average of a) and b) that shifts from
+     short run factors initially to relying more heavily on
+     long-run factors at the end of the 10-year estimation
+     period. This relies on a more dynamic set of factors,
+     rather than the static 75%/25% split used by the IFI.
+     Practitioners may use their own assumptions here
+     based on the specific nature of their project.
+
+
+
+
+   2025 | Electricity Emissions Factors and Guidelines                                                                        17
+Methodology
+
+  B. Use of forecasted annual AEFs as a proxy for long-            C. Use a weighted average of short-run and long-run
+  run MEFs to estimate impact of grid supply capacity.             factors to estimate overall impact for the next 10 years.
+  In lieu of published long-run MEFs, we use provided annual       We assume that solar completely displaces operational
+  average emissions factors to estimate the impact on              resources on the margin in its first two years of operation,
+  future grid supply.                                              and then starts to influence long-term grid supply
+                                                                   decisions over time. The assumed Operational Weighting
+                                 Forecasted Annual AEF             Factor represents to what extent solar production in that
+ Year
+                                 (gCO2e/kWh)                       year displaces operational output (as opposed to new grid
+                                                                   supply).
+ 2026                             81
+
+                                                                             Assumed Emissions Factor (gCO2e/kWh)
+ 2027                             124
+
+ 2028                             113                                        Short-Run       Long-Run
+                                                                                                               Operational   Weighted
+                                                                   Year      (Operational)   (Grid Capacity)
+                                                                                                               Weighting     Factor
+ 2029                             113                                        Factor          Factor
+
+
+ 2030                             106                              2026      350             81                100%          350
+
+ 2031                             98                               2027      434             124               100%          434
+
+ 2032                             67                               2028      442             113               95%           426
+
+ 2033                             54                               2029      382             113               90%           355
+
+ 2034                             48                               2030      395             106               85%           351
+
+ 2035                             44                               2031      364             98                80%           311
+
+                                                                   2032      305             67                75%           246
+
+Note that most solar panels have an operational lifetime of at     2033      295             54                70%           223
+least 25 years, and any full assessment of the carbon reduction
+potential of solar PV should reflect that. We have provided a      2034      264             48                65%           188
+simplified example here as a starting point to illustrate the
+complexity of evaluating these types of investments.               2035      347             44                60%           226
+While there remains significant uncertainty as to which resource
+                                                                   Average                                                   311.0
+will be displaced by distributed solar beyond the next decade, a
+practitioner could apply a multiple of 1.5 or 2.0 to the above
+value to estimate the impact over the entire 25-year lifetime of   Assuming that the average solar panel in Toronto outputs
+the system.                                                        1,163 kWh for each kW of capacity, we estimate the total
+                                                                   carbon emissions avoided over a 10-year period:
+
+
+                                                                   1,163 kWh/kW x 10 kW x 311.0 gCO2eq/kWh x 10 years
+
+                                                                   = 36,169,300 gCO2eq (36.2 tCO2eq)
+
+
+
+
+   2025 | Electricity Emissions Factors and Guidelines                                                                                  18
+Methodology
+
+Electricity Generation
+The best available source of information to estimate                  To estimate the average electricity emission factors, we
+average emissions factors is the Generator Output and                 calculate the proportion of natural gas in IESO’s total
+Capability Report (IESO, Generator Output and                         grid electricity generation. We then apply grid gas
+Capability Report, 2023) which presents the energy                    generation intensity (gas fuel generation in GWh
+output and capability for generating facilities in the                divided by gas fuel emissions in ktCO₂e) and account
+IESO-administered energy market with a maximum                        for transmission and distribution losses. Loss factors
+output capability of 20 MW or more.                                   are derived from the NIR report and range from 9–10%
+                                                                      in Ontario.
+The electricity generation on an average day follows a
+similar pattern as demand, with a small peak between                  Since Toronto Hydro already includes distribution
+8-9 a.m. and a more significant one between 5-7 p.m.                  losses in its consumption and billing data, adjustments
+                                                                      are needed to avoid double counting. Toronto Hydro
+                                                                      data users should first divide the reported
+Using this data carries certain limitations:
+                                                                      consumption by 1.04 (for residential and small
+• “Behind-the-meter” generation in Ontario is not                     commercial customers) or by 1.01 (for large
+  captured by IESO’s generation data, which only                      commercial customers), and then multiply by TAF’s
+  reports distribution connected and contracted                       emissions factors, which already include
+  generators. This guideline is not intended to provide               transmission and distribution losses.
+  information or emissions factors for this type of
+  electricity generation.
+                                                                      Marginal Electricity Emissions Factors:
+• In generating the average emissions factors, TAF                    Specifically for historic annual and monthly MEFs, TAF
+  relies on generators with capacities greater than 20                is providing factors for 2015-2024 generated using
+  MW. Smaller generators (e.g., <20 MW) are not                       IESO’s monthly percentage of gas on the margin data.
+  captured in our calculations. As of June 2025, there
+  are 3,436 active contracts12 with an output capability              To estimate the forecasted MEFs, the proportion of
+  of 20 MW or less that account for 3,369 MW in                       natural gas as the marginal resource was obtained from
+  aggregate capacity. Of those, only 22 contracted small              IESO and applied to NIR’s grid gas generation intensity.
+  generators run on natural gas, with a total capacity of              According to IESO projections, natural gas is expected
+  115 MW.                                                             to serve as the marginal resource 100% of the time by
+                                                                      2030.
+
+Average Electricity Emissions Factors:
+Historical AEFs are estimated using IESO’s electricity
+generation output combined with natural gas plant
+emission intensities from the NIR, as IESO relies on NIR
+values in its historical reporting. Forecasted AEFs are
+estimated using IESO’s generation forecasts and IESO’s
+own projected natural gas plant emission intensities,
+since NIR does not publish forecasted values.
+
+
+
+
+12 Available data from the Active Contracted Generation List | IESO
+
+
+
+    2025 | Electricity Emissions Factors and Guidelines                                                                     19
+Methodology
+
+Comparisons of Electricity Emissions:
+Figure A1 compares grid electricity emissions based on                   While emissions are projected to decline in the long
+TAF’s updated 2025 estimates, IESO’s 2025 APO, and                       term, there is lots of uncertainty. Future demand remains
+IESO’s 2024 scenarios (as-is, high nuclear and the                       uncertain and natural gas is expected to serve as the
+scenario in the six-graph report). Historical emissions                  marginal resources for the vast majority of time over the
+are not fully aligned between TAF and IESO, primarily                    next five years. And recent IESO procurements have
+because IESO has not yet updated their historical                        been fuel-neutral which may result in more new gas
+factors, which have already been corrected by NIR.                       capacity than estimated. Long-term emissions
+However, starting in 2025, the emissions projections                     projections appear favourable on paper, however,
+are consistent between TAF and IESO estimates.                           realizing these reductions will require substantial
+                                                                         operational and policy changes in planning and decision-
+                                                                         making.
+
+
+
+
+                                                         Electricity Emissions, Mt
+ 24
+
+
+
+
+ 20
+
+
+
+
+  16
+
+
+
+
+  12
+
+
+
+
+  8
+
+
+
+
+  4
+
+
+
+
+  0
+       2015     2018       2021       2024       2027       2030        2033       2036      2039         2042    2045      2048
+
+
+              IESO APO 2025       TAF 2025 (updated)      IESO APO 2024 (As Is)    IESO APO 2024 (High Nuclear)   IESO Six graph 2024
+
+                                       Figure A1 – Grid Electricity Emissions: Historical and Forecasts
+
+
+
+
+   2025 | Electricity Emissions Factors and Guidelines                                                                              20
+\
+

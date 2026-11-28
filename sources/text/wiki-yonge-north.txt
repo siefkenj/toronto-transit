@@ -1,0 +1,408 @@
+ 
+ Yonge North subway extension - Wikipedia 
+ Jump to content 
+ Main menu 
+ Main menu 
+ move to sidebar 
+ hide 
+ Navigation
+ Main page Contents Current events Random article About Wikipedia Contact us 
+ Contribute
+ Help Learn to edit Community portal Recent changes Upload file Special pages 
+ Search 
+ Search 
+ Appearance 
+ Donate 
+ Create account 
+ Log in 
+ Personal tools 
+ Donate 
+ Create account 
+ Log in 
+ Contents 
+ move to sidebar 
+ hide 
+ (Top) 
+ 1 
+ Background of Line 1 extensions 
+ 2 
+ History of YNSE 
+ Toggle History of YNSE subsection 
+ 2.1 
+ Revised plan 
+ 2.2 
+ Procurement 
+ 2.2.1 
+ Advance tunnel 
+ 2.2.2 
+ Stations, rails and systems 
+ 3 
+ Construction 
+ 4 
+ Busway 
+ 5 
+ References 
+ Toggle the table of contents 
+ Yonge North subway extension 
+ 1 language 
+ فارسی 
+ Edit links 
+ Article 
+ Talk 
+ English 
+ Read 
+ Edit 
+ View history 
+ Save 
+ Tools 
+ Tools 
+ move to sidebar 
+ hide 
+ Actions
+ Read 
+ Edit 
+ View history 
+ Save 
+ General
+ What links here Related changes Upload file Permanent link Page information Cite this page Get shortened URL Switch to legacy parser 
+ Print/export
+ Download as PDF Printable version 
+ In other projects
+ Wikidata item 
+ Appearance 
+ move to sidebar 
+ hide 
+ From Wikipedia, the free encyclopedia 
+ (Redirected from Yonge North Subway Extension ) 
+ Under construction subway extension to Richmond Hill, Ontario 
+ This article is about the subway extension to Richmond Hill. For the 1970s subway extension to Finch, see Yonge subway extension (1974) . 
+ "},"logo_width":{"wt":""},"image":{"wt":"Yonge North subway extension launch shaft.jpg"},"image_width":{"wt":""},"caption":{"wt":"Launch shaft for the extension south of [[Ontario Highway 407|Highway 407]], with the [[tunnel boring machines]] being assembled in October 2026"},"type":{"wt":"[[Rapid transit]]"},"system":{"wt":"[[Toronto subway]]"},"status":{"wt":"Under construction"},"locale":{"wt":"[[Toronto]], [[Markham, Ontario|Markham]], [[Vaughan]], and [[Richmond Hill, Ontario|Richmond Hill]], Ontario"},"stations":{"wt":"5"},"open":{"wt":""},"close":{"wt":""},"owner":{"wt":"[[Metrolinx]]"},"operator":{"wt":"[[Toronto Transit Commission]]"},"character":{"wt":""},"depot":{"wt":""},"stock":{"wt":""},"linelength":{"wt":"{{convert|8|km|mi|abbr=on|0}}"},"tracklength":{"wt":""},"gauge":{"wt":"{{Track gauge|Toronto|allk=on}}"},"speed":{"wt":""},"elevation":{"wt":""},"map":{"wt":"{{Yonge North subway extension|inline=yes}}"}},"i":0}}]}'> Yonge North subway extension Launch shaft for the extension south of Highway 407 , with the tunnel boring machines being assembled in October 2026 Overview Status Under construction Owner Metrolinx Locale Toronto , Markham , Vaughan , and Richmond Hill , Ontario Stations 5 Service Type Rapid transit System Toronto subway Operator Toronto Transit Commission Technical Line   length 8   km (5   mi) Track gauge 4   ft   10 + 7 ⁄ 8   in ( 1,495   mm ) Toronto gauge 
+ Route map 
+ Legend 
+ Yonge Street Rapidway 
+ Storage facility 
+ High Tech 
+ Highway 7 Rapidway 
+ ;</span> uINTq<span typeof=\"mw:Entity\" id=\"mwCw\">;</span> HUBa"}'> ;</span> uINTq<span typeof=\"mw:Entity\" id=\"mwDQ\">;</span> HUBa"}'> ;</span> uINTq<span typeof=\"mw:Entity\" id=\"mwDw\">;</span> HUBa"}'> 
+ Richmond Hill Centre Terminal 
+ ;</span> HUBlf"}'> ;</span> HUBlf"}'> ;</span> HUBeq"}'> ;</span> HUBeq"}'> 
+ Bridge 
+ Richmond Hill line 
+ Royal Orchard 
+ East Don River 
+ Clark 
+ CN York Subdivision 
+ ;</span> GRZq"}'> ;</span> GRZq"}'> 
+ Steeles 
+ York Region Toronto 
+ Finch 
+ To Vaughan via Union 
+ All stations are accessible 
+ This diagram: view talk edit 
+ The Yonge North subway extension ( YNSE ) is an extension of the eastern branch of the Toronto subway 's Line 1 Yonge–University north of Finch station to Richmond Hill in York Region , Ontario. The 8-kilometre (5-mile) extension will add five new stations   – three underground and two at surface level   – and had an estimated cost of $5.6   billion as of 2021 [ update ] . [ 1 ] [ 2 ] 
+ The three underground stations will be located on Yonge Street at Steeles Avenue , Clark Avenue, and Royal Orchard Boulevard, respectively. [ 3 ] North of Royal Orchard, the line will curve east then turn back north and emerge above ground to run parallel to GO Transit 's Richmond Hill line . The two surface-level stations will be situated along the railway corridor. [ 1 ] One of these   – Bridge station, located underneath adjacent overpasses carrying Highway 7 and Highway 407   – will serve as a key intermodal hub, connecting with York Region Transit (YRT) and GO buses and offering direct access to the existing Langstaff GO Station , with the terminal station located a short distance to the north at High Tech Road. [ 4 ] Preliminary construction work began in 2023, with the tunnelling contract awarded in 2025. 
+ Originally, a 7.4-kilometre (4.6   mi) extension was conceived with six fully underground stations: Cummer/Drewry, Steeles, Clark, Royal Orchard, Langstaff/Longbridge, and Richmond Hill Centre . While first priced at $5.6   billion in 2017, [ 5 ] [ 6 ] the cost for this fully underground version had increased to $9.3   billion by 2021, necessitating the reduction in scope that led to the five-station plan. [ 1 ] 
+ Expected to take a decade to complete, the YNSE aims to reduce traffic congestion by eliminating an estimated 2,500 daily bus trips along its corridor. It is forecast to serve 94,000 daily riders and, by 2031, carry 58   million annual passengers. [ 7 ] [ 8 ] York Region anticipates that the extension will generate 31,000 jobs. [ 5 ] 
+ Background of Line 1 extensions [ edit ] 
+ Further information: Yonge subway extension (1974) , Spadina subway line , and Toronto–York Spadina subway extension 
+ Line 1 Yonge–University opened in 1954 between Eglinton and Union stations [ 9 ] and was extended multiple times in the following decades. The first extension, opened in 1963, was the first leg of the western branch, running from Union below University Avenue to terminate at Bloor and St. George Streets. [ 9 ] [ 10 ] In the early 1970s, the Yonge branch was extended north of Eglinton as a two-phase project , reaching York Mills Road in 1973 [ 9 ] [ 11 ] and Finch Avenue in 1974. [ 9 ] [ 12 ] In 1978, an eight-stop extension of the western branch opened, running partially below Allen Road and terminating at Wilson Avenue . [ 9 ] 
+ In 1989, the Network 2011 plan proposed a loop that would connect the western and eastern branches via the hydro corridor north of Finch Avenue. However, officials from York University and York Region lobbied for the loop to run through the university campus and along Steeles Avenue, arguing that it would better serve commuters. [ 13 ] While a one-station extension of the western branch to Sheppard Avenue was opened in 1996, [ 14 ] [ 15 ] the loop plan was abandoned after the City of Vaughan lobbied in 2000 for a northward extension to facilitate the development of Vaughan Metropolitan Centre . [ 16 ] In its place, the Toronto–York Spadina subway extension was built, opening in December 2017. [ 13 ] [ 17 ] 
+ History of YNSE [ edit ] 
+ Schematic map of the Yonge North extension In 2001, the Toronto Transit Commission (TTC) completed a rapid transit expansion study, which showed that an extension of the Yonge subway to Highway 7 in Richmond Hill, had "significant long term potential". However, the study also noted that an extension could cause overcrowding on the existing line south of Bloor–Yonge station . [ 18 ] 
+ In 2002, York Region published a transportation master plan, which included north–south rapid transit on Yonge Street, connecting Newmarket to the Yonge subway. [ 18 ] In 2006, work began on the environmental assessment for an extension of the Yonge subway to York Region. In June 2007, the Ontario government pledged funding towards the YNSE as part of its MoveOntario 2020 rapid transit growth network. [ 19 ] 
+ In January 2009, Toronto City Council approved the YNSE in principle, provided there were upgrades to support the additional ridership on Line 1 Yonge–University as a result of the extension, such as the construction of the Downtown Relief line and automatic train control . [ 20 ] Politicians noted that in the morning rush hours, southbound trains on the Yonge line usually reach capacity between York Mills and Eglinton stations. [ 7 ] 
+ In April 2009, the environmental assessment for the extension was approved. [ 21 ] The plan was for a 6.8-kilometre (4.2-mile) extension that was to have six new underground stations (Cummer/Drewry, Steeles, Clark, Royal Orchard, Langstaff/Longbridge, and Richmond Hill Centre), bus terminals at Steeles and Richmond Hill Centre stations, a bus loop at Cummer/Drewry station and commuter parking at Langstaff/Longbridge. [ 21 ] [ 22 ] The TTC estimated that the extension would cost around $2.4   billion to build. [ 22 ] In 2012, a YSNE design report suggested eliminating Royal Orchard station from the project due to low ridership projections. Royal Orchard was estimated to have around two-thirds lower ridership than Bessarion on Line 4 Sheppard , the least-used station on the subway system at the time. [ 23 ] 
+ In November 2014, an addendum to the environmental assessment was approved to include an underground train storage facility and surface facilities. [ 21 ] The City of Toronto and the TTC expected that the provincial government would pay for construction of the extension, and that the increase in operating costs would "be at no cost to the City of Toronto". [ 22 ] 
+ In March 2016, York Region officials stated their belief that SmartTrack , electrified GO service , the Spadina subway extension and automatic train control would be implemented by 2026, sufficient to support the extra ridership of an extension to Richmond Hill. Thus, the deputy mayor of Richmond Hill wanted to start construction of the extension by 2019. [ 7 ] On June 2, 2016, the provincial government allocated $55   million to Metrolinx in order to work with the TTC and York Region on a detailed plan for the subway extension. [ 5 ] [ 21 ] In May 2017, Toronto mayor John Tory announced that he would not support planning for the YNSE unless a funding commitment was made for the Relief Line , intended to alleviate overcrowding on Line 1. [ 6 ] 
+ In April 2019, Metrolinx announced that they would be proceeding with the YNSE at an estimated cost of $5.6   billion. It was to open after the Ontario Line (a subway project proposed by Metrolinx that superseded the Relief Line proposal), which was expected to improve capacity constraints on Line 1 Yonge–University. [ 24 ] [ 25 ] Work to design the extension began, with $36   million contributed by York Region. [ 26 ] 
+ In May 2021, the Government of Canada pledged $26.8   billion to rapid transit projects in the Greater Toronto Area , with $5.6   billion going towards the YNSE. [ 27 ] 
+ In February 2023, preliminary works began at Finch station, allowing for easier construction of the extension in future. [ 28 ] In August 2025, it was announced that the TTC planned to purchase 70 new subway trains from Alstom , with some of these trains to be deployed along Line 1 intended for use by the YNSE while the remaining trains were to be deployed along Line 2 amid that line's extension. [ 29 ] 
+ Revised plan [ edit ] 
+ The vicinity of the extension's terminus in Richmond Hill 
+ In March 2021, the Ontario government announced plans to scale back the YNSE to reduce its costs, which had increased to an estimated $9.3   billion. Key changes included cutting the number of stations from six to four and shifting sections of the line to the surface. One of three stations   – Cummer, Clark, or Royal Orchard   – was targeted for elimination, which was expected to save $400–500   million. The two northernmost stations, Langstaff/Longbridge and Richmond Hill Centre, were to be replaced by two surface stations, Bridge and High Tech. [ 1 ] 
+ In May 2021, the federal government announced that $10.4   billion would be invested in rapid transit projects in the Greater Toronto Area , with the YNSE receiving around $2.2   billion in federal funding. [ 30 ] 
+ Also eliminated was the planned replacement of the Yonge Street bridge over the East Don River , which dips into its valley, with a higher double-deck span that would carry subway trains on its lower deck in the same manner as the Prince Edward Viaduct carries Line 2 Bloor–Danforth trains over the wider and deeper valley of the Don River proper; the new plan has the line simply being tunnelled under the river and retains the existing bridge. [ 31 ] 
+ This change also resulted in a revision of the originally planned direct route under Yonge Street to Richmond Hill Centre to one veering east at Royal Orchard Boulevard and then turning back north and surfacing to run along the Canadian National / GO rail corridor to the new Bridge station location. This meant the line would now run underneath homes in the Royal Orchard neighbourhood in Thornhill , a district straddling the limits of the cities of Markham and Vaughan along Yonge Street. This angered residents, who were concerned about noise and vibrations from subway trains passing under their homes. A protest   – attended by politicians such as Markham's deputy mayor and York Regional councillor Don Hamilton, Markham councillor Keith Irish, and Thornhill member of Parliament Peter Kent   – was held on September 17, 2021, demanding the subway be routed back under Yonge Street. [ 32 ] To address the issue, Metrolinx adjusted the new route by running it under Bay Thorn Drive to reduce the number of houses the line would pass under from 40 to 20 and increased the tunnel depth to a minimum of 21 metres (69   ft) . [ 33 ] 
+ In July 2021, Ontario officials confirmed that the YNSE would include a station at Clark Avenue. [ 34 ] In January 2022, the inclusion of a station at Royal Orchard Boulevard was also confirmed. This station was to be funded by revenues related to the intensification of the surrounding area as a transit-oriented community . [ 35 ] 
+ Procurement [ edit ] 
+ Yonge North subway extension project sign at Finch station 
+ The Yonge North subway extension consists of two primary contracts. To expedite construction, tunnelling will begin first, followed by a separate contract to build the stations, rail, and systems. [ 36 ] [ 37 ] 
+ Advance tunnel [ edit ] 
+ On April 27, 2023, Infrastructure Ontario and Metrolinx issued a request for qualifications (RFQ) for the advance tunnel contract, marking the first phase of procurement for the Yonge North subway extension. [ 38 ] 
+ This contract includes: 
+ the design and construction of a 6.3-kilometre (3.9   mi) tunnel from the existing Finch station to a portal south of Highway 407 
+ the design and construction of launch and extraction shafts, tunnels, as well as headwalls for stations and support of excavation for emergency exit buildings 
+ the design, procurement, and supply of tunnel-boring machines and tunnel liner segments 
+ the reinforcement and improvement of soil and works necessary to facilitate tunnelling under and next to the CN Railway tracks and the York–Durham sewage system 
+ the construction of CN right-of-way separation barriers to expedite safe corridor access and construction 
+ On December 1, 2023, Infrastructure Ontario and Metrolinx released a request for proposals (RFP) for the advance tunnel contract package. Three teams were shortlisted through the RFQ process   – CrossTransit Group ( Vinci , Ferrovial , Sener, Janin Atlas), North End Connectors ( Aecon , Dragados , Ghella , EXP, TYPSA), and Toronto–York Tunnel Connectors ( Acciona , Bouygues , Hatch, Parsons )   – and invited to submit proposals detailing how they would deliver the project. [ 39 ] In August 2025, the $1.4-billion contract was awarded to North End Connectors. [ 40 ] 
+ Stations, rails and systems [ edit ] 
+ On October 16, 2025, Infrastructure Ontario and Metrolinx issued a request for qualifications (RFQ) for the stations, rails and systems (SRS) contract. [ 41 ] Infrastructure Ontario estimated the cost of the contract to be around $4   billion, with a contract execution date of between 2027 and 2029. [ 42 ] 
+ The contract will include the design, construction and commissioning of: 
+ five new subway stations, bus loops and emergency exits 
+ track, power, signalling and other mechanical and electrical systems 
+ a new train storage facility 
+ integration with the existing Line 1 service 
+ Construction [ edit ] 
+ The southeast site of Steeles station in October 2026, with construction hoarding advertising the subway extension 
+ In the second quarter of 2026, commercial buildings at the southeast corner of Yonge Street and Steeles Avenue were demolished, as was a former Hudson's Bay location at Centerpoint Mall at the southwest corner beginning that June, to make way for Steeles station and for the temporary diversion of Yonge Street to accommodate the construction. [ 43 ] 
+ Construction of the extension itself began in mid-2026 south of Highway 407 with the excavation of the launch shaft for the two tunnel boring machines (TBMs) that will dig the tunnels. The TBMs were built in Germany and were shipped to Canada by sea. [ 44 ] The first TBM segments were lowered into the launch shaft in October 2026. [ 45 ] 
+ Busway [ edit ] 
+ Main article: Yonge Street Rapidway 
+ Given the wait for the Richmond Hill extension, there were plans to construct Viva (YRT's bus rapid transit operations) bus lanes along Yonge Street from Finch Avenue to Highway 7. [ 46 ] [ failed verification ] However, by April 2014, the plan was scrapped in favour of only constructing the busway north of Highway 7. [ citation needed   ] A group in York Region had lobbied for the plan's cancellation due to concerns about a loss of treed boulevards and private property when widening Yonge Street for bus lanes through Thornhill . [ 47 ] The revised busway, known as the Yonge Street Rapidway , opened in December 2020. [ 48 ] 
+ References [ edit ] 
+ 1 2 3 4 Moore, Oliver (March 18, 2021). "Ontario scales back on proposed Yonge subway extension" . The Globe and Mail . Archived from the original on March 18, 2021 . Retrieved March 18, 2021 . 
+ ↑ "Yonge North Subway Extension" . Metrolinx . Archived from the original on April 17, 2021 . Retrieved April 10, 2021 . 
+ ↑ "Clark Station to be included as fourth stop on Yonge North Subway Extension" . Metrolinx News . Metrolinx. July 16, 2021. Archived from the original on July 16, 2021 . Retrieved July 16, 2021 . 
+ ↑ "A launch pad to explore the region: a closer look at Bridge Station" . Metrolinx . April 6, 2021. Archived from the original on April 6, 2021 . Retrieved April 7, 2021 . 
+ 1 2 3 Spurr, Ben (June 2, 2016). "Yonge subway extension to York Region takes step forward" . Toronto Star . Archived from the original on June 2, 2016 . Retrieved June 3, 2016 . 
+ 1 2 Spurr, Ben (May 9, 2017). "Mayor John Tory threatens to block subway extension unless province pays for relief line" . Toronto Star . Archived from the original on May 9, 2017 . Retrieved May 9, 2017 . 
+ 1 2 3 Kalinowsski, Tess (March 3, 2016). "York Region pitches Justin Trudeau on Yonge subway extension" . Toronto Star . Archived from the original on June 2, 2016 . Retrieved June 3, 2016 . 
+ ↑ "Yonge North Subway Extension" . www.metrolinx.com . Retrieved August 21, 2025 . 
+ 1 2 3 4 5 "2013 TTC Operating Statistics" . Toronto Transit Commission . Archived from the original on July 25, 2021 . Retrieved October 2, 2024 . 
+ ↑ "The University Subway - Transit Toronto - Content" . transittoronto.ca . Retrieved June 26, 2026 . 
+ ↑ "York Mills - Transit Toronto - Subway Station Database" . transittoronto.ca . Retrieved June 26, 2026 . 
+ ↑ "Finch - Transit Toronto - Subway Station Database" . transittoronto.ca . Retrieved June 26, 2026 . 
+ 1 2 Bow, James. "A Subway To York University And Beyond: The province proposes a belt line " . Transit Toronto . Archived from the original on May 3, 2018 . Retrieved May 2, 2018 . 
+ ↑ Bow, James. "Downsview Station" . Transit Toronto . Archived from the original on February 13, 2021 . Retrieved March 15, 2020 . 
+ ↑ "Downsview station officially becomes Sheppard West" . CBC News . May 7, 2017 . Retrieved July 26, 2024 . 
+ ↑ "Vaughan" . Toronto Star . November 8, 1988. Archived from the original on April 4, 2017. 
+ ↑ "Justin Trudeau joins premier, mayor at TTC line 1 extension opening" . CBC News . December 15, 2017 . Retrieved September 16, 2023 . 
+ 1 2 "Yonge Subway Extension – Finch Station to Richmond Hill Centre Transit Project Assessment Environmental Project Report" (PDF) . York Region Rapid Transit Corporation . January 30, 2009. pp.   5– 11 . Retrieved August 21, 2025 . 
+ ↑ Government of Ontario (2007). MoveOntario 2020 Projects Archived July 9, 2007, at the Wayback Machine Retrieved on October 14, 2007. 
+ ↑ Haynes, Allison (January 6, 2009). "City's Demands Push Price Of Subway To $5B" . National Post . Toronto , Ontario , Canada. [ dead link ] 
+ 1 2 3 4 "Yonge North Subway Extension Planning Moving Forward" . Ontario Ministry of Transportation. June 2, 2016. Archived from the original on June 2, 2016 . Retrieved June 5, 2016 . 
+ 1 2 3 "Yonge Subway Extension – Environmental Assessment Submission and Project Update" (PDF) . City of Toronto . December 16, 2008 . Retrieved September 5, 2025 . 
+ ↑ "Yonge Subway Extension Conceptual Design Services Contract Y85-9 Conceptual Design Report" (PDF) . York Region Rapid Transit Corporation . March 2012. p.   iii . Retrieved September 5, 2025 . 
+ ↑ Spurr, Ben (February 15, 2020). "How Ford's Ontario Line plan came together in just three months — with secrecy, a shifting route and a consultant" . Toronto Star . Archived from the original on February 16, 2020 . Retrieved February 15, 2020 . 
+ ↑ "New metro line and airport light rail included in Toronto expansion plan" . Railway Gazette International . April 11, 2019 . Retrieved August 21, 2025 . 
+ ↑ "Yonge North Subway Extension | facts" (PDF) . York Region Rapid Transit Corporation . May 5, 2021 . Retrieved August 21, 2025 . 
+ ↑ "Largest public transit investment in GTA history will create jobs and kickstart the economy" . Government of Canada . May 11, 2021 . Retrieved August 21, 2025 . 
+ ↑ "Early upgrades begin at Finch Station for Yonge North Subway" . Metrolinx . February 27, 2023 . Retrieved August 21, 2025 . 
+ ↑ Carter, Adam; Rieti, John (August 15, 2025). "Toronto pursuing sole-sourced deal for new TTC trains in wake of U.S. tariffs" . CBC News . Retrieved August 21, 2025 . 
+ ↑ "Largest public transit investment in GTA history will create jobs and kickstart the economy" . Government of Canada . May 11, 2021 . Retrieved August 21, 2025 . 
+ ↑ "Yonge Subway Extension Conceptual Design Services Contract Y85-9 Conceptual Design Report: East Don River bridge (P. 122-127)" (PDF) . TTC/VivaNext. March 2012 . Retrieved August 31, 2025 . 
+ ↑ Zangouei, Aileen (September 20, 2021). "Royal Orchard residents want MP-to-be to put Yonge North Subway Extension back on Yonge Street" . Markham Economist & Sun . Retrieved August 30, 2025 . 
+ ↑ Verster, Phil (December 7, 2021). "Metrolinx CEO on refined route for Yonge North Subway Extension" . Metrolinx . Retrieved September 2, 2025 . 
+ ↑ "Ontario announces 4th stop on Yonge North subway extension" . CBC News . July 16, 2021. Archived from the original on July 16, 2021 . Retrieved July 16, 2021 . 
+ ↑ Riedner, Heidi (January 14, 2022). "Province adds Royal Orchard station in Thornhill to Yonge subway extension" . Thornhill Liberal . Archived from the original on January 14, 2022 . Retrieved January 14, 2022 . 
+ ↑ "RFQ issued for tunnelling work on Yonge North Subway Extension" . ConstructConnect . April 27, 2023. Archived from the original on April 27, 2023 . Retrieved April 27, 2023 . 
+ ↑ "Yonge North Subway Extension" . Infrastructure Ontario . Archived from the original on May 6, 2023 . Retrieved May 6, 2023 . 
+ ↑ "Request for Qualifications Issued for Advance Tunnel Contract on the Yonge North Subway Extension" . Infrastructure Ontario . Archived from the original on May 6, 2023 . Retrieved May 6, 2023 . 
+ ↑ "Request for Proposals Issued to Shortlisted Teams for the Yonge North Subway Extension Tunnelling Contract" . Infrastructure Ontario . Retrieved December 1, 2023 . 
+ ↑ Ramos, Daniel (August 6, 2025). "Ontario awards $1.4B contract for Line 1 subway extension" . The Trillium . Retrieved August 9, 2025 . 
+ ↑ "Request for Qualifications Issued for Stations, Rail and Systems Contract for the Yonge North Subway Extension" . Infrastructure Ontario . October 16, 2025 . Retrieved October 17, 2025 . 
+ ↑ "October 2025 Market Update" (PDF) . Infrastructure Ontario . June 5, 2025 . Retrieved October 29, 2025 . 
+ ↑ "Abandoned department store in Toronto mall now being demolished" . www.blogto.com . Retrieved June 19, 2026 . 
+ ↑ "Shovels in the ground for Yonge North Subway Extension" . Metrolinx. July 28, 2026 . Retrieved October 13, 2026 . 
+ ↑ "Photo of TBM segment in launch shaft" . Urban Toronto (forum photo) . October 10, 2026 . Retrieved October 13, 2026 . 
+ ↑ "York Region vivaNext Rapidways" (PDF) . Metrolinx . Archived from the original (PDF) on April 24, 2014 . Retrieved April 23, 2014 . 
+ ↑ "Editorials – Don't count on Yonge subway just yet" . The Newmarket Era . August 15, 2007. Archived from the original on July 1, 2018 . Retrieved June 6, 2016 – via Yorkregion.com. 
+ ↑ @YRTViva (December 17, 2020). "As of this Sunday, Dec. 20, Viva blue 🐳 riders can travel along the new corridor on Yonge" ( Tweet ) – via Twitter . 
+ v t e Toronto Transit Commission Subway 
+   Yonge–University 
+   Bloor–Danforth 
+   Sheppard 
+   Eglinton 
+   Finch West 
+ Ontario Line   † 
+ Public art 
+ Rolling stock 
+ Signals 
+ Stations 
+ Trackage 
+ Streetcars 
+ 501 Queen 
+ 503 Kingston Rd 
+ 504 King 
+ 505 Dundas 
+ 506 Carlton 
+ 507 Long Branch 
+ 508 Lake Shore 
+ 509 Harbourfront 
+ 510 Spadina 
+ 511 Bathurst 
+ 512 St. Clair 
+ King Street Transit Priority Corridor 
+ Loops 
+ Queens Quay station 
+ Rolling stock 
+ Bus 
+ Blue Night Network 
+ Routes 
+ 900 Airport Express 
+ Scarborough busway 
+ Wheel-Trans 
+ York University busway 
+ History 
+ St. Clair Carhouse 
+ Toronto-gauge railways 
+ Extension projects 
+ Yonge subway extension (1974) 
+ Spadina subway line 
+ Toronto–York Spadina subway extension 
+ Yonge North subway extension   † 
+ Eglinton Crosstown west extension   † 
+ Scarborough subway extension   † 
+ Former services 
+ 502 Downtowner 
+ 514 Cherry 
+ 521 Exhibition East 
+ 522 Exhibition West 
+ Gray Coach 
+ Toronto Coach Terminal 
+ Sunnyside Bus Terminal 
+   Line 3 Scarborough 
+ McCowan Yard 
+ Trolley buses 
+ Incidents 
+ 1995 Russell Hill subway accident 
+ 2006 strike 
+ 2008 strike 
+ Defunct proposals & projects 
+ Eglinton West line 
+ Network 2011 
+ Queen subway line 
+ Relief Line 
+ Transit City 
+ Don Mills LRT 
+ Jane LRT 
+ Predecessors 
+ Williams Omnibus Bus Line (1849–1862) 
+ Toronto Street Railway (1861–1891) 
+ Metropolitan line (1885–1904) 
+ Toronto Railway Company (1891–1921) 
+ Toronto and York Radial Railway (1904–1922) 
+ Toronto Civic Railways (1912–1921) 
+ Toronto Transportation Commission (1921–1953) 
+ Hydro-Electric Railways (1922–1927) 
+ Facilities 
+ Davisville Yard 
+ Eglinton MSF 
+ Greenwood Yard 
+ Hillcrest Complex 
+ Keele Yard 
+ Leslie Barns 
+ Roncesvalles Carhouse 
+ Russell Carhouse 
+ William McBrien Building 
+ Wilson Yard 
+ Proposed 
+ Eglinton East LRT 
+ Waterfront East LRT 
+ Waterfront West LRT 
+ Miscellaneous 
+ Accessibility 
+ Fares 
+ Presto card 
+ Metrolinx 
+ Personnel 
+ Transit Enforcement Unit 
+ Typeface 
+ Projects under construction are listed in italics and with a dagger (†) 
+ v t e Rapid transit projects in the Big Move 
+ Metrolinx 
+ The Big Move (2008) 
+ Regional express rail 
+ Barrie 
+ Bolton 
+ Kitchener 
+ Lakeshore East 
+ Lakeshore West 
+ Niagara extension 
+ Locust Hill 
+ Midtown corridor 
+ Milton 
+ Richmond Hill 
+ Seaton 
+ Stouffville 
+ Union Pearson Express 
+ Subway 
+ Spadina extension 
+ Yonge extension 
+ Relief Line 
+ Light rail transit 
+ A-Line 
+ B-Line 
+ Don Mills 
+ Eglinton / Eglinton West 
+ Finch West 
+ Hurontario 
+ Jane 
+ Scarborough 
+ Scarborough Malvern 
+ Sheppard East 
+ T-Line 
+ Waterfront West 
+ Bus rapid transit 
+ 407 Transitway 
+ 427 North/South 
+ Dundas 
+ Durham–Scarborough 
+ Green Lane 
+ Highway 7 
+ Mississauga Transitway 
+ Queen (Peel) 
+ Steeles (Peel) 
+ Steeles (Toronto) 
+ Yonge 
+ Other rapid transit 
+ Brant 
+ Brock Road 
+ McCowan 
+ Oshawa Connector 
+ Simcoe 
+ Steeles–Taunton (Durham) 
+ Trafalgar 
+ Trafalgar–Main 
+ v t e Metrolinx Operating divisions 
+ GO Transit 
+ Presto 
+ Union Pearson Express 
+ Projects in delivery New lines 
+ Hurontario LRT 
+ Hamilton LRT 
+ Ontario Line 
+ Extensions/expansions 
+ Eglinton Crosstown west extension 
+ GO Expansion 
+ Bowmanville extension 
+ Kitchener expansion 
+ Niagara expansion 
+ Scarborough subway extension 
+ Yonge North subway extension 
+ Projects delivered New lines 
+ Line 5 Eglinton 
+ Line 6 Finch West 
+ Mississauga Transitway 
+ Union Pearson Express 
+ Other initiatives 
+ The Big Move 
+ Rapid transit 
+ Smart Commute 
+ Transit Procurement Initiative 
+ Mobility Hubs 
+ SmartTrack 
+ Retrieved from " https://en.wikipedia.org/w/index.php?title=Yonge_North_subway_extension&oldid=1387556833 " 
+ Categories : Rapid transit line extensions Toronto rapid transit 2020s in Toronto Transport infrastructure under construction in Canada Hidden categories: Articles with short description Short description is different from Wikidata Use mdy dates from October 2025 Articles containing potentially dated statements from 2021 All articles containing potentially dated statements Webarchive template wayback links All articles with dead external links Articles with dead external links from October 2025 All articles with failed verification Articles with failed verification from September 2025 All articles with unsourced statements Articles with unsourced statements from July 2023 
+ This page was last edited on 24 November 2026, at 14:33  (UTC) . 
+ Page was rendered with Parsoid . 
+ Text is available under the Creative Commons Attribution-ShareAlike 4.0 License ;
+additional terms may apply. By using this site, you agree to the Terms of Use and Privacy Policy . Wikipedia® is a registered trademark of the Wikimedia Foundation, Inc. , a non-profit organization. 
+ Privacy policy 
+ About Wikipedia 
+ Disclaimers 
+ Contact Wikipedia 
+ Legal & safety contacts 
+ Code of Conduct 
+ Developers 
+ Statistics 
+ Cookie statement 
+ Mobile view 
+ Search 
+ Search 
+ Toggle the table of contents 
+ Yonge North subway extension 
+ 1 language 
+ Add topic 
+ 

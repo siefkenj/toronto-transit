@@ -1,0 +1,72 @@
+name: Build and publish the report
+
+# Builds the report (`npm run build`: the model, then the web page and the PDF from
+# line2-vs-401-cost-per-rider.typ with Typst, then main.js and style.css with Vite) on every
+# push and pull request, and publishes it to GitHub Pages from main. In the repository's
+# settings, Pages must be set to deploy from GitHub Actions.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; a newer push waits for the one in progress.
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # The model (model.py, backtest.py) uses only the standard library.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # The same Typst as the report was written with. Fonts come from fonts/ and Typst
+      # itself (--ignore-system-fonts), so the runner's fonts do not matter.
+      - uses: typst-community/setup-typst@v4
+        with:
+          typst-version: "0.15.1"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      # The PDF on its own, to download from the run.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: toronto-transit-costs-pdf
+          path: _site/toronto-transit-costs.pdf
+          if-no-files-found: error
+
+      - uses: actions/configure-pages@v5
+        if: github.event_name != 'pull_request'
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

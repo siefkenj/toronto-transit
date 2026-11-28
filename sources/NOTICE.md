@@ -1,0 +1,21 @@
+# Third-party materials: not covered by this repository's licenses
+
+Everything in this `sources/` folder was written and published by someone else: government
+reports and budgets, agency data, news articles, Wikipedia pages, research papers, blog posts
+and datasets. It is kept here only so that every figure in the report can be checked against the
+document it came from, as it read when the report was written.
+
+**These files are not licensed under CC BY-SA 4.0 or MIT.** Each remains under its original
+copyright and licence, as set by its author or publisher (for example: Wikipedia text under
+CC BY-SA 4.0; U.S. federal data such as the National Transit Database and FHWA statistics in the
+public domain; Statistics Canada data under the Statistics Canada Open Licence, here via the BC Data
+Catalogue; City of Toronto and Ontario documents under their own terms of use; news articles,
+papers and reports under their publishers' copyright). Nothing in this repository grants any
+right to them beyond what their own licences and applicable law (such as fair dealing for research
+and criticism) allow. Where to find each original is listed in the report's Sources section.
+
+The `text/` subfolder holds plain-text extractions of the same documents, made only to search
+them; they carry the same terms as the originals.
+
+If you hold rights in any of these files and would like it removed, please open an issue at
+<https://github.com/siefkenj/toronto-transit/issues> and it will be taken down.

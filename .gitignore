@@ -1,0 +1,10 @@
+# Built output (CI builds the site and the PDF; see .github/workflows/pages.yml)
+_site/
+.site-dev/
+/line2-vs-401-cost-per-rider.pdf
+
+# Tooling
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store

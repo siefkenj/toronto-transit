@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width" />
+	<title>Quick Note on Subway Operating Costs | Pedestrian Observations</title>
+	<link rel="profile" href="http://gmpg.org/xfn/11" />
+	<link rel="pingback" href="https://pedestrianobservations.com/xmlrpc.php" />
+	<!--[if lt IE 9]>
+	<script src="https://s0.wp.com/wp-content/themes/pub/blaskan/js/html5.js?m=1339795805i" type="text/javascript"></script>
+	<![endif]-->
+	<meta name='robots' content='max-image-preview:large' />
+
+<!-- Async WordPress.com Remote Login -->
+<script id="wpcom_remote_login_js">
+var wpcom_remote_login_extra_auth = '';
+function wpcom_remote_login_remove_dom_node_id( element_id ) {
+	var dom_node = document.getElementById( element_id );
+	if ( dom_node ) { dom_node.parentNode.removeChild( dom_node ); }
+}
+function wpcom_remote_login_remove_dom_node_classes( class_name ) {
+	var dom_nodes = document.querySelectorAll( '.' + class_name );
+	for ( var i = 0; i < dom_nodes.length; i++ ) {
+		dom_nodes[ i ].parentNode.removeChild( dom_nodes[ i ] );
+	}
+}
+function wpcom_remote_login_final_cleanup() {
+	wpcom_remote_login_remove_dom_node_classes( "wpcom_remote_login_msg" );
+	wpcom_remote_login_remove_dom_node_id( "wpcom_remote_login_key" );
+	wpcom_remote_login_remove_dom_node_id( "wpcom_remote_login_validate" );
+	wpcom_remote_login_remove_dom_node_id( "wpcom_remote_login_js" );
+	wpcom_remote_login_remove_dom_node_id( "wpcom_request_access_iframe" );
+	wpcom_remote_login_remove_dom_node_id( "wpcom_request_access_styles" );
+}
+
+// Watch for messages back from the remote login
+window.addEventListener( "message", function( e ) {
+	if ( e.origin === "https://r-login.wordpress.com" ) {
+		var data = {};
+		try {
+			data = JSON.parse( e.data );
+		} catch( e ) {
+			wpcom_remote_login_final_cleanup();
+			return;
+		}
+
+		if ( data.msg === 'LOGIN' ) {
+			// Clean up the login check iframe
+			wpcom_remote_login_remove_dom_node_id( "wpcom_remote_login_key" );
+
+			var id_regex = new RegExp( /^[0-9]+$/ );
+			var token_regex = new RegExp( /^.*|.*|.*$/ );
+			if (
+				token_regex.test( data.token )
+				&& id_regex.test( data.wpcomid )
+			) {
+				// We have everything we need to ask for a login
+				var script = document.createElement( "script" );
+				script.setAttribute( "id", "wpcom_remote_login_validate" );
+				script.src = '/remote-login.php?wpcom_remote_login=validate'
+					+ '&wpcomid=' + data.wpcomid
+					+ '&token=' + encodeURIComponent( data.token )
+					+ '&host=' + window.location.protocol
+					+ '//' + window.location.hostname
+					+ '&postid=13226'
+					+ '&is_singular=1';
+				document.body.appendChild( script );
+			}
+
+			return;
+		}
+
+		// Safari ITP, not logged in, so redirect
+		if ( data.msg === 'LOGIN-REDIRECT' ) {
+			window.location = 'https://wordpress.com/log-in?redirect_to=' + window.location.href;
+			return;
+		}
+
+		// Safari ITP, storage access failed, remove the request
+		if ( data.msg === 'LOGIN-REMOVE' ) {
+			var css_zap = 'html { -webkit-transition: margin-top 1s; transition: margin-top 1s; } /* 9001 */ html { margin-top: 0 !important; } * html body { margin-top: 0 !important; } @media screen and ( max-width: 782px ) { html { margin-top: 0 !important; } * html body { margin-top: 0 !important; } }';
+			var style_zap = document.createElement( 'style' );
+			style_zap.type = 'text/css';
+			style_zap.appendChild( document.createTextNode( css_zap ) );
+			document.body.appendChild( style_zap );
+
+			var e = document.getElementById( 'wpcom_request_access_iframe' );
+			e.parentNode.removeChild( e );
+
+			document.cookie = 'wordpress_com_login_access=denied; path=/; max-age=31536000';
+
+			return;
+		}
+
+		// Safari ITP
+		if ( data.msg === 'REQUEST_ACCESS' ) {
+			console.log( 'request access: safari' );
+
+			// Check ITP iframe enable/disable knob
+			if ( wpcom_remote_login_extra_auth !== 'safari_itp_iframe' ) {
+				return;
+			}
+
+			// If we are in a "private window" there is no ITP.
+			var private_window = false;
+			try {
+				var opendb = window.openDatabase( null, null, null, null );
+			} catch( e ) {
+				private_window = true;
+			}
+
+			if ( private_window ) {
+				console.log( 'private window' );
+				return;
+			}
+
+			var iframe = document.createElement( 'iframe' );
+			iframe.id = 'wpcom_request_access_iframe';
+			iframe.setAttribute( 'scrolling', 'no' );
+			iframe.setAttribute( 'sandbox', 'allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-top-navigation-by-user-activation' );
+			iframe.src = 'https://r-login.wordpress.com/remote-login.php?wpcom_remote_login=request_access&origin=' + encodeURIComponent( data.origin ) + '&wpcomid=' + encodeURIComponent( data.wpcomid );
+
+			var css = 'html { -webkit-transition: margin-top 1s; transition: margin-top 1s; } /* 9001 */ html { margin-top: 46px !important; } * html body { margin-top: 46px !important; } @media screen and ( max-width: 660px ) { html { margin-top: 71px !important; } * html body { margin-top: 71px !important; } #wpcom_request_access_iframe { display: block; height: 71px !important; } } #wpcom_request_access_iframe { border: 0px; height: 46px; position: fixed; top: 0; left: 0; width: 100%; min-width: 100%; z-index: 99999; background: #23282d; } ';
+
+			var style = document.createElement( 'style' );
+			style.type = 'text/css';
+			style.id = 'wpcom_request_access_styles';
+			style.appendChild( document.createTextNode( css ) );
+			document.body.appendChild( style );
+
+			document.body.appendChild( iframe );
+		}
+
+		if ( data.msg === 'DONE' ) {
+			wpcom_remote_login_final_cleanup();
+		}
+	}
+}, false );
+
+// Inject the remote login iframe after the page has had a chance to load
+// more critical resources
+window.addEventListener( "DOMContentLoaded", function( e ) {
+	var iframe = document.createElement( "iframe" );
+	iframe.style.display = "none";
+	iframe.setAttribute( "scrolling", "no" );
+	iframe.setAttribute( "id", "wpcom_remote_login_key" );
+	iframe.src = "https://r-login.wordpress.com/remote-login.php"
+		+ "?wpcom_remote_login=key"
+		+ "&origin=aHR0cHM6Ly9wZWRlc3RyaWFub2JzZXJ2YXRpb25zLmNvbQ%3D%3D"
+		+ "&wpcomid=22407799"
+		+ "&time=" + Math.floor( Date.now() / 1000 );
+	document.body.appendChild( iframe );
+}, false );
+</script>
+<link rel='dns-prefetch' href='//s0.wp.com' />
+<link rel="alternate" type="application/rss+xml" title="Pedestrian Observations &raquo; Feed" href="https://pedestrianobservations.com/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Pedestrian Observations &raquo; Comments Feed" href="https://pedestrianobservations.com/comments/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Pedestrian Observations &raquo; Quick Note on Subway Operating&nbsp;Costs Comments Feed" href="https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/feed/" />
+	<script type="text/javascript">
+		/* <![CDATA[ */
+		function addLoadEvent(func) {
+			var oldonload = window.onload;
+			if (typeof window.onload != 'function') {
+				window.onload = func;
+			} else {
+				window.onload = function () {
+					oldonload();
+					func();
+				}
+			}
+		}
+		/* ]]> */
+	</script>
+	<script type="application/ld+json">{"@context":"https:\/\/schema.org","@graph":[{"@type":"Person","@id":"https:\/\/pedestrianobservations.com\/author\/abstractnonsense\/#person","name":"Alon Levy","image":"https:\/\/secure.gravatar.com\/avatar\/8bc9a3eccb95cdb638e0d921f5dda721bdc635b7f19b0b0e6b760cc76ac9bd1a?s=512&d=identicon&r=g","url":"http:\/\/pedestrianobservations.wordpress.com\/","worksFor":{"@id":"https:\/\/pedestrianobservations.com\/#organization"}},{"@type":"Article","headline":"Quick Note on Subway Operating Costs","datePublished":"2026-05-22T17:36:28+00:00","dateModified":"2026-05-22T17:36:28+00:00","mainEntityOfPage":{"@type":"WebPage","@id":"https:\/\/pedestrianobservations.com\/2026\/05\/22\/quick-note-on-subway-operating-costs\/"},"description":"A London Underground benchmarking report using CoMET data from 2013 compared operating cost breakdowns and revenues between the Underground and its international peers. CoMET data is in principle anonymized, but it's not hard to find which city is which, and in particular, whereas London, Paris, and Berlin all spent around $6\/car-km on operations in 2013","publisher":{"@id":"https:\/\/pedestrianobservations.com\/#organization"},"author":{"@id":"https:\/\/pedestrianobservations.com\/author\/abstractnonsense\/#person"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https:\/\/pedestrianobservations.com\/"},{"@type":"ListItem","position":2,"name":"Quick Note on Subway Operating Costs"}]}]}</script><style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<link crossorigin='anonymous' rel='stylesheet' id='all-css-2-1' href='/_static/??-eJxtzEsKgDAMANELWaMiVBfiWUobpP9iUry+KIIgLh8MA0cROifGxBCrKKFuNhE45KK0fwxUE8RsakCCHYNiNKJk4o9aTdTA/zFYj+/31pWvcenlPMhRdpN0JymjNIE=&cssminify=yes' type='text/css' media='all' />
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#3858e9;--wp-admin-theme-color--rgb:56,88,233;--wp-admin-theme-color-darker-10:#2145e6;--wp-admin-theme-color-darker-10--rgb:33.0384615385,68.7307692308,230.4615384615;--wp-admin-theme-color-darker-20:#183ad6;--wp-admin-theme-color-darker-20--rgb:23.6923076923,58.1538461538,214.3076923077;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}body.admin-color-fresh{--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){body.admin-color-fresh{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}:root .has-inline-color,:root .has-link-color a,:root .has-text-color{-webkit-text-fill-color:currentColor}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;overflow-wrap:normal!important;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}@supports (not (-webkit-backdrop-filter:blur(1px))) and (not (-moz-appearance:none)){mtd[columnalign=right]{text-align:-webkit-right}mtd[columnalign=left]{text-align:-webkit-left}menclose[notation~=top]{border-top:.065em solid;padding-top:.1em}menclose[notation~=bottom]{border-bottom:.065em solid;padding-bottom:.1em}}
+
+/*# sourceURL=/wp-content/plugins/gutenberg-core/v24.5.0/build/styles/block-library/common.min.css */
+</style>
+<style id="wp-block-paragraph-inline-css">
+.is-small-text{font-size:.875em}.is-regular-text{font-size:1em}.is-large-text{font-size:2.25em}.is-larger-text{font-size:3em}.has-drop-cap:not(:focus):first-letter{float:inline-start;font-size:8.4em;font-style:normal;font-weight:100;line-height:.68;margin:.05em 0 0;margin-inline-end:.1em;text-transform:uppercase}p.has-drop-cap.has-background{overflow:hidden}:root :where(p.has-background){padding:var(--wp--style--block-background-padding,1.25em 2.375em)}:where(p.has-text-color:not(.has-link-color)) a{color:inherit}p.has-text-align-left[style*="writing-mode:vertical-lr"],p.has-text-align-right[style*="writing-mode:vertical-rl"]{rotate:180deg}
+/*# sourceURL=/wp-content/plugins/gutenberg-core/v24.5.0/build/styles/block-library/paragraph/style.min.css */
+</style>
+<style id="wp-block-library-inline-css-extra">
+.has-text-align-justify {
+	text-align:justify;
+}
+.has-text-align-justify{text-align:justify;}
+/*# sourceURL=wp-block-library-inline-css */
+</style>
+
+<style id="classic-theme-styles-inline-css">
+.wp-block-button__link{background-color:#32373c;border-radius:9999px;box-shadow:none;color:#fff;font-size:1.125em;padding:calc(.667em + 2px) calc(1.333em + 2px);text-decoration:none}.wp-block-file__button{background:#32373c;color:#fff}.wp-block-accordion-heading{margin:0}.wp-block-accordion-heading__toggle{background-color:inherit!important;color:inherit!important}.wp-block-accordion-heading__toggle:not(:focus-visible){outline:none}.wp-block-accordion-heading__toggle:focus,.wp-block-accordion-heading__toggle:hover{background-color:inherit!important;border:none;box-shadow:none;color:inherit;padding:var(--wp--preset--spacing--20,1em) 0;text-decoration:none}.wp-block-accordion-heading__toggle:focus-visible{outline:auto;outline-offset:0}.wp-block-tab-list button:not(.has-text-color){color:inherit!important}.wp-block-tab-list button:not(.has-background){background-color:inherit!important}.wp-block-tab-list button:focus,.wp-block-tab-list button:hover{text-decoration:none}.wp-block-tab-list button:focus-visible{outline:auto;outline-offset:0}
+/*# sourceURL=/wp-content/plugins/gutenberg-core/v24.5.0/build/styles/block-library/classic.min.css */
+</style>
+
+<style id="coblocks-inline-format-inline-css">
+.uppercase{text-transform:uppercase}
+/*# sourceURL=coblocks-inline-format-inline-css */
+</style>
+<link crossorigin='anonymous' rel='stylesheet' id='all-css-12-1' href='/_static/??-eJx9jEEOAiEQBD/kQECjeDC+ZWEnijIwYWA3/l72op689KFTVXplCCU3zE1z6reYRYfiUwlP0VYZpwxIJE4IFRd10HOU9iFA2iuhCiI7/ROiDt9WxfETT20jCOc4YUIa2D9t5eGA91xRBMZS7ATtPkTZvCtdzNEZt7f2fHq8Afl7R7w=&cssminify=yes' type='text/css' media='all' />
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--font-family--albert-sans: 'Albert Sans', sans-serif;--wp--preset--font-family--alegreya: Alegreya, serif;--wp--preset--font-family--arvo: Arvo, serif;--wp--preset--font-family--bodoni-moda: 'Bodoni Moda', serif;--wp--preset--font-family--bricolage-grotesque: 'Bricolage Grotesque', sans-serif;--wp--preset--font-family--cabin: Cabin, sans-serif;--wp--preset--font-family--chivo: Chivo, sans-serif;--wp--preset--font-family--commissioner: Commissioner, sans-serif;--wp--preset--font-family--cormorant: Cormorant, serif;--wp--preset--font-family--courier-prime: 'Courier Prime', monospace;--wp--preset--font-family--crimson-pro: 'Crimson Pro', serif;--wp--preset--font-family--dm-mono: 'DM Mono', monospace;--wp--preset--font-family--dm-sans: 'DM Sans', sans-serif;--wp--preset--font-family--dm-serif-display: 'DM Serif Display', serif;--wp--preset--font-family--domine: Domine, serif;--wp--preset--font-family--eb-garamond: 'EB Garamond', serif;--wp--preset--font-family--epilogue: Epilogue, sans-serif;--wp--preset--font-family--fahkwang: Fahkwang, sans-serif;--wp--preset--font-family--figtree: Figtree, sans-serif;--wp--preset--font-family--fira-sans: 'Fira Sans', sans-serif;--wp--preset--font-family--fjalla-one: 'Fjalla One', sans-serif;--wp--preset--font-family--fraunces: Fraunces, serif;--wp--preset--font-family--gabarito: Gabarito, system-ui;--wp--preset--font-family--ibm-plex-mono: 'IBM Plex Mono', monospace;--wp--preset--font-family--ibm-plex-sans: 'IBM Plex Sans', sans-serif;--wp--preset--font-family--ibarra-real-nova: 'Ibarra Real Nova', serif;--wp--preset--font-family--instrument-serif: 'Instrument Serif', serif;--wp--preset--font-family--inter: Inter, sans-serif;--wp--preset--font-family--josefin-sans: 'Josefin Sans', sans-serif;--wp--preset--font-family--jost: Jost, sans-serif;--wp--preset--font-family--libre-baskerville: 'Libre Baskerville', serif;--wp--preset--font-family--libre-franklin: 'Libre Franklin', sans-serif;--wp--preset--font-family--literata: Literata, serif;--wp--preset--font-family--lora: Lora, serif;--wp--preset--font-family--merriweather: Merriweather, serif;--wp--preset--font-family--montserrat: Montserrat, sans-serif;--wp--preset--font-family--newsreader: Newsreader, serif;--wp--preset--font-family--noto-sans-mono: 'Noto Sans Mono', sans-serif;--wp--preset--font-family--nunito: Nunito, sans-serif;--wp--preset--font-family--open-sans: 'Open Sans', sans-serif;--wp--preset--font-family--overpass: Overpass, sans-serif;--wp--preset--font-family--pt-serif: 'PT Serif', serif;--wp--preset--font-family--petrona: Petrona, serif;--wp--preset--font-family--piazzolla: Piazzolla, serif;--wp--preset--font-family--playfair-display: 'Playfair Display', serif;--wp--preset--font-family--plus-jakarta-sans: 'Plus Jakarta Sans', sans-serif;--wp--preset--font-family--poppins: Poppins, sans-serif;--wp--preset--font-family--raleway: Raleway, sans-serif;--wp--preset--font-family--roboto: Roboto, sans-serif;--wp--preset--font-family--roboto-slab: 'Roboto Slab', serif;--wp--preset--font-family--rubik: Rubik, sans-serif;--wp--preset--font-family--rufina: Rufina, serif;--wp--preset--font-family--sora: Sora, sans-serif;--wp--preset--font-family--source-sans-3: 'Source Sans 3', sans-serif;--wp--preset--font-family--source-serif-4: 'Source Serif 4', serif;--wp--preset--font-family--space-mono: 'Space Mono', monospace;--wp--preset--font-family--syne: Syne, sans-serif;--wp--preset--font-family--texturina: Texturina, serif;--wp--preset--font-family--urbanist: Urbanist, sans-serif;--wp--preset--font-family--work-sans: 'Work Sans', sans-serif;--wp--preset--text-shadow--light: 0.05em 0.05em 0.1em rgba(0, 0, 0, 0.3);--wp--preset--text-shadow--strong: 0.1em 0.1em 0.25em rgba(0, 0, 0, 0.5);--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}.has-albert-sans-font-family{font-family: var(--wp--preset--font-family--albert-sans) !important;}.has-alegreya-font-family{font-family: var(--wp--preset--font-family--alegreya) !important;}.has-arvo-font-family{font-family: var(--wp--preset--font-family--arvo) !important;}.has-bodoni-moda-font-family{font-family: var(--wp--preset--font-family--bodoni-moda) !important;}.has-bricolage-grotesque-font-family{font-family: var(--wp--preset--font-family--bricolage-grotesque) !important;}.has-cabin-font-family{font-family: var(--wp--preset--font-family--cabin) !important;}.has-chivo-font-family{font-family: var(--wp--preset--font-family--chivo) !important;}.has-commissioner-font-family{font-family: var(--wp--preset--font-family--commissioner) !important;}.has-cormorant-font-family{font-family: var(--wp--preset--font-family--cormorant) !important;}.has-courier-prime-font-family{font-family: var(--wp--preset--font-family--courier-prime) !important;}.has-crimson-pro-font-family{font-family: var(--wp--preset--font-family--crimson-pro) !important;}.has-dm-mono-font-family{font-family: var(--wp--preset--font-family--dm-mono) !important;}.has-dm-sans-font-family{font-family: var(--wp--preset--font-family--dm-sans) !important;}.has-dm-serif-display-font-family{font-family: var(--wp--preset--font-family--dm-serif-display) !important;}.has-domine-font-family{font-family: var(--wp--preset--font-family--domine) !important;}.has-eb-garamond-font-family{font-family: var(--wp--preset--font-family--eb-garamond) !important;}.has-epilogue-font-family{font-family: var(--wp--preset--font-family--epilogue) !important;}.has-fahkwang-font-family{font-family: var(--wp--preset--font-family--fahkwang) !important;}.has-figtree-font-family{font-family: var(--wp--preset--font-family--figtree) !important;}.has-fira-sans-font-family{font-family: var(--wp--preset--font-family--fira-sans) !important;}.has-fjalla-one-font-family{font-family: var(--wp--preset--font-family--fjalla-one) !important;}.has-fraunces-font-family{font-family: var(--wp--preset--font-family--fraunces) !important;}.has-gabarito-font-family{font-family: var(--wp--preset--font-family--gabarito) !important;}.has-ibm-plex-mono-font-family{font-family: var(--wp--preset--font-family--ibm-plex-mono) !important;}.has-ibm-plex-sans-font-family{font-family: var(--wp--preset--font-family--ibm-plex-sans) !important;}.has-ibarra-real-nova-font-family{font-family: var(--wp--preset--font-family--ibarra-real-nova) !important;}.has-instrument-serif-font-family{font-family: var(--wp--preset--font-family--instrument-serif) !important;}.has-inter-font-family{font-family: var(--wp--preset--font-family--inter) !important;}.has-josefin-sans-font-family{font-family: var(--wp--preset--font-family--josefin-sans) !important;}.has-jost-font-family{font-family: var(--wp--preset--font-family--jost) !important;}.has-libre-baskerville-font-family{font-family: var(--wp--preset--font-family--libre-baskerville) !important;}.has-libre-franklin-font-family{font-family: var(--wp--preset--font-family--libre-franklin) !important;}.has-literata-font-family{font-family: var(--wp--preset--font-family--literata) !important;}.has-lora-font-family{font-family: var(--wp--preset--font-family--lora) !important;}.has-merriweather-font-family{font-family: var(--wp--preset--font-family--merriweather) !important;}.has-montserrat-font-family{font-family: var(--wp--preset--font-family--montserrat) !important;}.has-newsreader-font-family{font-family: var(--wp--preset--font-family--newsreader) !important;}.has-noto-sans-mono-font-family{font-family: var(--wp--preset--font-family--noto-sans-mono) !important;}.has-nunito-font-family{font-family: var(--wp--preset--font-family--nunito) !important;}.has-open-sans-font-family{font-family: var(--wp--preset--font-family--open-sans) !important;}.has-overpass-font-family{font-family: var(--wp--preset--font-family--overpass) !important;}.has-pt-serif-font-family{font-family: var(--wp--preset--font-family--pt-serif) !important;}.has-petrona-font-family{font-family: var(--wp--preset--font-family--petrona) !important;}.has-piazzolla-font-family{font-family: var(--wp--preset--font-family--piazzolla) !important;}.has-playfair-display-font-family{font-family: var(--wp--preset--font-family--playfair-display) !important;}.has-plus-jakarta-sans-font-family{font-family: var(--wp--preset--font-family--plus-jakarta-sans) !important;}.has-poppins-font-family{font-family: var(--wp--preset--font-family--poppins) !important;}.has-raleway-font-family{font-family: var(--wp--preset--font-family--raleway) !important;}.has-roboto-font-family{font-family: var(--wp--preset--font-family--roboto) !important;}.has-roboto-slab-font-family{font-family: var(--wp--preset--font-family--roboto-slab) !important;}.has-rubik-font-family{font-family: var(--wp--preset--font-family--rubik) !important;}.has-rufina-font-family{font-family: var(--wp--preset--font-family--rufina) !important;}.has-sora-font-family{font-family: var(--wp--preset--font-family--sora) !important;}.has-source-sans-3-font-family{font-family: var(--wp--preset--font-family--source-sans-3) !important;}.has-source-serif-4-font-family{font-family: var(--wp--preset--font-family--source-serif-4) !important;}.has-space-mono-font-family{font-family: var(--wp--preset--font-family--space-mono) !important;}.has-syne-font-family{font-family: var(--wp--preset--font-family--syne) !important;}.has-texturina-font-family{font-family: var(--wp--preset--font-family--texturina) !important;}.has-urbanist-font-family{font-family: var(--wp--preset--font-family--urbanist) !important;}.has-work-sans-font-family{font-family: var(--wp--preset--font-family--work-sans) !important;}.has-light-text-shadow{text-shadow: var(--wp--preset--text-shadow--light) !important;}.has-strong-text-shadow{text-shadow: var(--wp--preset--text-shadow--strong) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<link crossorigin='anonymous' rel='stylesheet' id='all-css-14-1' href='/_static/??-eJx9juEOgjAMhF/I2WBIkB/GRzHbGLOwrQvrJLy9MxGD0fCv17uvPZij0BTYBAafRXTZYkgwGI5Sj6Ks5qjJvw1IOaze7WFCRxPIzOQlM+oPVQBfDiZQGV0HqzzqlA6wech3402CmBUoJ9MoywNenPkJbppNRjmyZbRQUhu5B1lDwpGWjBS+hOidxGkPxdBjQF7+lH1hV3+pmrauq3PTnoYnveh9yw==&cssminify=yes' type='text/css' media='all' />
+<style id="jetpack-global-styles-frontend-style-inline-css">
+:root { --font-headings: unset; --font-base: unset; --font-headings-default: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif; --font-base-default: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif;}
+/*# sourceURL=jetpack-global-styles-frontend-style-inline-css */
+</style>
+<link crossorigin='anonymous' rel='stylesheet' id='all-css-16-1' href='/_static/??-eJyNjcsKAjEMRX/ImhmUURfip0inLW3GNCmmQfx7H7gRN+7ugcs5cGsuCPfEHaq5RpaRFZbUmw+XD4MaQ5VolBS0+GuKPsb7eyLndVBdwd+iM3KA2ZAiqAT05Eiy6Bf8KHtJ9RkvW8gks6fX4VSP426/mQ7TMA7LA38FSqA=&cssminify=yes' type='text/css' media='all' />
+<script id="jetpack_related-posts-js-extra">
+var related_posts_js_options = {"post_heading":"h4"};
+//# sourceURL=jetpack_related-posts-js-extra
+</script>
+<script id="blaskan-js-extra">
+var objectL10n = {"blaskan_navigation_title":"- Navigation -"};
+//# sourceURL=blaskan-js-extra
+</script>
+<script id="wpcom-actionbar-placeholder-js-extra">
+var actionbardata = {"siteID":"22407799","postID":"13226","siteURL":"https://pedestrianobservations.com","xhrURL":"https://pedestrianobservations.com/wp-admin/admin-ajax.php","nonce":"d738fc1453","isLoggedIn":"","statusMessage":"","statusSubscribed":"","subsEmailDefault":"instantly","proxyScriptUrl":"https://s0.wp.com/wp-content/js/wpcom-proxy-request.js?m=1513050504i&amp;ver=20211021","shortlink":"https://wp.me/p1w1i7-3rk","i18n":{"followedText":"New posts from this site will now appear in your \u003Ca href=\"https://wordpress.com/reader\"\u003EReader\u003C/a\u003E","foldBar":"Collapse this bar","unfoldBar":"Expand this bar","shortLinkCopied":"Copied to clipboard."}};
+//# sourceURL=wpcom-actionbar-placeholder-js-extra
+</script>
+<script id="jetpack-mu-wpcom-settings-js-before">
+var JETPACK_MU_WPCOM_SETTINGS = {"assetsUrl":"https://s0.wp.com/wp-content/mu-plugins/jetpack-mu-wpcom-plugin/sun/jetpack_vendor/automattic/jetpack-mu-wpcom/src/build/"};
+//# sourceURL=jetpack-mu-wpcom-settings-js-before
+</script>
+<script crossorigin='anonymous' type='text/javascript'  src='/_static/??-eJx1jVEKwjAQRC9kuhSL2g/xKJKmoSZNtmt2Q+3tTaFCBf0ahnkzAzMpM6FYFIhZUciDQwZvhbQZNw+cEe4ODXTZhR6SDVpsr2hi4W9XRYeV5wPsdn1hgihK02v5ZGUs5N7yGvpntmnZZD/wF1LRDamc/nqTh42lQrmDLmgeNa51NsmRFPYWr/W5bS7N6Vi3/g0zp16E'></script>
+<script id="rlt-proxy-js-after">
+	rltInitialize( {"token":null,"iframeOrigins":["https:\/\/widgets.wp.com"]} );
+//# sourceURL=rlt-proxy-js-after
+</script>
+<link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://pedestrianobservations.wordpress.com/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress.com" />
+<link rel="canonical" href="https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/" />
+<link rel='shortlink' href='https://wp.me/p1w1i7-3rk' />
+<link rel="alternate" type="application/json+oembed" href="https://public-api.wordpress.com/oembed/?format=json&amp;url=https%3A%2F%2Fpedestrianobservations.com%2F2026%2F05%2F22%2Fquick-note-on-subway-operating-costs%2F&amp;for=wpcom-auto-discovery" /><link rel="alternate" type="application/xml+oembed" href="https://public-api.wordpress.com/oembed/?format=xml&amp;url=https%3A%2F%2Fpedestrianobservations.com%2F2026%2F05%2F22%2Fquick-note-on-subway-operating-costs%2F&amp;for=wpcom-auto-discovery" />
+<!-- Jetpack Open Graph Tags -->
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Quick Note on Subway Operating Costs" />
+<meta property="og:url" content="https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/" />
+<meta property="og:description" content="A London Underground benchmarking report using CoMET data from 2013 compared operating cost breakdowns and revenues between the Underground and its international peers. CoMET data is in principle a…" />
+<meta property="article:published_time" content="2026-05-22T17:36:28+00:00" />
+<meta property="article:modified_time" content="2026-05-22T17:36:28+00:00" />
+<meta property="og:site_name" content="Pedestrian Observations" />
+<meta property="og:locale" content="en_US" />
+<meta property="article:publisher" content="https://www.facebook.com/WordPresscom" />
+<meta name="twitter:text:title" content="Quick Note on Subway Operating&nbsp;Costs" />
+<meta name="twitter:card" content="summary" />
+
+<!-- End Jetpack Open Graph Tags -->
+<link rel="shortcut icon" type="image/x-icon" href="https://s0.wp.com/i/favicon.ico?m=1713425267i" sizes="16x16 24x24 32x32 48x48" />
+<link rel="icon" type="image/x-icon" href="https://s0.wp.com/i/favicon.ico?m=1713425267i" sizes="16x16 24x24 32x32 48x48" />
+<link rel="apple-touch-icon" href="https://s0.wp.com/i/webclip.png?m=1713868326i" />
+<link rel='openid.server' href='https://pedestrianobservations.com/?openidserver=1' />
+<link rel='openid.delegate' href='https://pedestrianobservations.com/' />
+<link rel="search" type="application/opensearchdescription+xml" href="https://pedestrianobservations.com/osd.xml" title="Pedestrian Observations" />
+<link rel="search" type="application/opensearchdescription+xml" href="https://s1.wp.com/opensearch.xml" title="WordPress.com" />
+<style>.recentcomments a{display:inline !important;padding:0 !important;margin:0 !important;}</style>		<style type="text/css">
+			.recentcomments a {
+				display: inline !important;
+				padding: 0 !important;
+				margin: 0 !important;
+			}
+
+			table.recentcommentsavatartop img.avatar, table.recentcommentsavatarend img.avatar {
+				border: 0px;
+				margin: 0;
+			}
+
+			table.recentcommentsavatartop a, table.recentcommentsavatarend a {
+				border: 0px !important;
+				background-color: transparent !important;
+			}
+
+			td.recentcommentsavatarend, td.recentcommentsavatartop {
+				padding: 0px 0px 1px 0px;
+				margin: 0px;
+			}
+
+			td.recentcommentstextend {
+				border: none !important;
+				padding: 0px 0px 2px 10px;
+			}
+
+			.rtl td.recentcommentstextend {
+				padding: 0px 10px 2px 0px;
+			}
+
+			td.recentcommentstexttop {
+				border: none;
+				padding: 0px 0px 0px 10px;
+			}
+
+			.rtl td.recentcommentstexttop {
+				padding: 0px 10px 0px 0px;
+			}
+		</style>
+		<meta name="description" content="A London Underground benchmarking report using CoMET data from 2013 compared operating cost breakdowns and revenues between the Underground and its international peers. CoMET data is in principle anonymized, but it&#039;s not hard to find which city is which, and in particular, whereas London, Paris, and Berlin all spent around $6/car-km on operations in 2013&hellip;" />
+<noscript><style>.jetpack-comments{visibility:visible!important}</style></noscript><style id="jetpack-subscriptions-inline-css">
+#subscribe-email input {
+	width: 95%;
+}
+
+.comment-subscription-form {
+	margin-bottom: 1em;
+}
+
+.comment-subscription-form .subscribe-label {
+	display: inline !important;
+}
+
+/*
+Text meant only for screen readers.
+Provides support for themes that do not bundle this CSS yet.
+@see https://make.wordpress.org/accessibility/2015/02/09/hiding-text-for-screen-readers-with-wordpress-core/
+***********************************/
+.screen-reader-text {
+	border: 0;
+	clip-path: inset(50%);
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute !important;
+	width: 1px;
+	overflow-wrap: normal !important;
+}
+
+/*# sourceURL=/wp-content/mu-plugins/jetpack-plugin/sun/_inc/build/subscriptions/subscriptions.min.css */
+</style>
+
+</head>
+<body class="wp-singular post-template-default single single-post postid-13226 single-format-standard wp-theme-pubblaskan customizer-styles-applied simple-menu sidebar content-wide-sidebar content-wide jetpack-reblog-enabled">
+<div id="site">
+	<div id="wrapper">
+		<header id="header" role="banner">
+			<h1 id="site-name"><a href="https://pedestrianobservations.com/" title="Pedestrian Observations" rel="home">Pedestrian Observations</a></h1><div id="header-message">For Walkability and Good Transit, and Against Boondoggles and Pollution</div><nav id="nav" role="navigation"><div class="menu"><ul>
+<li class="page_item page-item-2"><a href="https://pedestrianobservations.com/about/">About</a></li>
+<li class="page_item page-item-1271"><a href="https://pedestrianobservations.com/comment-policy/">Comment Policy</a></li>
+<li class="page_item page-item-1693"><a href="https://pedestrianobservations.com/construction-costs/">Construction Costs</a></li>
+<li class="page_item page-item-1195"><a href="https://pedestrianobservations.com/post-queue/">Post Queue</a></li>
+<li class="page_item page-item-1781"><a href="https://pedestrianobservations.com/support-me/">Support Me!</a></li>
+</ul></div>
+</nav>		</header>
+		<!-- / #header -->
+
+	<section id="content" role="main">
+		
+
+		<article id="post-13226" class="post-13226 post type-post status-publish format-standard hentry category-germany category-new-york category-transportation category-urban-transit">
+		<header>
+			
+							<time datetime="2026-05-22T12:36:28-05:00">2026-05-22</time>
+			
+							<h1>Quick Note on Subway Operating&nbsp;Costs</h1>
+					</header>
+
+		<div class="content">
+			
+<p class="wp-block-paragraph">A <a href="https://content.tfl.gov.uk/rup-20150212-part-1-item08-international-benchmarking.pdf">London Underground benchmarking report</a> using CoMET data from 2013 compared operating cost breakdowns and revenues between the Underground and its international peers. CoMET data is in principle anonymized, but it&#8217;s not hard to find which city is which, and in particular, whereas London, Paris, and Berlin all spent around $6/car-km on operations in 2013 costs, New York is the city labeled &#8220;Am&#8221; that spent $10/car-km.</p>
+
+
+
+<p class="wp-block-paragraph">More recently, I followed up on these costs by looking at 2020s data, finding little for Berlin and even less for Paris, but finding <a href="https://www.transit.dot.gov/ntd/transit-agency-profiles/mta-new-york-city-transit">exact costs per car-km for New York</a> and <a href="https://www.london.gov.uk/who-we-are/what-london-assembly-does/questions-mayor/find-an-answer/tfl-operating-cost">per train-km for London</a>. London has seven cars per train, from which we can impute, in 2024 PPP prices, $6.2/car-km in London; New York&#8217;s exact costs are $11.58/car-km. BVG&#8217;s costs are bundled across modes, but the total costs for 2024 reported in the <a href="https://www.bvg.de/dam/jcr:f9b658f4-e2f6-4c3d-902c-59b45674b701/BVG-Lagebericht-Jahresabschluss-2025.pdf">Lagebericht und Jahresabschluss 2025</a> are 1.6B€; if U-Bahn costs per car-km and bus costs per bus-km were as in New York and tram costs per tram-km were as in <a href="https://www.transit.dot.gov/ntd/transit-agency-profiles/massachusetts-bay-transportation-authority">Boston</a>, the two rail modes compared on a per train length basis (thus, a Berlin U-Bahn train of 100 meters is deemed to be six New York City Subway cars), the total would be exactly twice on a PPP basis. If the same comparison were made with an adjustment for bus speed (17.9 km/h here, 11.3 km/h in New York), make it 1.6B€ vs. 2.6B€. Either way, it&#8217;s very likely Berlin&#8217;s U-Bahn operating costs are in the $6-7/car-km range in 2024 prices.</p>
+
+
+
+<p class="wp-block-paragraph">All of this is remarkable, because prices between 2013 and 2024 rose, by a factor of 1.34 in the US. And yet, despite this inflation, London more or less kept its operating costs unchanged, New York had an increase of slightly less than half the inflation rate, and Berlin likely had a small increase like New York or even smaller.</p>
+
+
+
+<p class="wp-block-paragraph">Moreover, none of the three systems engaged in massive automation over this period, not even the incremental automation of Paris. Furthermore, New York&#8217;s subway costs in the short and medium runs tend to rise when ridership decreases and fall when it increases, as fixed costs are spread across more service; the number of employees per unit of service provided rose when ridership fell after WW2 and fell when it recovered. However, the period 2013-24 was not one of major service increases in any of the cities: all three opened new lines, but only short ones, and none of the three embarked on a scheme to massively increase service &#8211; London had some increases but New York if anything provides less service now than it did in the early 2010s. Thus, no short-term shock can explain the over-the-decade fall in real operating costs in all three cities.</p>
+
+
+
+<p class="wp-block-paragraph">This contrasts with buses, which are dominated by variable labor costs. In the United States, the cost of running a bus is the wage of the operator plus various overheads, of which the largest is the wage of the maintenance crew. In Europe, bus driver wages are lower, but buses are also cheaper to procure and more fuel-efficient, and overall the system is dominated by wages rising faster than inflation and by variable and not fixed costs.</p>
+<div id="jp-post-flair" class="sharedaddy sd-like-enabled sd-sharing-enabled"><div class="sharedaddy sd-sharing-enabled"><div class="robots-nocontent sd-block sd-social sd-social-icon-text sd-sharing"><h3 class="sd-title">Share this:</h3><div class="sd-content"><ul><li class="share-mastodon"><a rel="nofollow noopener noreferrer"
+				data-shared="sharing-mastodon-13226"
+				class="share-mastodon sd-button share-icon"
+				href="https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/?share=mastodon"
+				target="_blank"
+				aria-labelledby="sharing-mastodon-13226"
+				>
+				<span id="sharing-mastodon-13226" hidden>Share on Mastodon (Opens in new window)</span>
+				<span>Mastodon</span>
+			</a></li><li class="share-bluesky"><a rel="nofollow noopener noreferrer"
+				data-shared="sharing-bluesky-13226"
+				class="share-bluesky sd-button share-icon"
+				href="https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/?share=bluesky"
+				target="_blank"
+				aria-labelledby="sharing-bluesky-13226"
+				>
+				<span id="sharing-bluesky-13226" hidden>Share on Bluesky (Opens in new window)</span>
+				<span>Bluesky</span>
+			</a></li><li class="share-facebook"><a rel="nofollow noopener noreferrer"
+				data-shared="sharing-facebook-13226"
+				class="share-facebook sd-button share-icon"
+				href="https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/?share=facebook"
+				target="_blank"
+				aria-labelledby="sharing-facebook-13226"
+				>
+				<span id="sharing-facebook-13226" hidden>Share on Facebook (Opens in new window)</span>
+				<span>Facebook</span>
+			</a></li><li class="share-x"><a rel="nofollow noopener noreferrer"
+				data-shared="sharing-x-13226"
+				class="share-x sd-button share-icon"
+				href="https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/?share=x"
+				target="_blank"
+				aria-labelledby="sharing-x-13226"
+				>
+				<span id="sharing-x-13226" hidden>Share on X (Opens in new window)</span>
+				<span>X</span>
+			</a></li><li class="share-end"></li></ul></div></div></div><div class='sharedaddy sd-block sd-like jetpack-likes-widget-wrapper jetpack-likes-widget-unloaded' id='like-post-wrapper-22407799-13226-6b0b00573f704' data-src='//widgets.wp.com/likes/index.html?ver=20261128#blog_id=22407799&amp;post_id=13226&amp;origin=pedestrianobservations.wordpress.com&amp;obj_id=22407799-13226-6b0b00573f704&amp;domain=pedestrianobservations.com' data-name='like-post-frame-22407799-13226-6b0b00573f704' data-title='Like or Reblog'><div class='likes-widget-placeholder post-likes-widget-placeholder' style='height: 55px;'><span class='button'><span>Like</span></span> <span class='loading'>Loading...</span></div><span class='sd-text-color'></span><a class='sd-link-color'></a></div>
+<div id='jp-relatedposts' class='jp-relatedposts' >
+	<h3 class="jp-relatedposts-headline"><em>Related</em></h3>
+</div></div>			
+					</div>
+		<!-- / .content -->
+
+		<footer>
+							<span class="author"><span class="author-label">Written by</span> <a href="https://pedestrianobservations.com/author/abstractnonsense/" rel="author">Alon Levy</a></span>
+																<span class="categories">
+					<span class="categories-label">Posted in</span> <a href="https://pedestrianobservations.com/category/germany/" rel="category tag">Germany</a>, <a href="https://pedestrianobservations.com/category/new-york/" rel="category tag">New York</a>, <a href="https://pedestrianobservations.com/category/transportation/" rel="category tag">Transportation</a>, <a href="https://pedestrianobservations.com/category/transportation/urban-transit/" rel="category tag">Urban Transit</a>				</span>
+						
+					</footer>
+	</article>
+	<!-- / #post-13226 -->
+
+	<section id="comments">
+	
+			<h1 id="comments-title">26 comments</h1>
+
+		
+		<ol id="commentlist">		<li class="comment byuser comment-author-delightfullyphantom8f4f96a849 even thread-even depth-1" id="comment-167757">
+			<article>
+				<header class="comment-header">
+				  	<figure><img referrerpolicy="no-referrer" alt='Jack Harman&#039;s avatar' src='https://1.gravatar.com/avatar/d2f3c61e4aee8d3993d5cfde404127d672865cc71327d42a0a4f14770e94bf2d?s=40&#038;d=identicon&#038;r=G' srcset='https://1.gravatar.com/avatar/d2f3c61e4aee8d3993d5cfde404127d672865cc71327d42a0a4f14770e94bf2d?s=40&#038;d=identicon&#038;r=G 1x, https://1.gravatar.com/avatar/d2f3c61e4aee8d3993d5cfde404127d672865cc71327d42a0a4f14770e94bf2d?s=60&#038;d=identicon&#038;r=G 1.5x, https://1.gravatar.com/avatar/d2f3c61e4aee8d3993d5cfde404127d672865cc71327d42a0a4f14770e94bf2d?s=80&#038;d=identicon&#038;r=G 2x, https://1.gravatar.com/avatar/d2f3c61e4aee8d3993d5cfde404127d672865cc71327d42a0a4f14770e94bf2d?s=120&#038;d=identicon&#038;r=G 3x, https://1.gravatar.com/avatar/d2f3c61e4aee8d3993d5cfde404127d672865cc71327d42a0a4f14770e94bf2d?s=160&#038;d=identicon&#038;r=G 4x' class='avatar avatar-40' height='40' width='40' decoding='async' /></figure>				<time><a href="https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/#comment-167757">2026-05-22 - 13:35</a></time>
+
+				<cite>delightfullyphantom8f4f96a849</cite>			</header>
+
+			
+			<p>I get different results for London. From the link you shared for LU operating costs, I see £28.52m for FY 2023/24. During that year, LU operated 78.3m train-km <a href="https://tfl.gov.uk/cdn/static/cms/documents/kilometres-operated.csv" rel="nofollow ugc">https://tfl.gov.uk/cdn/static/cms/documents/kilometres-operated.csv</a>, or 548.3 car-km (using actual numbers of cars per line, but it averages to almost exactly 7 anyway). That would give £0.052 per km, or $0.078 using the World Bank PPP of 0.67 for 2024. That&#8217;s a nominal increase of 29%, though a slight reduction in real terms as both UK and US inflation were around 36% over this period. Interestingly, London ran 6% fewer train-km over this period</p>
+
+			<div class="reply">
+				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/?replytocom=167757#respond" data-commentid="167757" data-postid="13226" data-belowelement="comment-167757" data-respondelement="respond" data-replyto="Reply to delightfullyphantom8f4f96a849" aria-label="Reply to delightfullyphantom8f4f96a849">Reply</a>
+							</div><!-- .reply -->
+			  </article>
+		<ul class="children">
+		<li class="comment byuser comment-author-dralaindumas odd alt depth-2" id="comment-167763">
+			<article>
+				<header class="comment-header">
+				  	<figure><img referrerpolicy="no-referrer" alt='dralaindumas&#039;s avatar' src='https://1.gravatar.com/avatar/470ded05c074db072042804c83dd80c9b669485e91a7ce88bcb3ab3713e5abae?s=40&#038;d=identicon&#038;r=G' srcset='https://1.gravatar.com/avatar/470ded05c074db072042804c83dd80c9b669485e91a7ce88bcb3ab3713e5abae?s=40&#038;d=identicon&#038;r=G 1x, https://1.gravatar.com/avatar/470ded05c074db072042804c83dd80c9b669485e91a7ce88bcb3ab3713e5abae?s=60&#038;d=identicon&#038;r=G 1.5x, https://1.gravatar.com/avatar/470ded05c074db072042804c83dd80c9b669485e91a7ce88bcb3ab3713e5abae?s=80&#038;d=identicon&#038;r=G 2x, https://1.gravatar.com/avatar/470ded05c074db072042804c83dd80c9b669485e91a7ce88bcb3ab3713e5abae?s=120&#038;d=identicon&#038;r=G 3x, https://1.gravatar.com/avatar/470ded05c074db072042804c83dd80c9b669485e91a7ce88bcb3ab3713e5abae?s=160&#038;d=identicon&#038;r=G 4x' class='avatar avatar-40' height='40' width='40' decoding='async' /></figure>				<time><a href="https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/#comment-167763">2026-05-23 - 16:15</a></time>
+
+				<cite>dralaindumas</cite>			</header>
+
+			
+			<p>You are mistaken. </p>
+<p>The overall cost of LU operations is probably around 6000 million Pounds. In the Excel table, 28.52 is the British Pound cost per km of London Underground trains. You can then divide it by 7 to arrive at the cost per LU car-km. </p>
+<p>One can compare LU car/km costs to the ones of Bordeaux 44 meter trams. </p>
+<p>The Bordeaux cost was 8.26 Euros/km in 2010 which, given inflation, is equivalent to 10.55 Euros in 2025. While LU could keep running costs stable, Bordeaux trams costs increased slightly faster than consumer prices, up to 11.08 E/km. 2025 was specially difficult with 9 months of works on a core section of the network. It will be interesting to see whether the December 2025 restructuring of the network was successful. Many think that the trams hit a ceiling years ago and that, like Rennes and Toulouse, Bordeaux should have invested in an automated subway.</p>
+
+			<div class="reply">
+				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/?replytocom=167763#respond" data-commentid="167763" data-postid="13226" data-belowelement="comment-167763" data-respondelement="respond" data-replyto="Reply to dralaindumas" aria-label="Reply to dralaindumas">Reply</a>
+							</div><!-- .reply -->
+			  </article>
+		<ul class="children">
+		<li class="comment byuser comment-author-matthewhutton1 even depth-3" id="comment-167766">
+			<article>
+				<header class="comment-header">
+				  	<figure><img referrerpolicy="no-referrer" alt='Matthew Hutton&#039;s avatar' src='https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=40&#038;d=identicon&#038;r=G' srcset='https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=40&#038;d=identicon&#038;r=G 1x, https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=60&#038;d=identicon&#038;r=G 1.5x, https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=80&#038;d=identicon&#038;r=G 2x, https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=120&#038;d=identicon&#038;r=G 3x, https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=160&#038;d=identicon&#038;r=G 4x' class='avatar avatar-40' height='40' width='40' decoding='async' /></figure>				<time><a href="https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/#comment-167766">2026-05-24 - 04:32</a></time>
+
+				<cite>Matthew Hutton</cite>			</header>
+
+			
+			<p>As per page 74 of <a href="https://content.tfl.gov.uk/tfl-annual-report-and-statement-of-accounts-2024-25.pdf" rel="nofollow ugc">the annual report</a> it’s £2.7bn plus whatever share of the central costs is reasonable and not included.</p>
+
+			<div class="reply">
+				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/?replytocom=167766#respond" data-commentid="167766" data-postid="13226" data-belowelement="comment-167766" data-respondelement="respond" data-replyto="Reply to Matthew Hutton" aria-label="Reply to Matthew Hutton">Reply</a>
+							</div><!-- .reply -->
+			  </article>
+		<ul class="children">
+		<li class="comment byuser comment-author-dralaindumas odd alt depth-4" id="comment-167767">
+			<article>
+				<header class="comment-header">
+				  	<figure><img referrerpolicy="no-referrer" alt='dralaindumas&#039;s avatar' src='https://1.gravatar.com/avatar/470ded05c074db072042804c83dd80c9b669485e91a7ce88bcb3ab3713e5abae?s=40&#038;d=identicon&#038;r=G' srcset='https://1.gravatar.com/avatar/470ded05c074db072042804c83dd80c9b669485e91a7ce88bcb3ab3713e5abae?s=40&#038;d=identicon&#038;r=G 1x, https://1.gravatar.com/avatar/470ded05c074db072042804c83dd80c9b669485e91a7ce88bcb3ab3713e5abae?s=60&#038;d=identicon&#038;r=G 1.5x, https://1.gravatar.com/avatar/470ded05c074db072042804c83dd80c9b669485e91a7ce88bcb3ab3713e5abae?s=80&#038;d=identicon&#038;r=G 2x, https://1.gravatar.com/avatar/470ded05c074db072042804c83dd80c9b669485e91a7ce88bcb3ab3713e5abae?s=120&#038;d=identicon&#038;r=G 3x, https://1.gravatar.com/avatar/470ded05c074db072042804c83dd80c9b669485e91a7ce88bcb3ab3713e5abae?s=160&#038;d=identicon&#038;r=G 4x' class='avatar avatar-40' height='40' width='40' loading='lazy' decoding='async' /></figure>				<time><a href="https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/#comment-167767">2026-05-24 - 07:43</a></time>
+
+				<cite>dralaindumas</cite>			</header>
+
+			
+			<p>Thanks. Page 73, TfL states that total recurring operating cost savings delivered since 2016 equal 1.5 billion. Although they don&#8217;t specify how much of these savings occurred in the Underground, this is consistent with Alon&#8217;s observation. </p>
+
+			<div class="reply">
+				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/?replytocom=167767#respond" data-commentid="167767" data-postid="13226" data-belowelement="comment-167767" data-respondelement="respond" data-replyto="Reply to dralaindumas" aria-label="Reply to dralaindumas">Reply</a>
+							</div><!-- .reply -->
+			  </article>
+		<ul class="children">
+		<li class="comment byuser comment-author-matthewhutton1 even depth-5" id="comment-167768">
+			<article>
+				<header class="comment-header">
+				  	<figure><img referrerpolicy="no-referrer" alt='Matthew Hutton&#039;s avatar' src='https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=40&#038;d=identicon&#038;r=G' srcset='https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=40&#038;d=identicon&#038;r=G 1x, https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=60&#038;d=identicon&#038;r=G 1.5x, https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=80&#038;d=identicon&#038;r=G 2x, https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=120&#038;d=identicon&#038;r=G 3x, https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=160&#038;d=identicon&#038;r=G 4x' class='avatar avatar-40' height='40' width='40' loading='lazy' decoding='async' /></figure>				<time><a href="https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/#comment-167768">2026-05-24 - 08:02</a></time>
+
+				<cite>Matthew Hutton</cite>			</header>
+
+			
+			<p>Enough to pay for 2km of HS2 or 25km of Bordeaux-Toulouse!</p>
+
+			<div class="reply">
+				
+							</div><!-- .reply -->
+			  </article>
+		</li><!-- #comment-## -->
+		<li class="comment byuser comment-author-matthewhutton1 odd alt depth-5" id="comment-167769">
+			<article>
+				<header class="comment-header">
+				  	<figure><img referrerpolicy="no-referrer" alt='Matthew Hutton&#039;s avatar' src='https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=40&#038;d=identicon&#038;r=G' srcset='https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=40&#038;d=identicon&#038;r=G 1x, https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=60&#038;d=identicon&#038;r=G 1.5x, https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=80&#038;d=identicon&#038;r=G 2x, https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=120&#038;d=identicon&#038;r=G 3x, https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=160&#038;d=identicon&#038;r=G 4x' class='avatar avatar-40' height='40' width='40' loading='lazy' decoding='async' /></figure>				<time><a href="https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/#comment-167769">2026-05-24 - 08:05</a></time>
+
+				<cite>Matthew Hutton</cite>			</header>
+
+			
+			<p>Sorry 40km of HS2.</p>
+
+			<div class="reply">
+				
+							</div><!-- .reply -->
+			  </article>
+		</li><!-- #comment-## -->
+		<li class="comment byuser comment-author-dralaindumas even depth-5" id="comment-167770">
+			<article>
+				<header class="comment-header">
+				  	<figure><img referrerpolicy="no-referrer" alt='dralaindumas&#039;s avatar' src='https://1.gravatar.com/avatar/470ded05c074db072042804c83dd80c9b669485e91a7ce88bcb3ab3713e5abae?s=40&#038;d=identicon&#038;r=G' srcset='https://1.gravatar.com/avatar/470ded05c074db072042804c83dd80c9b669485e91a7ce88bcb3ab3713e5abae?s=40&#038;d=identicon&#038;r=G 1x, https://1.gravatar.com/avatar/470ded05c074db072042804c83dd80c9b669485e91a7ce88bcb3ab3713e5abae?s=60&#038;d=identicon&#038;r=G 1.5x, https://1.gravatar.com/avatar/470ded05c074db072042804c83dd80c9b669485e91a7ce88bcb3ab3713e5abae?s=80&#038;d=identicon&#038;r=G 2x, https://1.gravatar.com/avatar/470ded05c074db072042804c83dd80c9b669485e91a7ce88bcb3ab3713e5abae?s=120&#038;d=identicon&#038;r=G 3x, https://1.gravatar.com/avatar/470ded05c074db072042804c83dd80c9b669485e91a7ce88bcb3ab3713e5abae?s=160&#038;d=identicon&#038;r=G 4x' class='avatar avatar-40' height='40' width='40' loading='lazy' decoding='async' /></figure>				<time><a href="https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/#comment-167770">2026-05-25 - 07:11</a></time>
+
+				<cite>dralaindumas</cite>			</header>
+
+			
+			<p>I suppose you meant 40 km of Bordeaux-Toulouse. Anyway, we are not talking of leftover cash accumulated in a bank account. The 1.5 billion aren&#8217;t there but it is nevertheless a significant achievement by TfL. </p>
+<p>While TfL prefers talking about Elizabeth Line success than about cost per car-km, others often talk about savings. Over the years, multiple HS2 cost-cutting opportunities were found by pruning links or branches, while the final bill and the painful construction period kept increasing. The latest saving of up to 2.5 billion by reducing top speed from 360 to 320 km/h is the most egregious since the much larger damage caused by the absurd request for record speed is already done and no-one is taking responsibility. </p>
+<p>Not to be undone, CAHSR is saving billions by serving LA and San Francisco with connecting buses, going single track, and moving Central Valley stations out of town. First, they spent billions they did not have by refusing to build HSR built in cheap and abundant agricultural land and insisting that Palmdale and Central Valley towns had to be served, often by existing corridors. Two, these towns which often grew around these corridors will now be served by parkway stations and, three, they will be cut in two by the drastic FRA requirements for physical separation between freight and high speed rail.   </p>
+<p>CAHSR&#8217;s trifecta is impressive but Brightline West is a contender for the gold medal in savings. Its single track follows the median of a curvy and steep highway. Its main stations are further away from downtowns than the airports they should compete with, and I wonder what the FRA is going to say about HS trains barreling down a 6% grade without clear track ahead of them.</p>
+
+			<div class="reply">
+				
+							</div><!-- .reply -->
+			  </article>
+		</li><!-- #comment-## -->
+		<li class="comment odd alt depth-5" id="comment-167771">
+			<article>
+				<header class="comment-header">
+				  	<figure><img referrerpolicy="no-referrer" alt='Sia&#039;s avatar' src='https://1.gravatar.com/avatar/14cccd2e4034766d3b4d7020b379ecaa04ab608ed5b8d6fe2d2df30cc832acf4?s=40&#038;d=identicon&#038;r=G' srcset='https://1.gravatar.com/avatar/14cccd2e4034766d3b4d7020b379ecaa04ab608ed5b8d6fe2d2df30cc832acf4?s=40&#038;d=identicon&#038;r=G 1x, https://1.gravatar.com/avatar/14cccd2e4034766d3b4d7020b379ecaa04ab608ed5b8d6fe2d2df30cc832acf4?s=60&#038;d=identicon&#038;r=G 1.5x, https://1.gravatar.com/avatar/14cccd2e4034766d3b4d7020b379ecaa04ab608ed5b8d6fe2d2df30cc832acf4?s=80&#038;d=identicon&#038;r=G 2x, https://1.gravatar.com/avatar/14cccd2e4034766d3b4d7020b379ecaa04ab608ed5b8d6fe2d2df30cc832acf4?s=120&#038;d=identicon&#038;r=G 3x, https://1.gravatar.com/avatar/14cccd2e4034766d3b4d7020b379ecaa04ab608ed5b8d6fe2d2df30cc832acf4?s=160&#038;d=identicon&#038;r=G 4x' class='avatar avatar-40' height='40' width='40' loading='lazy' decoding='async' /></figure>				<time><a href="https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/#comment-167771">2026-05-25 - 14:51</a></time>
+
+				<cite>Sia</cite>			</header>
+
+			
+			<p>Guess what, the HS2 “Reset” is done by the team who completed Crossrail, which was itself over budget, delayed, and mismanaged.</p>
+<p><a href="https://learninglegacy.crossrail.co.uk/wp-content/uploads/2023/03/Project-Leadership-Getting-Crossrail-back-on-track.pdf" rel="nofollow ugc">https://learninglegacy.crossrail.co.uk/wp-content/uploads/2023/03/Project-Leadership-Getting-Crossrail-back-on-track.pdf</a></p>
+<p>The new CEO’s great takeaways from the Crossrail experience is “Systems thinking is essential” “Deadlines can be deadly” and “Complexity kills”.</p>
+<p>Perhaps that’s why they ditched the 360km/h certification to do 320km/h because it’s less complex 🤣.</p>
+
+			<div class="reply">
+				
+							</div><!-- .reply -->
+			  </article>
+		</li><!-- #comment-## -->
+		<li class="comment even depth-5" id="comment-167772">
+			<article>
+				<header class="comment-header">
+				  	<figure><img referrerpolicy="no-referrer" alt='Onux&#039;s avatar' src='https://0.gravatar.com/avatar/60dd7030b855f471b9f033fc46fce8c813cbf63deb61f340e03a18bc75588d73?s=40&#038;d=identicon&#038;r=G' srcset='https://0.gravatar.com/avatar/60dd7030b855f471b9f033fc46fce8c813cbf63deb61f340e03a18bc75588d73?s=40&#038;d=identicon&#038;r=G 1x, https://0.gravatar.com/avatar/60dd7030b855f471b9f033fc46fce8c813cbf63deb61f340e03a18bc75588d73?s=60&#038;d=identicon&#038;r=G 1.5x, https://0.gravatar.com/avatar/60dd7030b855f471b9f033fc46fce8c813cbf63deb61f340e03a18bc75588d73?s=80&#038;d=identicon&#038;r=G 2x, https://0.gravatar.com/avatar/60dd7030b855f471b9f033fc46fce8c813cbf63deb61f340e03a18bc75588d73?s=120&#038;d=identicon&#038;r=G 3x, https://0.gravatar.com/avatar/60dd7030b855f471b9f033fc46fce8c813cbf63deb61f340e03a18bc75588d73?s=160&#038;d=identicon&#038;r=G 4x' class='avatar avatar-40' height='40' width='40' loading='lazy' decoding='async' /></figure>				<time><a href="https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/#comment-167772">2026-05-25 - 16:23</a></time>
+
+				<cite>Onux</cite>			</header>
+
+			
+			<p>@dralaindumas</p>
+<p>Criticizing CAHSR for taking the eastern valley route (through Fresno, Bakersfield, etc./Hwy 99) vs the western valley (through farmland/I-5) is valid, there is a successful HSR model (France) that takes the &#8216;bypass intermediate cities for direct service approach.&#8217;  However, &#8220;served by parkway stations&#8221; and &#8220;cut in two by drastic FRA requirements&#8221; are mutually exclusive; if the lines are not stopping in downtown then they are not cutting the city in two.  Also, grade separation requirements have to do with HSR speed, not separation of freight and HSR; there would be the same grade separations if the HSR line was totally independent of a freight track.  Also, the most important station, Fresno, is right in the heart of downtown at Mariposa St, as is Merced.  Visalia/Hanford/Tulare/Lemoore is certainly parkway/beetfield station, along with Madera, but the first four are third tier cities in a cluster, not a single urban area, and Madera is very small so the out of center stations are appropriate.  Bakersfield is the big miss in not serving the downtown, driven in part by the dogleg to Palmdale, which is the real problem with CAHSR.  Also, if the route had gone through the cheap farmland to the west, then the stations would be served by far worse than parkway stations, they effectively wouldn&#8217;t be served at all with stations up to 75km away by road.</p>
+<p>For the record, I think serving the Central Valley cities is the right choice versus the I-5 route.  The CV combines for ~4M people, with Fresno/Bakersfield each having about a million.  For comparison Shizukoa Prefecture (3.5M) has six stops on the Tokaido Shinkansen, and Gifu (2M) gets one, while cities like Hamamatsu with several hundred thousand people get Hikari service not just Kodama.  I would have placed almost all of the stations in city centers (except for the Vislalia/Hanford compromise, and accepted the slight increase in time from the non-stops having to do less than full speed for a few km right through town.  Losing that time to serve millions is a far better deal than the time lost to serve a few hundred thousand (at most) in Palmdale, which I would not have done.  If it gets to be a point where that slight time loss is a major inhibition to growth, then your ridership is probably so high you can think of doing the I-5 route as an express-only bypass route, even cheaper if it has no stations.</p>
+<p>As for Brightline, the highway median route is actually very flat and mostly straight across the Mojave Desert.  The only curvy and steep part is the climb up Cajon Pass, but with LA at 300 ft elevation and Las Vegas at 2000 ft (more relevantly, San Bernardino at 1000 ft and Victorville at 2700 ft) there is going to be a short stretch of steep and curvy track no matter how much HSR would prefer there is not.   The Vegas station is crazy, especially when the existing rail line is 700-1000m from the Strip from Flamingo Rd all the way to downtown/Front Street.  As for Rancho Cucamonga being the &#8220;LA terminus&#8221;, however, it is right at the Metrolink station on the San Bernardino line running to LA Union Station, Metrolink&#8217;s busiest, on a mostly straight right of way.  If Brightline West got HSR trains to Rancho Cucamonga, I can&#8217;t imagine that even California would not electrify those remaining km on existing tracks to get the trains to LA.</p>
+
+			<div class="reply">
+				
+							</div><!-- .reply -->
+			  </article>
+		</li><!-- #comment-## -->
+		<li class="comment byuser comment-author-matthewhutton1 odd alt depth-5" id="comment-167773">
+			<article>
+				<header class="comment-header">
+				  	<figure><img referrerpolicy="no-referrer" alt='Matthew Hutton&#039;s avatar' src='https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=40&#038;d=identicon&#038;r=G' srcset='https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=40&#038;d=identicon&#038;r=G 1x, https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=60&#038;d=identicon&#038;r=G 1.5x, https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=80&#038;d=identicon&#038;r=G 2x, https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=120&#038;d=identicon&#038;r=G 3x, https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=160&#038;d=identicon&#038;r=G 4x' class='avatar avatar-40' height='40' width='40' loading='lazy' decoding='async' /></figure>				<time><a href="https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/#comment-167773">2026-05-25 - 16:56</a></time>
+
+				<cite>Matthew Hutton</cite>			</header>
+
+			
+			<p>@Sia, same politician in charge of both too, Heidi Alexander.</p>
+
+			<div class="reply">
+				
+							</div><!-- .reply -->
+			  </article>
+		</li><!-- #comment-## -->
+		<li class="comment byuser comment-author-dralaindumas even depth-5" id="comment-167774">
+			<article>
+				<header class="comment-header">
+				  	<figure><img referrerpolicy="no-referrer" alt='dralaindumas&#039;s avatar' src='https://1.gravatar.com/avatar/470ded05c074db072042804c83dd80c9b669485e91a7ce88bcb3ab3713e5abae?s=40&#038;d=identicon&#038;r=G' srcset='https://1.gravatar.com/avatar/470ded05c074db072042804c83dd80c9b669485e91a7ce88bcb3ab3713e5abae?s=40&#038;d=identicon&#038;r=G 1x, https://1.gravatar.com/avatar/470ded05c074db072042804c83dd80c9b669485e91a7ce88bcb3ab3713e5abae?s=60&#038;d=identicon&#038;r=G 1.5x, https://1.gravatar.com/avatar/470ded05c074db072042804c83dd80c9b669485e91a7ce88bcb3ab3713e5abae?s=80&#038;d=identicon&#038;r=G 2x, https://1.gravatar.com/avatar/470ded05c074db072042804c83dd80c9b669485e91a7ce88bcb3ab3713e5abae?s=120&#038;d=identicon&#038;r=G 3x, https://1.gravatar.com/avatar/470ded05c074db072042804c83dd80c9b669485e91a7ce88bcb3ab3713e5abae?s=160&#038;d=identicon&#038;r=G 4x' class='avatar avatar-40' height='40' width='40' loading='lazy' decoding='async' /></figure>				<time><a href="https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/#comment-167774">2026-05-25 - 23:10</a></time>
+
+				<cite>dralaindumas</cite>			</header>
+
+			
+			<p>@Onux and Sia. </p>
+<p>The only downtown station left is Fresno. CAHSR is now planning to stop south-east of Merced and near Bakersfield airport in order to save a few billions. &#8220;If the lines are not stopping in downtown then they are not cutting the city in two&#8221; is also true in Corcoran where CAHSR appears to be aiming for the town and then bends around it, but not in Shafter. Shafter, a city of 23000, is too close to Bakersfield to warrant a station, but big enough to create trouble. </p>
+<p>Trying to follow old Central Valley right of ways and trying to beat speed records in the Chilterns was asking for trouble but what about Crossrail ? The difficult integration of TPWS, ETCS and CBTC signaling systems caused costly delays. Opening Crossrail with track side signals would have been anachronistic. Maybe ETCS, which allowed 24 trains per hour on Thameslink, would have been good enough.</p>
+
+			<div class="reply">
+				
+							</div><!-- .reply -->
+			  </article>
+		</li><!-- #comment-## -->
+		<li class="comment byuser comment-author-michaelrjames odd alt depth-5" id="comment-167777">
+			<article>
+				<header class="comment-header">
+				  	<figure><img referrerpolicy="no-referrer" alt='Michael&#039;s avatar' src='https://0.gravatar.com/avatar/66f0ceecfea4bac6c260da81fcd129d1c1bc7b4c5d19ae8b83ff83a084347eea?s=40&#038;d=identicon&#038;r=G' srcset='https://0.gravatar.com/avatar/66f0ceecfea4bac6c260da81fcd129d1c1bc7b4c5d19ae8b83ff83a084347eea?s=40&#038;d=identicon&#038;r=G 1x, https://0.gravatar.com/avatar/66f0ceecfea4bac6c260da81fcd129d1c1bc7b4c5d19ae8b83ff83a084347eea?s=60&#038;d=identicon&#038;r=G 1.5x, https://0.gravatar.com/avatar/66f0ceecfea4bac6c260da81fcd129d1c1bc7b4c5d19ae8b83ff83a084347eea?s=80&#038;d=identicon&#038;r=G 2x, https://0.gravatar.com/avatar/66f0ceecfea4bac6c260da81fcd129d1c1bc7b4c5d19ae8b83ff83a084347eea?s=120&#038;d=identicon&#038;r=G 3x, https://0.gravatar.com/avatar/66f0ceecfea4bac6c260da81fcd129d1c1bc7b4c5d19ae8b83ff83a084347eea?s=160&#038;d=identicon&#038;r=G 4x' class='avatar avatar-40' height='40' width='40' loading='lazy' decoding='async' /></figure>				<time><a href="https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/#comment-167777">2026-05-27 - 17:43</a></time>
+
+				<cite>Michael</cite>			</header>
+
+			
+			<blockquote><p>
+The difficult integration of TPWS, ETCS and CBTC signaling systems caused costly delays. Opening Crossrail with track side signals would have been anachronistic. Maybe ETCS, which allowed 24 trains per hour on Thameslink, would have been good enough.
+</p></blockquote>
+<p>Good enuff?!! Some railfans insist it has to be 30 to 35tph or it&#8217;s amateur hour &#8230;</p>
+<p>I never understood why they didn&#8217;t upgrade the lines that were sharing to the same (newest?) system, which had to be cheaper and certainly simpler and less troublesome than a custom made one to cope with three different systems. It is remarkable it works at all, and suppose it was the cause of those problems the system experienced in its first year. </p>
+
+			<div class="reply">
+				
+							</div><!-- .reply -->
+			  </article>
+		</li><!-- #comment-## -->
+		<li class="comment even depth-5" id="comment-167775">
+			<article>
+				<header class="comment-header">
+				  	<figure><img referrerpolicy="no-referrer" alt='Reedman Bassoon&#039;s avatar' src='https://1.gravatar.com/avatar/775f18eb9e7369d41e21d6c2f86217d823da146cc06f41b8d66542e943683ff0?s=40&#038;d=identicon&#038;r=G' srcset='https://1.gravatar.com/avatar/775f18eb9e7369d41e21d6c2f86217d823da146cc06f41b8d66542e943683ff0?s=40&#038;d=identicon&#038;r=G 1x, https://1.gravatar.com/avatar/775f18eb9e7369d41e21d6c2f86217d823da146cc06f41b8d66542e943683ff0?s=60&#038;d=identicon&#038;r=G 1.5x, https://1.gravatar.com/avatar/775f18eb9e7369d41e21d6c2f86217d823da146cc06f41b8d66542e943683ff0?s=80&#038;d=identicon&#038;r=G 2x, https://1.gravatar.com/avatar/775f18eb9e7369d41e21d6c2f86217d823da146cc06f41b8d66542e943683ff0?s=120&#038;d=identicon&#038;r=G 3x, https://1.gravatar.com/avatar/775f18eb9e7369d41e21d6c2f86217d823da146cc06f41b8d66542e943683ff0?s=160&#038;d=identicon&#038;r=G 4x' class='avatar avatar-40' height='40' width='40' loading='lazy' decoding='async' /></figure>				<time><a href="https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/#comment-167775">2026-05-26 - 10:31</a></time>
+
+				<cite>Reedman Bassoon</cite>			</header>
+
+			
+			<p>At the foot of the Grapevine (California Interstate 5, on the &#8220;path not taken&#8221; by CAHSR, in the Central Valley) the new Hard Rock Casino Tejon has just opened &#8212; 2000 slot machines, 50 table games, and lots of parking.  </p>
+
+			<div class="reply">
+				
+							</div><!-- .reply -->
+			  </article>
+		</li><!-- #comment-## -->
+		<li class="comment byuser comment-author-dralaindumas odd alt depth-5" id="comment-167778">
+			<article>
+				<header class="comment-header">
+				  	<figure><img referrerpolicy="no-referrer" alt='dralaindumas&#039;s avatar' src='https://1.gravatar.com/avatar/470ded05c074db072042804c83dd80c9b669485e91a7ce88bcb3ab3713e5abae?s=40&#038;d=identicon&#038;r=G' srcset='https://1.gravatar.com/avatar/470ded05c074db072042804c83dd80c9b669485e91a7ce88bcb3ab3713e5abae?s=40&#038;d=identicon&#038;r=G 1x, https://1.gravatar.com/avatar/470ded05c074db072042804c83dd80c9b669485e91a7ce88bcb3ab3713e5abae?s=60&#038;d=identicon&#038;r=G 1.5x, https://1.gravatar.com/avatar/470ded05c074db072042804c83dd80c9b669485e91a7ce88bcb3ab3713e5abae?s=80&#038;d=identicon&#038;r=G 2x, https://1.gravatar.com/avatar/470ded05c074db072042804c83dd80c9b669485e91a7ce88bcb3ab3713e5abae?s=120&#038;d=identicon&#038;r=G 3x, https://1.gravatar.com/avatar/470ded05c074db072042804c83dd80c9b669485e91a7ce88bcb3ab3713e5abae?s=160&#038;d=identicon&#038;r=G 4x' class='avatar avatar-40' height='40' width='40' loading='lazy' decoding='async' /></figure>				<time><a href="https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/#comment-167778">2026-05-27 - 19:56</a></time>
+
+				<cite>dralaindumas</cite>			</header>
+
+			
+			<p>Indian reserve casinos and parkway stations have in common large catchments areas and a potential for addiction. I am familiar with the popular Avignon and Aix-TGV stations. Only a single digit share of their users heads downtown with the buses and TER trains respectively available in Aix and Avignon. The others use private cars and prefer the less congested access and the large parking and drop-off areas available in these green field stations.</p>
+<p>CAHSR faces independent obstacles to fast services. The Grapevine and/or Altamont alternatives do not preclude HSR service to the Central Valley towns starting with Bakersfield located at 7 km from I-95. There are 385 km on an almost straight line between the feet of the Tejon and Altamont passes. Bending the HS line in order to pass next to Hanford, Fresno, Merced, Turlock (73000 inhabitants) and Modesto (220 000) would only add 15 km i.e. 3 minutes to a non-stop trip. However, telling Californians that CAHSR is going to restart from scratch is unthinkable. What has been built between the north of Shafter, Fresno and Merced will have to be used. Lengthwise, the penalty is insignificant. Time wise, it depends on the speed allowed in inhabited areas like the 20 km Fresno one and next to active freight lines. CAHSR is not telling us and I won&#8217;t try to guess. </p>
+
+			<div class="reply">
+				
+							</div><!-- .reply -->
+			  </article>
+		</li><!-- #comment-## -->
+		<li class="comment byuser comment-author-matthewhutton1 even depth-5" id="comment-167779">
+			<article>
+				<header class="comment-header">
+				  	<figure><img referrerpolicy="no-referrer" alt='Matthew Hutton&#039;s avatar' src='https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=40&#038;d=identicon&#038;r=G' srcset='https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=40&#038;d=identicon&#038;r=G 1x, https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=60&#038;d=identicon&#038;r=G 1.5x, https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=80&#038;d=identicon&#038;r=G 2x, https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=120&#038;d=identicon&#038;r=G 3x, https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=160&#038;d=identicon&#038;r=G 4x' class='avatar avatar-40' height='40' width='40' loading='lazy' decoding='async' /></figure>				<time><a href="https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/#comment-167779">2026-05-28 - 01:16</a></time>
+
+				<cite>Matthew Hutton</cite>			</header>
+
+			
+			<blockquote class="wp-block-quote">
+<p>I never understood why they didn’t upgrade the lines that were sharing to the same (newest?) system</p>
+</blockquote>
+<p>They share with freight west of London. But east of London yes.</p>
+
+			<div class="reply">
+				
+							</div><!-- .reply -->
+			  </article>
+		</li><!-- #comment-## -->
+		<li class="comment byuser comment-author-michaelrjames odd alt depth-5" id="comment-167780">
+			<article>
+				<header class="comment-header">
+				  	<figure><img referrerpolicy="no-referrer" alt='Michael&#039;s avatar' src='https://0.gravatar.com/avatar/66f0ceecfea4bac6c260da81fcd129d1c1bc7b4c5d19ae8b83ff83a084347eea?s=40&#038;d=identicon&#038;r=G' srcset='https://0.gravatar.com/avatar/66f0ceecfea4bac6c260da81fcd129d1c1bc7b4c5d19ae8b83ff83a084347eea?s=40&#038;d=identicon&#038;r=G 1x, https://0.gravatar.com/avatar/66f0ceecfea4bac6c260da81fcd129d1c1bc7b4c5d19ae8b83ff83a084347eea?s=60&#038;d=identicon&#038;r=G 1.5x, https://0.gravatar.com/avatar/66f0ceecfea4bac6c260da81fcd129d1c1bc7b4c5d19ae8b83ff83a084347eea?s=80&#038;d=identicon&#038;r=G 2x, https://0.gravatar.com/avatar/66f0ceecfea4bac6c260da81fcd129d1c1bc7b4c5d19ae8b83ff83a084347eea?s=120&#038;d=identicon&#038;r=G 3x, https://0.gravatar.com/avatar/66f0ceecfea4bac6c260da81fcd129d1c1bc7b4c5d19ae8b83ff83a084347eea?s=160&#038;d=identicon&#038;r=G 4x' class='avatar avatar-40' height='40' width='40' loading='lazy' decoding='async' /></figure>				<time><a href="https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/#comment-167780">2026-05-28 - 04:38</a></time>
+
+				<cite>Michael</cite>			</header>
+
+			
+			<blockquote><p>
+They share with freight 
+</p></blockquote>
+<p>Really? I&#8217;m shocked by that. Do you mean the line is used by freight trains at night? It&#8217;s just a bit hard to see a line set up for 30-35tph sharing with freight during normal pax operations. Do any RER lines share with freight? </p>
+
+			<div class="reply">
+				
+							</div><!-- .reply -->
+			  </article>
+		</li><!-- #comment-## -->
+		<li class="comment even depth-5" id="comment-167781">
+			<article>
+				<header class="comment-header">
+				  	<figure><img referrerpolicy="no-referrer" alt='Sia&#039;s avatar' src='https://1.gravatar.com/avatar/14cccd2e4034766d3b4d7020b379ecaa04ab608ed5b8d6fe2d2df30cc832acf4?s=40&#038;d=identicon&#038;r=G' srcset='https://1.gravatar.com/avatar/14cccd2e4034766d3b4d7020b379ecaa04ab608ed5b8d6fe2d2df30cc832acf4?s=40&#038;d=identicon&#038;r=G 1x, https://1.gravatar.com/avatar/14cccd2e4034766d3b4d7020b379ecaa04ab608ed5b8d6fe2d2df30cc832acf4?s=60&#038;d=identicon&#038;r=G 1.5x, https://1.gravatar.com/avatar/14cccd2e4034766d3b4d7020b379ecaa04ab608ed5b8d6fe2d2df30cc832acf4?s=80&#038;d=identicon&#038;r=G 2x, https://1.gravatar.com/avatar/14cccd2e4034766d3b4d7020b379ecaa04ab608ed5b8d6fe2d2df30cc832acf4?s=120&#038;d=identicon&#038;r=G 3x, https://1.gravatar.com/avatar/14cccd2e4034766d3b4d7020b379ecaa04ab608ed5b8d6fe2d2df30cc832acf4?s=160&#038;d=identicon&#038;r=G 4x' class='avatar avatar-40' height='40' width='40' loading='lazy' decoding='async' /></figure>				<time><a href="https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/#comment-167781">2026-05-28 - 11:09</a></time>
+
+				<cite>Sia</cite>			</header>
+
+			
+			<p>@Michael</p>
+<p>The Crossrail services have a lot of short turns and some branches to the West. The effective frequency up to Reading is much lower than the set up 30-35tph. Crossrail essentially took over the local lines of the WCML, but it still is a mixed traffic railway in general.</p>
+<p>@dralaindumas and Onux</p>
+<p>The downtown Bakersfield station is allegedly still in the cards for the full “Phase 1”, when the Bakersfield-Palmdale section opens. The peripheral Bakersfield North as a temporary station will be opened with the initial operating system.</p>
+<p>The downtown Fresno and Bakersfield station locations themselves aren’t a problem in my opinion. In a country with functional government there would be expertise to coordinate all the local stakeholders in a productive fashion, and the existing alignments are generally good enough. (Bakersfield is a bit harder than Fresno, but this is easy mode compared to Japan). Unfortunately the inability for government to coordinate makes it so that peripheral stations might make sense, but not for any actually good physical/alignment/ridership reasons.</p>
+<p>Given the IOS will only operate as an effectively a short intercity line, the downtown stations are more important as access time is a larger proportion of the trip time. I’d argue for full system buildout more peripheral stations could be accepted, but not preferred. </p>
+<p>Under the current legislative paradigm I can see why SNCF wanted the I-5 route because they knew coordinating with utilities and different stakeholders would be a process mired in dysfunction.</p>
+
+			<div class="reply">
+				
+							</div><!-- .reply -->
+			  </article>
+		</li><!-- #comment-## -->
+		<li class="comment byuser comment-author-dralaindumas odd alt depth-5" id="comment-167796">
+			<article>
+				<header class="comment-header">
+				  	<figure><img referrerpolicy="no-referrer" alt='dralaindumas&#039;s avatar' src='https://1.gravatar.com/avatar/470ded05c074db072042804c83dd80c9b669485e91a7ce88bcb3ab3713e5abae?s=40&#038;d=identicon&#038;r=G' srcset='https://1.gravatar.com/avatar/470ded05c074db072042804c83dd80c9b669485e91a7ce88bcb3ab3713e5abae?s=40&#038;d=identicon&#038;r=G 1x, https://1.gravatar.com/avatar/470ded05c074db072042804c83dd80c9b669485e91a7ce88bcb3ab3713e5abae?s=60&#038;d=identicon&#038;r=G 1.5x, https://1.gravatar.com/avatar/470ded05c074db072042804c83dd80c9b669485e91a7ce88bcb3ab3713e5abae?s=80&#038;d=identicon&#038;r=G 2x, https://1.gravatar.com/avatar/470ded05c074db072042804c83dd80c9b669485e91a7ce88bcb3ab3713e5abae?s=120&#038;d=identicon&#038;r=G 3x, https://1.gravatar.com/avatar/470ded05c074db072042804c83dd80c9b669485e91a7ce88bcb3ab3713e5abae?s=160&#038;d=identicon&#038;r=G 4x' class='avatar avatar-40' height='40' width='40' loading='lazy' decoding='async' /></figure>				<time><a href="https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/#comment-167796">2026-05-29 - 06:56</a></time>
+
+				<cite>dralaindumas</cite>			</header>
+
+			
+			<p>Sia, CAHSR follows the German, Belgian and Dutch model of high speed tracks admixed with a large amount of conventional ones. On the 832 km LA-SF route chosen by CAHSR, the 163 km/h average speed of the fastest Berlin-Munich ICEs results in a 5h06 trip duration, well above the 2h40 mandated by the 2008 proposition 1A.</p>
+<p>According to leeks reported on Alon&#8217;s July 2012 &#8220;CAHSR-SNCF Bombshell&#8221; blog, banks were ready to finance a shorter $38 billion route along I-5 while SNCF wanted to fulfill the 2008 Proposition 1A requirements of serving Central Valley towns on a route presumably similar to the 645 km one I described a couple of days ago. At the average speeds achieved on French LGVs, these routes would allow a 2h40 to 3h L.A.-SF trip.</p>
+<p>I believe &#8220;downtown&#8221; stations located on an undistinguished stretch of SR 204 in Bakersfield and along the SP/UP corridor in Fresno would have been advantageously replaced by greenfield stations offering much faster trips to L.A. and the Bay Area. I admit I have never been to Bakersfield or Fresno. Am I missing something? Can someone tell me why the stations suggested by CAHSR are preferable ? Located at kms from the Amtrak ones they don&#8217;t even fulfill proposition 1A requirement of seamless connectivity to commuter rail. </p>
+<p>So short of money that it will only lay a single track on the segment under construction, CAHSR added some 200 km of HSR double tracks and more than two hours on the L.A.-SF trip. It doesn&#8217;t make sense. CAHSR and California politicians don&#8217;t provide an estimated timetable along their chosen route through Palmdale and Gilroy and hide SNCF&#8217;s recommendations. These recommendations appear to be California&#8217;s Epstein files. Governmental dysfunction is a weak excuse for the lack of transparency. </p>
+
+			<div class="reply">
+				
+							</div><!-- .reply -->
+			  </article>
+		</li><!-- #comment-## -->
+		<li class="comment byuser comment-author-adirondacker12800 even depth-5" id="comment-167804">
+			<article>
+				<header class="comment-header">
+				  	<figure><img referrerpolicy="no-referrer" alt='adirondacker12800&#039;s avatar' src='https://0.gravatar.com/avatar/0b8878ae48b251847771614b21552845a6c61c362a97ab27d00ff54892e461d4?s=40&#038;d=identicon&#038;r=G' srcset='https://0.gravatar.com/avatar/0b8878ae48b251847771614b21552845a6c61c362a97ab27d00ff54892e461d4?s=40&#038;d=identicon&#038;r=G 1x, https://0.gravatar.com/avatar/0b8878ae48b251847771614b21552845a6c61c362a97ab27d00ff54892e461d4?s=60&#038;d=identicon&#038;r=G 1.5x, https://0.gravatar.com/avatar/0b8878ae48b251847771614b21552845a6c61c362a97ab27d00ff54892e461d4?s=80&#038;d=identicon&#038;r=G 2x, https://0.gravatar.com/avatar/0b8878ae48b251847771614b21552845a6c61c362a97ab27d00ff54892e461d4?s=120&#038;d=identicon&#038;r=G 3x, https://0.gravatar.com/avatar/0b8878ae48b251847771614b21552845a6c61c362a97ab27d00ff54892e461d4?s=160&#038;d=identicon&#038;r=G 4x' class='avatar avatar-40' height='40' width='40' loading='lazy' decoding='async' /></figure>				<time><a href="https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/#comment-167804">2026-05-29 - 16:02</a></time>
+
+				<cite>adirondacker12800</cite>			</header>
+
+			
+			<p>They didn&#8217;t see your omniscience and therefore it must be a conspiracy to hide your omniscience. If they didn&#8217;t see it how do they know to hide it? </p>
+
+			<div class="reply">
+				
+							</div><!-- .reply -->
+			  </article>
+		</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+		<li class="comment byuser comment-author-borners odd alt thread-odd thread-alt depth-1" id="comment-167760">
+			<article>
+				<header class="comment-header">
+				  	<figure><img referrerpolicy="no-referrer" alt='Borners&#039;s avatar' src='https://1.gravatar.com/avatar/ddd40e444d64858e52c76ae400802891edadbd373cbb3146be42e99d54ff64c5?s=40&#038;d=identicon&#038;r=G' srcset='https://1.gravatar.com/avatar/ddd40e444d64858e52c76ae400802891edadbd373cbb3146be42e99d54ff64c5?s=40&#038;d=identicon&#038;r=G 1x, https://1.gravatar.com/avatar/ddd40e444d64858e52c76ae400802891edadbd373cbb3146be42e99d54ff64c5?s=60&#038;d=identicon&#038;r=G 1.5x, https://1.gravatar.com/avatar/ddd40e444d64858e52c76ae400802891edadbd373cbb3146be42e99d54ff64c5?s=80&#038;d=identicon&#038;r=G 2x, https://1.gravatar.com/avatar/ddd40e444d64858e52c76ae400802891edadbd373cbb3146be42e99d54ff64c5?s=120&#038;d=identicon&#038;r=G 3x, https://1.gravatar.com/avatar/ddd40e444d64858e52c76ae400802891edadbd373cbb3146be42e99d54ff64c5?s=160&#038;d=identicon&#038;r=G 4x' class='avatar avatar-40' height='40' width='40' loading='lazy' decoding='async' /></figure>				<time><a href="https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/#comment-167760">2026-05-22 - 14:22</a></time>
+
+				<cite><a href="http://atadcomplicated.wordpress.com" class="url" rel="ugc external nofollow">Borners</a></cite>			</header>
+
+			
+			<p>This was because I made a inaccurate comment on Bluesky thread with Alon.</p>
+<p>It suggests clear that the reason LUL has so many strikes precisely because TfL drives hard bargains. (Not there isn&#8217;t room to improve particularly on station staff on the sub-surface lines). </p>
+
+			<div class="reply">
+				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/?replytocom=167760#respond" data-commentid="167760" data-postid="13226" data-belowelement="comment-167760" data-respondelement="respond" data-replyto="Reply to Borners" aria-label="Reply to Borners">Reply</a>
+							</div><!-- .reply -->
+			  </article>
+		</li><!-- #comment-## -->
+		<li class="comment even thread-even depth-1" id="comment-167762">
+			<article>
+				<header class="comment-header">
+				  	<figure><img referrerpolicy="no-referrer" alt='Reedman Bassoon&#039;s avatar' src='https://1.gravatar.com/avatar/775f18eb9e7369d41e21d6c2f86217d823da146cc06f41b8d66542e943683ff0?s=40&#038;d=identicon&#038;r=G' srcset='https://1.gravatar.com/avatar/775f18eb9e7369d41e21d6c2f86217d823da146cc06f41b8d66542e943683ff0?s=40&#038;d=identicon&#038;r=G 1x, https://1.gravatar.com/avatar/775f18eb9e7369d41e21d6c2f86217d823da146cc06f41b8d66542e943683ff0?s=60&#038;d=identicon&#038;r=G 1.5x, https://1.gravatar.com/avatar/775f18eb9e7369d41e21d6c2f86217d823da146cc06f41b8d66542e943683ff0?s=80&#038;d=identicon&#038;r=G 2x, https://1.gravatar.com/avatar/775f18eb9e7369d41e21d6c2f86217d823da146cc06f41b8d66542e943683ff0?s=120&#038;d=identicon&#038;r=G 3x, https://1.gravatar.com/avatar/775f18eb9e7369d41e21d6c2f86217d823da146cc06f41b8d66542e943683ff0?s=160&#038;d=identicon&#038;r=G 4x' class='avatar avatar-40' height='40' width='40' loading='lazy' decoding='async' /></figure>				<time><a href="https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/#comment-167762">2026-05-23 - 15:40</a></time>
+
+				<cite>Reedman Bassoon</cite>			</header>
+
+			
+			<p>Operating costs: New Jersey signed a contract with FIFA to provide transportation &#8220;at cost&#8221;. New Jersey proclaimed it would not have its citizens subsidize a rich sports league, so the price to ride the train from Penn Station to Meadowlands for the World Cup became $150 round trip (a one-way distance of about 8 miles/12 km). Some corporate sponsors have since stepped-in to get the cost to around $105. </p>
+
+			<div class="reply">
+				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/?replytocom=167762#respond" data-commentid="167762" data-postid="13226" data-belowelement="comment-167762" data-respondelement="respond" data-replyto="Reply to Reedman Bassoon" aria-label="Reply to Reedman Bassoon">Reply</a>
+							</div><!-- .reply -->
+			  </article>
+		<ul class="children">
+		<li class="comment odd alt depth-2" id="comment-167764">
+			<article>
+				<header class="comment-header">
+				  	<figure><img referrerpolicy="no-referrer" alt='Michal&#039;s avatar' src='https://1.gravatar.com/avatar/4afc48e66289f4276afb8650a6662299b4eaa8c8c78d945242ede4e47b0d1003?s=40&#038;d=identicon&#038;r=G' srcset='https://1.gravatar.com/avatar/4afc48e66289f4276afb8650a6662299b4eaa8c8c78d945242ede4e47b0d1003?s=40&#038;d=identicon&#038;r=G 1x, https://1.gravatar.com/avatar/4afc48e66289f4276afb8650a6662299b4eaa8c8c78d945242ede4e47b0d1003?s=60&#038;d=identicon&#038;r=G 1.5x, https://1.gravatar.com/avatar/4afc48e66289f4276afb8650a6662299b4eaa8c8c78d945242ede4e47b0d1003?s=80&#038;d=identicon&#038;r=G 2x, https://1.gravatar.com/avatar/4afc48e66289f4276afb8650a6662299b4eaa8c8c78d945242ede4e47b0d1003?s=120&#038;d=identicon&#038;r=G 3x, https://1.gravatar.com/avatar/4afc48e66289f4276afb8650a6662299b4eaa8c8c78d945242ede4e47b0d1003?s=160&#038;d=identicon&#038;r=G 4x' class='avatar avatar-40' height='40' width='40' loading='lazy' decoding='async' /></figure>				<time><a href="https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/#comment-167764">2026-05-23 - 19:58</a></time>
+
+				<cite>Michal</cite>			</header>
+
+			
+			<p>This is total madness, absolute malaise, 150 $ can not be real cost.</p>
+<p>For comparison, it costs 25 euro to go 450 km from Bratislava to Praha at peak hour, on Regiojet. This is market price, there is NO subsidy. So for that price you could travel about 3000 kilometers on train.</p>
+<p></p>
+
+			<div class="reply">
+				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/?replytocom=167764#respond" data-commentid="167764" data-postid="13226" data-belowelement="comment-167764" data-respondelement="respond" data-replyto="Reply to Michal" aria-label="Reply to Michal">Reply</a>
+							</div><!-- .reply -->
+			  </article>
+		</li><!-- #comment-## -->
+		<li class="comment even depth-2" id="comment-167859">
+			<article>
+				<header class="comment-header">
+				  	<figure><img referrerpolicy="no-referrer" alt='R&#039;s avatar' src='https://1.gravatar.com/avatar/775f18eb9e7369d41e21d6c2f86217d823da146cc06f41b8d66542e943683ff0?s=40&#038;d=identicon&#038;r=G' srcset='https://1.gravatar.com/avatar/775f18eb9e7369d41e21d6c2f86217d823da146cc06f41b8d66542e943683ff0?s=40&#038;d=identicon&#038;r=G 1x, https://1.gravatar.com/avatar/775f18eb9e7369d41e21d6c2f86217d823da146cc06f41b8d66542e943683ff0?s=60&#038;d=identicon&#038;r=G 1.5x, https://1.gravatar.com/avatar/775f18eb9e7369d41e21d6c2f86217d823da146cc06f41b8d66542e943683ff0?s=80&#038;d=identicon&#038;r=G 2x, https://1.gravatar.com/avatar/775f18eb9e7369d41e21d6c2f86217d823da146cc06f41b8d66542e943683ff0?s=120&#038;d=identicon&#038;r=G 3x, https://1.gravatar.com/avatar/775f18eb9e7369d41e21d6c2f86217d823da146cc06f41b8d66542e943683ff0?s=160&#038;d=identicon&#038;r=G 4x' class='avatar avatar-40' height='40' width='40' loading='lazy' decoding='async' /></figure>				<time><a href="https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/#comment-167859">2026-06-01 - 09:43</a></time>
+
+				<cite>R</cite>			</header>
+
+			
+			<p>Boston&#8217;s MBTA has just announced that the $80 train fare (56 miles round-trip distance) from downtown to Gillette Stadium for the World Cup will not cover the cost to provide the service.</p>
+
+			<div class="reply">
+				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/?replytocom=167859#respond" data-commentid="167859" data-postid="13226" data-belowelement="comment-167859" data-respondelement="respond" data-replyto="Reply to R" aria-label="Reply to R">Reply</a>
+							</div><!-- .reply -->
+			  </article>
+		<ul class="children">
+		<li class="comment byuser comment-author-abstractnonsense bypostauthor odd alt depth-3" id="comment-167860">
+			<article>
+				<header class="comment-header">
+				  	<figure><img referrerpolicy="no-referrer" alt='Alon Levy&#039;s avatar' src='https://2.gravatar.com/avatar/8bc9a3eccb95cdb638e0d921f5dda721bdc635b7f19b0b0e6b760cc76ac9bd1a?s=40&#038;d=identicon&#038;r=G' srcset='https://2.gravatar.com/avatar/8bc9a3eccb95cdb638e0d921f5dda721bdc635b7f19b0b0e6b760cc76ac9bd1a?s=40&#038;d=identicon&#038;r=G 1x, https://2.gravatar.com/avatar/8bc9a3eccb95cdb638e0d921f5dda721bdc635b7f19b0b0e6b760cc76ac9bd1a?s=60&#038;d=identicon&#038;r=G 1.5x, https://2.gravatar.com/avatar/8bc9a3eccb95cdb638e0d921f5dda721bdc635b7f19b0b0e6b760cc76ac9bd1a?s=80&#038;d=identicon&#038;r=G 2x, https://2.gravatar.com/avatar/8bc9a3eccb95cdb638e0d921f5dda721bdc635b7f19b0b0e6b760cc76ac9bd1a?s=120&#038;d=identicon&#038;r=G 3x, https://2.gravatar.com/avatar/8bc9a3eccb95cdb638e0d921f5dda721bdc635b7f19b0b0e6b760cc76ac9bd1a?s=160&#038;d=identicon&#038;r=G 4x' class='avatar avatar-40' height='40' width='40' loading='lazy' decoding='async' /></figure>				<time><a href="https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/#comment-167860">2026-06-01 - 10:56</a></time>
+
+				<cite><a href="https://pedestrianobservations.wordpress.com/" class="url" rel="ugc external nofollow">Alon Levy</a></cite>			</header>
+
+			
+			<p>That&#8217;s presumably with overtime and various FIFA requirements. The average operating costs of the MBTA at that roundtrip distance are $1,265.6 per car, and they&#8217;re expecting a lot more than 16 passengers per train.</p>
+
+			<div class="reply">
+				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/?replytocom=167860#respond" data-commentid="167860" data-postid="13226" data-belowelement="comment-167860" data-respondelement="respond" data-replyto="Reply to Alon Levy" aria-label="Reply to Alon Levy">Reply</a>
+							</div><!-- .reply -->
+			  </article>
+		</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+		<li class="pingback">
+			<time>2026-05-27 - 05:00</time>
+			Pingback: <a href="https://seattletransitblog.com/2026/05/27/midweek-roundup-dual-disruption/" class="url" rel="ugc external nofollow">Midweek Roundup: dual disruption &#8211; Seattle Transit Blog</a>		</li><!-- #comment-## -->
+		<li class="pingback">
+			<time>2026-05-30 - 18:38</time>
+			Pingback: <a href="https://pedestrianobservations.com/2026/05/30/quick-note-cars-and-suburbs-commoditize-location/" class="url" rel="ugc">Quick Note: Cars and Suburbs Commoditize Location | Pedestrian Observations</a>		</li><!-- #comment-## -->
+</ol>
+
+			
+		<div id="respond" class="comment-respond">
+		<h3 id="reply-title" class="comment-reply-title">Leave a Reply <small><a rel="nofollow" id="cancel-comment-reply-link" href="/2026/05/22/quick-note-on-subway-operating-costs/#respond" style="display:none;">Cancel reply</a></small></h3><form action="https://pedestrianobservations.com/wp-comments-post.php" method="post" id="commentform" class="comment-form"><div class="jetpack-comments" data-jetpack-comments="{&quot;postId&quot;:13226,&quot;loginUrl&quot;:&quot;https://pedestrianobservations.wordpress.com/wp-login.php?redirect_to=https%3A%2F%2Fpedestrianobservations.com%2F2026%2F05%2F22%2Fquick-note-on-subway-operating-costs%2F&quot;,&quot;logoutUrl&quot;:&quot;&quot;,&quot;submit&quot;:{&quot;id&quot;:&quot;submit&quot;,&quot;name&quot;:&quot;submit&quot;,&quot;class&quot;:&quot;submit&quot;,&quot;wrapClass&quot;:&quot;&quot;,&quot;label&quot;:&quot;Comment&quot;},&quot;subscriptions&quot;:[{&quot;name&quot;:&quot;subscribe&quot;,&quot;label&quot;:&quot;Notify me of new comments by email.&quot;,&quot;checked&quot;:false},{&quot;name&quot;:&quot;subscribe_blog&quot;,&quot;label&quot;:&quot;Subscribe to keep up with Pedestrian Observations.&quot;,&quot;checked&quot;:false}]}"><div class="jetpack-comments__plain"><p class="comment-form-author"><label for="author">Name</label><input id="author" name="author" type="text" value="" required /></p><p class="comment-form-email"><label for="email">Email</label><input id="email" name="email" type="email" value="" required /></p><p class="comment-form-url"><label for="url">Website</label><input id="url" name="url" type="text" value="" maxlength="200" /></p></div><div class="jetpack-comments__box"><textarea id="comment" name="comment" class="jetpack-comments__textarea" rows="2" required maxlength="65525" aria-label="Comment" placeholder="Write a comment..."></textarea><div class="jetpack-comments__actions"><span class="jetpack-comments__submit"><input name="submit" type="submit" id="submit" class="submit" value="Comment" /></span><span class="jetpack-comments__identity"></span></div></div></div><noscript><style>.jetpack-comments{display:none!important}</style><p>Turn on JavaScript to leave a comment.</p></noscript><input type='hidden' name='comment_post_ID' value='13226' id='comment_post_ID' />
+<input type='hidden' name='comment_parent' id='comment_parent' value='0' />
+<p style="display: none;"><input type="hidden" id="akismet_comment_nonce" name="akismet_comment_nonce" value="4d10379e3a" /></p><p style="display: none !important;" class="akismet-fields-container" data-prefix="ak_"><label>&#916;<textarea name="ak_hp_textarea" cols="45" rows="8" maxlength="100"></textarea></label><input type="hidden" id="ak_js_1" name="ak_js" value="83"/><script>
+document.getElementById( "ak_js_1" ).setAttribute( "value", ( new Date() ).getTime() );
+</script>
+</p></form>	</div><!-- #respond -->
+	<p class="akismet_comment_form_privacy_notice">This site uses Akismet to reduce spam. <a href="https://akismet.com/privacy/" target="_blank" rel="nofollow noopener">Learn how your comment data is processed.</a></p>
+</section>
+<!-- / #comments -->
+			<nav class="navigation" role="navigation">
+			<div class="nav-previous"><a href="https://pedestrianobservations.com/2026/04/30/devolution-best-practices/" rel="prev">Devolution Best Practices</a></div>
+			<div class="nav-next"><a href="https://pedestrianobservations.com/2026/05/28/meme-weeding-regular-funding/" rel="next">Meme Weeding: Regular&nbsp;Funding</a></div>
+		</nav>
+		<!-- / .navigation -->
+	
+
+	</section>
+	<!-- / #content -->
+
+
+	<aside id="primary" role="complementary">
+		<section id="search-2" class="widget widget_search"><form role="search" method="get" id="searchform" class="searchform" action="https://pedestrianobservations.com/">
+				<div>
+					<label class="screen-reader-text" for="s">Search for:</label>
+					<input type="text" value="" name="s" id="s" />
+					<input type="submit" id="searchsubmit" value="Search" />
+				</div>
+			</form></section>
+		<section id="recent-posts-2" class="widget widget_recent_entries">
+		<h3 class="title">Recent Posts</h3>
+		<ul>
+											<li>
+					<a href="https://pedestrianobservations.com/2026/10/31/project-delivery-and-overengineering-are-the-same-problem/">Project Delivery and Overengineering are the Same&nbsp;Problem</a>
+									</li>
+											<li>
+					<a href="https://pedestrianobservations.com/2026/09/27/the-origin-of-premodern-western-cities/">The Origin of Premodern Western&nbsp;Cities</a>
+									</li>
+											<li>
+					<a href="https://pedestrianobservations.com/2026/08/31/the-country-is-the-natural-unit-of-policy-analysis/">The Country is the Natural Unit of Policy&nbsp;Analysis</a>
+									</li>
+											<li>
+					<a href="https://pedestrianobservations.com/2026/08/06/electrification-costs-and-confounders/">Electrification Costs and&nbsp;Confounders</a>
+									</li>
+											<li>
+					<a href="https://pedestrianobservations.com/2026/07/29/the-failure-of-bus-grids-at-the-scale-of-los-angeles/">The Failure of Bus Grids at the Scale of Los&nbsp;Angeles</a>
+									</li>
+					</ul>
+
+		</section><section id="recent-comments-3" class="widget widget_recent_comments"><h3 class="title">Recent Comments</h3>				<table class="recentcommentsavatar" cellspacing="0" cellpadding="0" border="0">
+					<tr><td title="Matthew Hutton" class="recentcommentsavatartop" style="height:48px; width:48px;"><img referrerpolicy="no-referrer" alt='Matthew Hutton&#039;s avatar' src='https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G' srcset='https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G 1x, https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G 1.5x, https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G 2x, https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G 3x, https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G 4x' class='avatar avatar-48' height='48' width='48' loading='lazy' decoding='async' /></td><td class="recentcommentstexttop" style="">Matthew Hutton on <a href="https://pedestrianobservations.com/2026/08/31/the-country-is-the-natural-unit-of-policy-analysis/#comment-168499">The Country is the Natural Uni&hellip;</a></td></tr><tr><td title="Michael" class="recentcommentsavatarend" style="height:48px; width:48px;"><img referrerpolicy="no-referrer" alt='Michael&#039;s avatar' src='https://0.gravatar.com/avatar/66f0ceecfea4bac6c260da81fcd129d1c1bc7b4c5d19ae8b83ff83a084347eea?s=48&#038;d=identicon&#038;r=G' srcset='https://0.gravatar.com/avatar/66f0ceecfea4bac6c260da81fcd129d1c1bc7b4c5d19ae8b83ff83a084347eea?s=48&#038;d=identicon&#038;r=G 1x, https://0.gravatar.com/avatar/66f0ceecfea4bac6c260da81fcd129d1c1bc7b4c5d19ae8b83ff83a084347eea?s=72&#038;d=identicon&#038;r=G 1.5x, https://0.gravatar.com/avatar/66f0ceecfea4bac6c260da81fcd129d1c1bc7b4c5d19ae8b83ff83a084347eea?s=96&#038;d=identicon&#038;r=G 2x, https://0.gravatar.com/avatar/66f0ceecfea4bac6c260da81fcd129d1c1bc7b4c5d19ae8b83ff83a084347eea?s=144&#038;d=identicon&#038;r=G 3x, https://0.gravatar.com/avatar/66f0ceecfea4bac6c260da81fcd129d1c1bc7b4c5d19ae8b83ff83a084347eea?s=192&#038;d=identicon&#038;r=G 4x' class='avatar avatar-48' height='48' width='48' loading='lazy' decoding='async' /></td><td class="recentcommentstextend" style="">Michael on <a href="https://pedestrianobservations.com/2026/08/31/the-country-is-the-natural-unit-of-policy-analysis/#comment-168497">The Country is the Natural Uni&hellip;</a></td></tr><tr><td title="Matthew Hutton" class="recentcommentsavatarend" style="height:48px; width:48px;"><img referrerpolicy="no-referrer" alt='Matthew Hutton&#039;s avatar' src='https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G' srcset='https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G 1x, https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G 1.5x, https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G 2x, https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G 3x, https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G 4x' class='avatar avatar-48' height='48' width='48' loading='lazy' decoding='async' /></td><td class="recentcommentstextend" style="">Matthew Hutton on <a href="https://pedestrianobservations.com/2026/08/31/the-country-is-the-natural-unit-of-policy-analysis/#comment-168496">The Country is the Natural Uni&hellip;</a></td></tr><tr><td title="Michael" class="recentcommentsavatarend" style="height:48px; width:48px;"><img referrerpolicy="no-referrer" alt='Michael&#039;s avatar' src='https://0.gravatar.com/avatar/66f0ceecfea4bac6c260da81fcd129d1c1bc7b4c5d19ae8b83ff83a084347eea?s=48&#038;d=identicon&#038;r=G' srcset='https://0.gravatar.com/avatar/66f0ceecfea4bac6c260da81fcd129d1c1bc7b4c5d19ae8b83ff83a084347eea?s=48&#038;d=identicon&#038;r=G 1x, https://0.gravatar.com/avatar/66f0ceecfea4bac6c260da81fcd129d1c1bc7b4c5d19ae8b83ff83a084347eea?s=72&#038;d=identicon&#038;r=G 1.5x, https://0.gravatar.com/avatar/66f0ceecfea4bac6c260da81fcd129d1c1bc7b4c5d19ae8b83ff83a084347eea?s=96&#038;d=identicon&#038;r=G 2x, https://0.gravatar.com/avatar/66f0ceecfea4bac6c260da81fcd129d1c1bc7b4c5d19ae8b83ff83a084347eea?s=144&#038;d=identicon&#038;r=G 3x, https://0.gravatar.com/avatar/66f0ceecfea4bac6c260da81fcd129d1c1bc7b4c5d19ae8b83ff83a084347eea?s=192&#038;d=identicon&#038;r=G 4x' class='avatar avatar-48' height='48' width='48' loading='lazy' decoding='async' /></td><td class="recentcommentstextend" style="">Michael on <a href="https://pedestrianobservations.com/2026/08/31/the-country-is-the-natural-unit-of-policy-analysis/#comment-168495">The Country is the Natural Uni&hellip;</a></td></tr><tr><td title="Matthew Hutton" class="recentcommentsavatarend" style="height:48px; width:48px;"><img referrerpolicy="no-referrer" alt='Matthew Hutton&#039;s avatar' src='https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G' srcset='https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G 1x, https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G 1.5x, https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G 2x, https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G 3x, https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G 4x' class='avatar avatar-48' height='48' width='48' loading='lazy' decoding='async' /></td><td class="recentcommentstextend" style="">Matthew Hutton on <a href="https://pedestrianobservations.com/2026/08/31/the-country-is-the-natural-unit-of-policy-analysis/#comment-168493">The Country is the Natural Uni&hellip;</a></td></tr><tr><td title="Michael" class="recentcommentsavatarend" style="height:48px; width:48px;"><img referrerpolicy="no-referrer" alt='Michael&#039;s avatar' src='https://0.gravatar.com/avatar/66f0ceecfea4bac6c260da81fcd129d1c1bc7b4c5d19ae8b83ff83a084347eea?s=48&#038;d=identicon&#038;r=G' srcset='https://0.gravatar.com/avatar/66f0ceecfea4bac6c260da81fcd129d1c1bc7b4c5d19ae8b83ff83a084347eea?s=48&#038;d=identicon&#038;r=G 1x, https://0.gravatar.com/avatar/66f0ceecfea4bac6c260da81fcd129d1c1bc7b4c5d19ae8b83ff83a084347eea?s=72&#038;d=identicon&#038;r=G 1.5x, https://0.gravatar.com/avatar/66f0ceecfea4bac6c260da81fcd129d1c1bc7b4c5d19ae8b83ff83a084347eea?s=96&#038;d=identicon&#038;r=G 2x, https://0.gravatar.com/avatar/66f0ceecfea4bac6c260da81fcd129d1c1bc7b4c5d19ae8b83ff83a084347eea?s=144&#038;d=identicon&#038;r=G 3x, https://0.gravatar.com/avatar/66f0ceecfea4bac6c260da81fcd129d1c1bc7b4c5d19ae8b83ff83a084347eea?s=192&#038;d=identicon&#038;r=G 4x' class='avatar avatar-48' height='48' width='48' loading='lazy' decoding='async' /></td><td class="recentcommentstextend" style="">Michael on <a href="https://pedestrianobservations.com/2026/08/31/the-country-is-the-natural-unit-of-policy-analysis/#comment-168492">The Country is the Natural Uni&hellip;</a></td></tr><tr><td title="Matthew Hutton" class="recentcommentsavatarend" style="height:48px; width:48px;"><img referrerpolicy="no-referrer" alt='Matthew Hutton&#039;s avatar' src='https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G' srcset='https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G 1x, https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G 1.5x, https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G 2x, https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G 3x, https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G 4x' class='avatar avatar-48' height='48' width='48' loading='lazy' decoding='async' /></td><td class="recentcommentstextend" style="">Matthew Hutton on <a href="https://pedestrianobservations.com/2026/08/31/the-country-is-the-natural-unit-of-policy-analysis/#comment-168491">The Country is the Natural Uni&hellip;</a></td></tr><tr><td title="Michael" class="recentcommentsavatarend" style="height:48px; width:48px;"><img referrerpolicy="no-referrer" alt='Michael&#039;s avatar' src='https://0.gravatar.com/avatar/66f0ceecfea4bac6c260da81fcd129d1c1bc7b4c5d19ae8b83ff83a084347eea?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G' srcset='https://0.gravatar.com/avatar/66f0ceecfea4bac6c260da81fcd129d1c1bc7b4c5d19ae8b83ff83a084347eea?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G 1x, https://0.gravatar.com/avatar/66f0ceecfea4bac6c260da81fcd129d1c1bc7b4c5d19ae8b83ff83a084347eea?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G 1.5x, https://0.gravatar.com/avatar/66f0ceecfea4bac6c260da81fcd129d1c1bc7b4c5d19ae8b83ff83a084347eea?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G 2x, https://0.gravatar.com/avatar/66f0ceecfea4bac6c260da81fcd129d1c1bc7b4c5d19ae8b83ff83a084347eea?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G 3x, https://0.gravatar.com/avatar/66f0ceecfea4bac6c260da81fcd129d1c1bc7b4c5d19ae8b83ff83a084347eea?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G 4x' class='avatar avatar-48' height='48' width='48' loading='lazy' decoding='async' /></td><td class="recentcommentstextend" style="">Michael on <a href="https://pedestrianobservations.com/2026/08/31/the-country-is-the-natural-unit-of-policy-analysis/#comment-168490">The Country is the Natural Uni&hellip;</a></td></tr><tr><td title="Sia" class="recentcommentsavatarend" style="height:48px; width:48px;"><img referrerpolicy="no-referrer" alt='Sia&#039;s avatar' src='https://1.gravatar.com/avatar/14cccd2e4034766d3b4d7020b379ecaa04ab608ed5b8d6fe2d2df30cc832acf4?s=48&#038;d=identicon&#038;r=G' srcset='https://1.gravatar.com/avatar/14cccd2e4034766d3b4d7020b379ecaa04ab608ed5b8d6fe2d2df30cc832acf4?s=48&#038;d=identicon&#038;r=G 1x, https://1.gravatar.com/avatar/14cccd2e4034766d3b4d7020b379ecaa04ab608ed5b8d6fe2d2df30cc832acf4?s=72&#038;d=identicon&#038;r=G 1.5x, https://1.gravatar.com/avatar/14cccd2e4034766d3b4d7020b379ecaa04ab608ed5b8d6fe2d2df30cc832acf4?s=96&#038;d=identicon&#038;r=G 2x, https://1.gravatar.com/avatar/14cccd2e4034766d3b4d7020b379ecaa04ab608ed5b8d6fe2d2df30cc832acf4?s=144&#038;d=identicon&#038;r=G 3x, https://1.gravatar.com/avatar/14cccd2e4034766d3b4d7020b379ecaa04ab608ed5b8d6fe2d2df30cc832acf4?s=192&#038;d=identicon&#038;r=G 4x' class='avatar avatar-48' height='48' width='48' loading='lazy' decoding='async' /></td><td class="recentcommentstextend" style="">Sia on <a href="https://pedestrianobservations.com/2026/04/06/why-high-speed-2-and-other-european-lines-make-fewer-stops-than-the-shinkansen/#comment-168487">Why High Speed 2 and Other Eur&hellip;</a></td></tr><tr><td title="Matthew Hutton" class="recentcommentsavatarend" style="height:48px; width:48px;"><img referrerpolicy="no-referrer" alt='Matthew Hutton&#039;s avatar' src='https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G' srcset='https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G 1x, https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G 1.5x, https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G 2x, https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G 3x, https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G 4x' class='avatar avatar-48' height='48' width='48' loading='lazy' decoding='async' /></td><td class="recentcommentstextend" style="">Matthew Hutton on <a href="https://pedestrianobservations.com/2026/04/06/why-high-speed-2-and-other-european-lines-make-fewer-stops-than-the-shinkansen/#comment-168486">Why High Speed 2 and Other Eur&hellip;</a></td></tr><tr><td title="Jordan" class="recentcommentsavatarend" style="height:48px; width:48px;"><img referrerpolicy="no-referrer" alt='Jordan&#039;s avatar' src='https://1.gravatar.com/avatar/a4ffb8e707f7899c847870f17f09fc2748665af57613510546ff4df7bb6d7e6d?s=48&#038;d=identicon&#038;r=G' srcset='https://1.gravatar.com/avatar/a4ffb8e707f7899c847870f17f09fc2748665af57613510546ff4df7bb6d7e6d?s=48&#038;d=identicon&#038;r=G 1x, https://1.gravatar.com/avatar/a4ffb8e707f7899c847870f17f09fc2748665af57613510546ff4df7bb6d7e6d?s=72&#038;d=identicon&#038;r=G 1.5x, https://1.gravatar.com/avatar/a4ffb8e707f7899c847870f17f09fc2748665af57613510546ff4df7bb6d7e6d?s=96&#038;d=identicon&#038;r=G 2x, https://1.gravatar.com/avatar/a4ffb8e707f7899c847870f17f09fc2748665af57613510546ff4df7bb6d7e6d?s=144&#038;d=identicon&#038;r=G 3x, https://1.gravatar.com/avatar/a4ffb8e707f7899c847870f17f09fc2748665af57613510546ff4df7bb6d7e6d?s=192&#038;d=identicon&#038;r=G 4x' class='avatar avatar-48' height='48' width='48' loading='lazy' decoding='async' /></td><td class="recentcommentstextend" style="">Jordan on <a href="https://pedestrianobservations.com/2026/04/06/why-high-speed-2-and-other-european-lines-make-fewer-stops-than-the-shinkansen/#comment-168482">Why High Speed 2 and Other Eur&hellip;</a></td></tr><tr><td title="adirondacker12800" class="recentcommentsavatarend" style="height:48px; width:48px;"><img referrerpolicy="no-referrer" alt='adirondacker12800&#039;s avatar' src='https://0.gravatar.com/avatar/0b8878ae48b251847771614b21552845a6c61c362a97ab27d00ff54892e461d4?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G' srcset='https://0.gravatar.com/avatar/0b8878ae48b251847771614b21552845a6c61c362a97ab27d00ff54892e461d4?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G 1x, https://0.gravatar.com/avatar/0b8878ae48b251847771614b21552845a6c61c362a97ab27d00ff54892e461d4?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G 1.5x, https://0.gravatar.com/avatar/0b8878ae48b251847771614b21552845a6c61c362a97ab27d00ff54892e461d4?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G 2x, https://0.gravatar.com/avatar/0b8878ae48b251847771614b21552845a6c61c362a97ab27d00ff54892e461d4?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G 3x, https://0.gravatar.com/avatar/0b8878ae48b251847771614b21552845a6c61c362a97ab27d00ff54892e461d4?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G 4x' class='avatar avatar-48' height='48' width='48' loading='lazy' decoding='async' /></td><td class="recentcommentstextend" style="">adirondacker12800 on <a href="https://pedestrianobservations.com/2026/10/31/project-delivery-and-overengineering-are-the-same-problem/#comment-168480">Project Delivery and Overengin&hellip;</a></td></tr><tr><td title="adirondacker12800" class="recentcommentsavatarend" style="height:48px; width:48px;"><img referrerpolicy="no-referrer" alt='adirondacker12800&#039;s avatar' src='https://0.gravatar.com/avatar/0b8878ae48b251847771614b21552845a6c61c362a97ab27d00ff54892e461d4?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G' srcset='https://0.gravatar.com/avatar/0b8878ae48b251847771614b21552845a6c61c362a97ab27d00ff54892e461d4?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G 1x, https://0.gravatar.com/avatar/0b8878ae48b251847771614b21552845a6c61c362a97ab27d00ff54892e461d4?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G 1.5x, https://0.gravatar.com/avatar/0b8878ae48b251847771614b21552845a6c61c362a97ab27d00ff54892e461d4?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G 2x, https://0.gravatar.com/avatar/0b8878ae48b251847771614b21552845a6c61c362a97ab27d00ff54892e461d4?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G 3x, https://0.gravatar.com/avatar/0b8878ae48b251847771614b21552845a6c61c362a97ab27d00ff54892e461d4?s=96&#038;d=https%3A%2F%2F0.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D96&#038;r=G 4x' class='avatar avatar-48' height='48' width='48' loading='lazy' decoding='async' /></td><td class="recentcommentstextend" style="">adirondacker12800 on <a href="https://pedestrianobservations.com/2026/10/31/project-delivery-and-overengineering-are-the-same-problem/#comment-168479">Project Delivery and Overengin&hellip;</a></td></tr><tr><td title="Matthew Hutton" class="recentcommentsavatarend" style="height:48px; width:48px;"><img referrerpolicy="no-referrer" alt='Matthew Hutton&#039;s avatar' src='https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=48&#038;d=identicon&#038;r=G' srcset='https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=48&#038;d=identicon&#038;r=G 1x, https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=72&#038;d=identicon&#038;r=G 1.5x, https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=96&#038;d=identicon&#038;r=G 2x, https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=144&#038;d=identicon&#038;r=G 3x, https://0.gravatar.com/avatar/641f2660a921602fa725ffd9e65ffe2f3ea8c3a7007ff6fe77802dfa817c4272?s=192&#038;d=identicon&#038;r=G 4x' class='avatar avatar-48' height='48' width='48' loading='lazy' decoding='async' /></td><td class="recentcommentstextend" style="">Matthew Hutton on <a href="https://pedestrianobservations.com/2026/10/31/project-delivery-and-overengineering-are-the-same-problem/#comment-168478">Project Delivery and Overengin&hellip;</a></td></tr><tr><td title="lcpitkan" class="recentcommentsavatarend" style="height:48px; width:48px;"><img referrerpolicy="no-referrer" alt='lcpitkan&#039;s avatar' src='https://2.gravatar.com/avatar/8a2bbd0e6ba0d19daf7ad0e4f216132414ad45dc74e79a1ca4323fb8c955638e?s=48&#038;d=identicon&#038;r=G' srcset='https://2.gravatar.com/avatar/8a2bbd0e6ba0d19daf7ad0e4f216132414ad45dc74e79a1ca4323fb8c955638e?s=48&#038;d=identicon&#038;r=G 1x, https://2.gravatar.com/avatar/8a2bbd0e6ba0d19daf7ad0e4f216132414ad45dc74e79a1ca4323fb8c955638e?s=72&#038;d=identicon&#038;r=G 1.5x, https://2.gravatar.com/avatar/8a2bbd0e6ba0d19daf7ad0e4f216132414ad45dc74e79a1ca4323fb8c955638e?s=96&#038;d=identicon&#038;r=G 2x, https://2.gravatar.com/avatar/8a2bbd0e6ba0d19daf7ad0e4f216132414ad45dc74e79a1ca4323fb8c955638e?s=144&#038;d=identicon&#038;r=G 3x, https://2.gravatar.com/avatar/8a2bbd0e6ba0d19daf7ad0e4f216132414ad45dc74e79a1ca4323fb8c955638e?s=192&#038;d=identicon&#038;r=G 4x' class='avatar avatar-48' height='48' width='48' loading='lazy' decoding='async' /></td><td class="recentcommentstextend" style="">lcpitkan on <a href="https://pedestrianobservations.com/2026/10/31/project-delivery-and-overengineering-are-the-same-problem/#comment-168477">Project Delivery and Overengin&hellip;</a></td></tr>				</table>
+				</section><section id="linkcat-1356" class="widget widget_links"><h3 class="title">Blogroll</h3>
+	<ul class='xoxo blogroll'>
+<li><a href="http://www.urbanophile.com/" rel="noopener" target="_blank">Aaron Renn (the Urbanophile)</a></li>
+<li><a href="https://alexander.co.tz/timelines/">Alexander Rapp</a></li>
+<li><a href="http://transportblog.co.nz/">Auckland Transport Blog</a></li>
+<li><a href="http://betterinstitutions.blogspot.com">Better Institutions</a></li>
+<li><a href="http://midnight-populist.blogspot.com/" rel="noopener" target="_blank">Burning the Midnight Oil for Energy Independence</a></li>
+<li><a href="http://caltrain-hsr.blogspot.com/" rel="noopener" target="_blank">Caltrain-HSR Compatibility Blog</a></li>
+<li><a href="http://capntransit.blogspot.com/" rel="noopener" target="_blank">Cap&#039;n Transit Rides Again</a></li>
+<li><a href="http://danielkayhertz.com/">City Notes (Daniel Kay Hertz)</a></li>
+<li><a href="http://cornersideyard.blogspot.com/">Corner Side Yard</a></li>
+<li><a href="http://philadelphia2050.blogspot.com/">Crossing the Lines</a></li>
+<li><a href="http://www.transportnotes.com/">Fbfree</a></li>
+<li><a href="http://www.gatewaystreets.org/">Gateway Streets</a></li>
+<li><a href="http://www.gcpvd.org/">Greater City: Providence</a></li>
+<li><a href="http://www.greatergreaterwashington.org/">Greater Greater Washington</a></li>
+<li><a href="http://www.greencaltrain.com/">Green Caltrain</a></li>
+<li><a href="http://www.humantransit.org/" rel="noopener" target="_blank">Human Transit</a></li>
+<li><a href="https://humanityintransit.wordpress.com/">Humanity in Transit</a></li>
+<li><a href="http://itineranturbanist.wordpress.com/">Itinerant Urbanist</a></li>
+<li><a href="http://www.r8ny.com/blog/larry_littlefield">Larry Littlefield</a></li>
+<li><a href="http://letsgola.wordpress.com/">Let&#039;s Go LA</a></li>
+<li><a href="http://mlewyn.wordpress.com/">Lewyn Addresses America</a></li>
+<li><a href="http://www.londonreconnections.com/">London Reconnections</a></li>
+<li><a href="http://mdahmus.monkeysystems.com/blog/">M1EK&#039;s Bake Sale of Bile</a></li>
+<li><a href="http://marketurbanism.com/" rel="noopener" target="_blank">Market Urbanism</a></li>
+<li><a href="http://oldurbanist.blogspot.com/">Old Urbanist</a></li>
+<li><a href="http://testplant.blogspot.com/">Pennsylvania HSR</a></li>
+<li><a href="http://diggingpitt.blogspot.com/">Pittsburgh, Youngstown, Akron, Cleveland Arts And Livable City Blog</a></li>
+<li><a href="http://publictransport.about.com/">Public Transport at About.com</a></li>
+<li><a href="https://queenstransit.wordpress.com/">Queens Transit</a></li>
+<li><a href="http://reasonrail.blogspot.com/">Reason and Rail</a></li>
+<li><a href="https://www.reinventingtransport.org/">Reinventing Transport</a></li>
+<li><a href="http://sonic.net/~mly/" rel="noopener" target="_blank">Richard Mlynarik</a></li>
+<li><a href="http://secondavenuesagas.com/" rel="noopener" target="_blank">Second Avenue Sagas</a></li>
+<li><a href="https://www.stevencanplan.com/">Steven Can Plan (Steven Vance)</a></li>
+<li><a href="http://stopandmove.blogspot.com/">Stop and Move</a></li>
+<li><a href="http://streetsblog.net/" rel="noopener" target="_blank">Streetsblog Network</a></li>
+<li><a href="http://www.strongtowns.org/journal/">Strong Towns</a></li>
+<li><a href="http://systemicfailure.wordpress.com/" rel="noopener" target="_blank">Systemic Failure</a></li>
+<li><a href="http://www.austincontrarian.com/austincontrarian/" rel="noopener" target="_blank">The Austin Contrarian</a></li>
+<li><a href="http://theblackurbanist.com/">The Black Urbanist</a></li>
+<li><a href="https://demsas.substack.com/">The Cutting Room Floor (Jerusalem Demsas)</a></li>
+<li><a href="https://www.greaterlondon.co/">The Greater London Project</a></li>
+<li><a href="http://thelirrtoday.blogspot.com">The LIRR Today</a></li>
+<li><a href="http://theoverheadwire.blogspot.com/" rel="noopener" target="_blank">The Overhead Wire</a></li>
+<li><a href="https://www.thetransitbrief.net/">The Transit Brief</a></li>
+<li><a href="http://www.thetransportpolitic.com/" rel="noopener" target="_blank">The Transport Politic</a></li>
+<li><a href="http://www.trainstar.net/">Train Star</a></li>
+<li><a href="http://transitfutures.blogspot.com">Transit Futures</a></li>
+
+	</ul>
+</section>
+<section id="linkcat-62165331" class="widget widget_links"><h3 class="title">Places I write for</h3>
+	<ul class='xoxo blogroll'>
+<li><a href="http://baltimorebrew.com/">Baltimore Brew</a></li>
+<li><a href="http://thebaycitybeacon.com/">Bay City Beacon</a></li>
+<li><a href="http://www.citymetric.com/">City Metric</a></li>
+<li><a href="https://www.citylab.com/">CityLab</a></li>
+<li><a href="https://ny.curbed.com/">Curbed</a></li>
+<li><a href="https://www.dcpolicycenter.org/">DC Policy Center</a></li>
+<li><a href="http://www.metro-report.com/">Metro Report</a></li>
+<li><a href="http://www.yimbynews.com/">New York YIMBY</a></li>
+<li><a href="http://planphilly.com/">PlanPhilly</a></li>
+<li><a href="http://www.railwaygazette.com/">Railway Gazette</a></li>
+<li><a href="http://streetsblog.net/" rel="noopener" target="_blank">Streetsblog Network</a></li>
+<li><a href="http://www.the-american-interest.com/">The American Interest</a></li>
+<li><a href="http://urbanize.la/">Urbanize.LA</a></li>
+<li><a href="http://www.voiceofsandiego.org/">Voice of San Diego</a></li>
+<li><a href="http://vox.com">Vox</a></li>
+
+	</ul>
+</section>
+<section id="linkcat-62165332" class="widget widget_links"><h3 class="title">Supporters</h3>
+	<ul class='xoxo blogroll'>
+<li><a href="http://www.urbanophile.com/" rel="noopener" target="_blank">Aaron Renn (the Urbanophile)</a></li>
+<li><a href="https://alexander.co.tz/timelines/">Alexander Rapp</a></li>
+<li><a href="http://">Andre Lot, research scholar in finance</a></li>
+<li><a href="http://people.virginia.edu/~aso9t">Andrew Obus</a></li>
+<li><a href="https://www.brucesteinbergld.com/">Bruce Steinberg</a></li>
+<li><a href="https://ggwash.org/contributors/drowlands">D. W. Rowlands</a></li>
+<li><a href="https://dr2chase.wordpress.com/">Dr2chase</a></li>
+<li><a href="http://www.transportnotes.com/">Fbfree</a></li>
+<li><a href="http://">Gillian Gillett</a></li>
+<li><a href="https://buyer.bike/">https://buyer.bike/</a></li>
+<li><a href="http://">Jim Aloisi, Trimount Consulting and Board Member at TransitMatters</a></li>
+<li><a href="https://twitter.com/larryv">Lawrence Velázquez</a></li>
+<li><a href="https://twitter.com/VamonosLA">Let&#039;s Go LA</a></li>
+<li><a href="http://lewislehe.com">Lewis Lehe</a></li>
+<li><a href="http://www.linkedin.com/in/manuelaz">Manuela Zoninsein</a></li>
+<li><a href="https://twitter.com/walking_boston">Matthew Danish</a></li>
+<li><a href="https://wanderinglogic.com/">Matthew Frank</a></li>
+<li><a href="http://twitter.com/m_druker">Michael Druker</a></li>
+<li><a href="https://twitter.com/nober">Nicholas Ober</a></li>
+<li><a href="http://www.northeastern.edu/peter.furth/">Peter Furth</a></li>
+<li><a href="https://petergault.com/">Peter Gault</a></li>
+<li><a href="http://">Varpilah K Chase</a></li>
+
+	</ul>
+</section>
+<section id="archives-2" class="widget widget_archive"><h3 class="title">Archives</h3>
+			<ul>
+					<li><a href='https://pedestrianobservations.com/2026/10/'>October 2026</a></li>
+	<li><a href='https://pedestrianobservations.com/2026/09/'>September 2026</a></li>
+	<li><a href='https://pedestrianobservations.com/2026/08/'>August 2026</a></li>
+	<li><a href='https://pedestrianobservations.com/2026/07/'>July 2026</a></li>
+	<li><a href='https://pedestrianobservations.com/2026/06/'>June 2026</a></li>
+	<li><a href='https://pedestrianobservations.com/2026/05/'>May 2026</a></li>
+	<li><a href='https://pedestrianobservations.com/2026/04/'>April 2026</a></li>
+	<li><a href='https://pedestrianobservations.com/2026/03/'>March 2026</a></li>
+	<li><a href='https://pedestrianobservations.com/2026/02/'>February 2026</a></li>
+	<li><a href='https://pedestrianobservations.com/2026/01/'>January 2026</a></li>
+	<li><a href='https://pedestrianobservations.com/2025/12/'>December 2025</a></li>
+	<li><a href='https://pedestrianobservations.com/2025/11/'>November 2025</a></li>
+	<li><a href='https://pedestrianobservations.com/2025/10/'>October 2025</a></li>
+	<li><a href='https://pedestrianobservations.com/2025/09/'>September 2025</a></li>
+	<li><a href='https://pedestrianobservations.com/2025/08/'>August 2025</a></li>
+	<li><a href='https://pedestrianobservations.com/2025/07/'>July 2025</a></li>
+	<li><a href='https://pedestrianobservations.com/2025/06/'>June 2025</a></li>
+	<li><a href='https://pedestrianobservations.com/2025/05/'>May 2025</a></li>
+	<li><a href='https://pedestrianobservations.com/2025/04/'>April 2025</a></li>
+	<li><a href='https://pedestrianobservations.com/2025/03/'>March 2025</a></li>
+	<li><a href='https://pedestrianobservations.com/2025/02/'>February 2025</a></li>
+	<li><a href='https://pedestrianobservations.com/2025/01/'>January 2025</a></li>
+	<li><a href='https://pedestrianobservations.com/2024/12/'>December 2024</a></li>
+	<li><a href='https://pedestrianobservations.com/2024/11/'>November 2024</a></li>
+	<li><a href='https://pedestrianobservations.com/2024/10/'>October 2024</a></li>
+	<li><a href='https://pedestrianobservations.com/2024/09/'>September 2024</a></li>
+	<li><a href='https://pedestrianobservations.com/2024/08/'>August 2024</a></li>
+	<li><a href='https://pedestrianobservations.com/2024/07/'>July 2024</a></li>
+	<li><a href='https://pedestrianobservations.com/2024/06/'>June 2024</a></li>
+	<li><a href='https://pedestrianobservations.com/2024/05/'>May 2024</a></li>
+	<li><a href='https://pedestrianobservations.com/2024/04/'>April 2024</a></li>
+	<li><a href='https://pedestrianobservations.com/2024/03/'>March 2024</a></li>
+	<li><a href='https://pedestrianobservations.com/2024/02/'>February 2024</a></li>
+	<li><a href='https://pedestrianobservations.com/2024/01/'>January 2024</a></li>
+	<li><a href='https://pedestrianobservations.com/2023/12/'>December 2023</a></li>
+	<li><a href='https://pedestrianobservations.com/2023/11/'>November 2023</a></li>
+	<li><a href='https://pedestrianobservations.com/2023/10/'>October 2023</a></li>
+	<li><a href='https://pedestrianobservations.com/2023/09/'>September 2023</a></li>
+	<li><a href='https://pedestrianobservations.com/2023/08/'>August 2023</a></li>
+	<li><a href='https://pedestrianobservations.com/2023/07/'>July 2023</a></li>
+	<li><a href='https://pedestrianobservations.com/2023/06/'>June 2023</a></li>
+	<li><a href='https://pedestrianobservations.com/2023/05/'>May 2023</a></li>
+	<li><a href='https://pedestrianobservations.com/2023/04/'>April 2023</a></li>
+	<li><a href='https://pedestrianobservations.com/2023/03/'>March 2023</a></li>
+	<li><a href='https://pedestrianobservations.com/2023/02/'>February 2023</a></li>
+	<li><a href='https://pedestrianobservations.com/2023/01/'>January 2023</a></li>
+	<li><a href='https://pedestrianobservations.com/2022/12/'>December 2022</a></li>
+	<li><a href='https://pedestrianobservations.com/2022/11/'>November 2022</a></li>
+	<li><a href='https://pedestrianobservations.com/2022/10/'>October 2022</a></li>
+	<li><a href='https://pedestrianobservations.com/2022/09/'>September 2022</a></li>
+	<li><a href='https://pedestrianobservations.com/2022/08/'>August 2022</a></li>
+	<li><a href='https://pedestrianobservations.com/2022/07/'>July 2022</a></li>
+	<li><a href='https://pedestrianobservations.com/2022/06/'>June 2022</a></li>
+	<li><a href='https://pedestrianobservations.com/2022/05/'>May 2022</a></li>
+	<li><a href='https://pedestrianobservations.com/2022/04/'>April 2022</a></li>
+	<li><a href='https://pedestrianobservations.com/2022/03/'>March 2022</a></li>
+	<li><a href='https://pedestrianobservations.com/2022/02/'>February 2022</a></li>
+	<li><a href='https://pedestrianobservations.com/2022/01/'>January 2022</a></li>
+	<li><a href='https://pedestrianobservations.com/2021/12/'>December 2021</a></li>
+	<li><a href='https://pedestrianobservations.com/2021/11/'>November 2021</a></li>
+	<li><a href='https://pedestrianobservations.com/2021/10/'>October 2021</a></li>
+	<li><a href='https://pedestrianobservations.com/2021/09/'>September 2021</a></li>
+	<li><a href='https://pedestrianobservations.com/2021/08/'>August 2021</a></li>
+	<li><a href='https://pedestrianobservations.com/2021/07/'>July 2021</a></li>
+	<li><a href='https://pedestrianobservations.com/2021/06/'>June 2021</a></li>
+	<li><a href='https://pedestrianobservations.com/2021/05/'>May 2021</a></li>
+	<li><a href='https://pedestrianobservations.com/2021/04/'>April 2021</a></li>
+	<li><a href='https://pedestrianobservations.com/2021/03/'>March 2021</a></li>
+	<li><a href='https://pedestrianobservations.com/2021/02/'>February 2021</a></li>
+	<li><a href='https://pedestrianobservations.com/2021/01/'>January 2021</a></li>
+	<li><a href='https://pedestrianobservations.com/2020/12/'>December 2020</a></li>
+	<li><a href='https://pedestrianobservations.com/2020/11/'>November 2020</a></li>
+	<li><a href='https://pedestrianobservations.com/2020/10/'>October 2020</a></li>
+	<li><a href='https://pedestrianobservations.com/2020/09/'>September 2020</a></li>
+	<li><a href='https://pedestrianobservations.com/2020/08/'>August 2020</a></li>
+	<li><a href='https://pedestrianobservations.com/2020/07/'>July 2020</a></li>
+	<li><a href='https://pedestrianobservations.com/2020/06/'>June 2020</a></li>
+	<li><a href='https://pedestrianobservations.com/2020/05/'>May 2020</a></li>
+	<li><a href='https://pedestrianobservations.com/2020/04/'>April 2020</a></li>
+	<li><a href='https://pedestrianobservations.com/2020/03/'>March 2020</a></li>
+	<li><a href='https://pedestrianobservations.com/2020/02/'>February 2020</a></li>
+	<li><a href='https://pedestrianobservations.com/2020/01/'>January 2020</a></li>
+	<li><a href='https://pedestrianobservations.com/2019/12/'>December 2019</a></li>
+	<li><a href='https://pedestrianobservations.com/2019/11/'>November 2019</a></li>
+	<li><a href='https://pedestrianobservations.com/2019/10/'>October 2019</a></li>
+	<li><a href='https://pedestrianobservations.com/2019/09/'>September 2019</a></li>
+	<li><a href='https://pedestrianobservations.com/2019/08/'>August 2019</a></li>
+	<li><a href='https://pedestrianobservations.com/2019/07/'>July 2019</a></li>
+	<li><a href='https://pedestrianobservations.com/2019/06/'>June 2019</a></li>
+	<li><a href='https://pedestrianobservations.com/2019/05/'>May 2019</a></li>
+	<li><a href='https://pedestrianobservations.com/2019/04/'>April 2019</a></li>
+	<li><a href='https://pedestrianobservations.com/2019/03/'>March 2019</a></li>
+	<li><a href='https://pedestrianobservations.com/2019/02/'>February 2019</a></li>
+	<li><a href='https://pedestrianobservations.com/2019/01/'>January 2019</a></li>
+	<li><a href='https://pedestrianobservations.com/2018/12/'>December 2018</a></li>
+	<li><a href='https://pedestrianobservations.com/2018/11/'>November 2018</a></li>
+	<li><a href='https://pedestrianobservations.com/2018/10/'>October 2018</a></li>
+	<li><a href='https://pedestrianobservations.com/2018/09/'>September 2018</a></li>
+	<li><a href='https://pedestrianobservations.com/2018/08/'>August 2018</a></li>
+	<li><a href='https://pedestrianobservations.com/2018/07/'>July 2018</a></li>
+	<li><a href='https://pedestrianobservations.com/2018/06/'>June 2018</a></li>
+	<li><a href='https://pedestrianobservations.com/2018/05/'>May 2018</a></li>
+	<li><a href='https://pedestrianobservations.com/2018/04/'>April 2018</a></li>
+	<li><a href='https://pedestrianobservations.com/2018/03/'>March 2018</a></li>
+	<li><a href='https://pedestrianobservations.com/2018/02/'>February 2018</a></li>
+	<li><a href='https://pedestrianobservations.com/2018/01/'>January 2018</a></li>
+	<li><a href='https://pedestrianobservations.com/2017/12/'>December 2017</a></li>
+	<li><a href='https://pedestrianobservations.com/2017/11/'>November 2017</a></li>
+	<li><a href='https://pedestrianobservations.com/2017/10/'>October 2017</a></li>
+	<li><a href='https://pedestrianobservations.com/2017/09/'>September 2017</a></li>
+	<li><a href='https://pedestrianobservations.com/2017/08/'>August 2017</a></li>
+	<li><a href='https://pedestrianobservations.com/2017/07/'>July 2017</a></li>
+	<li><a href='https://pedestrianobservations.com/2017/06/'>June 2017</a></li>
+	<li><a href='https://pedestrianobservations.com/2017/05/'>May 2017</a></li>
+	<li><a href='https://pedestrianobservations.com/2017/04/'>April 2017</a></li>
+	<li><a href='https://pedestrianobservations.com/2017/03/'>March 2017</a></li>
+	<li><a href='https://pedestrianobservations.com/2017/02/'>February 2017</a></li>
+	<li><a href='https://pedestrianobservations.com/2017/01/'>January 2017</a></li>
+	<li><a href='https://pedestrianobservations.com/2016/12/'>December 2016</a></li>
+	<li><a href='https://pedestrianobservations.com/2016/11/'>November 2016</a></li>
+	<li><a href='https://pedestrianobservations.com/2016/10/'>October 2016</a></li>
+	<li><a href='https://pedestrianobservations.com/2016/09/'>September 2016</a></li>
+	<li><a href='https://pedestrianobservations.com/2016/08/'>August 2016</a></li>
+	<li><a href='https://pedestrianobservations.com/2016/07/'>July 2016</a></li>
+	<li><a href='https://pedestrianobservations.com/2016/06/'>June 2016</a></li>
+	<li><a href='https://pedestrianobservations.com/2016/05/'>May 2016</a></li>
+	<li><a href='https://pedestrianobservations.com/2016/04/'>April 2016</a></li>
+	<li><a href='https://pedestrianobservations.com/2016/03/'>March 2016</a></li>
+	<li><a href='https://pedestrianobservations.com/2016/02/'>February 2016</a></li>
+	<li><a href='https://pedestrianobservations.com/2016/01/'>January 2016</a></li>
+	<li><a href='https://pedestrianobservations.com/2015/12/'>December 2015</a></li>
+	<li><a href='https://pedestrianobservations.com/2015/11/'>November 2015</a></li>
+	<li><a href='https://pedestrianobservations.com/2015/10/'>October 2015</a></li>
+	<li><a href='https://pedestrianobservations.com/2015/09/'>September 2015</a></li>
+	<li><a href='https://pedestrianobservations.com/2015/08/'>August 2015</a></li>
+	<li><a href='https://pedestrianobservations.com/2015/07/'>July 2015</a></li>
+	<li><a href='https://pedestrianobservations.com/2015/06/'>June 2015</a></li>
+	<li><a href='https://pedestrianobservations.com/2015/05/'>May 2015</a></li>
+	<li><a href='https://pedestrianobservations.com/2015/04/'>April 2015</a></li>
+	<li><a href='https://pedestrianobservations.com/2015/03/'>March 2015</a></li>
+	<li><a href='https://pedestrianobservations.com/2015/02/'>February 2015</a></li>
+	<li><a href='https://pedestrianobservations.com/2015/01/'>January 2015</a></li>
+	<li><a href='https://pedestrianobservations.com/2014/12/'>December 2014</a></li>
+	<li><a href='https://pedestrianobservations.com/2014/11/'>November 2014</a></li>
+	<li><a href='https://pedestrianobservations.com/2014/10/'>October 2014</a></li>
+	<li><a href='https://pedestrianobservations.com/2014/09/'>September 2014</a></li>
+	<li><a href='https://pedestrianobservations.com/2014/08/'>August 2014</a></li>
+	<li><a href='https://pedestrianobservations.com/2014/07/'>July 2014</a></li>
+	<li><a href='https://pedestrianobservations.com/2014/06/'>June 2014</a></li>
+	<li><a href='https://pedestrianobservations.com/2014/05/'>May 2014</a></li>
+	<li><a href='https://pedestrianobservations.com/2014/04/'>April 2014</a></li>
+	<li><a href='https://pedestrianobservations.com/2014/03/'>March 2014</a></li>
+	<li><a href='https://pedestrianobservations.com/2014/02/'>February 2014</a></li>
+	<li><a href='https://pedestrianobservations.com/2014/01/'>January 2014</a></li>
+	<li><a href='https://pedestrianobservations.com/2013/12/'>December 2013</a></li>
+	<li><a href='https://pedestrianobservations.com/2013/11/'>November 2013</a></li>
+	<li><a href='https://pedestrianobservations.com/2013/10/'>October 2013</a></li>
+	<li><a href='https://pedestrianobservations.com/2013/09/'>September 2013</a></li>
+	<li><a href='https://pedestrianobservations.com/2013/08/'>August 2013</a></li>
+	<li><a href='https://pedestrianobservations.com/2013/07/'>July 2013</a></li>
+	<li><a href='https://pedestrianobservations.com/2013/06/'>June 2013</a></li>
+	<li><a href='https://pedestrianobservations.com/2013/05/'>May 2013</a></li>
+	<li><a href='https://pedestrianobservations.com/2013/04/'>April 2013</a></li>
+	<li><a href='https://pedestrianobservations.com/2013/03/'>March 2013</a></li>
+	<li><a href='https://pedestrianobservations.com/2013/02/'>February 2013</a></li>
+	<li><a href='https://pedestrianobservations.com/2013/01/'>January 2013</a></li>
+	<li><a href='https://pedestrianobservations.com/2012/12/'>December 2012</a></li>
+	<li><a href='https://pedestrianobservations.com/2012/11/'>November 2012</a></li>
+	<li><a href='https://pedestrianobservations.com/2012/10/'>October 2012</a></li>
+	<li><a href='https://pedestrianobservations.com/2012/09/'>September 2012</a></li>
+	<li><a href='https://pedestrianobservations.com/2012/08/'>August 2012</a></li>
+	<li><a href='https://pedestrianobservations.com/2012/07/'>July 2012</a></li>
+	<li><a href='https://pedestrianobservations.com/2012/06/'>June 2012</a></li>
+	<li><a href='https://pedestrianobservations.com/2012/05/'>May 2012</a></li>
+	<li><a href='https://pedestrianobservations.com/2012/04/'>April 2012</a></li>
+	<li><a href='https://pedestrianobservations.com/2012/03/'>March 2012</a></li>
+	<li><a href='https://pedestrianobservations.com/2012/02/'>February 2012</a></li>
+	<li><a href='https://pedestrianobservations.com/2012/01/'>January 2012</a></li>
+	<li><a href='https://pedestrianobservations.com/2011/12/'>December 2011</a></li>
+	<li><a href='https://pedestrianobservations.com/2011/11/'>November 2011</a></li>
+	<li><a href='https://pedestrianobservations.com/2011/10/'>October 2011</a></li>
+	<li><a href='https://pedestrianobservations.com/2011/09/'>September 2011</a></li>
+	<li><a href='https://pedestrianobservations.com/2011/08/'>August 2011</a></li>
+	<li><a href='https://pedestrianobservations.com/2011/07/'>July 2011</a></li>
+	<li><a href='https://pedestrianobservations.com/2011/06/'>June 2011</a></li>
+	<li><a href='https://pedestrianobservations.com/2011/05/'>May 2011</a></li>
+			</ul>
+
+			</section><section id="categories-2" class="widget widget_categories"><h3 class="title">Categories</h3>
+			<ul>
+					<li class="cat-item cat-item-110956"><a href="https://pedestrianobservations.com/category/transportation/amtrak/">Amtrak</a>
+</li>
+	<li class="cat-item cat-item-929"><a href="https://pedestrianobservations.com/category/transportation/cars/">Cars</a>
+</li>
+	<li class="cat-item cat-item-95081"><a href="https://pedestrianobservations.com/category/politics-and-society/consensus/">Consensus</a>
+</li>
+	<li class="cat-item cat-item-2199934"><a href="https://pedestrianobservations.com/category/transportation/construction-costs/">Construction Costs</a>
+</li>
+	<li class="cat-item cat-item-780"><a href="https://pedestrianobservations.com/category/urbanism/development/">Development</a>
+</li>
+	<li class="cat-item cat-item-37148"><a href="https://pedestrianobservations.com/category/environmental-issues/">Environmental Issues</a>
+</li>
+	<li class="cat-item cat-item-543521"><a href="https://pedestrianobservations.com/category/transportation/fra/">FRA</a>
+</li>
+	<li class="cat-item cat-item-167377"><a href="https://pedestrianobservations.com/category/transportation/freight/">Freight</a>
+</li>
+	<li class="cat-item cat-item-3550"><a href="https://pedestrianobservations.com/category/germany/">Germany</a>
+</li>
+	<li class="cat-item cat-item-22979495"><a href="https://pedestrianobservations.com/category/transportation/good-transit/">Good Transit</a>
+</li>
+	<li class="cat-item cat-item-62161641"><a href="https://pedestrianobservations.com/category/studies/goodinteresting-studies/">Good/Interesting Studies</a>
+</li>
+	<li class="cat-item cat-item-974141"><a href="https://pedestrianobservations.com/category/transportation/high-speed-rail/">High-Speed Rail</a>
+</li>
+	<li class="cat-item cat-item-116737"><a href="https://pedestrianobservations.com/category/transportation/incompetence/">Incompetence</a>
+</li>
+	<li class="cat-item cat-item-9937"><a href="https://pedestrianobservations.com/category/israel/">Israel</a>
+</li>
+	<li class="cat-item cat-item-11898"><a href="https://pedestrianobservations.com/category/politics-and-society/labor/">Labor</a>
+</li>
+	<li class="cat-item cat-item-4614"><a href="https://pedestrianobservations.com/category/new-york/">New York</a>
+</li>
+	<li class="cat-item cat-item-62161469"><a href="https://pedestrianobservations.com/category/urbanism/pedestrian-observations/">Pedestrian Observations</a>
+</li>
+	<li class="cat-item cat-item-62162484"><a href="https://pedestrianobservations.com/category/personaladmin/">Personal/Admin</a>
+</li>
+	<li class="cat-item cat-item-47855"><a href="https://pedestrianobservations.com/category/politics-and-society/">Politics and Society</a>
+</li>
+	<li class="cat-item cat-item-11743"><a href="https://pedestrianobservations.com/category/providence/">Providence</a>
+</li>
+	<li class="cat-item cat-item-8435503"><a href="https://pedestrianobservations.com/category/transportation/regional-rail/">Regional Rail</a>
+</li>
+	<li class="cat-item cat-item-62161643"><a href="https://pedestrianobservations.com/category/studies/shoddy-studies/">Shoddy Studies</a>
+</li>
+	<li class="cat-item cat-item-6976"><a href="https://pedestrianobservations.com/category/studies/">Studies</a>
+</li>
+	<li class="cat-item cat-item-3055"><a href="https://pedestrianobservations.com/category/sweden/">Sweden</a>
+</li>
+	<li class="cat-item cat-item-2401"><a href="https://pedestrianobservations.com/category/transportation/">Transportation</a>
+</li>
+	<li class="cat-item cat-item-1"><a href="https://pedestrianobservations.com/category/uncategorized/">Uncategorized</a>
+</li>
+	<li class="cat-item cat-item-159558"><a href="https://pedestrianobservations.com/category/urbanism/urban-design/">Urban Design</a>
+</li>
+	<li class="cat-item cat-item-212023"><a href="https://pedestrianobservations.com/category/transportation/urban-transit/">Urban Transit</a>
+</li>
+	<li class="cat-item cat-item-11434"><a href="https://pedestrianobservations.com/category/urbanism/">Urbanism</a>
+</li>
+	<li class="cat-item cat-item-6682"><a href="https://pedestrianobservations.com/category/vancouver/">Vancouver</a>
+</li>
+			</ul>
+
+			</section><section id="meta-2" class="widget widget_meta"><h3 class="title">Meta</h3>
+		<ul>
+			<li><a class="click-register" href="https://wordpress.com/start?ref=wplogin">Create account</a></li>			<li><a href="https://pedestrianobservations.wordpress.com/wp-login.php">Log in</a></li>
+			<li><a href="https://pedestrianobservations.com/feed/">Entries feed</a></li>
+			<li><a href="https://pedestrianobservations.com/comments/feed/">Comments feed</a></li>
+
+			<li><a href="https://wordpress.com/" title="Powered by WordPress, state-of-the-art semantic personal publishing platform.">WordPress.com</a></li>
+		</ul>
+
+		</section><section id="blog_subscription-3" class="widget widget_blog_subscription jetpack_subscription_widget"><h3 class="title"><label for="subscribe-field">Email Subscription</label></h3>
+
+			<div class="wp-block-jetpack-subscriptions__container">
+			<form
+				action="https://subscribe.wordpress.com"
+				method="post"
+				accept-charset="utf-8"
+				data-blog="22407799"
+				data-post_access_level="everybody"
+				id="subscribe-blog"
+			>
+				<p>Enter your email address to subscribe to this blog and receive notifications of new posts by email.</p>
+				<p id="subscribe-email">
+					<label
+						id="subscribe-field-label"
+						for="subscribe-field"
+						class="screen-reader-text"
+					>
+						Email Address:					</label>
+
+					<input
+							type="email"
+							name="email"
+							autocomplete="email"
+							
+							style="width: 95%; padding: 1px 10px"
+							placeholder="Email Address"
+							value=""
+							id="subscribe-field"
+							required
+						/>				</p>
+
+				<p id="subscribe-submit"
+									>
+					<input type="hidden" name="action" value="subscribe"/>
+					<input type="hidden" name="blog_id" value="22407799"/>
+					<input type="hidden" name="source" value="https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/"/>
+					<input type="hidden" name="sub-type" value="widget"/>
+					<input type="hidden" name="redirect_fragment" value="subscribe-blog"/>
+					<input type="hidden" id="_wpnonce" name="_wpnonce" value="35e4e1303e" />					<button type="submit"
+													class="wp-block-button__link"
+																	>
+						Sign me up!					</button>
+				</p>
+			</form>
+							<div class="wp-block-jetpack-subscriptions__subscount">
+					Join 2,106 other subscribers				</div>
+						</div>
+			
+</section>	</aside>
+
+
+		<footer id="footer">
+						<nav id="footer-nav" role="navigation">
+							</nav>
+			<div class="colophon">
+				<a href="https://wordpress.com/?ref=footer_blog" rel="nofollow">Blog at WordPress.com.</a>			</div>
+		</footer>
+		<!-- / #footer -->
+	</div>
+	<!-- / #wrapper -->
+</div>
+<!-- / #site -->
+
+<!--  -->
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/files/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/pub/blaskan/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script id="grofiles-cards-js" src="//0.gravatar.com/js/hovercards/hovercards.min.js?ver=202648fffb5f6f8dc7a9c7ad08f16ba2e694fddff32cc1793b3fe3b32aaa232a52550e"></script>
+<script id="wpgroho-js-extra">
+var WPGroHo = {"my_hash":""};
+//# sourceURL=wpgroho-js-extra
+</script>
+<script crossorigin='anonymous' type='text/javascript'  src='/wp-content/mu-plugins/gravatar-hovercards/wpgroho.js?m=1795391107i'></script>
+
+	<script>
+		// Initialize and attach hovercards to all gravatars
+		( function() {
+			function init() {
+				if ( typeof Gravatar === 'undefined' ) {
+					return;
+				}
+
+				if ( typeof Gravatar.init !== 'function' ) {
+					return;
+				}
+
+				Gravatar.profile_cb = function ( hash, id ) {
+					WPGroHo.syncProfileData( hash, id );
+				};
+
+				Gravatar.my_hash = WPGroHo.my_hash;
+				Gravatar.init(
+					'body',
+					'#wp-admin-bar-my-account',
+					{
+						i18n: {
+							'Edit your profile →': 'Edit your profile →',
+							'View profile →': 'View profile →',
+							'Contact': 'Contact',
+							'Send money': 'Send money',
+							'Sorry, we are unable to load this Gravatar profile.': 'Sorry, we are unable to load this Gravatar profile.',
+							'Gravatar not found.': 'Gravatar not found.',
+							'Too Many Requests.': 'Too Many Requests.',
+							'Internal Server Error.': 'Internal Server Error.',
+							'Is this you?': 'Is this you?',
+							'Claim your free profile.': 'Claim your free profile.',
+							'Email': 'Email',
+							'Home Phone': 'Home Phone',
+							'Work Phone': 'Work Phone',
+							'Cell Phone': 'Cell Phone',
+							'Contact Form': 'Contact Form',
+							'Calendar': 'Calendar',
+						},
+					}
+				);
+			}
+
+			if ( document.readyState !== 'loading' ) {
+				init();
+			} else {
+				document.addEventListener( 'DOMContentLoaded', init );
+			}
+		} )();
+	</script>
+
+		<div style="display:none">
+	<div class="grofile-hash-map-367e5358b0181252cc876dce50d7c15b">
+	</div>
+	<div class="grofile-hash-map-4fb5887a629345aceb5e0136abb935ec">
+	</div>
+	<div class="grofile-hash-map-0860dec6097d910ea22b1524c7e88202">
+	</div>
+	<div class="grofile-hash-map-df3a8cfab545c39004bd6fbc91ab7587">
+	</div>
+	<div class="grofile-hash-map-4eb002b3ccae2754cc674b6f99aefd6e">
+	</div>
+	<div class="grofile-hash-map-60ceba2a15d4b89b98cf7af93f44867b">
+	</div>
+	<div class="grofile-hash-map-aa8a7db7bbd7f2b52d91e905d210539c">
+	</div>
+	<div class="grofile-hash-map-3f15a622117e973b5ff98e18b545935e">
+	</div>
+	<div class="grofile-hash-map-1fce3c35938a7bcda6cb39f60c2479bd">
+	</div>
+	<div class="grofile-hash-map-85cb29c7788747e73def2743848a4f7b">
+	</div>
+	<div class="grofile-hash-map-05aff3c0a7c94529dc138ce87543764a">
+	</div>
+	<div class="grofile-hash-map-86ade6c52407a225f6004910a93f2a76">
+	</div>
+	<div class="grofile-hash-map-3f15a622117e973b5ff98e18b545935e">
+	</div>
+	<div class="grofile-hash-map-e4b99cb0e3929d2991ddf2d31b804ce5">
+	</div>
+	</div>
+			<div id="actionbar" dir="ltr" style="display: none;"
+				class="actnbr-pub-blaskan" role="region" aria-label="Site actions">
+			<span class="actnbr-live" aria-live="polite"></span>
+			<ul>
+										<li class="actnbr-btn">
+							<a class="actnbr-action actnbr-actn-comment" href="https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/#comments">
+								<svg class="actnbr-icon actnbr-icon-comment" width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="currentColor"><path d="M18 4H6c-1.1 0-2 .9-2 2v12.9c0 .6.5 1.1 1.1 1.1.3 0 .5-.1.8-.3L8.5 17H18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm.5 11c0 .3-.2.5-.5.5H7.9l-2.4 2.4V6c0-.3.2-.5.5-.5h12c.3 0 .5.2.5.5v9z"/></svg>								<span>Comment							</span>
+							</a>
+						</li>
+											<li class="actnbr-btn">
+							<a class="actnbr-action actnbr-actn-reblog" href="" role="button">
+								<svg class="actnbr-icon actnbr-icon-reusable-block" width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="currentColor"><path d="M7 7.2h8.2L13.5 9l1.1 1.1 3.6-3.6-3.5-4-1.1 1 1.9 2.3H7c-.9 0-1.7.3-2.3.9-1.4 1.5-1.4 4.2-1.4 5.6v.2h1.5v-.3c0-1.1 0-3.5 1-4.5.3-.3.7-.5 1.2-.5zm13.8 4V11h-1.5v.3c0 1.1 0 3.5-1 4.5-.3.3-.7.5-1.3.5H8.8l1.7-1.7-1.1-1.1L5.9 17l3.5 4 1.1-1-1.9-2.3H17c.9 0 1.7-.3 2.3-.9 1.5-1.4 1.5-4.2 1.5-5.6z"/></svg><span>Reblog</span>
+							</a>
+						</li>
+											<li class="actnbr-btn actnbr-hidden">
+										<a class="actnbr-action actnbr-actn-follow " href="" role="button" aria-haspopup="dialog" aria-expanded="false">
+				<svg class="actnbr-icon actnbr-icon-bell" width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M17 11.5c0 1.353.17 2.368.976 3 .266.209.602.376 1.024.5v1H5v-1c.422-.124.757-.291 1.024-.5.806-.632.976-1.647.976-3V9c0-2.8 2.2-5 5-5s5 2.2 5 5v2.5ZM15.5 9v2.5c0 .93.066 1.98.515 2.897l.053.103H7.932a4.018 4.018 0 0 0 .053-.103c.449-.917.515-1.967.515-2.897V9c0-1.972 1.528-3.5 3.5-3.5s3.5 1.528 3.5 3.5Zm-5.492 9.008c0-.176.023-.346.065-.508h3.854A1.996 1.996 0 0 1 12 20c-1.1 0-1.992-.892-1.992-1.992Z"/></svg>				<span>Subscribe</span>
+			</a>
+			<a class="actnbr-action actnbr-actn-following  no-display" href="" role="button">
+				<svg class="actnbr-icon actnbr-icon-check" width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="fill: none" stroke="currentColor" stroke-width="1.5"><path d="M7 12L10 15L17 8" vector-effect="non-scaling-stroke"/></svg>				<span>Subscribed</span>
+			</a>
+																<div class="actnbr-popover actnbr-panel actnbr-notice" id="follow-bubble" role="dialog" aria-label="Subscribe to Pedestrian Observations">
+								<div class="actnbr-follow-bubble">
+								<div class="actnbr-panel__group"><a class="actnbr-menu__item actnbr-sitename" href="https://pedestrianobservations.com"><img loading='lazy' alt='' src='https://s-ssl.wordpress.com/i/logo/wpcom-gray-white.png?m=1479929237i' srcset='https://s-ssl.wordpress.com/i/logo/wpcom-gray-white.png 1x' class='avatar avatar-50' height='50' width='50' /><span class="actnbr-menu__label">Pedestrian Observations</span></a></div>																	<div class="actnbr-panel__group">
+										<div class="actnbr-message no-display" aria-live="polite"></div>
+										<form method="post" action="https://subscribe.wordpress.com" accept-charset="utf-8" class="no-display">
+																							<div class="actnbr-follow-count">Join 2,106 other subscribers</div>
+																							<input type="email" name="email" placeholder="Want updates? Enter your email" class="actnbr-email-field" aria-label="Email address" />
+											<input type="hidden" name="action" value="subscribe" />
+											<input type="hidden" name="blog_id" value="22407799" />
+											<input type="hidden" name="source" value="https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/" />
+											<input type="hidden" name="sub-type" value="actionbar-follow" />
+											<input type="hidden" id="_wpnonce" name="_wpnonce" value="35e4e1303e" />											<button type="submit" class="actnbr-button">Sign me up</button>
+										</form>
+										<p class="actnbr-login-nudge">
+											Have a WordPress.com account? <a href="https://wordpress.com/log-in?redirect_to=https%3A%2F%2Fr-login.wordpress.com%2Fremote-login.php%3Faction%3Dlink%26back%3Dhttps%253A%252F%252Fpedestrianobservations.com%252F2026%252F05%252F22%252Fquick-note-on-subway-operating-costs%252F">Log in now.</a>										</p>
+									</div>
+																	</div>
+							</div>
+						</li>
+									<li class="actnbr-ellipsis actnbr-hidden">
+					<button type="button" class="actnbr-more-toggle" aria-haspopup="true" aria-expanded="false" aria-label="More options">
+						<svg class="actnbr-icon actnbr-icon-more-horizontal" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="currentColor"><path d="M11 13h2v-2h-2v2zm-6 0h2v-2H5v2zm12-2v2h2v-2h-2z"/></svg>					</button>
+					<div class="actnbr-popover actnbr-menu" role="menu" aria-label="Site options">
+						<div class="actnbr-menu__group" role="group"><a role="menuitem" class="actnbr-menu__item actnbr-sitename" href="https://pedestrianobservations.com"><img loading='lazy' alt='' src='https://s-ssl.wordpress.com/i/logo/wpcom-gray-white.png?m=1479929237i' srcset='https://s-ssl.wordpress.com/i/logo/wpcom-gray-white.png 1x' class='avatar avatar-50' height='50' width='50' /><span class="actnbr-menu__label">Pedestrian Observations</span></a></div><div class="actnbr-menu__group" role="group"><a role="menuitem" class="actnbr-menu__item actnbr-shortlink" href="https://wp.me/p1w1i7-3rk"><span class="actnbr-menu__label actnbr-shortlink__text">Copy shortlink</span><span class="actnbr-menu__icon actnbr-shortlink__icon"><svg class="actnbr-icon actnbr-icon-copy" width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M5 4.5h11a.5.5 0 0 1 .5.5v11a.5.5 0 0 1-.5.5H5a.5.5 0 0 1-.5-.5V5a.5.5 0 0 1 .5-.5ZM3 5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5Zm17 3v10.75c0 .69-.56 1.25-1.25 1.25H6v1.5h12.75a2.75 2.75 0 0 0 2.75-2.75V8H20Z"/></svg></span><span class="actnbr-menu__icon actnbr-shortlink__icon-copied"><svg class="actnbr-icon actnbr-icon-check" width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="fill: none" stroke="currentColor" stroke-width="1.5"><path d="M7 12L10 15L17 8" vector-effect="non-scaling-stroke"/></svg></span></a><a role="menuitem" class="actnbr-menu__item actnbr-reader" href="https://wordpress.com/reader/blogs/22407799/posts/13226"><span class="actnbr-menu__label">View post in Reader</span></a></div><div class="actnbr-menu__group" role="group"><a role="menuitem" class="actnbr-menu__item actnbr-subs" href="https://subscribe.wordpress.com/"><span class="actnbr-menu__label">Manage subscriptions</span></a><a role="menuitem" class="actnbr-menu__item actnbr-signup" href="https://wordpress.com/start/"><span class="actnbr-menu__label">Sign up</span></a><a role="menuitem" class="actnbr-menu__item actnbr-login" href="https://wordpress.com/log-in?redirect_to=https%3A%2F%2Fr-login.wordpress.com%2Fremote-login.php%3Faction%3Dlink%26back%3Dhttps%253A%252F%252Fpedestrianobservations.com%252F2026%252F05%252F22%252Fquick-note-on-subway-operating-costs%252F"><span class="actnbr-menu__label">Log in</span></a></div><div class="actnbr-menu__group" role="group"><a role="menuitem" class="actnbr-menu__item flb-report" href="https://wordpress.com/abuse/?report_url=https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/" target="_blank" rel="noopener noreferrer"><span class="actnbr-menu__label">Report this content</span><span class="actnbr-menu__icon"><svg class="actnbr-icon actnbr-icon-external" width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="currentColor"><path d="M19.5 4.5h-7V6h4.44l-5.97 5.97 1.06 1.06L18 7.06v4.44h1.5v-7Zm-13 1a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3H17v3a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h3V5.5h-3Z"/></svg></span></a></div><div class="actnbr-menu__group" role="group"><a role="menuitem" class="actnbr-menu__item actnbr-fold" href=""><span class="actnbr-menu__label">Collapse this bar</span></a></div>					</div>
+				</li>
+			</ul>
+		</div>
+		<script>
+window.addEventListener( "DOMContentLoaded", function () {
+				var link = document.createElement( "link" );
+				link.href = "\/wp-content\/mu-plugins\/jetpack-plugin\/sun\/jetpack_vendor\/automattic\/jetpack-newsletter\/src\/..\/build\/action-bar.css?ver=53f8c839663979c89a1c";
+				link.rel = "stylesheet";
+				document.head.appendChild( link );
+
+				var script = document.createElement( "script" );
+				script.src = "\/wp-content\/mu-plugins\/jetpack-plugin\/sun\/jetpack_vendor\/automattic\/jetpack-newsletter\/src\/..\/build\/action-bar.js?ver=53f8c839663979c89a1c";
+				document.body.appendChild( script );
+			} );
+</script>
+
+	<script type="text/javascript">
+		window.WPCOM_sharing_counts = {"https://pedestrianobservations.com/2026/05/22/quick-note-on-subway-operating-costs/":13226};
+	</script>
+				
+	<script type="text/javascript">
+		(function () {
+			var wpcom_reblog = {
+				source: 'toolbar',
+
+				toggle_reblog_box_flair: function (obj_id, post_id) {
+
+					// Go to site selector. This will redirect to their blog if they only have one.
+					const postEndpoint = `https://wordpress.com/post`;
+
+					// Ideally we would use the permalink here, but fortunately this will be replaced with the 
+					// post permalink in the editor.
+					const originalURL = `${ document.location.href }?page_id=${ post_id }`; 
+					
+					const url =
+						postEndpoint +
+						'?url=' +
+						encodeURIComponent( originalURL ) +
+						'&is_post_share=true' +
+						'&v=5';
+
+					const redirect = function () {
+						if (
+							! window.open( url, '_blank' )
+						) {
+							location.href = url;
+						}
+					};
+
+					if ( /Firefox/.test( navigator.userAgent ) ) {
+						setTimeout( redirect, 0 );
+					} else {
+						redirect();
+					}
+				},
+			};
+
+			window.wpcom_reblog = wpcom_reblog;
+		})();
+	</script>
+<script crossorigin='anonymous' type='text/javascript'  src='/_static/??/wp-content/mu-plugins/likes/queuehandler.js,/wp-includes/js/comment-reply.min.js?m=1793640403j'></script>
+<script id="jetpack-comments-js-before">
+window.JetpackComments = {"version":"0.9.2","styleUrl":"/wp-content/mu-plugins/jetpack-mu-wpcom-plugin/sun/jetpack_vendor/automattic/jetpack-comments/build/comments.css?m=1794418792i\u0026minify=false\u0026ver=d21f50099c7017d45a34-1794418792","requireNameEmail":true,"mustLogIn":false,"site":{"name":"Pedestrian Observations","iconUrl":""},"manageSubscriptionsUrl":"https://subscribe.wordpress.com/?site=pedestrianobservations.com","tracks":{"platform":"simple"},"strings":{"reply":"Reply","commentLabel":"Comment","replyLabel":"Reply","placeholder":"Write a comment...","replyPlaceholder":"Write a reply...","name":"Name","email":"Email","emailHint":"Address never made public","emailHasAccount":"That email belongs to a WordPress.com account. Log in with WordPress.com to use it, or enter a different email.","website":"Website (optional)","intro":"Enter your name and email to comment.","continueAsGuest":"Continue as a guest","postWithoutSaving":"No, thanks. I just want to post a comment","save":"Save","saveDetails":"Save my name, email, and website in this browser for the next time I comment.","close":"Close","manageSubscriptions":"Manage subscription","mustLogIn":"You must be logged in to post a comment.","logIn":"Log in","logInWithWordPress":"Log in with WordPress.com","logOut":"Log out","change":"Change","editProfile":"Edit profile","addYourName":"Add your name","cancel":"Cancel","signInFailed":"We could not sign you in. Please try again.","tooLong":"This comment is too long to post. Shorten it to send it.","signInRateLimited":"Too many sign-in attempts. Please wait a moment and try again."},"assetsUrl":"https://s0.wp.com/wp-content/mu-plugins/jetpack-mu-wpcom-plugin/sun/jetpack_vendor/automattic/jetpack-comments/build/","loaderUrl":"https://s0.wp.com/wp-content/mu-plugins/jetpack-mu-wpcom-plugin/sun/jetpack_vendor/automattic/jetpack-comments/build/editor-loader.js?m=1795193423i&amp;minify=false\u0026ver=34577d80df19df0dfccb","maxLength":65525,"blocks":true,"editorLocale":{"block title\u0004Paragraph":["Paragraph"],"block title\u0004List":["List"],"block title\u0004List Item":["List Item"],"block title\u0004Quote":["Quote"],"block title\u0004Code":["Code"],"block title\u0004Embed":["Embed"],"block title\u0004Image":["Image"]},"editor":{"blockTools":"Block tools","addBlock":"Add block","embedUrl":"https://public-api.wordpress.com/wpcom/v2/sites/22407799/comments/embed","images":true,"imageError":"This image could not be loaded. Check its URL and try again."},"isLoggedIn":false,"avatarUrl":"https://0.gravatar.com/avatar/?s=80\u0026d=identicon\u0026forcedefault=y\u0026r=G","commenter":{"author":"","email":"","url":""},"user":null,"identity":{"blogId":22407799,"canSignIn":true,"connect":{"url":"https://public-api.wordpress.com/connect/?comment_identity=1\u0026blog_id=22407799\u0026challenge=mpuYFL-apg5CrqiNDps7nnyXCh5nAO4wvku9OfxTpDQ\u0026origin=https%3A%2F%2Fpedestrianobservations.com\u0026expires=1795886095\u0026signature=7cba15e00277eb7a64bf42981f40137bde4b61cbb582ccd3f6c706f26b8ac3dc","expires":1795886095,"challenge":"mpuYFL-apg5CrqiNDps7nnyXCh5nAO4wvku9OfxTpDQ"},"connectUrl":"https://public-api.wordpress.com/wpcom/v2/sites/22407799/comments/identity/connect","emailUrl":"https://public-api.wordpress.com/wpcom/v2/sites/22407799/comments/identity/email","origin":"https://public-api.wordpress.com","codeField":"jetpack_comment_identity_code","passportField":"jetpack_comment_identity_passport","displayCookie":"jetpack_comment_identity_display","cookieHash":"653166773dc88127bd3afe0b6dfe5ea7","cookiePath":"/","cookieDomain":"","defaultAvatar":"https://0.gravatar.com/avatar/?s=80\u0026d=identicon\u0026forcedefault=y\u0026r=G","logoutUrl":"/wp-admin/admin-ajax.php","logoutAction":"jetpack_comments_identity_logout"}};(function(){function n(){Array.prototype.forEach.call(document.forms,function(f){var i;if(f.querySelector(".jetpack-comments")&&!f.querySelector('[name="jetpack_comments_form_nonce"]')){i=document.createElement("input");i.type="hidden";i.name="jetpack_comments_form_nonce";i.value="28a799eab3";f.appendChild(i);}});}n();document.addEventListener("DOMContentLoaded",n);})();window.addEventListener("load",function(){Array.prototype.forEach.call(document.querySelectorAll(".jetpack-comments"),function(e){if(!/\bis-(mounted|plain)\b/.test(e.className)){e.className+=" is-plain";}});});
+//# sourceURL=jetpack-comments-js-before
+</script>
+<script data-wp-strategy="defer" defer id="jetpack-comments-js" src="/wp-content/mu-plugins/jetpack-mu-wpcom-plugin/sun/jetpack_vendor/automattic/jetpack-comments/build/comments.js?m=1795456012i&#038;minify=false&#038;ver=d21f50099c7017d45a34-1794418792"></script>
+<script id="sharing-js-js-extra">
+var sharing_js_options = {"lang":"en","counts":"1","is_stats_active":"1"};
+//# sourceURL=sharing-js-js-extra
+</script>
+<script crossorigin='anonymous' type='text/javascript'  src='/_static/??/wp-content/mu-plugins/akismet-3.0/_inc/akismet-frontend.js,/wp-content/mu-plugins/jetpack-plugin/sun/_inc/build/sharedaddy/sharing.min.js?m=1795088731j'></script>
+<script id="sharing-js-js-after">
+window.WPCOM_sharing_popups = window.WPCOM_sharing_popups || {};
+window.WPCOM_sharing_popups[ "mastodon" ] = "menubar=1,resizable=1,width=460,height=400";
+window.WPCOM_sharing_popups = window.WPCOM_sharing_popups || {};
+window.WPCOM_sharing_popups[ "bluesky" ] = "menubar=1,resizable=1,width=600,height=400";
+window.WPCOM_sharing_popups = window.WPCOM_sharing_popups || {};
+window.WPCOM_sharing_popups[ "facebook" ] = "menubar=1,resizable=1,width=600,height=400";
+window.WPCOM_sharing_popups = window.WPCOM_sharing_popups || {};
+window.WPCOM_sharing_popups[ "x" ] = "menubar=1,resizable=1,width=600,height=350";
+//# sourceURL=sharing-js-js-after
+</script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s0.wp.com/wp-content/mu-plugins/wpcom-smileys/twemoji/2/72x72/","ext":".png","svgUrl":"https://s0.wp.com/wp-content/mu-plugins/wpcom-smileys/twemoji/2/svg/","svgExt":".svg","source":{"concatemoji":"/wp-includes/js/wp-emoji-release.min.js?m=1794848738i&ver=7.2-beta4-65336"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const o=JSON.parse(t.text),s=(window._wpemojiSettings=o,"wpEmojiSettingsSupports"),i=["flag","emoji"];function c(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function p(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function f(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\udec8")}}function l(e,t,n,r){let a;if(!(a=("undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0})))throw new Error("Unable to obtain a 2D context for the emoji support tests.");a.textBaseline="top",a.font="600 32px Arial";const o={};return e.forEach(e=>{o[e]=t(a,e,n,r)}),o}function g(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}o.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{var e=function(){try{var e=sessionStorage.getItem(s);if(null===e)return null;var t=JSON.parse(e);if("object"==typeof t&&"number"==typeof t.timestamp&&(new Date).valueOf()<t.timestamp+604800&&"object"==typeof t.supportTests)return t.supportTests}catch(e){}return null}();if(e)t(e);else{if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&"function"==typeof URL.createObjectURL&&"undefined"!=typeof Blob)try{var n="postMessage("+l.toString()+"("+[JSON.stringify(i),u.toString(),p.toString(),f.toString()].join(",")+"));",r=new Blob([n],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{c(e.data),a.terminate(),t(e.data)})}catch(e){}e=l(i,u,p,f);c(e),t(e)}}).then(e=>{for(const a in e){var t=a,n=e[t];o.supports[t]=n,o.supports.everything=o.supports.everything&&n,"flag"!==t&&(o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&n)}var r;o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&!o.supports.flag,o.supports.everything||((r=o.source||{}).concatemoji?g(r.concatemoji):r.wpemoji&&r.twemoji&&(g(r.twemoji),g(r.wpemoji)))});
+//# sourceURL=/wp-includes/js/wp-emoji-loader.min.js
+</script>
+	<iframe src='https://widgets.wp.com/likes/master.html?ver=20261128#ver=20261128' scrolling='no' id='likes-master' name='likes-master' style='display:none;'></iframe>
+	<div id='likes-other-gravatars' role="dialog" aria-hidden="true" tabindex="-1"><div class="likes-text"><span>%d</span></div><ul class="wpl-avatars sd-like-gravatars"></ul></div>
+	<script src="//stats.wp.com/w.js?71" defer></script> <script type="text/javascript">
+_tkq = window._tkq || [];
+_stq = window._stq || [];
+_tkq.push(['storeContext', {'blog_id':'22407799','blog_tz':'-5','user_lang':'en','blog_lang':'en','user_id':'0'}]);
+		// Prevent sending pageview tracking from WP-Admin pages.
+		_stq.push(['view', {'blog':'22407799','v':'wpcom','tz':'-5','user_id':'0','post':'13226','subd':'pedestrianobservations'}]);
+		_stq.push(['extra', {'crypt':'UE5tW3cvZGRQblRdcDBLWTROSHxUbV9hQzl5N0UvZSt4RzhOOC1rT2taMjlHJmosJkZ+V2otX0RbOG9XRGpoK1dNZk01STh3OXZEPW1SYklpLUtNSW43V0ZCWFdvb2V2TmxoUmY/PWJrd0tSN11ObFQtT0pTY0JaUVBfLkswTF92cE52ZD1ydj1yRjBXJWo/bDcsTnFCNFVvMXgwVklMLGlHOE9lTkhVQ1lWLHxDZC5wOVVoMnM2d35Ndjlrb280aEZXODEucFdSLUpFNGhodHp5SGRlNC0yYk0wc04yJXdoeU1WMjZFVHpnL280S3hw'}]);
+_stq.push([ 'clickTrackerInit', '22407799', '13226' ]);
+</script>
+<noscript><img src="https://pixel.wp.com/b.gif?v=noscript" style="height:1px;width:1px;overflow:hidden;position:absolute;bottom:1px;" alt="" /></noscript>
+<meta id="bilmur" property="bilmur:data" content="" data-provider="wordpress.com" data-service="simple" data-site-tz="Etc/GMT+5" data-custom-props="{&quot;font_type&quot;:&quot;unknown&quot;,&quot;enq_jquery&quot;:&quot;1&quot;,&quot;logged_in&quot;:&quot;0&quot;,&quot;wptheme&quot;:&quot;pub\/blaskan&quot;,&quot;wptheme_is_block&quot;:&quot;0&quot;}"   >
+		<script defer src="/wp-content/js/bilmur.min.js?i=22&amp;m=202648"></script> 	</body>
+</html>

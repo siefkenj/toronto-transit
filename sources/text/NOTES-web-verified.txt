@@ -1,0 +1,29 @@
+Sources verified via web fetch/search (canada.ca would not download from this machine). Checked 2026-11-28.
+
+CRA fuel charge rates (Ontario):
+  https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/fcrates/fuel-charge-rates.html
+  Gasoline: 14.31 c/L (Apr 2023-Mar 2024); 17.61 c/L (Apr 2024-Mar 2025)
+  Light fuel oil (diesel): 17.38 c/L; 21.39 c/L
+  All rates set to zero effective April 1, 2025 (Notice FCN16).
+  -> calendar-2024 average gasoline = (3*14.31 + 9*17.61)/12 = 16.79 c/L
+
+Federal excise tax (Excise Tax Act Sch. I ss. 9, 9.1):
+  https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/currate/current-rates-excise-taxes.html
+  10 c/L gasoline, 4 c/L diesel (rates in force throughout 2024).
+  Temporarily suspended from April 2026 to Jan 31 2027 (Finance Canada, Apr & Sep 2026):
+  https://www.canada.ca/en/department-finance/news/2026/04/temporarily-suspending-the-federal-fuel-excise-tax.html
+
+TTC GHG emissions inventory (figures are images on the page; read via web fetch):
+  https://www.ttc.ca/about-the-ttc/Moving-toward-a-sustainable-future/GHG-emissions-inventory
+  2022 snapshot. Scope 1: conventional buses 186,000 t; Wheel-Trans 6,000 t; support fleet 5,100 t; facilities 45,000 t.
+  Scope 2 (facilities, subways, streetcars combined): 12,500 t CO2e/yr. No electricity consumption figures published.
+
+Government of Canada news release H114/10 (Oct 2010), "Governments unveil new Toronto Rocket" (read via web fetch):
+  https://www.canada.ca/en/news/archive/2010/10/governments-unveil-new-toronto-rocket.html
+  78 Toronto Rocket cars (13 six-car trains); overall cost $236.7 million.
+  Federal $92.3M; Ontario $83.7M; City of Toronto $60.7M.
+
+Statistics Canada annual CPI (2002=100): statcan.gc.ca blocks automated downloads (security check page).
+  Used the identical StatCan series republished by the BC Data Catalogue: ../cpi-annual-statcan-via-bc.csv
+  Key values: 1954 14.1; 1956 14.3; 1963 16.1; 1966 17.5; 1968 18.8; 1974 26.2; 1978 36.6; 1980 44.0;
+  1996 88.9; 2010 116.5; 2017 130.4; 2024 160.9.

@@ -1,0 +1,604 @@
+ 
+ Line 4 Sheppard - Wikipedia 
+ Jump to content 
+ Main menu 
+ Main menu 
+ move to sidebar 
+ hide 
+ Navigation
+ Main page Contents Current events Random article About Wikipedia Contact us 
+ Contribute
+ Help Learn to edit Community portal Recent changes Upload file Special pages 
+ Search 
+ Search 
+ Appearance 
+ Donate 
+ Create account 
+ Log in 
+ Personal tools 
+ Donate 
+ Create account 
+ Log in 
+ Contents 
+ move to sidebar 
+ hide 
+ (Top) 
+ 1 
+ Name 
+ 2 
+ History 
+ Toggle History subsection 
+ 2.1 
+ Origins 
+ 2.2 
+ Completion and opening 
+ 2.3 
+ Rolling stock 
+ 2.4 
+ Residential development 
+ 2.5 
+ Ridership 
+ 3 
+ Station art 
+ 4 
+ Initial criticism 
+ 5 
+ Future expansion 
+ Toggle Future expansion subsection 
+ 5.1 
+ Eastward extension 
+ 5.2 
+ Westward extension 
+ 5.3 
+ Political debates and proposals 
+ 5.3.1 
+ Transit City 
+ 5.3.2 
+ Rob Ford era 
+ 5.3.3 
+ Stintz's alternative 
+ 5.3.4 
+ Early Tory era 
+ 5.3.5 
+ Doug Ford era 
+ 6 
+ Service frequency 
+ 7 
+ See also 
+ 8 
+ References 
+ 9 
+ External links 
+ Toggle the table of contents 
+ Line 4 Sheppard 
+ 13 languages 
+ Deutsch Español فارسی Suomi Français 日本語 한국어 Norsk bokmål Português Українська 吴语 粵語 中文 
+ Edit links 
+ Article 
+ Talk 
+ English 
+ Read 
+ Edit 
+ View history 
+ Save 
+ Tools 
+ Tools 
+ move to sidebar 
+ hide 
+ Actions
+ Read 
+ Edit 
+ View history 
+ Save 
+ General
+ What links here Related changes Upload file Permanent link Page information Cite this page Get shortened URL Switch to legacy parser 
+ Print/export
+ Download as PDF Printable version 
+ In other projects
+ Wikimedia Commons Wikidata item 
+ Appearance 
+ move to sidebar 
+ hide 
+ Route map : 
+ From Wikipedia, the free encyclopedia 
+ Rapid transit line in Toronto, Ontario 
+ "Sheppard subway" redirects here. For the subway station on the same line, see Sheppard–Yonge station . 
+ {{cite web |url=https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Transparency-and-accountability/Subway-Ridership-20232024.pdf |title=Subway ridership, 2023–2024 |publisher=Toronto Transit Commission |access-date=November 22, 2025}}</ref>"},"website":{"wt":"{{TTC route page}}"},"open":{"wt":"{{start date and age|2002|11|22}}"},"close":{"wt":""},"owner":{"wt":"[[Toronto Transit Commission]]"},"operator":{"wt":"[[Toronto Transit Commission]]"},"character":{"wt":""},"stock":{"wt":"[[Toronto Rocket]]"},"linelength":{"wt":"{{convert|5.5|km|mi|abbr=on}}"},"tracklength":{"wt":""},"tracks":{"wt":""},"gauge":{"wt":"{{track gauge|toronto|allk=on|first=met}}"},"electrification":{"wt":"{{600 V DC|conductor=third rail}}"},"signalling":{"wt":"[[Automatic block signaling]]"},"speed":{"wt":"{{convert|50|km/h|abbr=on}}<ref>{{cite web |url=https://stevemunro.ca/2025/12/09/scheduled-travel-speeds-on-ttc-lines-1-2-and-6/ |title=Scheduled Travel Speeds on TTC Lines 1, 2 and 6 |publisher=Steve Munro |date=December 9, 2025}}</ref>"},"elevation":{"wt":""},"map":{"wt":"{{switcher\n| {{maplink-road|from=Line 4 Sheppard.map}} Line 4 Sheppard highlighted in purple <hr />\n| Show interactive map\n| {{Line 4 Sheppard|inline=yes}}\n| Show route diagram\n}}"}},"i":0}}]}'> Line 4 Sheppard Platform level of Don Mills station Overview Status Operational Owner Toronto Transit Commission Locale Toronto , Ontario Termini Sheppard–Yonge Don Mills Stations 5 Website Official route page Service Type Rapid transit System Toronto subway Operator Toronto Transit Commission Rolling stock Toronto Rocket Daily ridership 38,705 (2023–2024 weekday average</span>"}]]}'>avg ) [ 1 ] History Opened November   22, 2002 ; 24 years ago   ( 2002-11-22 ) Technical Line   length 5.5   km (3.4   mi) Track gauge 1,495   mm ( 4   ft   10 + 7 ⁄ 8   in ) Toronto gauge Electrification Third rail ,   600   V   DC Operating speed 50   km/h (31   mph) [ 2 ] Signalling Automatic block signaling 
+ Route map 
+ Line 4 Sheppard highlighted in purple 
+ Show interactive map 
+ Legend 
+ ;</span> lENDE@G"}'> ;</span> lENDE@G"}'> 
+ tail track 
+ ;</span> tSTRq yellow"}'> ;</span> tSTRq yellow"}'> ;</span> tKINTa fuchsia<span typeof=\"mw:Entity\" id=\"mwHA\">;</span> utkSTRc34"}'> ;</span> tKINTa fuchsia<span typeof=\"mw:Entity\" id=\"mwHg\">;</span> utkSTRc34"}'> ;</span> tKINTa fuchsia<span typeof=\"mw:Entity\" id=\"mwIA\">;</span> utkSTRc34"}'> 
+ Sheppard–Yonge 
+ ;</span> tSTR fuchsia"}'> ;</span> tSTR fuchsia"}'> 
+ Bayview 
+ Bessarion 
+ ;</span> HUB2"}'> ;</span> HUB2"}'> ;</span> HUBc3"}'> ;</span> HUBc3"}'> 
+ Oriole 
+ ;</span> HUB4"}'> ;</span> HUB4"}'> 
+ Leslie 
+ East Don River 
+ Don Mills 
+ All stations are accessible 
+ This diagram: view talk edit 
+ Show route diagram 
+ Line 4 Sheppard is a rapid transit line in the Toronto subway system, operated by the Toronto Transit Commission (TTC). [ 3 ] Opened on November 22, 2002, the line is the shortest rapid transit line in Toronto with five stations along 5.5 kilometres (3.4   mi) of track in the district of North York along Sheppard Avenue East between Yonge Street and Don Mills Road . [ 4 ] It is also the only line built without any open sections. All stations are wheelchair accessible and are decorated with unique public art . 
+ In the 2000s, the Sheppard East LRT was proposed to extend rapid transit along Sheppard Avenue. Despite approvals, the project did not proceed. In 2019, the Government of Ontario announced plans to extend the subway line east to Sheppard Avenue and McCowan Road in Scarborough to meet up with an extended Line 2 Bloor–Danforth that will replace Line 3 Scarborough . 
+ Name [ edit ] 
+ Diagram of Line 4 Sheppard 
+ When the line opened in 2002, it was given the name "Sheppard Subway". [ 5 ] In October 2013, the TTC announced plans to give the lines official numbers to help riders and visitors navigate the system. The Sheppard line was renamed "Line 4 Sheppard" and new signage reflecting this began being gradually implemented in March 2014. [ 6 ] [ 7 ] [ 8 ] The Toronto Rocket trains also use the numerical system for interchange station announcements, such as announcing "Transfer for Line 1 Yonge–University" when the trains arrive at Sheppard–Yonge station . 
+ History [ edit ] 
+ Origins [ edit ] 
+ The TTC proposed the Sheppard line as part of the Network 2011 transportation plan, unveiled in 1985, which called for a line from Yonge Street to Victoria Park Avenue on the boundary between North York and Scarborough. [ 9 ] The plan was approved by Metropolitan Toronto , but funding was delayed by the provincial government of David Peterson 's Liberal Party . 
+ In 1993, the governing New Democratic Party (NDP) under Bob Rae proposed provincial funding for four subway/LRT projects for the TTC. Included in these four proposals were plans to build new subway lines along Eglinton and Sheppard Avenues and work was begun on both projects. [ 10 ] The NDP was defeated in the 1995 provincial election and the Progressive Conservatives under Mike Harris were elected. Shortly afterwards, Harris cancelled the Eglinton subway in York (though it would be later revived as Line 5 Eglinton , albeit as a longer light rail line with two long underground sections) but continued work on the Sheppard line. 
+ Funding for the Sheppard line was initially rejected by city council. [ clarification needed ] However, after a number of votes on different alterations to the project (including only building the subway line as far as Leslie Street ), the proposal to build the Sheppard line tunnels only, without tracks, was passed by a narrow margin. After this vote passed city council, a re-vote was taken on the entire Sheppard line project to Don Mills, which then passed by a very narrow margin. James Bow, a Toronto transit reporter, documented that the political clout of North York mayor Mel Lastman (he was later elected mayor of the amalgamated City of Toronto in 1998) was crucial to the Sheppard line proposal being implemented. [ 11 ] Councillor Joe Pantalone strongly supported the line, arguing it was a matter of civic equity and that the suburbs deserved good transit, which would   – in his opinion   – bring transit-oriented development to densify the suburbs. [ 12 ] David L. Gunn , who was general manager of the TTC, opposed the Sheppard line, saying that it "made no sense to build an expensive new subway when the existing system was strapped for cash to make basic repairs" and "if the city wanted to expand transit, it would be better to do it downtown, easing congestion in the busiest parts of the system". [ 12 ] 
+ Completion and opening [ edit ] 
+ The roughed-in Spanish solution island platform in Sheppard–Yonge station 
+ The Sheppard line was opened on November 22, 2002. It was the city's first new subway line since the opening of the Bloor–Danforth line in 1966. [ 13 ] It remained the newest subway infrastructure in Toronto for 15 years until the opening of the Toronto–York Spadina subway extension in 2017 and the newest line until the opening of Line 6 Finch West. It is shorter than had been planned, running from Yonge Street (at the former Sheppard station, renamed Sheppard–Yonge when the Sheppard line opened) east to Don Mills Road rather than further west to Downsview station (renamed Sheppard West in May 2017 to prevent confusion with the adjacent Downsview Park station ) and southeast to the former Scarborough Centre station . Downsview station had been built in 1996, ostensibly with the intention of being the western terminus of the Sheppard line before the line was truncated. 
+ The Sheppard line cost just under CA$1   billion and took eight years to build. It is the first subway line in Canada that had plain tunnel sections built entirely by tunnel boring machine . The Sheppard line is the only subway line in Toronto that does not have any open sections. All stations on the line were constructed using the cut-and-cover method, with the expansion of Sheppard station having required an S-shaped diversion of Yonge Street during construction. Just east of Leslie station , there is an enclosed concrete bridge over the east branch of the Don River . 
+ It was the first line to have accessible elevators at every station. [ 13 ] The automated system to announce each station was installed in January 2006. 
+ Its stations were built to accommodate the TTC's standard subway trains of six 23-metre (75   ft) cars, but part of each platform was blocked off since only four-car trains are needed to carry the amount of traffic on the line. The line was designed so that it can be extended at both ends, allowing for the construction of westward and eastward branches that had been planned. Likewise, the Sheppard line level of Sheppard–Yonge station was constructed with a roughed-in Spanish solution platform layout in anticipation of increased ridership, though in practice, the island platform is unused except during emergencies and only has advertising on the columns. 
+ Platform screen doors were proposed for the Sheppard line. Installed at the edge of the platforms, platform screen doors would have aligned themselves with the subway-car doors when trains were in station for safety and suicide prevention. The proposed system was dropped because of its cost. 
+ Rolling stock [ edit ] 
+ T1 train at Don Mills station 
+ From its opening in November 2002 to May 2016, the line was operated solely with four-car T1 subway trains, with two staff members operating the trains – one driver and one guard who operated the doors. On May 30, 2016, new four-car Toronto Rocket (TR) subway trains were introduced on this line. They replaced the T1 subway trains, which had their final run on Line 4 on October 8, 2016, and were assigned to Line 2 Bloor–Danforth . The TRs are based on Bombardier Transportation 's Movia -styled train sets and are the first TTC trains that have no separators between the cars. This allows passengers to walk freely from one end to the other, unlike Toronto's previous subway cars. The change to TR trains was necessary because Line 4 trains are based in Davisville Yard , which is accessed via Line 1 Yonge–University . Line 1 was converted to operate using an automatic train control system, with the conversion finishing in September 2022. [ 14 ] [ 15 ] From October 9, 2016, Line 4 has been served entirely by four-car TR trains, which are operated by one staff member who both drives the train and operates the doors, similar to the model that was in use on the former Line 3 Scarborough . [ 16 ] [ 17 ] 
+ Residential development [ edit ] 
+ Concord Park Place transit-oriented residential development and Ethennonnhawahstihnen' Community Recreation Centre and library both under construction by Bessarion station , 2021 
+ From its opening in 2002 to 2014, the Sheppard line spurred over CA$1   billion in new housing construction, [ 18 ] including several high-rise condominium towers along its route as transit-oriented developments. Since 2000, condominium towers have been built around all five stations on the line, with most of the new developments being centred around Bayview and Bessarion stations. [ 12 ] The Daniels Corporation built a six-tower condominium development, called NY Towers, north of Highway 401 between Bayview and Bessarion stations; Arc Condominiums on the northeast corner of Bayview Avenue and Sheppard Avenue; and terraced condos just east of their NY Towers. Shane Baghai built a multi-tower development in the area. 
+ In 2007, Leslie and Bessarion stations were the least-used stations in the system. [ 19 ] By 2015, four of twenty planned buildings of Concord Adex Investments' condominium complex, Concord Park Place , located between these two stations, had been completed. [ 20 ] The complex is developed on the site of a former Canadian Tire warehouse and distribution centre, though Canadian Tire retains a retail location there. In July 2023, the Ethennonnhawahstihnen' Community Recreation Centre was opened to the general public adjacent to Bessarion station. [ 21 ] At the same time, the Toronto Public Library officially opened the Ethennonnhawahstihnen' Branch within the community centre. Situated directly behind the southern entrance to Bessarion station, the new library replaced the smaller Bayview Branch, which was previously located inside the Bayview Village Shopping Centre near Bayview station . [ 22 ] There is also development around furniture chain IKEA , McDonald's , and Oriole GO Station in the immediate area. 
+ Ridership [ edit ] 
+ From late 2002 to 2011, ridership on the Sheppard subway rose from about 10.7   million riders annually to a peak of 15.9   million. The following table shows the typical number of customer trips made on the Sheppard subway on an average weekday. 
+ Year 
+ 2007/2008 
+ 2008/2009 
+ 2009/2010 
+ 2010/2011 
+ 2011/2012 
+ 2012/2013 
+ 2014 
+ 2015 
+ 2016 
+ 2018 
+ 2022 
+ Ridership 
+ 45,860 [ 23 ] 
+ 45,410 [ 24 ] 
+ 47,700 [ 25 ] 
+ 49,150 [ 26 ] 
+ 50,410 [ 27 ] 
+ 49,440 [ 28 ] 
+ 47,680 [ 29 ] 
+ 49,070 [ 30 ] 
+ 47,780 [ 31 ] 
+ 50,150 [ 32 ] 
+ 39,482 [ 33 ] 
+ Note: 2017 figures, as well as figures between 2019 and 2021, are unavailable. 
+ Station art [ edit ] 
+ Main article: Toronto subway public art 
+ From Here Right Now , a trompe-l'œil artwork at Bayview station by Panya Clark Espinal 
+ Line 4 features artwork in each station, such as the scenic mosaic mural at Sheppard–Yonge station, Bayview station's trompe-l'œil and Leslie station's individual wall tiles, each containing the words "Sheppard & Leslie". 
+ Initial criticism [ edit ] 
+ Line 4 Sheppard crossing the East Don River inside an enclosed concrete bridge just east of Leslie station 
+ The line has been criticized as a "subway to nowhere", a "stubway", or a " white elephant ". [ 34 ] In 2018, the total ridership on the Sheppard subway line was approximately 50,000 per average weekday, similar to a few of the TTC's busiest streetcar and bus routes, though these routes are generally much longer than Sheppard's 5.5-kilometre (3.4   mi) length. [ 32 ] The Sheppard line feeds passengers into the Yonge segment of Line 1 Yonge–University. During the City of Toronto's 2008 budget crisis, the TTC considered shutting the line down on weekends or entirely. [ 35 ] Similarly, as a result of financial pressures brought on by the COVID-19 pandemic in Toronto , Mayor John Tory announced in 2020 that the entire line would be shut down if there were no financial support from upper levels of government, [ 36 ] though funding was eventually secured to allow the line to remain open. 
+ Jarrett Walker , a transportation consultant and the author of the book Human Transit , said "Sheppard's technology makes it both expensive to abandon and expensive to extend; that's the trap." [ 37 ] 
+ Councillor Josh Colle , who chaired the TTC from 2014 to 2018, said in May 2015 that, given the existing Sheppard subway's performance, he could rationalize spending more money to expand it east from Don Mills or west from Sheppard–Yonge, but not both. He estimated that the Sheppard subway receives a subsidy of more than $10 per ride. [ 38 ] 
+ According to the Metro commuter newspaper, between the opening of the Sheppard line in November 2002 and December 2014, there was over $1   billion in development along that corridor, much of it in the vicinity of Bayview, Bessarion and Don Mills stations. The area surrounding Don Mills station has a density suitable for a subway at 10,182 people per square kilometre (26,370 people/sq   mi) . Despite this, a majority of commuters along the Sheppard subway drive to work rather than use public transit. [ 18 ] [ 39 ] In 2016, according to Royson James of the Toronto Star , residents in the area commuted to jobs throughout the Greater Toronto Area by automobile rather than taking public transit. James stated that subways are designed for corridors with four to eight times the ridership along Sheppard Avenue East. [ 40 ] 
+ Future expansion [ edit ] 
+ Several informal proposals have been made to extend the line in both directions. The original proposal for the Sheppard line was for a major subway line running from Sheppard West station on the University portion of Line 1 to Scarborough Centre station on Line 3 Scarborough. Instead, funding was only approved for a truncated line with the possibility of several phased expansions. 
+ In the 2007 Transit City plan, a Sheppard East LRT was proposed instead of an eastern subway extension. Despite various approvals, the construction of the line did not proceed as the construction of the Eglinton Crosstown LRT and the Finch West LRT were deemed a priority. [ 41 ] 
+ In 2019, the provincial government under Premier Doug Ford announced it supported an eastern extension of the line as a longer-term project. [ 42 ] [ 43 ] As of 2023 [ update ] , a business case for the eastward and westward extensions was being undertaken by the provincial government. [ 44 ] These projects were then unfunded, and a target date for completion had not been announced. [ 42 ] In October 2023, Metrolinx sought public feedback regarding the potential extension by posting on its website. The mode of rapid transit, station count, and line length had not been determined. The agency explained that the feedback gathered would be used to guide the initial business case for the Sheppard extension. [ 45 ] 
+ On March 20, 2024, City of Toronto staff presented a report to city council on corridor evaluation results for the prioritization of planned higher-order transit projects, which yielded the following results for a subway extension: eastward from Don Mills station to McCowan Road (interchange with the Scarborough subway extension of Line 2) and westward from Sheppard–Yonge station to Sheppard West station (second lowest priority). [ 46 ] 
+ Eastward extension [ edit ] 
+ The TTC considered the eastward extension of the Sheppard line to Scarborough Centre station as one of its top priorities for rapid-transit expansion, which would have expanded rapid transit in Scarborough for the first time since the completion of the former Line 3 Scarborough. [ 47 ] In 2015, the TTC estimated that a Sheppard subway to Scarborough Centre would have 7,800 riders per hour while 10,000 per hour was the minimum number of riders per hour considered appropriate for a subway. The maximum capacity of the subway option was about 30,000 riders per hour, approximately the load the Yonge portion of Line 1 carried in the morning rush. [ 38 ] 
+ In April 2019, the provincial government under Premier Doug Ford announced that it supported an eastward extension of Line 4 but included no promise of funding nor a proposed target date for completion. The province revised the proposed route to terminate and meet a then-proposed Scarborough subway extension of Line 2 Bloor–Danforth at Sheppard Avenue East and McCowan Road instead of at Scarborough Centre. [ 42 ] The announcement noted that construction of the line would not begin until the 2030s, following the completion of the Scarborough Subway Extension. [ 42 ] 
+ In November 2023, Metrolinx announced preparation of an initial business case for Line 4 extensions as previously supported in April 2019, and that it was also considering a further extension of Line 4 east of McCowan Road to Meadowvale Road as part of the study limits . [ 48 ] In June 2024, Metrolinx held several public consultations with routing concepts. [ 49 ] 
+ Westward extension [ edit ] 
+ Sheppard West station on Line 1 Yonge–University would be the western terminus of the proposed extension 
+ A separate 4.5-kilometre (2.8   mi) westward extension was proposed to Sheppard West station on Line 1. Lower population density made this expansion a much lower priority than the eastward one, as the minimal increase in ridership was insufficient to justify the costs. The approval of the Spadina subway extension to Vaughan Metropolitan Centre in York Region renewed interest in this phase, as a subway connection between Sheppard West and Sheppard–Yonge stations would significantly lower commuting times for York University students, as well as commuters travelling to and from Vaughan Metropolitan Centre and beyond. The tunnel from Sheppard–Yonge station to Welbeck Road (one block east of Senlac Road) was built for train storage at the time of original construction. [ 50 ] In December 2009, a westward extension was again considered by the TTC to link the line to the Wilson subway yard . It was immediately dismissed due to cost. [ 51 ] In December 2013, this extension was listed as being under consideration as an "unfunded future rapid transit project" in the City of Toronto's "Feeling Congested?" report. [ 52 ] As of April   2019 [ update ] , the westward extension had neither provincial government support nor funding. [ 42 ] 
+ At its February 20, 2020, meeting, the Metrolinx board of directors endorsed a prioritization framework for a proposed frequent rapid transit network that was inclusive of a proposed subway extension from Sheppard–Yonge station to Sheppard West station; with a forecast ridership of 9,800 per hour in 2031 and a proposed line length of 4.3 kilometres (2.7   mi) along Sheppard Avenue West, the project scored "medium" with a preliminary benefit-cost ratio of 0.26 to 0.35. [ 53 ] 
+ In November 2023, Metrolinx announced preparation of an initial business case for Line 4 extensions, and that Metrolinx was also considering a westward extension of Line 4 to Sheppard West Station. [ 54 ] In June 2024, Metrolinx held several public consultations with routing concepts. [ 49 ] 
+ Political debates and proposals [ edit ] 
+ Since 2007, there have been a series of political debates and proposals about whether to extend Line 4 east or west, or whether Line 4 should be continued eastwards as a separate light-rail line or as a heavy-rail extension of Line 4. Major political decisions were made only to be later reversed by succeeding governments. The following sections detail the major proposals. 
+ Transit City [ edit ] 
+ Main article: Sheppard East LRT 
+ In March 2007, the City of Toronto, under the mayoralty of David Miller , and the TTC released the Transit City proposal to begin a new round of transit expansion using light rail technology on dedicated rights-of-way instead of subway technology. Under this plan, the Sheppard East subway extension had been replaced by a light rail line running from Don Mills Station along Sheppard Avenue East to Meadowvale Road, where it would have met the northern terminus of an extended Line 3 Scarborough. Under this proposal, there would be no direct connection between North York City Centre and Scarborough City Centre . 
+ Rob Ford era [ edit ] 
+ As a result of the election of Rob Ford as mayor of Toronto in 2010, the western extension of the Sheppard subway to Sheppard West Station and the eastern extension to Scarborough Centre were considered a priority again. [ 55 ] He indicated in a December 2010 interview with The Globe and Mail that all other transit projects would come second to completing the Sheppard line, stating "I'm just focusing on doing the Sheppard subway underground." [ 56 ] 
+ On March 31, 2011, Rob Ford announced that the proposed Sheppard East LRT line would be replaced by western and eastern extensions for the Sheppard line so that the completed line would run from Sheppard West station to Scarborough Centre station. The Ontario government approved this plan, which was estimated to cost $4.2   billion. The City of Toronto would assume complete financial responsibility for the project, which was proposed to be funded through a public–private partnership , as well as through the use of surplus funds from the proposed Eglinton Crosstown line (later renamed Line 5 Eglinton ), if there were any. Massive redevelopment along the route would be needed to generate these funds, as the then-current population density and projected ridership was too low to support the cost of the expansion by itself. [ 57 ] [ 58 ] 
+ In 2011, Metrolinx estimated that the westward extension to Sheppard West would be 5.45   km (3.39   mi) long, add two stations, and cost $1.48   billion. The Sheppard East extension would be 8   km (5.0   mi) long, add seven stations, and cost $2.75   billion. [ 59 ] 
+ Gordon Chong , head of the TTC agency tasked with analyzing the new subway plans at the time, said it was possible that no new transit development would occur along Sheppard Avenue. [ 60 ] 
+ Stintz's alternative [ edit ] 
+ On January 23, 2012, TTC chair Karen Stintz suggested a plan to extend the line two stops eastwards funded by making the eastern portion of Line 5 Eglinton at street level. [ 61 ] This motion was defeated by the TTC board. She then got 24 councillors (a majority) to sign a petition calling for a special council meeting for February 8 of that year. 
+ In the meeting, council voted to build the Eglinton project according to the original Transit City plan (partly underground and partly at grade), build an at-grade Finch West LRT , and to appoint a panel to recommend whether to pursue the eastward extension of the Sheppard subway or construct the Sheppard East LRT instead. The panel reported back to council on March 31, 2012. [ 62 ] At this council meeting, council approved light rail rather than a subway extension for Sheppard. [ 63 ] On April 26 of that year, the motion to build the LRT was announced by the Minister of Transportation after being approved unanimously by Metrolinx . [ 64 ] The plan still needed to be approved by Ontario's cabinet, though on June 29, 2012, the Board of Directors of Metrolinx unanimously approved the same motion approved by Metrolinx in April. [ 65 ] 
+ Early Tory era [ edit ] 
+ During the 2014 Toronto mayoral election , incumbent mayor Rob Ford (and his brother Doug Ford, after the prior's withdrawal) were the only major candidates who supported completing Line 4 Sheppard east to McCowan Road (phase-one project) and west to Sheppard West station (phase-two project). [ 66 ] John Tory, who won the election, did not include anything on the Sheppard corridor in his maps; instead, he favoured SmartTrack , a proposal to enhance GO Transit rail service with the city of Toronto. However, he did say that he would proceed with the LRT, although the project would not be a priority for him. [ 67 ] 
+ On April 27, 2015, Steven Del Duca , the Ontario Minister of Transportation, said that the LRT project would not start until at least 2021. [ 41 ] In July 2016, Toronto City Council approved a one-stop subway extension on Line 2 Bloor–Danforth to Scarborough Centre station. During this vote, city council also approved putting an extension of Line 4 into Scarborough back into consideration. [ 68 ] 
+ Doug Ford era [ edit ] 
+ Site of Sheppard and McCowan station in 2023, which is an under-construction terminus for Line 2 Bloor–Danforth 's Scarborough extension and also a proposed terminus for Line 4 Sheppard 
+ In April 2019, Doug Ford, who had since become premier of Ontario after the 2018 provincial election , unveiled a new transportation plan for Toronto, including the new Ontario Line to replace the proposed Relief Line , an extension of Line 1 to Richmond Hill , a northeastward extension of Line 2 with new stations to replace Line 3 Scarborough, a westward extension of Line 5 Eglinton to Toronto Pearson International Airport in Mississauga and an extension of Line 4 Sheppard east to McCowan Road, where it would intersect with the Line 2 extension about 1 kilometre (0.62   mi) north of Scarborough Town Centre. However, money was not set aside in the government's budget for the Line 4 extension. [ 43 ] During the 2022 provincial election , Doug Ford campaigned for the eastward extension of Line 4 to Scarborough to intersect with the Line 2 extension, as well as for other subway extensions in Toronto. Following Ford's re-election as premier of Ontario, the Ontario Fall Economic Statement in 2022 recommitted the government to the eastward extension by confirming planning work had continued for the Sheppard subway extension, which would extend Line 4 from its existing terminus at Don Mills station to McCowan Road to meet with the Line 2 extension's terminus. [ 69 ] 
+ On June 8, 2023, Associate Minister of Transportation Stan Cho announced that he and Minister of Transportation Caroline Mulroney had given official direction to agency officials to prepare an initial business case to extend Line 4 eastwards to the terminus station of the Scarborough subway extension (located at McCowan Road and Sheppard Avenue East) and to explore the potential for extending the line westwards to Sheppard West station. [ 44 ] In November 2023, Metrolinx held public consultations to receive feedback on potential extensions along Sheppard Avenue eastward from Don Mills station to McCowan Road, and westward from Sheppard–Yonge station to Sheppard West station. Metrolinx was also considering a further extension eastwards from McCowan Road to Meadowvale Road near Rouge National Urban Park . [ 48 ] Before this announcement, the City of Toronto was planning that its proposed Eglinton East LRT would serve Sheppard Avenue between McCowan Road and Morningside Avenue, overlapping a potential Metrolinx expansion of Line 4 east of McCowan Road. In case of an overlap, city planners would modify the Eglinton East LRT route. [ 70 ] In June 2024, there was a public consultation regarding the Line 4 eastward extension in which the public selected their preferred alignment, with the extension to Scarborough Town Centre being the most popular among the options. [ 71 ] 
+ Service frequency [ edit ] 
+ The frequency for this line is 5 to 6 minutes at all times during scheduled hours. [ 72 ] 
+ On September 4, 2005, an overnight service on Sheppard Avenue East was introduced. [ 73 ] The 385 Sheppard East Blue Night bus route provides late-night service when the subway is not in operation with the frequency of 30 minutes. This service terminates at Sheppard–Yonge station and follows Sheppard Avenue East to Meadowvale Road . [ 74 ] 
+ See also [ edit ] 
+ MoveOntario 2020 
+ List of transport megaprojects 
+ References [ edit ] 
+ ↑ "Subway ridership, 2023–2024" (PDF) . Toronto Transit Commission . Retrieved November 22, 2025 . 
+ ↑ "Scheduled Travel Speeds on TTC Lines 1, 2 and 6" . Steve Munro. December 9, 2025. 
+ ↑ "Subway" . Schedules & Maps . Toronto Transit Commission. Archived from the original on August 27, 2016 . Retrieved February 3, 2017 . Line 4 Sheppard has five stations 
+ ↑ "Toronto Transit Commission – History" . City of Toronto. Archived from the original on March 29, 2006 . Retrieved November 22, 2007 . 
+ ↑ Sheppard Subway | Opens November 24, 2002 (PDF) . Toronto Transit Commission. Archived (PDF) from the original on January 14, 2022 . Retrieved January 14, 2022 . 
+ ↑ "TTC considers numbering subway lines" . October 23, 2013. 
+ ↑ "TTC tests new numerical signage system" . 
+ ↑ "New TTC Signage at Eglinton Station" . Archived from the original on May 14, 2014 . Retrieved July 19, 2014 . 
+ ↑ Michael Smith. "$2.7   Billion Metro transit plan called affordable." Toronto Star . May 29, 1985. pg. A1 
+ ↑ Royson James. "Deciding which train to take." Toronto Star ." March 8, 1994. pg. A15 
+ ↑ "The Sheppard Subway – Transit Toronto – Content" Archived March 28, 2013, at the Wayback Machine . 
+ 1 2 3 Morrow, Adrian (November 16, 2012). "Lessons from Toronto's Sheppard subway line" . The Globe and Mail . Archived from the original on April 30, 2017 . Retrieved May 1, 2018 . 
+ 1 2 Van Bastelaer, Sophie (November 19, 2016). "November 22, 2002: The Sheppard Subway Line opens its doors" . Toronto Star . Archived from the original on November 21, 2016 . Retrieved November 21, 2016 . 
+ ↑ "TTC's Line 1 now running on an ATC signalling system" . Toronto Transit Commission . September 29, 2022. Archived from the original on September 29, 2022 . Retrieved December 13, 2022 . 
+ ↑ "Sheppard subway line gets new Toronto Rocket trains" . CBC News . May 30, 2016. Archived from the original on October 4, 2017 . Retrieved May 1, 2018 . 
+ ↑ Fox, Chris (September 27, 2016). "TTC switching to single-operator model for Line 4 subway as of Oct. 9" . CP24 . Archived from the original on September 27, 2016 . Retrieved June 20, 2017 . 
+ ↑ Murno, Steve (November 10, 2022). "TTC Service Changes Effective November 20, 2022 (Updated)" . Steve Munro . Archived from the original on December 14, 2022 . Retrieved December 13, 2022 . 
+ 1 2 Simcoe, Luke (December 4, 2014). "Toronto on Track: Is the Sheppard subway line going nowhere?" . Metro News . Archived from the original on July 26, 2016 . Retrieved December 4, 2014 . 
+ ↑ Tossell, Ivor (November 24, 2007). "Still a subway to nowhere?" . Toronto Star . Archived from the original on August 29, 2017 . Retrieved February 10, 2017 . 
+ ↑ McDowell, Adam (November 9, 2012). "Sheppard subway gets moving" . National Post . Retrieved February 10, 2017 . 
+ ↑ Toronto, City of (July 4, 2023). "Ethennonnhawahstihnen' Community Recreation Centre & Library" . toronto.ca . Retrieved July 24, 2023 . 
+ ↑ "Bayview Branch Relocation" . torontopubliclibrary.ca . July 4, 2023 . Retrieved July 24, 2023 . 
+ ↑ " "Toronto Transit Commission Subway ridership 2007–2008" " (PDF) . Toronto Transit Commission. Archived (PDF) from the original on March 15, 2012 . Retrieved July 17, 2013 . 
+ ↑ " "Toronto Transit Commission Subway ridership 2008–2009" " (PDF) . Archived (PDF) from the original on April 4, 2012 . Retrieved July 17, 2013 . 
+ ↑ " "Toronto Transit Commission Subway ridership 2009–2010" " (PDF) . 
+ ↑ " "Toronto Transit Commission Subway ridership 2010–2011" " (PDF) . 
+ ↑ " "Toronto Transit Commission Subway ridership 2011–2012" " (PDF) . 
+ ↑ " "Toronto Transit Commission Subway ridership 2012–2013" " (PDF) . Archived (PDF) from the original on February 7, 2015 . Retrieved November 26, 2014 . 
+ ↑ "Toronto Transit Commission Subway ridership, 2014" (PDF) . TTC . Archived (PDF) from the original on July 26, 2017 . Retrieved November 18, 2017 . 
+ ↑ "Toronto Transit Commission Subway ridership, 2015" (PDF) . TTC . Archived (PDF) from the original on March 13, 2018 . Retrieved November 18, 2017 . 
+ ↑ "Toronto Transit Commission Subway ridership, 2016" (PDF) . TTC . Archived (PDF) from the original on July 26, 2018 . Retrieved August 10, 2018 . 
+ 1 2 "Toronto Transit Commission Subway ridership, 2018" (PDF) . Toronto Transit Commission. Archived from the original (PDF) on January 26, 2019 . Retrieved November 6, 2023 . 
+ ↑ "Toronto Transit Commission Subway ridership, 2022" (PDF) . Toronto Transit Commission. Archived (PDF) from the original on July 15, 2023 . Retrieved November 6, 2023 . 
+ ↑ "Stop the Sheppard LRT" Business Group Says [ dead link ] . National Post , 2009 03 06. 
+ ↑ Lewington, Jennifer; Gray, Jeff (July 20, 2007). "Toronto threatens to shut Sheppard subway" . The Globe and Mail . Toronto. Archived from the original on August 5, 2011 . Retrieved September 3, 2017 . 
+ ↑ Toronto.com, Eli Aaron (June 8, 2020). "Future of TTC depends on federal, provincial funding" . Toronto.com . Retrieved August 12, 2024 . 
+ ↑ Morrow, Adrian (November 16, 2012). "Lessons from Toronto's Sheppard Subway Line" . Globe and Mail . Archived from the original on April 30, 2017 . Retrieved March 23, 2013 . 
+ 1 2 Kalinowski, Tess (May 18, 2015). "Could the Finch LRT reshape the Sheppard transit debate?" . The Toronto Star . Archived from the original on May 20, 2015 . Retrieved May 19, 2015 . 
+ ↑ Elliott, Matt (December 5, 2014). "Sheppard subway is a costly cautionary tale Toronto risks repeating" . Metro News . Archived from the original on March 19, 2016 . Retrieved December 5, 2014 . 
+ ↑ Royson James (March 2, 2016). "Subways we already have are doomed by built-in flaws: James" . Toronto Star . Archived from the original on March 3, 2016 . Retrieved March 2, 2016 . 
+ 1 2 Kalinowski, Tess (April 27, 2015). "Finch LRT to be complete in 2021, before Sheppard breaks ground" . Toronto Star . Archived from the original on June 24, 2015 . Retrieved June 12, 2015 . 
+ 1 2 3 4 5 "What you need to know about Doug Ford's contentious plan for transit in the GTA" . CBC News . Canadian Broadcasting Corporation. April 10, 2019. Archived from the original on December 31, 2019 . Retrieved December 21, 2019 . The province says it "remains committed" to extending the Sheppard subway line from its current terminus at Don Mills station to McCowan station, where it would meet the Scarborough subway extension. No estimate of cost or completion date for the project was provided by the province at its unveiling of the other projects, but a news release said it will "begin exploratory work on cost and completion timelines to lock in the project for a future build date following the completion of the Scarborough Subway Extension" in 2030 or so. 
+ 1 2 Westoll, Nick (April 11, 2019). "Ontario budget 2019: No money for Sheppard line extension, new bridges on Toronto relief line" . Global News . Archived from the original on August 15, 2019 . Retrieved August 15, 2019 . 
+ 1 2 Cho, Stan (June 8, 2023). "As we consider the future of transportation, it's crucial to evaluate the need for #transit expansion. A Sheppard Subway East Extension, with the possibility of a western route, has the potential to unlock new opportunities, connect communities & propel the city's growth forward" . Twitter . Retrieved June 9, 2023 . 
+ ↑ Freeman, Joshua (October 27, 2023). "Metrolinx gathering public feedback on extending rapid transit along Sheppard" . CP24 . Bell Media . Retrieved November 7, 2023 . 
+ ↑ "Agenda Item History" . toronto.ca . Retrieved December 11, 2024 . 
+ ↑ "Sheppard East Subway Corridor Secondary Plan" (PDF) . City of Toronto . November 2017. Archived (PDF) from the original on March 7, 2021 . Retrieved February 15, 2021 . This secondary plan is based on the following assumptions: a) that a Sheppard Subway has been constructed with stations at Don Mills Road, Leslie Street, Bessarion Road, Bayview Avenue and Yonge Street, and that a future station may be constructed at Willowdale Avenue; and, b) that Sheppard Avenue will be widened to seven lanes from Beecroft Road to Leslie Street 
+ 1 2 "Sheppard Extension public consultations underway" . Metrolinx . November 14, 2023. Archived from the original on November 15, 2023. 
+ 1 2 "Learn more about the Sheppard Subway Extension" . www.metrolinx.com . Retrieved December 11, 2024 . 
+ ↑ Kelly, Malcolm (August 12, 2000). "Some call it the 'Subway to nowhere.' Mel Lastman knows better". National Post . That tail quietly wags all the way to Welbeck Street, four blocks away. 
+ ↑ "TTC Report December 16 2009" (PDF) . Archived (PDF) from the original on February 25, 2021 . Retrieved September 19, 2025 . 
+ ↑ "Toronto Feeling Congested? report" (PDF) . Archived (PDF) from the original on April 4, 2016 . Retrieved July 20, 2016 . 
+ ↑ "Metrolinx Project Prioritization" . www.metrolinx.com . Archived from the original on October 16, 2022 . Retrieved November 2, 2022 . 
+ ↑ "Sheppard Subway Extension Consultation - November 2023" . www.metrolinx.com . Retrieved December 11, 2024 . 
+ ↑ Kalinowski, Tess; Rider, David (December 2, 2010). " 'War on the car is over': Ford moves transit underground" . The Star . Toronto. Archived from the original on October 22, 2012 . Retrieved September 3, 2017 . 
+ ↑ "Search" . The Globe and Mail . Toronto. December 21, 2010. Archived from the original on February 10, 2011 . Retrieved September 3, 2017 . 
+ ↑ John Lorinc and Adrian Morrow, "Toronto Mayor Rob Ford's transit plan wins provincial approval" Archived August 31, 2011, at the Wayback Machine . The Globe and Mail , March 30, 2011. 
+ ↑ "Funding questions linger after new transit plan announced" By Natalie Alcoba, National Post . March 31, 2011 
+ ↑ "Metrolinx / Toronto Transit Plan" Archived October 2, 2011, at the Wayback Machine Metrolinx . April 28, 2011 
+ ↑ Granatstein, Rob. "Rob Ford's Sheppard hole: Granatstein" . Toronto Sun . Archived from the original on April 5, 2011 . Retrieved April 4, 2011 . 
+ ↑ "Save money on Eglinton LRT to extend Sheppard subway, TTC chair suggests" . 
+ ↑ Kalinowski, Tess (February 9, 2012). "Special transit meeting: Mayor Rob Ford dismisses council's vote against his subway plan" . Toronto Star . Archived from the original on February 10, 2012 . Retrieved February 9, 2012 . 
+ ↑ Kalinowski, Tess; Rider, David (March 22, 2012). "Rob Ford's subway dream dead as Toronto council votes 24–19 for LRT" . Toronto Star . Toronto. Archived from the original on June 24, 2012 . Retrieved September 3, 2017 . 
+ ↑ "Minister's Statement On Toronto Transit Projects" Archived June 1, 2014, at the Wayback Machine . 
+ ↑ "More Transit for Toronto | Crosstown" Archived April 27, 2015, at the Wayback Machine . 
+ ↑ "Rob Ford unveils subway-heavy transit plan" . CBC News . September 3, 2014. Archived from the original on July 3, 2015 . Retrieved June 12, 2015 . 
+ ↑ Dale, Daniel (August 25, 2014). "Finch, Sheppard LRTs are election 'hot potatoes' again" . Toronto Star . Archived from the original on May 18, 2015 . Retrieved June 12, 2015 . 
+ ↑ Moore, Oliver (July 13, 2016). "Toronto City Council approves planning for raft of transit projects" . The Globe and Mail . Archived from the original on April 4, 2017 . Retrieved April 15, 2017 . 
+ ↑ "2022 Fall Statement | Table of Contents" . budget.ontario.ca . Archived from the original on November 15, 2022 . Retrieved November 15, 2022 . 
+ ↑ "Advancing Eglinton East Light Rail Transit" (PDF) . City of Toronto . November 21, 2023. Archived (PDF) from the original on December 1, 2023. 
+ ↑ Martin, Reece. "Extending Sheppard Line 4... the Better Way" . UrbanToronto . 
+ ↑ "Subway Line 4 (Sheppard)" . www.ttc.ca . Retrieved August 12, 2023 . Sheppard trains run every 5 to 6 minutes every day. 
+ ↑ Bow, James (June 25, 2015). "385 Sheppard East Night" . Transit Toronto . 
+ ↑ "385 Sheppard East Night Bus" . Toronto Transit Commission . Retrieved December 14, 2023 . 
+ External links [ edit ] 
+ '''Route map''': </span>"}}'/> 
+ KML file ( edit · help ) 
+ Template:Attached KML/Line 4 Sheppard KML is not from Wikidata 
+ Media related to Line 4 Sheppard at Wikimedia Commons 
+ Official route page 
+ Transit Toronto – The Sheppard subway 
+ Rapid Transit Expansion Study ( Toronto Transit Commission , 2001). ( PDF , 2.6 MB) 
+ Portals : Ontario Trains 
+ v t e Toronto Transit Commission Subway 
+   Yonge–University 
+   Bloor–Danforth 
+   Sheppard 
+   Eglinton 
+   Finch West 
+ Ontario Line   † 
+ Public art 
+ Rolling stock 
+ Signals 
+ Stations 
+ Trackage 
+ Streetcars 
+ 501 Queen 
+ 503 Kingston Rd 
+ 504 King 
+ 505 Dundas 
+ 506 Carlton 
+ 507 Long Branch 
+ 508 Lake Shore 
+ 509 Harbourfront 
+ 510 Spadina 
+ 511 Bathurst 
+ 512 St. Clair 
+ King Street Transit Priority Corridor 
+ Loops 
+ Queens Quay station 
+ Rolling stock 
+ Bus 
+ Blue Night Network 
+ Routes 
+ 900 Airport Express 
+ Scarborough busway 
+ Wheel-Trans 
+ York University busway 
+ History 
+ St. Clair Carhouse 
+ Toronto-gauge railways 
+ Extension projects 
+ Yonge subway extension (1974) 
+ Spadina subway line 
+ Toronto–York Spadina subway extension 
+ Yonge North subway extension   † 
+ Eglinton Crosstown west extension   † 
+ Scarborough subway extension   † 
+ Former services 
+ 502 Downtowner 
+ 514 Cherry 
+ 521 Exhibition East 
+ 522 Exhibition West 
+ Gray Coach 
+ Toronto Coach Terminal 
+ Sunnyside Bus Terminal 
+   Line 3 Scarborough 
+ McCowan Yard 
+ Trolley buses 
+ Incidents 
+ 1995 Russell Hill subway accident 
+ 2006 strike 
+ 2008 strike 
+ Defunct proposals & projects 
+ Eglinton West line 
+ Network 2011 
+ Queen subway line 
+ Relief Line 
+ Transit City 
+ Don Mills LRT 
+ Jane LRT 
+ Predecessors 
+ Williams Omnibus Bus Line (1849–1862) 
+ Toronto Street Railway (1861–1891) 
+ Metropolitan line (1885–1904) 
+ Toronto Railway Company (1891–1921) 
+ Toronto and York Radial Railway (1904–1922) 
+ Toronto Civic Railways (1912–1921) 
+ Toronto Transportation Commission (1921–1953) 
+ Hydro-Electric Railways (1922–1927) 
+ Facilities 
+ Davisville Yard 
+ Eglinton MSF 
+ Greenwood Yard 
+ Hillcrest Complex 
+ Keele Yard 
+ Leslie Barns 
+ Roncesvalles Carhouse 
+ Russell Carhouse 
+ William McBrien Building 
+ Wilson Yard 
+ Proposed 
+ Eglinton East LRT 
+ Waterfront East LRT 
+ Waterfront West LRT 
+ Miscellaneous 
+ Accessibility 
+ Fares 
+ Presto card 
+ Metrolinx 
+ Personnel 
+ Transit Enforcement Unit 
+ Typeface 
+ Projects under construction are listed in italics and with a dagger (†) 
+ v t e Stations, stops and loops of the Toronto subway and streetcar systems Present Yonge–University 
+ Finch 
+ North York Centre 
+ Sheppard–Yonge 
+ York Mills 
+ Lawrence 
+ Eglinton 
+ Davisville 
+ St. Clair 
+ Summerhill 
+ Rosedale 
+ Bloor–Yonge 
+ Wellesley 
+ College 
+ TMU 
+ Queen 
+ King 
+ Union 
+ St. Andrew 
+ Osgoode 
+ St. Patrick 
+ Queen's Park 
+ Museum 
+ St. George 
+ Spadina 
+ Dupont 
+ St. Clair West 
+ Cedarvale 
+ Glencairn 
+ Lawrence West 
+ Yorkdale 
+ Wilson 
+ Sheppard West 
+ Downsview Park 
+ Finch West 
+ York University 
+ Pioneer Village 
+ Highway 407 
+ Vaughan 
+ Bloor–Danforth 
+ Kipling 
+ Islington 
+ Royal York 
+ Old Mill 
+ Jane 
+ Runnymede 
+ High Park 
+ Keele 
+ Dundas West 
+ Lansdowne 
+ Dufferin 
+ Ossington 
+ Christie 
+ Bathurst 
+ Spadina 
+ St. George 
+ Bay 
+ Bloor–Yonge 
+ Sherbourne 
+ Castle Frank 
+ Broadview 
+ Chester 
+ Pape 
+ Donlands 
+ Greenwood 
+ Coxwell 
+ Woodbine 
+ Main Street 
+ Victoria Park 
+ Warden 
+ Kennedy 
+ Lawrence & McCowan   † 
+ Scarborough Centre   † 
+ Sheppard & McCowan   † 
+ Sheppard 
+ Sheppard–Yonge 
+ Bayview 
+ Bessarion 
+ Leslie 
+ Don Mills 
+ Eglinton 
+ Renforth   † 
+ Martin Grove   † 
+ Kipling   † 
+ Islington   † 
+ Royal York   † 
+ Scarlett   † 
+ Jane   † 
+ Mount Dennis 
+ Keelesdale 
+ Caledonia 
+ Fairbank 
+ Oakwood 
+ Cedarvale 
+ Forest Hill 
+ Chaplin 
+ Avenue 
+ Eglinton 
+ Mount Pleasant 
+ Leaside 
+ Laird 
+ Sunnybrook Park 
+ Don Valley 
+ Aga Khan Park & Museum 
+ Wynford 
+ Sloane 
+ O'Connor 
+ Pharmacy 
+ Hakimi Lebovic 
+ Golden Mile 
+ Birchmount 
+ Ionview 
+ Kennedy 
+ Finch West 
+ Humber College 
+ Westmore 
+ Martin Grove 
+ Albion 
+ Stevenson 
+ Mount Olive 
+ Rowntree Mills 
+ Pearldale 
+ Duncanwoods 
+ Milvan Rumike 
+ Emery 
+ Signet Arrow 
+ Norfinch Oakdale 
+ Jane and Finch 
+ Driftwood 
+ Tobermory 
+ Sentinel 
+ Finch West 
+ Streetcar system 
+ Bingham Loop 
+ Distillery Loop 
+ Dufferin Gate Loop 
+ Exhibition Loop 
+ Fleet Loop 
+ Gunns Loop 
+ High Park Loop 
+ Humber Loop 
+ Long Branch Loop 
+ McCaul Loop 
+ Neville Park Loop 
+ Queens Quay station 
+ Future Ontario Line   † 
+ Exhibition 
+ King West   † 
+ Chinatown   † 
+ Osgoode 
+ Queen 
+ Moss Park   † 
+ Distillery District   † 
+ East Harbour   † 
+ Leslieville   † 
+ Gerrard   † 
+ Pape 
+ Cosburn   † 
+ Thorncliffe Park   † 
+ Flemingdon Park   † 
+ Don Valley   
+ Former Scarborough 
+ Kennedy 
+ Lawrence East 
+ Ellesmere 
+ Midland 
+ Scarborough Centre 
+ McCowan 
+ Names in italics and with a dagger (†) indicate a future line, station or stop 
+ Retrieved from " https://en.wikipedia.org/w/index.php?title=Line_4_Sheppard&oldid=1387536077 " 
+ Categories : Toronto rapid transit Railway lines opened in 2002 Toronto-gauge railways 2002 establishments in Ontario Rapid transit lines in Canada 600 V DC railway electrification Hidden categories: Articles with short description Short description is different from Wikidata Use Canadian English from April 2024 All Wikipedia articles written in Canadian English Use mdy dates from November 2025 Wikipedia articles needing clarification from May 2015 Webarchive template wayback links All articles with dead external links Articles with dead external links from October 2025 Articles containing potentially dated statements from 2023 All articles containing potentially dated statements Articles containing potentially dated statements from April 2019 Pages using gadget WikiMiniAtlas Articles using KML not from Wikidata Commons category link from Wikidata Pages using the Kartographer extension 
+ This page was last edited on 24 November 2026, at 11:49  (UTC) . 
+ Page was rendered with Parsoid . 
+ Text is available under the Creative Commons Attribution-ShareAlike 4.0 License ;
+additional terms may apply. By using this site, you agree to the Terms of Use and Privacy Policy . Wikipedia® is a registered trademark of the Wikimedia Foundation, Inc. , a non-profit organization. 
+ Privacy policy 
+ About Wikipedia 
+ Disclaimers 
+ Contact Wikipedia 
+ Legal & safety contacts 
+ Code of Conduct 
+ Developers 
+ Statistics 
+ Cookie statement 
+ Mobile view 
+ Search 
+ Search 
+ Toggle the table of contents 
+ Line 4 Sheppard 
+ 13 languages 
+ Add topic 
+ 
