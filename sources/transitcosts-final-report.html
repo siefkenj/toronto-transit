@@ -40,223 +40,10 @@ The idea of creating a mass public works program in the United States to build u
 		<meta property="og:image:height" content="80"/>
 		<meta property="og:image:type" content="image/jpeg"/>
 		
-				<!-- This site uses the Google Analytics by MonsterInsights plugin v11.3.0 - Using Analytics tracking - https://www.monsterinsights.com/ -->
-							<script src="//www.googletagmanager.com/gtag/js?id=G-ZJ3N3HZGCK"  data-cfasync="false" data-wpfc-render="false" type="text/javascript" async></script>
-			<script data-cfasync="false" data-wpfc-render="false" type="text/javascript">
-				var mi_version = '11.3.0';
-				var mi_track_user = true;
-				var mi_no_track_reason = '';
-								var MonsterInsightsDefaultLocations = {"page_location":"https:\/\/transitcosts.com\/transit-costs-study-final-report\/"};
-								if ( typeof MonsterInsightsPrivacyGuardFilter === 'function' ) {
-					var MonsterInsightsLocations = (typeof MonsterInsightsExcludeQuery === 'object') ? MonsterInsightsPrivacyGuardFilter( MonsterInsightsExcludeQuery ) : MonsterInsightsPrivacyGuardFilter( MonsterInsightsDefaultLocations );
-				} else {
-					var MonsterInsightsLocations = (typeof MonsterInsightsExcludeQuery === 'object') ? MonsterInsightsExcludeQuery : MonsterInsightsDefaultLocations;
-				}
-
-								var disableStrs = [
-										'ga-disable-G-ZJ3N3HZGCK',
-									];
-
-				/* Function to detect opted out users */
-				function __gtagTrackerIsOptedOut() {
-					for (var index = 0; index < disableStrs.length; index++) {
-						if (document.cookie.indexOf(disableStrs[index] + '=true') > -1) {
-							return true;
-						}
-					}
-
-					return false;
-				}
-
-				/* Disable tracking if the opt-out cookie exists. */
-				if (__gtagTrackerIsOptedOut()) {
-					for (var index = 0; index < disableStrs.length; index++) {
-						window[disableStrs[index]] = true;
-					}
-				}
-
-				/* Opt-out function */
-				function __gtagTrackerOptout() {
-					for (var index = 0; index < disableStrs.length; index++) {
-						document.cookie = disableStrs[index] + '=true; expires=Thu, 31 Dec 2099 23:59:59 UTC; path=/';
-						window[disableStrs[index]] = true;
-					}
-				}
-
-				if ('undefined' === typeof gaOptout) {
-					function gaOptout() {
-						__gtagTrackerOptout();
-					}
-				}
-								window.dataLayer = window.dataLayer || [];
-
-				window.MonsterInsightsDualTracker = {
-					helpers: {},
-					trackers: {},
-				};
-				if (mi_track_user) {
-					function __gtagDataLayer() {
-						dataLayer.push(arguments);
-					}
-
-					function __gtagTracker(type, name, parameters) {
-						if (!parameters) {
-							parameters = {};
-						}
-
-						if (parameters.send_to) {
-							__gtagDataLayer.apply(null, arguments);
-							return;
-						}
-
-						if (type === 'event') {
-														parameters.send_to = monsterinsights_frontend.v4_id;
-							var hookName = name;
-							if (typeof parameters['event_category'] !== 'undefined') {
-								hookName = parameters['event_category'] + ':' + name;
-							}
-
-							if (typeof MonsterInsightsDualTracker.trackers[hookName] !== 'undefined') {
-								MonsterInsightsDualTracker.trackers[hookName](parameters);
-							} else {
-								__gtagDataLayer('event', name, parameters);
-							}
+				
 							
-						} else {
-							__gtagDataLayer.apply(null, arguments);
-						}
-					}
-
-					__gtagTracker('js', new Date());
-					__gtagTracker('set', {
-						'developer_id.dZGIzZG': true,
-											});
-					if ( MonsterInsightsLocations.page_location ) {
-						__gtagTracker('set', MonsterInsightsLocations);
-					}
-										__gtagTracker('config', 'G-ZJ3N3HZGCK', {"forceSSL":"true","anonymize_ip":"true","link_attribution":"true"} );
-										window.gtag = __gtagTracker;										(function () {
-						/* https://developers.google.com/analytics/devguides/collection/analyticsjs/ */
-						/* ga and __gaTracker compatibility shim. */
-						var noopfn = function () {
-							return null;
-						};
-						var newtracker = function () {
-							return new Tracker();
-						};
-						var Tracker = function () {
-							return null;
-						};
-						var p = Tracker.prototype;
-						p.get = noopfn;
-						p.set = noopfn;
-						p.send = function () {
-							var args = Array.prototype.slice.call(arguments);
-							args.unshift('send');
-							__gaTracker.apply(null, args);
-						};
-						var __gaTracker = function () {
-							var len = arguments.length;
-							if (len === 0) {
-								return;
-							}
-							var f = arguments[len - 1];
-							if (typeof f !== 'object' || f === null || typeof f.hitCallback !== 'function') {
-								if ('send' === arguments[0]) {
-									var hitConverted, hitObject = false, action;
-									if ('event' === arguments[1]) {
-										if ('undefined' !== typeof arguments[3]) {
-											hitObject = {
-												'eventAction': arguments[3],
-												'eventCategory': arguments[2],
-												'eventLabel': arguments[4],
-												'value': arguments[5] ? arguments[5] : 1,
-											}
-										}
-									}
-									if ('pageview' === arguments[1]) {
-										if ('undefined' !== typeof arguments[2]) {
-											hitObject = {
-												'eventAction': 'page_view',
-												'page_path': arguments[2],
-											}
-										}
-									}
-									if (typeof arguments[2] === 'object') {
-										hitObject = arguments[2];
-									}
-									if (typeof arguments[5] === 'object') {
-										Object.assign(hitObject, arguments[5]);
-									}
-									if ('undefined' !== typeof arguments[1].hitType) {
-										hitObject = arguments[1];
-										if ('pageview' === hitObject.hitType) {
-											hitObject.eventAction = 'page_view';
-										}
-									}
-									if (hitObject) {
-										action = 'timing' === arguments[1].hitType ? 'timing_complete' : hitObject.eventAction;
-										hitConverted = mapArgs(hitObject);
-										__gtagTracker('event', action, hitConverted);
-									}
-								}
-								return;
-							}
-
-							function mapArgs(args) {
-								var arg, hit = {};
-								var gaMap = {
-									'eventCategory': 'event_category',
-									'eventAction': 'event_action',
-									'eventLabel': 'event_label',
-									'eventValue': 'event_value',
-									'nonInteraction': 'non_interaction',
-									'timingCategory': 'event_category',
-									'timingVar': 'name',
-									'timingValue': 'value',
-									'timingLabel': 'event_label',
-									'page': 'page_path',
-									'location': 'page_location',
-									'title': 'page_title',
-									'referrer' : 'page_referrer',
-								};
-								for (arg in args) {
-																		if (!(!args.hasOwnProperty(arg) || !gaMap.hasOwnProperty(arg))) {
-										hit[gaMap[arg]] = args[arg];
-									} else {
-										hit[arg] = args[arg];
-									}
-								}
-								return hit;
-							}
-
-							try {
-								f.hitCallback();
-							} catch (ex) {
-							}
-						};
-						__gaTracker.create = newtracker;
-						__gaTracker.getByName = newtracker;
-						__gaTracker.getAll = function () {
-							return [];
-						};
-						__gaTracker.remove = noopfn;
-						__gaTracker.loaded = true;
-						window['__gaTracker'] = __gaTracker;
-					})();
-									} else {
-										console.log("");
-					(function () {
-						function __gtagTracker() {
-							return null;
-						}
-
-						window['__gtagTracker'] = __gtagTracker;
-						window['gtag'] = __gtagTracker;
-					})();
-									}
-			</script>
-							<!-- / Google Analytics by MonsterInsights -->
+			
+							
 		<style id="wp-img-auto-sizes-contain-inline-css">
 img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 /*# sourceURL=wp-img-auto-sizes-contain-inline-css */
@@ -273,10 +60,8 @@ table.posts-data-table { visibility: hidden; }
 /*# sourceURL=posts-table-pro-head-inline-css */
 </style>
 <link rel='stylesheet' id='fusion-dynamic-css-css' href='https://transitcosts.com/wp-content/uploads/fusion-styles/34bcc6e661c4cf047a4441529d0282f7.min.css?ver=3.17.1' media='all' />
-<script async data-wp-strategy="async" id="monsterinsights-frontend-script-js" src="https://transitcosts.com/wp-content/plugins/google-analytics-for-wordpress/assets/js/frontend-gtag.min.js?ver=11.3.0"></script>
-<script data-cfasync="false" data-wpfc-render="false" type="text/javascript" id='monsterinsights-frontend-script-js-extra'>/* <![CDATA[ */
-var monsterinsights_frontend = {"js_events_tracking":"true","download_extensions":"doc,pdf,ppt,zip,xls,docx,pptx,xlsx","inbound_paths":"[{\"path\":\"\\\/go\\\/\",\"label\":\"affiliate\"},{\"path\":\"\\\/recommend\\\/\",\"label\":\"affiliate\"}]","home_url":"https:\/\/transitcosts.com","hash_tracking":"false","v4_id":"G-ZJ3N3HZGCK"};/* ]]> */
-</script>
+
+
 <link rel="https://api.w.org/" href="https://transitcosts.com/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://transitcosts.com/wp-json/wp/v2/pages/14795" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://transitcosts.com/xmlrpc.php?rsd" />
 
 <link rel="canonical" href="https://transitcosts.com/transit-costs-study-final-report/" />
@@ -285,10 +70,7 @@ var monsterinsights_frontend = {"js_events_tracking":"true","download_extensions
 	</head>
 
 <body class="wp-singular page-template-default page page-id-14795 wp-theme-Avada has-sidebar fusion-image-hovers fusion-pagination-sizing fusion-button_type-flat fusion-button_span-no fusion-button_gradient-linear avada-image-rollover-circle-no avada-image-rollover-yes avada-image-rollover-direction-left fusion-has-button-gradient fusion-body ltr fusion-sticky-header no-mobile-slidingbar no-mobile-totop fusion-disable-outline fusion-sub-menu-fade mobile-logo-pos-left layout-wide-mode avada-has-boxed-modal-shadow- layout-scroll-offset-full avada-has-zero-margin-offset-top fusion-top-header menu-text-align-center mobile-menu-design-modern fusion-show-pagination-text fusion-header-layout-v1 avada-responsive avada-footer-fx-none avada-menu-highlight-style-bar fusion-search-form-clean fusion-main-menu-search-overlay fusion-avatar-circle avada-dropdown-styles avada-blog-layout-large avada-blog-archive-layout-large avada-header-shadow-no avada-menu-icon-position-left avada-has-megamenu-shadow avada-has-mobile-menu-search avada-has-main-nav-search-icon avada-has-breadcrumb-mobile-hidden avada-has-titlebar-hide avada-has-pagination-width_height avada-flyout-menu-direction-fade avada-ec-views-v1" data-awb-post-id="14795">
-			<script type="text/javascript">
-			var doc = document.documentElement;
-			doc.setAttribute( 'data-useragent', navigator.userAgent );
-		</script>
+			
 			<a class="skip-link screen-reader-text" href="#content">Skip to content</a>
 
 	<div id="boxed-wrapper">
@@ -305,7 +87,7 @@ var monsterinsights_frontend = {"js_events_tracking":"true","download_extensions
 					<div class="fusion-logo" data-margin-top="15px" data-margin-bottom="15px" data-margin-left="0px" data-margin-right="0px">
 			<a class="fusion-logo-link"  href="https://transitcosts.com/" >
 
-						<!-- standard logo -->
+						
 			<img src="https://transitcosts.com/wp-content/uploads/transit_costs_bg-1.jpg" srcset="https://transitcosts.com/wp-content/uploads/transit_costs_bg-1.jpg 1x" width="110" height="80" alt="Transit Costs Project Logo" data-retina_logo_url="" class="fusion-standard-logo" />
 
 			
@@ -571,7 +353,7 @@ var monsterinsights_frontend = {"js_events_tracking":"true","download_extensions
 </tr>
 </tbody>
 </table>
-<!-- #tablepress-2 from cache -->
+
 <ul>
 <li style="list-style-type: none;">
 <ul>
@@ -657,7 +439,7 @@ var monsterinsights_frontend = {"js_events_tracking":"true","download_extensions
 </tbody>
 </table>
 <span id="tablepress-3-description" class="tablepress-table-description tablepress-table-description-id-3">Reproduced from the “BRG Look Back Study.”</span>
-<!-- #tablepress-3 from cache -->
+
 <p>Once design was finalized, all three (CM/GM, PM/CM, and ICE) submitted a new round of estimates (Table 3). This time, the PM/CM estimated $49,257,908 for the direct costs plus the CM/GC’s contractually agreed to 4.25% fee. While the PM/CM did raise its estimate, the CM/GC increased its estimate, too. At this stage of the bid submission cycle, also known as the drop, the CM/GC hit the high watermark of $101,865,073. Again, the two sides were as far apart as could be, which fueled discord between them. The ICE’s estimate for the first drop grew to $70,753,609. Since the CM/GC estimate was greater than 110% of the ICE’s, the MBTA asked the two sides to resubmit bids. Since the PM/CM and CM/GC were more than 100% apart from the PM/CM’s estimate, and the relationship was already strained, the MBTA asked the PM/CM to stop participating in subsequent bids because the enmity between the two had become unproductive. One person we interviewed who participated in this stage of the project told us that “it was getting to the point where the [CM/GC] couldn’t be in the same room as the [PM/CM] (Interview H 2020).” Another person we interviewed with knowledge of this round of drops told us that in order to carry out the estimate reconciliation process, the ICE met with the PM/CM and CM/GC separately in order to avoid confrontations.</p>
 <h2 id="tablepress-4-name" class="tablepress-table-name tablepress-table-name-id-4">Table 3</h2>
 
@@ -680,7 +462,7 @@ var monsterinsights_frontend = {"js_events_tracking":"true","download_extensions
 </tbody>
 </table>
 <span id="tablepress-4-description" class="tablepress-table-description tablepress-table-description-id-4">Reproduced from the “BRG Look Back Study.”</span>
-<!-- #tablepress-4 from cache -->
+
 <p>After four more drops, which are detailed in Table 4, the two sides finally reconciled at a direct cost plus fee price of $88,704,746. When the indirect costs were added to this phase of work, the final contract came to $116,635,126. Looking back at the estimate included in the FFGA documentation, this final price was 85% greater than the estimated $63 million. Part of the problem with the initial estimate, we were told, is that once the CM/GC put the drainage work out to bid, even the lowest estimate from subcontractors put the total price tag of the work above the direct cost estimate prepared by the PM/CM. Additionally, the CM/GC’s indirect costs, which we were told “were off the charts” (Interview J 2020), were so much higher than anticipated because the CM/GC wanted to bring on more staff in preparation for the next phase of work, GMP 4. By bringing on more staff now, it argued, it would be able to move more quickly through the next phases of the project, which would save money. Despite this line of reasoning, as we will see next, indirect costs broke even higher off of the charts in the next phase of work.</p>
 <h2 id="tablepress-5-name" class="tablepress-table-name tablepress-table-name-id-5">Table 4</h2>
 
@@ -726,7 +508,7 @@ var monsterinsights_frontend = {"js_events_tracking":"true","download_extensions
 </tr>
 </tbody>
 </table>
-<!-- #tablepress-5 from cache -->
+
 <p>While market conditions certainly played a role in the cost escalation, the lack of open-book accounting allowed the CM/GC to price work without the pressure of detailing its true costs and verifying that its profit was capped at 4.25%. Furthermore, since the PM/CM developed the initial cost estimates, it was defensive when both the CM/GC and the ICE ended up exceeding its estimates from the FFGA.<a href="#_ftn12" name="_ftnref12"><sup>[12]</sup></a> In a few instances, during the negotiations, we were told, the CM/GC did provide quotes from subcontractors showing that the cost of drainage elements for the project exceeded the PM/CM cost estimate. Open-book accounting would have clarified the CM/GC’s assumptions, but the PM/CM needed to recognize that its estimates were also flawed, especially when faced with concrete evidence. Without more transparency, the PM/CM assumed the problem was the CM/GC rather than its own estimates.</p>
 <p>This issue of flawed cost estimation is a much deeper problem that relates to the process of how the federal government reimburses project costs and the rush to get an FFGA. Because costs incurred on a project do not qualify for reimbursement until the preliminary engineering stage, agencies want to spend as little money as possible to get to preliminary engineering. Thus, consultants work up cost estimates by taking historical data from “similar projects” and adding an escalation rate. This back-of-the-envelope approach is reasonable at the outset, as decision-makers think about pursuing different projects. But, as we were told by cost estimators, risk assessors, and project leaders from consultancies, the cost estimation of a project that has been selected from an Alternatives Analysis needs to be based on the specific conditions of the project, and that takes time and money that no one wants to spend. Where historical data is valuable, we were told, is in estimating quantities required to build a viaduct or drill a shaft. From there, however, a good estimator will take into account market prices for materials and labor rather than applying an escalation rate to old data. Whether or not this kind of upfront investment would mitigate uncertainty is hard to know, but it is certainly something to investigate across cases.</p>
 <p>As worrisome as this round of drops was, things only deteriorated as the PM/CM, ICE, and CM/GC submitted estimates for the largest contract to date, GMP 4, which included track work, retaining walls, three stations, viaduct work, and other key components of the overall program.</p>
@@ -764,7 +546,7 @@ var monsterinsights_frontend = {"js_events_tracking":"true","download_extensions
 </tbody>
 </table>
 <span id="tablepress-6-description" class="tablepress-table-description tablepress-table-description-id-6">GMP 4 reproduced from authors’ data.</span>
-<!-- #tablepress-6 from cache -->
+
 <p>In negotiating GMP 4, the CM/GC estimated its indirect costs at $261,403,350. When we looked at the cost estimate for GMP 4, instead of finding line items broken out with hourly wages and quantities of materials, we found lump sums at the top of section headers, such as Indirect Labor, with no labor hours to accompany line items like Field Supervision, Engineering, or Construction Manager Staff.</p>
 <p>What we do know is that the CM/GC believed that it would require 1,792,301 hours to complete the construction work of GMP 4 and an additional 995,820 hours to manage it. In our interviews with cost estimators, they said that the ratio of direct hours to indirect hours on large projects usually falls within a range of 2.5 to 3, that is, for every 2.5 or 3 craft laborers on the job there is also 1 supervisor or manager. In this GMP, the CM/GC proposed a ratio of 1.8, or 30% more indirect labor hours. If this GMP had followed convention, the number of indirect labor hours should have been closer to 700,000. Two people we interviewed who worked on the review of this phase of GLX specifically commented that there were two to three times more field supervisors on site than one would expect. The PM/CM, in stark contrast, estimated the indirect labor hours at 450,146 hours. The ICE, which had hewn closely to the CM/GC on the construction elements in the cost estimate, lost the thread when it concluded that GMP 4 would require 713,680 hours of indirect labor rather than the 995,820 proposed by the CM/GC.</p>
 <p>When we compared the total indirect costs to the total direct costs, we found that the CM/GC’s indirect costs equaled 46% of direct costs. This is an extraordinary proportion. Throughout our study of GLX, we have seen indirect costs estimated at 20% of direct costs, as we saw in the estimate for GMP 3. The actual indirect cost percentage of GMP 3’s direct costs was 31%. In the FFGA estimate of GMP 4, the indirect costs estimate was 15% of $324,450,166 in direct costs. During negotiations for GMP 4, the ICE applied the same 31% from GMP 3, but still managed to miss the CM/GC’s indirect costs estimate by $93 million. In our interviews with cost estimators, capital construction veterans familiar with CM/GC, and transportation design and engineering consultants, some of whom worked on GLX, we were told that indirect costs usually fall within the 15–20% range of direct costs, but that in dense environments, such as Somerville, it was likely that those percentages could creep up to 30% because of the restrictive nature of work windows that limit the hours of construction and the difficulty of getting materials into and out of the construction site.</p>
@@ -802,7 +584,7 @@ var monsterinsights_frontend = {"js_events_tracking":"true","download_extensions
 </tbody>
 </table>
 <span id="tablepress-7-description" class="tablepress-table-description tablepress-table-description-id-7">Adapted from Green Line Extension Project FMCB Meeting 8/24/2015.</span>
-<!-- #tablepress-7 from cache -->
+
 <h5>Big, Expensive Everything: Stations</h5>
 <p>As GLX was falling apart because of the inability of the CM/GC and ICE to find a workable price for GMP 4, the MBTA hired a new group of consultants to make sense of why GLX’s budget exploded. Many of the people we interviewed explained that while the structural problems of CM/GC were the primary culprit, these problems manifested themselves in overly ambitious plans that did not fall within the GLX’s strict purview: to build amenity-packed stations, to re-engineer the existing trench to fit the commuter rail and GLX tracks, to integrate the multiuse pedestrian and bicycle Community Path, and to repair dilapidated overpasses and remedy decades-old drainage problems in Somerville.<a href="#_ftn13" name="_ftnref13"><sup>[13]</sup></a> Internally, the MBTA also pushed for a bigger vehicle maintenance facility and transportation building and personnel rooms in the new stations. One person we interviewed who was involved with the look back process and redesign of GLX explained that the project suffered from “pushing the yes button” (Interview K 2020): whenever a request was made to add an element, rather than managing the budget and sticking to the core goal of GLX, providing rapid transit service connecting Medford with Cambridge, the MBTA simply said yes.</p>
 <p>The initial concept for GLX, as sketched out in the <em>Beyond Lechmere</em> Alternatives Analysis called for generic open-air stations with ramps to ensure ADA compliance. Through the planning process, these simple stations morphed into bespoke neighborhood icons with headhouses, redundant elevators, escalators, personnel rooms, fare arrays, larger footprints, and additional landscaping and street grading extending beyond the stations. One planner we interviewed who participated in the public forums on station design and the project admitted to us that “we could have been stronger at holding the line on some stuff” (Interview L, 2020). Another observer of GLX, who sympathized with the instinct to “push the yes button,” explained, “Just because someone asks for something and it’s a good idea doesn’t mean it’s possible” (Interview M, 2020). The Interim Project Management Team, which was responsible for getting GLX back within its initial budget, estimated the cost of GLX’s seven stations at $409,500,000, more than 100 times more expensive than the estimate in <em>Beyond Lechmere</em>.</p>
@@ -868,7 +650,7 @@ var monsterinsights_frontend = {"js_events_tracking":"true","download_extensions
 </tbody>
 </table>
 <span id="tablepress-8-description" class="tablepress-table-description tablepress-table-description-id-8">Adapted from 100% GMP 4 8/14/2015</span>
-<!-- #tablepress-8 from cache --></p>
+</p>
 <p>As the Interim Project Management Team redesigned the project to get costs in line with the remaining budget, one of the first areas it attacked was the stations. The Interim design team slashed the estimated stations budget from $409.5 million to $121.2 million, or by 70%, by eliminating station amenities, namely iconic headhouses, personnel rooms, fare vending, escalators, and redundant elevators. By removing these items, the overall square footage of the seven stations shrunk by a staggering 9,959 square meters, or 91% of the previous plan. Based on our calculation of electrical work/square meter, we estimate that the bill for electrical work alone declined by more than $50 million. After GLX was redesigned, stations returned to their spartan origins: today’s stations will again be open air and have uniform materials, signage, and lighting so that there are both economies of scale when ordering materials and the same maintenance procedures at each station, which will reduce operating costs going forward (Figure 3).</p>
 <div id="attachment_12433" style="width: 557px" class="wp-caption aligncenter"><img decoding="async" aria-describedby="caption-attachment-12433" class="lazyload size-full wp-image-12433" src="https://transitcosts.com/wp-content/uploads/Boston_Image-3.png" data-orig-src="https://transitcosts.com/wp-content/uploads/Boston_Image-3.png" alt="Union Square Station design as of December 2018." width="547" height="288" srcset="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27547%27%20height%3D%27288%27%20viewBox%3D%270%200%20547%20288%27%3E%3Crect%20width%3D%27547%27%20height%3D%27288%27%20fill-opacity%3D%220%22%2F%3E%3C%2Fsvg%3E" data-srcset="https://transitcosts.com/wp-content/uploads/Boston_Image-3-200x105.png 200w, https://transitcosts.com/wp-content/uploads/Boston_Image-3-300x158.png 300w, https://transitcosts.com/wp-content/uploads/Boston_Image-3-400x211.png 400w, https://transitcosts.com/wp-content/uploads/Boston_Image-3.png 547w" data-sizes="auto" data-orig-sizes="(max-width: 547px) 100vw, 547px" /><p id="caption-attachment-12433" class="wp-caption-text">figure 3. Design as of December 2018 for Union Square Station. There are no elevators, escalators, personnel rooms, or fully enclosed public spaces.</p></div>
 <h5>Politics is the Project: The Community Path</h5>
@@ -1009,7 +791,7 @@ var monsterinsights_frontend = {"js_events_tracking":"true","download_extensions
 </tr>
 </tbody>
 </table>
-<!-- #tablepress-9 from cache -->
+
 <h2 id="tablepress-10-name" class="tablepress-table-name tablepress-table-name-id-10">Table 2. US vs Turkey construction cost breakdowns. US values from “Why Tunnels in The US Cost Much More Than Anywhere Else in The World” (Tunnel Business 2020).</h2>
 
 <table id="tablepress-10" class="tablepress tablepress-id-10" aria-labelledby="tablepress-10-name">
@@ -1034,7 +816,7 @@ var monsterinsights_frontend = {"js_events_tracking":"true","download_extensions
 </tr>
 </tbody>
 </table>
-<!-- #tablepress-10 from cache -->
+
 <h2 id="tablepress-11-name" class="tablepress-table-name tablepress-table-name-id-11">Table 3. Cost distribution of labor, material, equipment in Turkey vs the US. (Tunnel Business 2020).</h2>
 
 <table id="tablepress-11" class="tablepress tablepress-id-11" aria-labelledby="tablepress-11-name">
@@ -1059,7 +841,7 @@ var monsterinsights_frontend = {"js_events_tracking":"true","download_extensions
 </tr>
 </tbody>
 </table>
-<!-- #tablepress-11 from cache --></p>
+</p>
 <p>According to a contractor’s design director with experience working on urban rapid rail projects in Istanbul, the costs of a 10–12-kilometer twin bored tunnel project can be estimated as in Table 4 (Personal Interview G 2020). These costs include 10%-15% contractor’s profit and contingency, 10% indirect costs which account for 2-3% design and 7-8% overheads, without issues regarding surface structures and with easy ground conditions. All values have been PPP adjusted for 2020.</p>
 <h2 id="tablepress-12-name" class="tablepress-table-name tablepress-table-name-id-12">Table 4. Turkey construction cost breakdowns</h2>
 
@@ -1102,7 +884,7 @@ var monsterinsights_frontend = {"js_events_tracking":"true","download_extensions
 </tr>
 </tbody>
 </table>
-<!-- #tablepress-12 from cache -->
+
 <ul>
 <li>$150-$200 million/kilometer can be estimated for tunnels + stations: deep, tube or cut and cover. If constructed closer to the surface, the price can go up 30-100%. A regular TBM tunnel of 6-meter diameter costs approximately $30 million PPP per kilometer. If tunnels are close to the surface as was in Marmaray, an additional 10-20% will be spent on mitigation for noise and vibration. The threshold is about 2x the tunnel radius below the basement level of buildings, so if the tunnel is twice its radius below the basement level, these costs will be minimal. The cost of an NATM tunnel of similar radius can go as low as 60% of a TBM tunnel, however, if the ground conditions are challenging, it can go up to 150% of the TBM costs. This is true even if the ground is hard rock that can be blast drilled, despite the excavation reinforcement requirements being less, since the permitted work hours and mitigation increases the costs.</li>
 <li>A cut-and-cover structure that is 30 meters deep is exponentially more expensive than a 15 meter deep cut and cover one. This is due to a change in the reinforcement design required.</li>
@@ -1144,7 +926,7 @@ var monsterinsights_frontend = {"js_events_tracking":"true","download_extensions
 </tr>
 </tbody>
 </table>
-<!-- #tablepress-13 from cache -->
+
 <p>Below we provide wages and costs of tunnel workers calculated based on four recent rapid rail projects in Istanbul and for two TBMs working simultaneously on site (Table 6). This team saves on staff and equipment through coordinating resources between the two TBMs.<a href="#ist_f25"><sup>[25]</sup></a><a id="top25"></a> Working in two twelve hour shifts per day, a total of 81 TBM personnel and 92 surface crew members are employed to run two TBMs simultaneously. The total cost of this team, including wages and benefits add up to $493,000 PPP per month.</p>
 <h2 id="tablepress-14-name" class="tablepress-table-name tablepress-table-name-id-14">Table 6. Summary of monthly wages of workers in a 2 TBM rail construction team in Istanbul</h2>
 
@@ -1170,7 +952,7 @@ var monsterinsights_frontend = {"js_events_tracking":"true","download_extensions
 </tr>
 </tbody>
 </table>
-<!-- #tablepress-14 from cache -->
+
 <p>For comparison, a New York team working with a single TBM employs a total of 60 TBM workers, 78 support crew members and 44 management staff who split work in three shifts of 8 hours (Table 7). The labor costs of this team including wages, benefits and union fees total $593,000 per month. This number is higher than the monthly operating costs of a two-TBM operation in Istanbul with each TBM being expected to mine at a speed of up to 24 meters per day. In the construction of New York’s Second Avenue Subway’s first phase, the average speed was 12-15 meters per day. Based on these numbers, a conservative estimate says that Istanbul could build almost 18 times the length of TBM-mined tunnels that New York builds, with the money New York spends in a month:<br />
 $593,000 x 4.3 = $2,550,000 (NY team monthly cost)<br />
 13.5 meters x 22 (work days a month) = 297 meters/month (NY team mining speed)<br />
@@ -1202,7 +984,7 @@ Tunnel and Surface TBM Crew Total<br />
 </tr>
 </tbody>
 </table>
-<!-- #tablepress-15 from cache -->
+
 <p>On the down side, labor conditions in Turkey, in general, are inferior when compared to those in the Western world. Most teams work 8-hour shifts and TBM teams operate 2&#215;12 hour shifts which is comparable to the shifts in Europe, but workers only take one day off every 14 days, staggering their off days in order not to slow down construction. In comparison, tunnel workers in New York are not allowed to work more than eight hours a day, unless they work 10 hours x 4 days a week (State of New York Department of Labor [SNYDL] n.d.).<br />
 According to a contractor’s engineer who has worked with French teams in Africa, the French and Turkish laborers, even when working on the same project, work under significantly different conditions. The French are hired by contracts that cover their travel expenses on top of insurance and accommodation (Personal Interview N 2021), cannot work more than six days in a row and 39 hours/week, they are paid 25% more than the base rate until the 43rd hour and 50% more after 44 hours, and can have extra days off in compensation (Personal Correspondence B 2021). The ratio of a Turkish laborer’s versus a French laborer’s monthly cost to the contractor, including food, benefits and accommodation is 11 to 18 (Personal Interview N 2021). Also, Turkish workers are rarely compensated for overtime (Personal Interview O 2021).<br />
 Tunnel excavations with a TBM costs $11-$12 million PPP/kilometer (Table 8) to the contractor, for which they will most likely bid for $13.5 to $15 million PPP/kilometer. The contractor’s tunneling costs for a twin bore line with 7-kilometer tunnels (in total 14,000 meters) are presented in Table 8.</p>
@@ -1250,7 +1032,7 @@ Tunnel excavations with a TBM costs $11-$12 million PPP/kilometer (Table 8) to t
 </tr>
 </tbody>
 </table>
-<!-- #tablepress-16 from cache -->
+
 <p>Including contingency costs, shipping one cubic meter of excavated earth to a dumping ground costs $15 PPP. Based on the costs for four lines recently constructed, an average of 40.5 cubic meters of earth is excavated per meter length of TBM tunneling, the costs of which come to $600,000 PPP per kilometer of tunnel.<br />
 Turkey produces good quality cement for a low cost; January 2021 cost is $160 PPP per ton (Table 9). The cost of steel in Turkey is similar to other countries but these rates vary very little globally (Personal Interviews I and J 2020).<br />
 Unlike costs of labor and material, energy prices in Turkey are high. Electricity costs $0.5 PPP per kilowatt which is 40% more expensive than in Italy and almost 9 times more expensive than in the US. Diesel fuel, which is used for earth moving trucks, is also costly in Turkey. It is $3.08 PPP/liter, and gas (fuel) costs (as of November, 2020) $3 PPP/liter whereas it costs $0.6 PPP/liter in the US.<br />
@@ -1295,7 +1077,7 @@ In Turkey, social security, income taxes, VAT and customs taxes do not constitut
 </tr>
 </tbody>
 </table>
-<!-- #tablepress-17 from cache -->
+
 <h4>4.2.6 Cost Overruns</h4>
 <p>The price of a project can increase based on the changes throughout its construction. This increase, however, is limited to 20% of the contract value by Turkish procurement law, otherwise it is required to be approved by the cabinet of ministers.<a href="#ist_f26"><sup>[26]</sup></a><a id="top26"></a> This is a lengthy process, therefore to avoid it, if a project is estimated not to be completed within the contract budget, or if the contractor foresees losing money, it finishes what it can submitting change orders totaling no more than 20% and terminates the contract in mutual understanding with the agency.<a href="#ist_f27"><sup>[27]</sup></a><a id="top27"></a> This usually happens gradually with the agency tracking costs through progress payments. Change orders are quickly assessed and approved because all contracts are based on itemized costs. Following the decision to terminate the initial contract, the agency opens a new completion tender. In some cases, as in the case for M4, subcontractors are rehired by the new contractor when a new company or consortium is awarded the completion tender.<br />
 In 2016, Turkey started mandating contracts and all business transactions to be carried out in the Turkish currency, TRY. This is counterproductive, because Turkey imports a significant amount of the material and equipment which make up 70-80% of the project construction costs, so the changes in exchange rates increase the costs drastically in the Turkish currency. State issued yearly inflation rates remain below the currency exchange rate increases, therefore the price adjustments the contractors are permitted to make based on these yearly inflation rates do not cover the increased costs of material and equipment.<a href="#ist_f28"><sup>[28]</sup></a><a id="top28"></a> This is why there is almost always a 20% change order – even though contracts specify that the exchange rates cannot be shown as a reason for change orders.<br />
@@ -1382,7 +1164,7 @@ Due to recent rapid devaluations of the Turkish Lira, it is difficult for a cont
 </tr>
 </tbody>
 </table>
-<!-- #tablepress-18 from cache -->
+
 <p>After M4’s construction began, the owner agency Istanbul Electric Tramway and Tunnel Establishments (İETT), made a decision to upgrade the line to a fully underground, heavy-rail line. IETT believed that managing D100’s traffic during construction, an international freeway at the time, would cause congestion, create conflicts with local residents, and delay construction, and lead to major cost overruns. Once construction was completed, the planned LRT was slated to use one of the highway’s travel lanes, which would reduce the road’s vehicular capacity and exacerbate the already congested conditions. Additionally, a heavy-rail system which the travel demand analyses justified, would provide a capacity of 60,000 to 70,000 ppl/hr/direction, more than three times that of an LRT’s 20,000 ppl/hr/direction (Ocak 2006).<a href="#ist_f32"><sup>[32]</sup></a><a id="top32"></a></p>
 <p>The scope of the first contract had involved a 21.6-kilometer LRT line with 16 kilometers of its length at grade, while the new plan was to build a fully underground line with heavy rail capacity. This enormous scope change meant that a considerable increase in the budget was inevitable. A law that had gone into effect in 2003 required that any cost overrun for public projects greater than 20% of the contract value would have to be approved by the central government. While the budget for the new project would far exceed the 20% limit, the central government’s approval process was feared to be burdensome and lengthy. Instead, it was decided to keep the initial contractor doing part of the work while opening a new tender to complete the sections of the construction that would remain.</p>
 <p>The initial contractor, Anadoluray Group re-submitted an estimate of $288 million PPP and redefined their scope; it would only cover the nine kilometers section of the tunnels from Kadıköy to Kozyatağı and the civil works for seven deep-tunnel stations. The work was completed slightly under budget in 2010. In the meantime, the new tender carried out in January 2008 for the remaining works was won by Astaldi–Makyol–Gülermak (the “Avrasya Consult”), for $1.6 billion PPP, in March.<a href="#ist_f33"><sup>[33]</sup></a><a id="top33"></a> The tunnels were completed in October 2011, the signaling system installation in March 2012, test runs were carried out in May 2012, and the line started service in August 2012. The second contractor completed their work with a cost increase that was just under the permitted 20%.</p>
@@ -1476,7 +1258,7 @@ Switch Type: R: 300 m 1 / 9 type (Main line), R: 100 m 1 / 6 type (Workshop and 
 </tr>
 </tbody>
 </table>
-<!-- #tablepress-19 from cache -->
+
 <h2 id="tablepress-20-name" class="tablepress-table-name tablepress-table-name-id-20">Table 12.	M4 Contract Costs</h2>
 
 <table id="tablepress-20" class="tablepress tablepress-id-20" aria-labelledby="tablepress-20-name">
@@ -1507,7 +1289,7 @@ Switch Type: R: 300 m 1 / 9 type (Main line), R: 100 m 1 / 6 type (Workshop and 
 </tr>
 </tbody>
 </table>
-<!-- #tablepress-20 from cache --></p>
+</p>
 <h5>Planning, Design and Management Issues</h5>
 <p>The first phase of M4 encountered several setbacks early on in its timeline due to the lack of a well-developed preliminary design document. This had to do with the ongoing restructuring process of the managing authority of the rail projects in the city, and the nonexistence of a streamlined and established procurement process. The line went from an initial design of a light rail with the majority of its length at-grade, to a 100% underground heavy-rail project. Additional contractors were hired, the timeline almost doubled, and the budget increased by 900%. Moreover, both the stations and the tunnels were over-designed with larger technical spaces than those in later heavy-rail projects, built after the agency started procuring the final design documents from prominent design and engineering firms.</p>
 <p>M4’s phase one was completed before the Rail System Projects Directorate under IMM was established in 2014. The initial planning and construction works of the line were managed by the owner agency İETT, a department under IMM that was charged with running Istanbul’s large bus network and building and maintaining trams and funicular lines.<a href="#ist_f35"><sup>[35]</sup></a><a id="top35"></a> By the time the decision was made to convert M4 to a fully underground heavy rail line, the Rail Systems Directorate under the Transportation Department of IMM had taken over the project, which later in 2012, would be reorganized as a separate department under the IMM. Only in 2014 would the department dedicate a team to the preliminary planning and management of the procurement processes for the rail lines, structured as the Rail Systems <em>Projects</em> Directorate.</p>
@@ -1536,7 +1318,7 @@ Km 8+520 - Km 21+690 (13,17 km TBM)</td><td class="column-3">Remaining tunnels e
 </tr>
 </tbody>
 </table>
-<!-- #tablepress-21 from cache -->
+
 <p>Circumstances favored the strategies used to speed up construction after the second contract went into effect, but the agency and the contractors also deserve credit for making the right calls. Blast drilling can be a rapid tunnel excavation technique when the soil conditions are right, but a major concern is its environmental impact such as the noise, vibration and dust along the alignment. The current law in Turkey requires permits for the blasts, and mandates a work window of 8am-11pm which restricts construction schedules, but this was not the case during M4’s construction; moreover, M4’s construction took places adjacent to residential neighborhoods. The agency and the contractor informed the public and managed the PR successfully so work continued day and night without facing serious opposition from local residents (Personal Interview M 2021). Interviewees with international experience noted that this kind of flexibility was unique to Turkey (Personal Interview D 2020 and AB 2022).</p>
 <p>The flexible and collaborative approach adopted by the agency and the contractor during M4’s construction remains a strength of the Turkish rail industry to this day, but the most significant improvement in construction speeds came from the rapid adoption of technology and increased knowledge of tunneling techniques in the years to follow.</p>
 <p>Today, TBM tunneling is preferred over NATM due to the easier access and declining costs of TBMs as well as their faster excavation rates.<a href="#ist_f39"><sup>[39]</sup></a><a id="top39"></a> This improvement was possible thanks to a steady pipeline of projects in Istanbul and Turkish firms’ rapid adaptation to new technology. In the early years of tunneling, the TBM personnel learned from the Italian, German and Danish supervisors that were hired to train TBM operators. But within the next decade and a half, they gained extensive experience through several rapid rail projects built in the city, with an average length of 15 kilometers and more than 99% of their length tunneled. Commonly, with the exception of stations, platforms and switch tunnels, all subway tunnels in Istanbul are built by TBMs while platforms and switch tunnels are built using NATM. Since Istanbul has hilly terrain, most stations in the city end up 30-50m deep, making stations with tunneled platforms cheaper and more practical than completely cut and cover stations, which require costly excavation support and backfilling.</p>
@@ -1624,7 +1406,7 @@ was signed with Avrasya Consult consisting of Oriental Consultants from Japan, Y
 </tr>
 </tbody>
 </table>
-<!-- #tablepress-22 from cache -->
+
 <p>Initial excavations for the archeological surveys started in June, 2004, at the Üsküdar station site. In February 2005, the negotiations between the Treasury and JBIC on an Official Development Assistance (ODA) loan was finalized and a 40 year-term, 0.75% interest rated loan of $1.4 billion PPP (¥98.7 billion) was granted to Turkey for the Marmaray Project (TMTMC 2013).</p>
 <p>Soon after the beginning of excavations, remains of houses and market gardens from the Ottoman and Byzantine periods were revealed. The most stunning discovery however, was the 58,000-square-meter archeological site uncovered in Yenikapı which had been designated for the construction of both the underground stations of Marmaray and M2 metro line’s extension between Taksim and Yenikapı. By the time the Marmaray excavations were completed in June 2009, 34 shipwrecks dating back to the 11th century confirmed the theory that the area had been a Port of Theodosius in the Byzantine Empire. An early Byzantine church and part of Constantinople’s first city walls had also been discovered (Boninin Baraldi et al. 2019). The tunnel excavations could not begin until December 2009. M2’s excavations had also revealed a Neolithic-period village dating back to 6000 B.C and the station construction couldn’t start until June 2012.</p>
 <p>By April 2009, which marked the end of the initial 56 months, there had been serious increases in material and equipment costs due to inflation as archeological discoveries had delayed work schedules extensively. Within this timespan, only the immersed tunnels had come close to being completed. The Japanese contractor Taisei wanted out unless the contract was amended or renewed. In January 2010, a cost escalation executive order was passed by the approval of the prime minister, a first in Turkey. The contractors added a percentage to all item costs and through this, could retract several of their claims. The Chief Representative of JICA, who had been involved in the project since 2001, emphasized the significance of this decision for the project and issued the following statement, &#8220;If the Turkish parliament had not approved the increased construction contract amount to accompany delays from the historical ruins survey, construction might have been interrupted” (JICA 2014).</p>
@@ -1704,7 +1486,7 @@ Tunnels Out of the Track Routes: <br />
 </tr>
 </tbody>
 </table>
-<!-- #tablepress-23 from cache --><h2 id="tablepress-24-name" class="tablepress-table-name tablepress-table-name-id-24">Table 16.	Marmaray Contract Cost</h2>
+<h2 id="tablepress-24-name" class="tablepress-table-name tablepress-table-name-id-24">Table 16.	Marmaray Contract Cost</h2>
 
 <table id="tablepress-24" class="tablepress tablepress-id-24" aria-labelledby="tablepress-24-name">
 <thead>
@@ -1737,7 +1519,7 @@ Engineering/design, procurement and construction of 13.6-kilometer railway and r
 </tr>
 </tbody>
 </table>
-<!-- #tablepress-24 from cache --></p>
+</p>
 </div><div class="fusion-text fusion-text-15"><h5>Unprecedented Challenges</h5>
 <p>Many aspects of Marmaray demanded unique planning and management solutions, on top of which, archeological discoveries brought on immense unanticipated challenges for the contractors and DLH. The environmental impact assessment (EIA) process was longer, mitigation measures mandated by the contract were much more stringent and the management scheme had more layers of oversight and approval than that of a regular metro project. In addition to the JV, CM, and DLH, there was also a Dispute Adjudication Board, an Independent Design Verification Engineer, and a separate Technical Assistance Team. Furthermore, the Museums Directorate became almost as significant a stakeholder as DLH in the project. These led to cost increases and delays, but most importantly revealed the shortcomings in legislation and organization of the agencies involved in the management of infrastructure projects. Some of the negative consequences such as the coordination problems with the Museums Directorate in regards to the management of archaeological discoveries were overcome within the timeline of the project; solutions such as the requirement of a more specific geomonitoring plan prior to the start of construction was adopted in later rail construction contracts; while some including the lack of a framework for dealing with archeology during infrastructure construction still persist to this day.</p>
 <p>The EIA process was unlike that of a standard metro line, as the scale, scope, contract and implementation of the project varied greatly from a metro project. The initial feasibility and EIA studies were conducted in 1998 (Personal Interviews Z and AA 2021) and the construction contract was awarded in 2004, which is a long timeline for the planning of a rapid rail line in Istanbul. While we do not have the exact dates of the EIA process or whether an environmental impact statement was issued, the mitigation measures implemented during construction reveal that these processes were not expedited, as is done for metro lines in Istanbul, but involved meticulous study.</p>
@@ -1827,7 +1609,7 @@ Engineering/design, procurement and construction of 13.6-kilometer railway and r
 </tr>
 </tbody>
 </table>
-<!-- #tablepress-24-no-2 from cache -->
+
 <p>IMM procured the final project (“final project for application”) and feasibility studies for M9 from Istanbul Ulaşım, the public-benefit corporation owned by IMM which operated the rail lines of Istanbul as well as providing maintenance, engineering and consulting services locally and abroad. In January 2015, Istanbul Ulaşım issued an 86-page feasibility report, including travel projections, demand analyses and operation plans, economic and financial feasibility studies as well as financing schedule alternatives (Demircan 2015). This document put the first detailed cost estimate at $1.9 billion PPP including the rolling stock, based on the following breakdown (Table 18).<a href="#ist_f58"><sup>[58]</sup></a><a id="top58"></a></p>
 <h2 id="tablepress-25-name" class="tablepress-table-name tablepress-table-name-id-25">Table 17. M9 Timeline (Cumhuriyet 2020b, EBRD 2021, EIB 2016)</h2>
 
@@ -1885,7 +1667,7 @@ Engineering/design, procurement and construction of 13.6-kilometer railway and r
 </tr>
 </tbody>
 </table>
-<!-- #tablepress-25 from cache -->
+
 <p>The environmental impact screening process started soon after, and the Ministry of Environment and Urbanism issued an “EIS not required” certificate in March 2015.<a href="#ist_f60"><sup>[60]</sup></a><a id="top60"></a> The construction contract was awarded to Aga Enerji for $910 million PPP in February 2016 and the CM contract to Emay Engineering for $29 million PPP the following April. Construction was planned to take 38 months. Aga had submitted the lowest bid among 13 construction companies. Emay, on the other hand, won the tender as the fourth most expensive bidder among the 10 CM firms who submitted bids, as technical qualifications factor into the CM selection process.</p>
 <p>As commonly seen in the decision processes involving transit infrastructure investments in Turkey, conflict arises as soon as the government and the opposition get involved. In the case of M9, the municipal parliament run by AKP at the time approved the decision to apply for international loans to fully finance the $911 million PPP construction in March 2016. The members from CHP voted against this plan, suggesting that at least a small percentage of the project should be self-funded by the municipality to minimize the debts that would be incurred from interest payments. AKP argued that there were five rail lines under construction, hence the municipality could not finance new projects relying on their own resources, and that investing in M9 would pay off in the long run. The decision passed, with the majority of votes coming from AKP members (Ocak 2016).</p>
 <p>In May 2016, Aga Enerji broke ground at the site of the Çobançeşme Station, and within a few weeks, at the sites of Bahariye and Masko Stations. Çobançeşme was selected as the launch box location for all four TBMs, which proceeded in pairs digging north and south (Figures 19 and 20). In November, the cabinet of ministers issued a decision for the urgent expropriation of lands in the Bakırköy, Bahçelievler, Bağcılar, Küçükçekmece and Başakşehir districts (DPA 2016). By then, work was underway at Evren Mahallesi, Kuyumcukent and Yenibosna Stations as well. Mimar Sinan and Malazgirt, which are two main roads providing connection to the Basin Ekspres Highway were closed to traffic in December 2016, for two years. In January 2017, two of the four TBMs were delivered to the Çobançeşme site. By February, there was active construction at 8 separate locations (Wowturkey 2017). TBMs began tunneling in May. The TBMs maintained a 150-meter buffer between them to ensure they were operated safely and that vibrations from one TBM didn’t impact the progress of the other.<a href="#ist_f61"><sup>[61]</sup></a><a id="top61"></a></p>
@@ -1948,7 +1730,7 @@ Engineering/design, procurement and construction of 13.6-kilometer railway and r
 </tr>
 </tbody>
 </table>
-<!-- #tablepress-26 from cache --></p>
+</p>
 <h5>Competition</h5>
 <p>Istanbul rail construction tenders are often subject to intense competition, with six, eight or even ten contractor teams vying for the lowest bid. Bidders are required to secure bid bonds with a value of 3% of their bids, to be submitted with their offers, and performance bonds with the value of 6% of their bids at time of signing the contract, if they are awarded the tender. Additionally, they use “construction all risk insurance” which covers liabilities re: emergency events like fire, flooding etc.<a href="#ist_f66"><sup>[66]</sup></a><a id="top66"></a> These extra costs, and the qualification requirements at the RFQ stage act as barriers against smaller contractors, however, smaller contractors can bid in tenders by forming joint ventures with larger firms. This increases the overall competition for these contracts and has resulted in fierce competition in the rail construction industry.</p>
 <p>There are over 450,000 contractors in Turkey (Balbay 2020), and while the number of firms that have the capacity and know-how to undertake rapid rail projects is small, it is large enough to increase competition and lower the bids. Many sources mentioned that the level of competition is very high in Turkey, and in some instances becomes unfair. In one instance, 17 bidders qualified for a tramway construction tender.<a href="#ist_f67"><sup>[67]</sup></a><a id="top67"></a> When there are too many bidders, prices go too low and so the 20% cost increase cannot be avoided.</p>
@@ -2019,7 +1801,7 @@ Engineering/design, procurement and construction of 13.6-kilometer railway and r
 </tr>
 </tbody>
 </table>
-<!-- #tablepress-27 from cache -->
+
 <h5>Challenges and Technological Approaches</h5>
 <p>Coordination, not only between multiple engineering and design teams but also with the ministries and the military during M9’s construction was critical in avoiding potential conflicts. The line was designed to integrate with six other metro lines and the right of way intersected with the Ayamama stream, a NATO oil pipeline, and an international telecommunications line. Several parts of the route went through weak soil and in some sections of the line through silt-clay (AASHTO classification A5)<a href="#ist_f69"><sup>[69]</sup></a><a id="top69"></a> that required extra support using umbrella arches and frequent braces which was costly (Personal Interview H 2020). Moreover, the line went through dense settlements with low quality building stock, necessitating extensive geotechnical planning and monitoring during construction. Like most north-south metro lines in Istanbul, the stations have 90-meter platforms and are smaller than their east-west counterparts, requiring meticulous coordination to integrate mechanical and electrical systems inside smaller spaces.</p>
 <p>The designers hired by the contractor addressed some of these issues using Building Information Modeling (BIM) technology during different phases of the construction. BIM is a technological innovation on the software side of rapid-rail design, management, and construction that allows three-dimensional architectural and structural models of built assets to be linked with multidisciplinary information including labor, material, equipment, cost and scheduling data. In Istanbul, BIM has been used in rail projects’ design since 2013 and has been added to contracts as a requirement from the contractors since 2014, starting with M7’s construction tender. Having detailed BIM specifications in the construction contracts allows for seamless coordination across teams at every stage of a project, from planning to construction. This emphasis on BIM in Istanbul has been acknowledged globally; local firms have won multiple BIM design awards for the successful implementation of BIM solutions in rail projects.<a href="#ist_f70"><sup>[70]</sup></a><a id="top70"></a></p>
@@ -2241,7 +2023,7 @@ FOR USA. Labor costs for construction as reported by the MTA (2022) and professi
 </tr>
 </tbody>
 </table>
-<!-- #tablepress-38 from cache -->
+
 </div><div class="fusion-text fusion-text-21"><h3 id="_italy_4_3">5.3 The planning and legal framework of urban transit projects</h3>
 <p>To better understand the four in-depth cases presented in this report, it is important to appreciate them within the evolving context of the planning and legal framework of urban transit projects and of public works in general. Notably, we will present the implementation of tools introduced through a number of legislative reforms that have played a role in the reduction of construction costs that we observe starting in the second half of the 1990s. Those reforms happened in the context of the strong emotional public response to <em>Tangentopoli</em> (Bribe-town) scandals and a growing awareness among policymakers of the necessity to curb costs and improve public spending effectiveness in the context of continuous fiscal consolidation that characterizes Italian public finances since the early 1990s.</p>
 <p>As a general remark, it is worth noting that the Italian administrative system is regulated by a juridic rationality that is in part different from the one observed in the US or Canada. It is less adversarial and more similar to the so-called Bureaucratic Legalism, based on the Napoleonic tradition of Administrative Law and on the principle that the State and its operational machine, the Public Administration, are responsible for pursuing the Public Interest. Hence, appeals against decisions of public agencies and authorities, like environmental approval, public contract awarding, expropriation decrees, etc., are dealt with by separate Administrative Tribunals.</p>
@@ -2419,7 +2201,7 @@ NATM single bore tunnel<br />
 </tr>
 </tbody>
 </table>
-<!-- #tablepress-45 from cache -->
+
 <h4>5.5.3 Cost and design choices</h4>
 <p>Phases 1 through 5 of Turin’s metro have a cumulative capital cost in nominal terms of <strong>€1.669 million</strong>. Considering that the project was been implemented over a two-decade period, the actualized cost of all the phases in $PPP 2020 terms is around <strong>$2.48 billion</strong> for 18.3 km and 27 stations, resulting in an overall cost of <strong>$136 million per km</strong>. Hard costs account for €1.27 billion or 76.2 % of the overall cost. As in most projects, a significant portion of the soft costs are represented by the V.A.T., while the remaining 12% comprise professional services, planning and management costs, land acquisition, commissioning and testing, etc. (See figure 15).</p>
 <p>The nominal cost in euros has grown over time for the subsequent phases: €82 million/km for phase 1-2, €98 million/km for phase 3, €101 million/km for phase 4, €106 million/km for phase 5. Nevertheless, when inflation is accounted for, the per km cost is consistent among the different phases and it doesn’t show an upward trend: $133 million/km for phase 1-2, $143 million/km for phase 3, $134 million/km for phase 5. Moreover, it is worth noting that the first three phases have a shorter interstation spacing, every 620 meters on average, than phases 4 and 5, which, respectively, have a station every 940 meters and 800 meters.</p>
@@ -2524,7 +2306,7 @@ twin bore tunnel<br />
 </tr>
 </tbody>
 </table>
-<!-- #tablepress-46 from cache --></p>
+</p>
 <h4>5.6.4 Costs and design choices</h4>
 <p>The construction of M5 required an overall capital investment of €1.259 million (€1.373 million, if rolling stock is included), divided between €508 million for the Northern section (Lotto 1, Bignami – Garibaldi) and €751 million for the Eastern section (Lotto 2, Garibaldi – San Siro). In 2020 PPP USD terms that corresponds to <strong>$129 million per km for <em>Lotto 1</em> </strong>and <strong>$ 151 million per km for <em>Lotto 2</em></strong>. That makes the Northern section (lotto 1) the cheapest metro on a per km basis among our in-depth cases. Hard costs account for approximately € 1,016 million or 90.7% of the overall cost. Systems represent the largest component of hard costs at €317 million, with integral automation, SCADA and telecommunications representing more than half of that. This finding is consistent with other project data and interviews with experts indicating that light-automated metros’ “electronics” have a higher relative cost than “concrete.” As we saw in Turin, light-metro technology allows for smaller tunnels and stations, which reduces the cost of civil works; however, that savings in civil works is partially used to pay for greater systems outlays. Tunnels and shafts represent the second largest expense, at €309 million, while the 19 stations and the two underground storage and light maintenance facilities located at both ends of the line account for €282 million.</p>
 <p>Another unique element of Line 5 is that it doesn’t have a full Operations and Maintenance facility yet. As we saw in our Green Line Extension case, these facilities can be large cost drivers depending on their capacity and footprint. For the time being, there are two smaller underground facilities for at both ends of the line. For major repairs, trains are transferred to the M2 maintenance center via a connection between the two lines. A proper M5 O&amp;M facility will be built when the 12.3 km northern extension to the suburban Monza, where land is cheaper, is completed.</p>
@@ -2642,7 +2424,7 @@ T4-T5 :  70% Central Government, 30% Municipality</td>
 </tr>
 </tbody>
 </table>
-<!-- #tablepress-47 from cache --></p>
+</p>
 <p>Plans for MC have been on the books, albeit with different alignments for some sections, since the 1964 masterplan. Provisions for a connection with MA were built during the construction of San Giovanni station in the early 1970s. Despite the promise of MC, its realization was scuttled by corruption scandals in the 1980s (see section 2.2). MC was postponed several times before an initial segment, corresponding to sections T4-T5, was approved and partially funded in the mid-1990s. In the following years, the scope of the project was expanded, notably with a new, more central alignment through the city’s core and the incorporation of the outer part of the Termini-Giardinetti-Pantano interurban tramway, which was in the process of being upgraded to full-grade separation with metro standards during the second half of the 1990s. The project received a final approval by the CIPESS inter-ministerial committee in 2003 with enough funding to begin sections T7, T6a, T4/T5. The project was to be delivered through a form of D-B scheme known as General Contractor, with the goal of increasing the participation of the private sector in the delivery of public infrastructure and seeking forms of risk transfer.</p>
 <p>Since section T4-T5 was initially intended to be delivered with a more traditional Design-Bid-Build formula, the public bidding process for the designation of the D-B General Contractor was based on a more refined level of design for those sections (corresponding to a PD or Final Design), but only on a very Preliminary Design for the remaining sections (T7, T6a, T3, T2), including the very delicate and riskier sections through the historical, archeologically rich core of the city. Notably, the preliminary design envisioned an untested construction technique for sections T3-T2 poised to minimize disruption to the archeological layers that in some areas could be as deep as 20 m.<a href="#it_f73"><sup>[73]</sup></a><a id="itop73"></a> This design, hence dubbed the “Rome method” and later used for the central section of M4 in Milan, consists of enlarged twin TBM bored tunnels (up to 10 m diameter) that includes both the track and the platform, while inclined tunnels containing stairs and escalators mined from small shallow shafts provide access to the surface (see figure 28), with an additional vertical shaft for elevators, ventilation and emergency exists. The exact locations of the shafts were to be determined after a preliminary, non-invasive archeological investigation via test borings that were taken in potential locations to identify the areas having minimal risk of encountering major archeological remains.</p>
 <p>This technique of identifying archeologically sensitive sites had several shortcomings. The very first test borings in the mid 2000s highlighted the presence of an archeological stratum richer and deeper than expected. Hence, the construction of the mined inclined access shafts was a great risk to the archeological layer because of the destructive excavation techniques involving jet grouting. The various Superintendencies expressed several reservations about the plan, issued a negative assessment of the plan described in the preliminary project documents, and asked for the archeological plan to be amended in the final design.</p>
@@ -2704,7 +2486,7 @@ For more details about the project’s timeline, see: http://silos.infrastruttur
 </tr>
 </tbody>
 </table>
-<!-- #tablepress-48 from cache -->
+
 <h4>5.7.4 Detailed overview of MC and MB construction costs in detail</h4>
 <p>The overview of MC’s detailed construction costs<a href="#it_f74"><sup>[74]</sup></a><a id="itop74"></a> and the comparison with MB1, especially for stations and tunnelling, highlights a remarkable difference in costs between two sections in particular: T4-T5 and T3. Despite both sections being fully underground and using similar construction techniques (twin-bore tunnels and cut-and-cover stations), <strong>the construction costs per kilometer of T3 is more than 75 % greater than T4-T5</strong>. Design and engineering factors, a more complex urban environment, heritage and archeology, schedule uncertainties, bad luck and poorly evaluated risks have all contributed to much higher costs for T3.</p>
 <p><strong>T4-T5. Alessandrino &#8211; San Giovanni</strong></p>
@@ -2847,7 +2629,7 @@ For more details about the project’s timeline, see: http://silos.infrastruttur
 </tr>
 </tbody>
 </table>
-<!-- #tablepress-49 from cache -->
+
 <p>&nbsp;</p>
 <h4>5.8.3 Cost Detail: grand and deep stations, bad geology, and an archeological Eldorado.</h4>
 <p>The central section of Naples’s line 1 is by far the most expensive metro section ever built in Italy, with a total capital cost of <strong>€ 1.748 billion in nominal value, that is almost $635 million per km in PPP real terms</strong>. The detailed breakdown of the capital costs of the “tratta bassa” (see figure 40) provides a good insight into the main drivers that makes this project an outlier in the Italian context in terms of construction cost.</p>
@@ -3212,7 +2994,7 @@ For more details about the project’s timeline, see: http://silos.infrastruttur
 </tr>
 </tbody>
 </table>
-<!-- #tablepress-30 from cache -->
+
 <p>In practice, the five items on the table can be mixed-and-matched. For example, American practice has long favored lump sum contracts with no itemization, but only recently have American transit agencies begun to transition from design-bid-build to design-build. The traditional Nordic system of risk assumption has also been a hybrid of public and private, as detailed in the section on build contracts, and coexists with design-bid-build.</p>
 <p>The justification for moving from the so-called traditional to the so-called globalized system, which is most complete in the United Kingdom, is to permit more private-sector innovation. Thus, a European benchmarking survey by Trafikverket (2016) says,</p>
 <p>One advantage of DBB contracts is that a competent and experienced client more easily can ensure that they get the quality they want by specifying the design in detail (Cheung et al., 2001). When a certain level of quality (or safety) is critical, DBB-contracts may be preferable if the client has sufficient expertise and experience to know what he wants and how to achieve this. A disadvantage is that the client&#8217;s detailed specification reduces the contractors’ opportunities for innovation; there are simply not that many technical aspects to develop.</p>
@@ -3283,7 +3065,7 @@ For more details about the project’s timeline, see: http://silos.infrastruttur
 </tr>
 </tbody>
 </table>
-<!-- #tablepress-31 from cache -->
+
 <p>One reason is that the negotiations with stakeholders took longer than expected, leading to delays; in addition, two of the contracts went to court due to lawsuits by bidders, creating further delay.</p>
 <p>However, much of the reason has to do with mid-project changes in environmental regulations. In SLL&#8217;s report to the European Investment Bank and in interviews with experts and contractors, the following mid-project revisions were all mentioned as significant delay and cost factors:</p>
 <ul>
@@ -3546,7 +3328,7 @@ Crews</td><td class="column-2">Miner Bottom Bellman</td><td class="column-3">1</
 </tr>
 </tbody>
 </table>
-<!-- #tablepress-52 from cache -->
+
 According to our calculations, based on the wage and supplemental benefit rates as spelled out by the Labor Law §220 Prevailing Wage Schedule (Office of the Comptroller, City of New York 2010), but not accounting for overtime, the direct fully-laden employment costs for operating and supporting the TBM for Phase 1 was $500,000 per week in 2010, or $600,000 per week in 2020 dollars.<a href="#ny_f41"><sup>[41]</sup></a><a id="nytop41"></a> When we recalculated the numbers using 30 laborers instead of 46, those costs declined to $350,000 per week, or $415,000 in 2020 dollars. Over a 16-month period, after factoring in overtime pay, the addition of 16 more laborers is more than $10 million in additional labor costs (Table 2).<a href="#ny_f42"><sup>[42]</sup></a><a id="nytop42"></a> Some of these jobs are anachronistic and the product of a work culture that developed when construction was more labor intensive, as has been pointed out by Rosenthal (2017) and the Regional Plan Association (2018), and some of these jobs, such as the master mechanic and walking boss or additional foremen and superintendents, we were told, are ways to lighten the load for older laborers who have worked in the trenches for years (Personal Interview NY A 2021; Personal Interview NY I 2021). This does not include savings coming from using less labor-intensive construction techniques.</p>
 <h5>Digging tunnels</h5>
 <p>Tunnels and subways are tied up with one another, and tunnel construction in New York has received a disproportionate amount of critical attention despite only accounting for $380 million, or 12% of Phase 1’s total construction costs.<a href="#ny_f43"><sup>[43]</sup></a><a id="nytop43"></a> Additionally, from a performance standpoint, while the TBM work encountered a number of challenges at the outset, the average production rate, 15 meters per day approached the high end of expectations described in the Final EIS and was seen as a success internally (Final EIS 2004 3-7; Personal Interview NY C 2021; Personal Interview NY Q 2022).</p>
@@ -3669,7 +3451,7 @@ According to our calculations, based on the wage and supplemental benefit rates 
 </tr>
 </tbody>
 </table>
-<!-- #tablepress-53 from cache -->
+
 <p>The three new stations are underground cathedrals measuring 305, 400, and 490 meters long with full-length mezzanines above the platform level and two above ground ancillary facilities for air tempering and ventilation (Figure 7). The station platforms measure 187 meters long. These three new stations have station-box lengths that are between 60% and 160% longer than the platforms and back-of-house areas that are between 150% and 260% larger than the passenger areas (Figure 8). In our Italian case, we found that Rome’s MB and MC station boxes were 3% to 47% longer than their platforms. In our Sweden case, we found that the station box for Odenplan in Stockholm is 250 meters long and the trains are 214 meters, an extra 17%. In our Istanbul case, we found that the current thinking is that rather than building one station box, the latest designs for M3 Phase 3, which is a heavy rail line with 180 meter long platforms, is to build smaller cut-and-cover boxes down to the mezzanine level and connect them to the platform via escalator tubes; thus, the station boxes are shorter than the platforms.<a href="#ny_f54"><sup>[54]</sup></a><a id="nytop54"></a> Back-of-house space, such as technical rooms and staff changing rooms are a level above the mezzanine while tunnel ventilation and drainage rooms are located between the platforms (Figure 9). The result is smaller excavations, which have grown even smaller over time without sacrificing ridership capacity. We underscore this difference to show that Phase 1’s stations are uniquely large relative to their platform lengths and that this design decision contrasts sharply with stations in lower-cost countries.<a href="#ny_f55"><sup>[55]</sup></a><a id="nytop55"></a></p>
 <p><div id="attachment_13280" style="width: 810px" class="wp-caption aligncenter"><img decoding="async" aria-describedby="caption-attachment-13280" class="lazyload size-fusion-800 wp-image-13280" src="https://transitcosts.com/wp-content/uploads/ancillary_collage02-800x479.jpg" data-orig-src="https://transitcosts.com/wp-content/uploads/ancillary_collage02-800x479.jpg" alt="SAS Ancillary facilities photos" width="800" height="479" srcset="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27800%27%20height%3D%27479%27%20viewBox%3D%270%200%20800%20479%27%3E%3Crect%20width%3D%27800%27%20height%3D%27479%27%20fill-opacity%3D%220%22%2F%3E%3C%2Fsvg%3E" data-srcset="https://transitcosts.com/wp-content/uploads/ancillary_collage02-200x120.jpg 200w, https://transitcosts.com/wp-content/uploads/ancillary_collage02-300x180.jpg 300w, https://transitcosts.com/wp-content/uploads/ancillary_collage02-400x240.jpg 400w, https://transitcosts.com/wp-content/uploads/ancillary_collage02-600x360.jpg 600w, https://transitcosts.com/wp-content/uploads/ancillary_collage02-768x460.jpg 768w, https://transitcosts.com/wp-content/uploads/ancillary_collage02-800x479.jpg 800w, https://transitcosts.com/wp-content/uploads/ancillary_collage02-1024x614.jpg 1024w, https://transitcosts.com/wp-content/uploads/ancillary_collage02-1200x719.jpg 1200w, https://transitcosts.com/wp-content/uploads/ancillary_collage02-1536x920.jpg 1536w, https://transitcosts.com/wp-content/uploads/ancillary_collage02.jpg 1789w" data-sizes="auto" data-orig-sizes="(max-width: 800px) 100vw, 800px" /><p id="caption-attachment-13280" class="wp-caption-text">figure 7. Ancillary facilities.</p></div>
 <div id="attachment_13281" style="width: 810px" class="wp-caption aligncenter"><img decoding="async" aria-describedby="caption-attachment-13281" class="lazyload size-fusion-800 wp-image-13281" src="https://transitcosts.com/wp-content/uploads/SAS_stationbox_platform03-02-01-800x678.png" data-orig-src="https://transitcosts.com/wp-content/uploads/SAS_stationbox_platform03-02-01-800x678.png" alt="Phase 1 station vs. platform lengths" width="800" height="678" srcset="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27800%27%20height%3D%27678%27%20viewBox%3D%270%200%20800%20678%27%3E%3Crect%20width%3D%27800%27%20height%3D%27678%27%20fill-opacity%3D%220%22%2F%3E%3C%2Fsvg%3E" data-srcset="https://transitcosts.com/wp-content/uploads/SAS_stationbox_platform03-02-01-200x170.png 200w, https://transitcosts.com/wp-content/uploads/SAS_stationbox_platform03-02-01-300x254.png 300w, https://transitcosts.com/wp-content/uploads/SAS_stationbox_platform03-02-01-400x339.png 400w, https://transitcosts.com/wp-content/uploads/SAS_stationbox_platform03-02-01-600x509.png 600w, https://transitcosts.com/wp-content/uploads/SAS_stationbox_platform03-02-01-768x651.png 768w, https://transitcosts.com/wp-content/uploads/SAS_stationbox_platform03-02-01-800x678.png 800w, https://transitcosts.com/wp-content/uploads/SAS_stationbox_platform03-02-01-1024x868.png 1024w, https://transitcosts.com/wp-content/uploads/SAS_stationbox_platform03-02-01-1200x1017.png 1200w, https://transitcosts.com/wp-content/uploads/SAS_stationbox_platform03-02-01-1536x1302.png 1536w" data-sizes="auto" data-orig-sizes="(max-width: 800px) 100vw, 800px" /><p id="caption-attachment-13281" class="wp-caption-text">figure 8. Phase 1 station vs. platform lengths.</p></div>
@@ -3756,8 +3538,8 @@ According to our calculations, based on the wage and supplemental benefit rates 
 					<style type="text/css" data-id="avada-vertical-menu-widget-2">#avada-vertical-menu-widget-2 > ul.menu { margin-top: -8px; }</style><div id="avada-vertical-menu-widget-2" class="widget avada_vertical_menu" style="border-style: solid;border-color:transparent;border-width:0px;"><style>#fusion-vertical-menu-widget-avada-vertical-menu-widget-2-nav ul.menu li a {font-size:20px;}</style><nav id="fusion-vertical-menu-widget-avada-vertical-menu-widget-2-nav" class="fusion-vertical-menu-widget fusion-menu hover left no-border" aria-label="Secondary Navigation: Case Menu"><ul id="menu-case" class="menu"><li id="menu-item-12339" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-12339"><a href="#case_intro"><span class="link-text"> 1. Introduction</span><span class="arrow"></span></a><ul class="sub-menu"><li id="menu-item-13228" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-13228"><a href="#_in_1_1"><span class="link-text"> 1.1 The Issue of Infrastructure and Transportation</span><span class="arrow"></span></a></li><li id="menu-item-13229" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-13229"><a href="#_in_1_2"><span class="link-text"> 1.2 Why we study rapid transit</span><span class="arrow"></span></a></li><li id="menu-item-13230" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-13230"><a href="#_in_1_3"><span class="link-text"> 1.3 Why costs matter</span><span class="arrow"></span></a></li><li id="menu-item-13231" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-13231"><a href="#_in_1_4"><span class="link-text"> 1.4 The cost premium, in brief</span><span class="arrow"></span></a></li></ul></li><li id="menu-item-13210" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-13210"><a href="#case_overview"><span class="link-text"> 2. Project Overview</span><span class="arrow"></span></a><ul class="sub-menu"><li id="menu-item-13222" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-13222"><a href="#_ov_2_1"><span class="link-text"> 2.1 Additional Cases</span><span class="arrow"></span></a></li><li id="menu-item-13223" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-13223"><a href="#_ov_2_2"><span class="link-text"> 2.2 Politics and Decision Making</span><span class="arrow"></span></a></li><li id="menu-item-13224" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-13224"><a href="#_ov_2_3"><span class="link-text"> 2.3 Civil service and internal capacity</span><span class="arrow"></span></a></li><li id="menu-item-13225" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-13225"><a href="#_ov_2_4"><span class="link-text"> 2.4 Procurement and risk</span><span class="arrow"></span></a></li><li id="menu-item-13226" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-13226"><a href="#_ov_2_5"><span class="link-text"> 2.5 Utilities and agency coordination</span><span class="arrow"></span></a></li><li id="menu-item-13227" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-13227"><a href="#_ov_2_6"><span class="link-text"> 2.6 Labor</span><span class="arrow"></span></a></li><li id="menu-item-13232" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-13232"><a href="#_ov_2_7"><span class="link-text"> 2.7 Cost-effective design</span><span class="arrow"></span></a></li><li id="menu-item-13233" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-13233"><a href="#_ov_2_8"><span class="link-text"> 2.8 Recommendations</span><span class="arrow"></span></a></li></ul></li><li id="menu-item-12340" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-12340"><a href="#case_boston"><span class="link-text"> 3. Boston</span><span class="arrow"></span></a><ul class="sub-menu"><li id="menu-item-13209" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-13209"><a href="#_boston_3_1"><span class="link-text"> 3.1 Why the Green Line Extension</span><span class="arrow"></span></a></li><li id="menu-item-12576" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12576"><a href="#_boston_2_1"><span class="link-text"> 3.2 Project Timeline</span><span class="arrow"></span></a></li><li id="menu-item-12577" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12577"><a href="#_boston_2_2"><span class="link-text"> 3.3 Our Findings</span><span class="arrow"></span></a></li><li id="menu-item-12578" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12578"><a href="#_boston_2_3"><span class="link-text"> 3.4 Conclusion</span><span class="arrow"></span></a></li></ul></li><li id="menu-item-12341" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-12341"><a href="#case_istanbul"><span class="link-text"> 4. Istanbul</span><span class="arrow"></span></a><ul class="sub-menu"><li id="menu-item-12580" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12580"><a href="#_istanbul_3_1"><span class="link-text"> 4.1 Introduction</span><span class="arrow"></span></a></li><li id="menu-item-12581" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12581"><a href="#_istanbul_3_2"><span class="link-text"> 4.2 Process Overview</span><span class="arrow"></span></a></li><li id="menu-item-12582" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12582"><a href="#_istanbul_3_3"><span class="link-text"> 4.3 Cases</span><span class="arrow"></span></a></li><li id="menu-item-12583" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12583"><a href="#_istanbul_3_4"><span class="link-text"> 4.4 Conclusion</span><span class="arrow"></span></a></li><li id="menu-item-13354" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-13354"><a href="https://transitcosts.com/istanbul-case-appendices/"><span class="link-text"> Appendices</span><span class="arrow"></span></a></li></ul></li><li id="menu-item-12342" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-12342"><a href="#case_italy"><span class="link-text"> 5. Italy</span><span class="arrow"></span></a><ul class="sub-menu"><li id="menu-item-12653" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12653"><a href="#_italy_4_1"><span class="link-text"> 5.1 Introduction</span><span class="arrow"></span></a></li><li id="menu-item-12654" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12654"><a href="#_italy_4_2"><span class="link-text"> 5.2 Urban Rail Construction in Italy</span><span class="arrow"></span></a></li><li id="menu-item-12655" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12655"><a href="#_italy_4_3"><span class="link-text"> 5.3 Planning and Legal Framework</span><span class="arrow"></span></a></li><li id="menu-item-12656" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12656"><a href="#_italy_4_4"><span class="link-text"> 5.4 Four Cases</span><span class="arrow"></span></a></li><li id="menu-item-12657" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12657"><a href="#_italy_4_5"><span class="link-text"> 5.5 Turin</span><span class="arrow"></span></a></li><li id="menu-item-12658" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12658"><a href="#_italy_4_6"><span class="link-text"> 5.6 Milan</span><span class="arrow"></span></a></li><li id="menu-item-12659" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12659"><a href="#_italy_4_7"><span class="link-text"> 5.7 Rome</span><span class="arrow"></span></a></li><li id="menu-item-12660" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12660"><a href="#_italy_4_8"><span class="link-text"> 5.8 Naples</span><span class="arrow"></span></a></li><li id="menu-item-12661" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12661"><a href="#_italy_4_9"><span class="link-text"> 5.9 Nine Takeaways</span><span class="arrow"></span></a></li></ul></li><li id="menu-item-12343" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-12343"><a href="#case_sweden"><span class="link-text"> 6. Sweden</span><span class="arrow"></span></a><ul class="sub-menu"><li id="menu-item-12614" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12614"><a href="#_sweden_5_1"><span class="link-text"> 6.1 Introduction</span><span class="arrow"></span></a></li><li id="menu-item-12615" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12615"><a href="#_sweden_5_2"><span class="link-text"> 6.2 Sweden and the Nordic Region</span><span class="arrow"></span></a></li><li id="menu-item-12616" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12616"><a href="#_sweden_5_3"><span class="link-text"> 6.3 Case Selection</span><span class="arrow"></span></a></li><li id="menu-item-12617" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12617"><a href="#_sweden_5_4"><span class="link-text"> 6.4 Stockholm Metro History</span><span class="arrow"></span></a></li><li id="menu-item-12618" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12618"><a href="#_sweden_5_5"><span class="link-text"> 6.5 Project Decision Process</span><span class="arrow"></span></a></li><li id="menu-item-12619" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12619"><a href="#_sweden_5_6"><span class="link-text"> 6.6 Project Delivery</span><span class="arrow"></span></a></li><li id="menu-item-12620" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12620"><a href="#_sweden_5_7"><span class="link-text"> 6.7 Engineering</span><span class="arrow"></span></a></li><li id="menu-item-12621" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12621"><a href="#_sweden_5_8"><span class="link-text"> 6.8 Labor and Wages</span><span class="arrow"></span></a></li><li id="menu-item-12622" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12622"><a href="#_sweden_5_9"><span class="link-text"> 6.9 The Nya Tunnelbanan Cost Overrun</span><span class="arrow"></span></a></li></ul></li><li id="menu-item-12344" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-12344"><a href="#case_newyork"><span class="link-text"> 7. New York</span><span class="arrow"></span></a><ul class="sub-menu"><li id="menu-item-13235" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-13235"><a href="#_ny_7_1"><span class="link-text"> 7.1 Introduction</span><span class="arrow"></span></a></li><li id="menu-item-13236" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-13236"><a href="#_ny_7_2"><span class="link-text"> 7.2 Project timeline</span><span class="arrow"></span></a></li><li id="menu-item-13237" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-13237"><a href="#_ny_7_3"><span class="link-text"> 7.3 Analysis</span><span class="arrow"></span></a></li><li id="menu-item-13238" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-13238"><a href="#_ny_7_4"><span class="link-text"> 7.4 Conclusion</span><span class="arrow"></span></a></li></ul></li><li id="menu-item-13234" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-13234"><a href="https://transitcosts.com/transit-costs-study-final-report-bibliography/"><span class="link-text"> Bibliography</span><span class="arrow"></span></a></li></ul></nav></div>					</div>
 	</aside>
 						
-					</div>  <!-- fusion-row -->
-				</main>  <!-- #main -->
+					</div>  
+				</main>  
 				
 				
 								
@@ -3766,16 +3548,14 @@ According to our calculations, based on the wage and supplemental benefit rates 
 © 2024 MARRON INSTITUTE. ALL RIGHTS RESERVED.</p>
 </div></div></div></div></footer>
 </div></div>
-																</div> <!-- wrapper -->
-		</div> <!-- #boxed-wrapper -->
+																</div> 
+		</div> 
 				<a class="fusion-one-page-text-link fusion-page-load-link" tabindex="-1" href="#" aria-hidden="true">Page load link</a>
 
 		<div class="avada-footer-scripts">
-			<script type="text/javascript">var fusionNavIsCollapsed=function(e){var t,n;window.innerWidth<=e.getAttribute("data-breakpoint")?(e.classList.add("collapse-enabled"),e.classList.remove("awb-menu_desktop"),e.classList.contains("expanded")||window.dispatchEvent(new CustomEvent("fusion-mobile-menu-collapsed",{detail:{nav:e}})),(n=e.querySelectorAll(".menu-item-has-children.expanded")).length&&n.forEach(function(e){e.querySelector(".awb-menu__open-nav-submenu_mobile").setAttribute("aria-expanded","false")})):(null!==e.querySelector(".menu-item-has-children.expanded .awb-menu__open-nav-submenu_click")&&e.querySelector(".menu-item-has-children.expanded .awb-menu__open-nav-submenu_click").click(),e.classList.remove("collapse-enabled"),e.classList.add("awb-menu_desktop"),null!==e.querySelector(".awb-menu__main-ul")&&e.querySelector(".awb-menu__main-ul").removeAttribute("style")),e.classList.add("no-wrapper-transition"),clearTimeout(t),t=setTimeout(()=>{e.classList.remove("no-wrapper-transition")},400),e.classList.remove("loading")},fusionRunNavIsCollapsed=function(){var e,t=document.querySelectorAll(".awb-menu");for(e=0;e<t.length;e++)fusionNavIsCollapsed(t[e])};function avadaGetScrollBarWidth(){var e,t,n,l=document.createElement("p");return l.style.width="100%",l.style.height="200px",(e=document.createElement("div")).style.position="absolute",e.style.top="0px",e.style.left="0px",e.style.visibility="hidden",e.style.width="200px",e.style.height="150px",e.style.overflow="hidden",e.appendChild(l),document.body.appendChild(e),t=l.offsetWidth,e.style.overflow="scroll",t==(n=l.offsetWidth)&&(n=e.clientWidth),document.body.removeChild(e),jQuery("html").hasClass("awb-scroll")&&10<t-n?10:t-n}fusionRunNavIsCollapsed(),window.addEventListener("fusion-resize-horizontal",fusionRunNavIsCollapsed);</script><script type="speculationrules">
-{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/Avada/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
-</script>
-<script id="jquery-core-js" src="https://transitcosts.com/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
-<script id="fusion-scripts-js" src="https://transitcosts.com/wp-content/uploads/fusion-scripts/6039e9a29ca11025cd17cd1c0c042cfa.min.js?ver=3.17.1"></script>
+			
+
+
 		</div>
 
 			<section class="to-top-container to-top-right awb-to-top-text-before" aria-labelledby="awb-to-top-label">
@@ -3788,8 +3568,7 @@ According to our calculations, based on the wage and supplemental benefit rates 
 		</body>
 </html>
 
-<!-- Dynamic page generated in 0.896 seconds. -->
-<!-- Cached page generated by WP-Super-Cache on 2026-11-28 11:15:42 -->
 
-<!-- Super Cache dynamic page detected but late init not set. See the readme.txt for further details. -->
-<!-- Dynamic Super Cache -->
+
+
+

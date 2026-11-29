@@ -6,31 +6,13 @@
 <head>
     
 
-        <!-- Google Tag Manager -->
-            <script>        
-            (function (w, d, s, l, i) {
-                w[l] = w[l] || []; w[l].push({
-                    'gtm.start': new Date().getTime(), event: 'gtm.js'
-                }); 
-                var f = d.getElementsByTagName(s)[0],
-                    j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
-                        'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
-            })
-            (window, document, 'script', 'dataLayer', 'GTM-PHMVKPS');
-          </script>
-        <!-- End Google Tag Manager -->
-        <!-- Google Tag Analytics (gtag.js) -->
-            <script async src="https://www.googletagmanager.com/gtag/js?id=G-YFPHQKN2BH"></script>
-            <script> 
-            window.dataLayer = window.dataLayer || []; 
+        
             
-            function gtag(){
-                dataLayer.push(arguments);
-            } 
-            gtag('js', new Date()); 
-            gtag('config', 'G-W1ET9XFMFL'); 
-        </script>
-        <!-- End Google Tag Analytics -->
+        
+        
+            
+            
+        
 
 
     <title>Highway 427 Expansion</title>
@@ -87,29 +69,24 @@
 
 
 
-    <script>
-!function(T,l,y){var S=T.location,k="script",D="instrumentationKey",C="ingestionendpoint",I="disableExceptionTracking",E="ai.device.",b="toLowerCase",w="crossOrigin",N="POST",e="appInsightsSDK",t=y.name||"appInsights";(y.name||T[e])&&(T[e]=t);var n=T[t]||function(d){var g=!1,f=!1,m={initialize:!0,queue:[],sv:"5",version:2,config:d};function v(e,t){var n={},a="Browser";return n[E+"id"]=a[b](),n[E+"type"]=a,n["ai.operation.name"]=S&&S.pathname||"_unknown_",n["ai.internal.sdkVersion"]="javascript:snippet_"+(m.sv||m.version),{time:function(){var e=new Date;function t(e){var t=""+e;return 1===t.length&&(t="0"+t),t}return e.getUTCFullYear()+"-"+t(1+e.getUTCMonth())+"-"+t(e.getUTCDate())+"T"+t(e.getUTCHours())+":"+t(e.getUTCMinutes())+":"+t(e.getUTCSeconds())+"."+((e.getUTCMilliseconds()/1e3).toFixed(3)+"").slice(2,5)+"Z"}(),iKey:e,name:"Microsoft.ApplicationInsights."+e.replace(/-/g,"")+"."+t,sampleRate:100,tags:n,data:{baseData:{ver:2}}}}var h=d.url||y.src;if(h){function a(e){var t,n,a,i,r,o,s,c,u,p,l;g=!0,m.queue=[],f||(f=!0,t=h,s=function(){var e={},t=d.connectionString;if(t)for(var n=t.split(";"),a=0;a<n.length;a++){var i=n[a].split("=");2===i.length&&(e[i[0][b]()]=i[1])}if(!e[C]){var r=e.endpointsuffix,o=r?e.location:null;e[C]="https://"+(o?o+".":"")+"dc."+(r||"services.visualstudio.com")}return e}(),c=s[D]||d[D]||"",u=s[C],p=u?u+"/v2/track":d.endpointUrl,(l=[]).push((n="SDK LOAD Failure: Failed to load Application Insights SDK script (See stack for details)",a=t,i=p,(o=(r=v(c,"Exception")).data).baseType="ExceptionData",o.baseData.exceptions=[{typeName:"SDKLoadFailed",message:n.replace(/\./g,"-"),hasFullStack:!1,stack:n+"\nSnippet failed to load ["+a+"] -- Telemetry is disabled\nHelp Link: https://go.microsoft.com/fwlink/?linkid=2128109\nHost: "+(S&&S.pathname||"_unknown_")+"\nEndpoint: "+i,parsedStack:[]}],r)),l.push(function(e,t,n,a){var i=v(c,"Message"),r=i.data;r.baseType="MessageData";var o=r.baseData;return o.message='AI (Internal): 99 message:"'+("SDK LOAD Failure: Failed to load Application Insights SDK script (See stack for details) ("+n+")").replace(/\"/g,"")+'"',o.properties={endpoint:a},i}(0,0,t,p)),function(e,t){if(JSON){var n=T.fetch;if(n&&!y.useXhr)n(t,{method:N,body:JSON.stringify(e),mode:"cors"});else if(XMLHttpRequest){var a=new XMLHttpRequest;a.open(N,t),a.setRequestHeader("Content-type","application/json"),a.send(JSON.stringify(e))}}}(l,p))}function i(e,t){f||setTimeout(function(){!t&&m.core||a()},500)}var e=function(){var n=l.createElement(k);n.src=h;var e=y[w];return!e&&""!==e||"undefined"==n[w]||(n[w]=e),n.onload=i,n.onerror=a,n.onreadystatechange=function(e,t){"loaded"!==n.readyState&&"complete"!==n.readyState||i(0,t)},n}();y.ld<0?l.getElementsByTagName("head")[0].appendChild(e):setTimeout(function(){l.getElementsByTagName(k)[0].parentNode.appendChild(e)},y.ld||0)}try{m.cookie=l.cookie}catch(p){}function t(e){for(;e.length;)!function(t){m[t]=function(){var e=arguments;g||m.queue.push(function(){m[t].apply(m,e)})}}(e.pop())}var n="track",r="TrackPage",o="TrackEvent";t([n+"Event",n+"PageView",n+"Exception",n+"Trace",n+"DependencyData",n+"Metric",n+"PageViewPerformance","start"+r,"stop"+r,"start"+o,"stop"+o,"addTelemetryInitializer","setAuthenticatedUserContext","clearAuthenticatedUserContext","flush"]),m.SeverityLevel={Verbose:0,Information:1,Warning:2,Error:3,Critical:4};var s=(d.extensionConfig||{}).ApplicationInsightsAnalytics||{};if(!0!==d[I]&&!0!==s[I]){var c="onerror";t(["_"+c]);var u=T[c];T[c]=function(e,t,n,a,i){var r=u&&u(e,t,n,a,i);return!0!==r&&m["_"+c]({message:e,url:t,lineNumber:n,columnNumber:a,error:i}),r},d.autoExceptionInstrumented=!0}return m}(y.cfg);function a(){y.onInit&&y.onInit(n)}(T[t]=n).queue&&0===n.queue.length?(n.queue.push(a),n.trackPageView({})):a()}(window,document,{src: "https://js.monitor.azure.com/scripts/b/ai.2.gbl.min.js", crossOrigin: "anonymous", cfg: { instrumentationKey:'c1e6cf09-f529-4483-a9c7-14daaca9a47b' }});
-</script>
+    
 
 
     
 
-<script type="text/javascript">
-    window.urlBag = "eyJnbG9iYWxTZWFyY2hJbmRleEVuZFBvaW50IjoiL2VuL3NlYXJjaC8iLCJnbG9iYWxTZWFyY2hUcmFja0hpdEVuZFBvaW50IjoiL2VuL3NlYXJjaC9UcmFja0hpdCIsImdsb2JhbFNlYXJjaEF1dG9Db21wbGV0ZUVuZFBvaW50IjoiL2VuL3NlYXJjaC9HZXRBdXRvQ29tcGxldGUifQ==";
-    window.isInEditMode = false;
-</script>
+
 </head>
 
 <body>
     
 
-    <!-- Google Tag Manager (noscript) -->
+    
     <noscript>
         <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PHMVKPS"
                 height="0" width="0" style="display:none;visibility:hidden">
         </iframe>
     </noscript>
-    <!-- End Google Tag Manager (noscript) -->
+    
 
 
     <div class="modal-screen screen-hamburger wont-close-on-window-click" id="dropdownModalScreen"></div>
@@ -156,7 +133,7 @@
         aria-controls="hamburgerMenu"
         class="wont-close-on-window-click"
       ></button>
-      <!-- Mobile Dropdown Nav -->
+      
       <nav
         id="hamburgerMenu"
         class="row dropdown-window wont-close-on-window-click"
@@ -262,7 +239,7 @@
       </ul>
     </div>
       </nav>
-      <!-- End Mobile Dropdown Nav -->
+      
     </div>
 
 
@@ -305,7 +282,7 @@
     </div>
 
     <div id="primaryNav" class="row">
-      <!-- LOGO -->
+      
       <div class="col-md-3 col-sm-3 logo">
         <div id="ctl00_ctl00_PageContent_GlobalHeader1_MainNav1_cbLogo">
           <a href="/">
@@ -315,9 +292,9 @@
           </a>
         </div>
       </div>
-      <!-- End LOGO -->
+      
 
-      <!-- MainMenu -->
+      
       <nav
         class="col-md-9 col-md-offset-3 hidden-xs hidden-sm primarynav-container"
         aria-label="Main"
@@ -333,7 +310,7 @@
         aria-expanded="false"
       >About Us</a
       >
-      <!-- Drop down menu -->
+      
         <div
                     role="navigation"
           aria-label="About Us Submenu"
@@ -477,7 +454,7 @@
         aria-expanded="false"
       >What We Do</a
       >
-      <!-- Drop down menu -->
+      
         <div
                     role="navigation"
           aria-label="What We Do Submenu"
@@ -607,7 +584,7 @@
         aria-expanded="false"
       >Partner With Us</a
       >
-      <!-- Drop down menu -->
+      
         <div
                     role="navigation"
           aria-label="Partner With Us Submenu"
@@ -751,7 +728,7 @@
         aria-expanded="false"
       >Careers</a
       >
-      <!-- Drop down menu -->
+      
         <div
                     role="navigation"
           aria-label="Careers Submenu"
@@ -860,7 +837,7 @@
         aria-expanded="false"
       >News &amp; Media</a
       >
-      <!-- Drop down menu -->
+      
         <div
                     role="navigation"
           aria-label="News &amp; Media Submenu"
@@ -1004,11 +981,11 @@
         aria-expanded="false"
       >Contact Us</a
       >
-      <!-- Drop down menu -->
+      
     </li>
         </ul>
       </nav>
-      <!-- End MainMenu -->
+      
     </div>
     <div class="row dropdown-window wont-close-on-window-click" id="searchBox" role="presentation" aria-hidden="true">
       <div id="searchClose">
@@ -1081,13 +1058,8 @@
 
 
 
-     <script type="text/javascript">
-                function onGMapInitialized(){
-                    window.isGMapInitialized = true;
-                }
-     </script> 
-     <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDHDphv64GVLHxomolQWyj1z7ZcaRhTm3s&region=CA&callback=onGMapInitialized" async defer>
-     </script>
+      
+     
 
 
 <div class="container">
@@ -1585,35 +1557,25 @@
   </div>
 </footer>
 
-    <script defer="defer" src="/Util/Find/epi-util/find.js"></script>
-<script>
-document.addEventListener('DOMContentLoaded',function(){if(typeof FindApi === 'function'){var api = new FindApi();api.setApplicationUrl('/');api.setServiceApiBaseUrl('/find_v2/');api.processEventFromCurrentUri();api.bindWindowEvents();api.bindAClickEvent();api.sendBufferedEvents();}})
-</script>
+    
+
 
     <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
-        <script type="module" src="/dist/main.DsjU93HS.js"></script>
+        
     
 
 
 
     
 
-        <script type="module" src="/dist/scripts/ui-menu.DKaLSuWE.js"
-                    ></script>
-        <script type="module" src="/dist/scripts/include-bootstrap.CQbn9dET.js"
-                    ></script>
-        <script type="module" src="/dist/scripts/map-popup.DvylkqkN.js"
-                    ></script>
-        <script type="module" src="/dist/scripts/ui-carousel.CiL1yy3J.js"
-                    ></script>
-        <script type="module" src="/dist/scripts/user-notice.BbhMP3Lj.js"
-                    ></script>
-        <script type="module" src="/dist/scripts/primary-nav.CmAGaaKv.js"
-                    ></script>
-        <script type="module" src="/dist/scripts/font-resizer.Rg7l2G8p.js"
-                    ></script>
-        <script type="module" src="/dist/scripts/global-search-widget.CLyYwYvQ.js"
-                    ></script>
+        
+        
+        
+        
+        
+        
+        
+        
 
 
 </body>

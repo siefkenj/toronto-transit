@@ -14,6 +14,10 @@ papers and reports under their publishers' copyright). Nothing in this repositor
 right to them beyond what their own licences and applicable law (such as fair dealing for research
 and criticism) allow. Where to find each original is listed in the report's Sources section.
 
+The City of Toronto and Ontario open datasets in `congestion/` and `hourly/` are used under the Open Government
+Licence – Toronto and the Open Government Licence – Ontario respectively. `congestion/caa-bottlenecks-2017.pdf` is
+recompressed (images at lower resolution) to keep the repository small; the text is unchanged.
+
 The `text/` subfolder holds plain-text extractions of the same documents, made only to search
 them; they carry the same terms as the originals.
 

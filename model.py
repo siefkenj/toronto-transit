@@ -27,6 +27,13 @@ def to2024(year):
 subway_boardings = 331.788 * M
 all_boardings = 800.212 * M
 wk = {"l1": 669e3, "l2": 438e3, "l4": 41e3}
+# Pre-pandemic ridership (variant): 2024 was still below 2019. TTC Operating Statistics, "Passengers by Vehicle Mode"
+# (linked trips assigned to the mode): subway trains 231,710,270 in 2019 (ttc-2019-conventional) vs. 181,270,209 in
+# 2024 (ttc-2024-conventional); all modes 525,470,117 vs. 419,861,084. Boardings are scaled by these ratios, the line
+# split kept at 2024's, and the 2024 cost base kept: TTC service was at 97% of pre-pandemic levels in 2024
+# (ttc-2024-yearend-254429), so 2019 ridership on 2024 costs is close to the pandemic's effect alone.
+SUBWAY_2019_VS_2024 = 231_710_270 / 181_270_209
+ALL_2019_VS_2024 = 525_470_117 / 419_861_084
 
 # ttc-2024-yearend-254429, Table 8 (TTC Conventional, 2024 actual, $M)
 conv = dict(expenses=2336.4, fares=1019.3, ancillary=118.7, prov_new_deal=108.0, reserve=17.6)
@@ -109,11 +116,12 @@ LINES = {
 def per_ry(x, boardings):
     return x / boardings * TRIPS_PER_RIDER_YEAR
 
-def build_line(key, P):
-    boardings = subway_boardings * wk[key] / sum(wk.values())
+def build_line(key, P, scale=1.0, all_scale=1.0):
+    """scale, all_scale: subway and all-mode boardings relative to 2024 (fare revenue follows all-mode boardings)."""
+    boardings = subway_boardings * scale * wk[key] / sum(wk.values())
     pkm = boardings * P["trip_km"]
     opex = conv["expenses"] * M * subway_share_of_opex * P["opex_share"]
-    fares = conv["fares"] * M * boardings / all_boardings
+    fares = conv["fares"] * M * all_scale * boardings / (all_boardings * all_scale)
     trains = P["trains_cost"] / 40
     atc = P["atc_cost"] / 25
     other = P["other_sogr"]
@@ -228,6 +236,14 @@ def build_line(key, P):
 out = {"rider_year_trips": TRIPS_PER_RIDER_YEAR, "cpi_2024": {str(y): to2024(y) for y in (1954, 1956, 1963, 1966, 1968, 1974, 1978, 1980, 1996, 2010, 2017, 2018)}}
 for key, P in LINES.items():
     out[key] = build_line(key, P)
+    # the same line with 2019 ridership on the 2024 cost base
+    V = build_line(key, P, SUBWAY_2019_VS_2024, ALL_2019_VS_2024)
+    out[key]["pre"] = {k: V[k] for k in ("boardings_M", "per_trip_hist", "per_trip_repl", "net_public_trip", "net_public_ry",
+                                          "ry", "fare_per_trip", "rider_years_k", "co2_kg_per_ry")}
+out["ridership_2019"] = {"subway_vs_2024": SUBWAY_2019_VS_2024, "all_vs_2024": ALL_2019_VS_2024,
+                         "subway_2019": 231_710_270, "subway_2024": 181_270_209, "service_2024": 0.97}
+for key in LINES:
+    out[key]["route_km"] = out[key]["length_km"]
 out["conv_net_city"] = conv_net_city
 out["city_own_operating"] = city_own_operating
 
@@ -237,7 +253,13 @@ PCE = 2.5  # truck = 2.5 passenger-car equivalents for cost allocation
 GAS_L_PER_KM, DSL_L_PER_KM = 0.09, 0.35
 GAS_KG_PER_L, DSL_KG_PER_L = 2.31, 2.68  # combustion CO2e per litre (Environment Canada NIR factors)
 MTO_OM_PER_LANE_KM = 635e6 / 40662  # mto-estimates-2024-25 O&M / auditor-general-2022 lane-km
-VEH_PER_LANE_HR = 2000  # ASSUMPTION
+# Lane capacity: Highway Capacity Manual (7th ed., ch. 12), basic freeway segment: c = 2,200 + 10 x (FFS - 50)
+# passenger cars/h/lane (FFS in mi/h, at most 2,400); trucks count as 2 cars. FFS = posted limit + 10 km/h (ASSUMPTION).
+# At c, traffic still moves at c/45 mi/h (≈83-85 km/h here), above 80% of the limit, so c is also the most a lane
+# carries at >= 80% of the limit. See hourly.py.
+def veh_per_lane_hr(limit_kmh, truck_share):
+    ffs = (limit_kmh + 10) / 1.609344
+    return min(2400.0, 2200 + 10 * (ffs - 50)) / (1 + truck_share)
 
 ROADS = {
     "h401": dict(
@@ -257,7 +279,7 @@ ROADS = {
         om=None,  # computed from lane-km x MTO average x 2 (urban)
         om_factor=2.0,
         current_payers={"prov": 1.0},  # MTO, Ontario CRF
-        lanes_per_dir=6.5,
+        lanes_per_dir=6.5, speed_limit=100,
         land_row_ha=91.4 * 27 * 1000 / 1e4, land_interchange_ha=150,
         # AM peak: MTO GPS 427->404 (globalnews); others: Geotab readings (ASSUMPTION)
         speeds={"am": 47, "midday": 70, "pm": 40, "late": 95},
@@ -286,7 +308,7 @@ ROADS = {
         om_factor=None,
         # toronto-288630: Province paid $204.4M in 2024 for operating and capital support (TPA)
         current_payers=None, prov_2024=204.4e6,
-        lanes_per_dir=3,
+        lanes_per_dir=3, speed_limit=90,
         land_row_ha=18.0 * 1000 * 45 / 1e4 + 15.0 * 1000 * 60 / 1e4, land_interchange_ha=70,  # ASSUMPTION (grade D)
         # Gardiner (16.5 km, 427-Cherry): Geotab Jan-Mar 2024 pre-construction: AM 23 min, PM 25, midday 11.
         # DVP: City 2015 model AM peak-direction 26 km/h (toronto-83671); PM, midday, late ASSUMED.
@@ -359,7 +381,8 @@ def build_road(key, P):
         "transit_2c_ry": ry_vkm_person * GAS_L_PER_KM * 0.02,
         "private_ry": {"marginal": ry_vkm_person * 0.20, "full": ry_vkm_person * 0.65},
         "ry_pkm": ry_pkm,
-        "capacity": P["lanes_per_dir"] * VEH_PER_LANE_HR * ((1 - ts) * OCCUPANCY + ts),
+        "capacity": P["lanes_per_dir"] * veh_per_lane_hr(P["speed_limit"], ts) * ((1 - ts) * OCCUPANCY + ts),
+        "veh_per_lane_hr": veh_per_lane_hr(P["speed_limit"], ts),
         "land_ha": land, "land_row_ha": P["land_row_ha"], "land_interchange_ha": P["land_interchange_ha"],
         "land_m2_per_ry": land * 1e4 * car_share / rider_years,
         "co2_cars_t": gas_L * GAS_KG_PER_L / 1e3, "co2_trucks_t": dsl_L * DSL_KG_PER_L / 1e3,
@@ -396,6 +419,12 @@ for key, P in ROADS.items():
 h = out["h401"]
 g = out["gdvp"]
 h["bypass_M"] = h["hist_items"][0]["real_M"]
+for key in ROADS:
+    out[key]["route_km"] = sum(out[key]["segments_km"].values())
+# Land per km of route (km² per km = the average width of the land strip, in km), so corridors of different lengths compare
+for key in ("l1", "l2", "h401", "gdvp"):
+    out[key]["land_km2"] = out[key]["land_ha"] / 100
+    out[key]["land_km2_per_km"] = out[key]["land_km2"] / out[key]["route_km"]
 
 out["grades_M"] = {
     "l1": out["l1"]["grades_M"], "l2": out["l2"]["grades_M"],
@@ -420,14 +449,44 @@ PARK_MIX = {"h401": {"suburban_surface": 0.50, "urban_surface": 0.30, "urban_str
 # Share of the destination space's cost the driver pays directly (ASSUMPTION, grade D): downtown drivers mostly pay;
 # elsewhere parking is mostly free to the driver, paid by employers, landlords and shops (VTPI: ≈5% paid directly in the US).
 PARK_PAID = {"suburban_surface": 0.05, "urban_surface": 0.10, "urban_structure": 0.30, "cbd_underground": 0.80}
+# Who pays (Shoup; VTPI tca0504): a space costs the same whoever pays. The driver pays fees; the rest is either
+# bundled into wages, rents and prices (employers, landlords, shops) or, for City-run spaces, paid by the City net of
+# the fees it collects. City-run spaces: Toronto Parking Authority (Green P), 2025 (tpa-2025-annual-report;
+# toronto-2026-budget-tpa): ≈40,000 off-street and ≈21,000 curbside spaces; parking revenue $157.7 M (on-street
+# $66.3 M, off-street $91.4 M); total costs $144.3 M including $21.2 M municipal property tax and amortization;
+# bike share (revenue $17.1 M) assumed to break even. Its books charge nothing for the City land under the lots or
+# the road space under the meters, so the full resource cost adds land at the VTPI urban rate (≈C$950-4,400 a year
+# per space from suburban to downtown; C$1,500 assumed for Green P's mix, grade D). Property tax is a payment to the
+# City, not a resource cost, so it is left out of the resource cost and counted as City income on the cash basis.
+TPA = {"spaces": 61_000, "revenue": 157.7e6, "costs": 144.3e6 - 17.1e6, "property_tax": 21.2e6,
+       "dividend": 32.807e6, "land_per_space": 1_500}
+TPA["fee_per_space"] = TPA["revenue"] / TPA["spaces"]
+TPA["resource_per_space"] = (TPA["costs"] - TPA["property_tax"]) / TPA["spaces"] + TPA["land_per_space"]
+TPA["net_resource_per_space"] = TPA["resource_per_space"] - TPA["fee_per_space"]  # what the City bears, land included
+TPA["net_cash_per_space"] = -(TPA["dividend"] + TPA["property_tax"]) / TPA["spaces"]  # what the City's books show
+# Share of these commuters' destination spaces that are City-run (ASSUMPTION, grade D): few suburban workplaces use
+# municipal parking; downtown has Green P garages and meters.
+PARK_PUBLIC = {"h401": 0.05, "gdvp": 0.15}
 for key in ("h401", "gdvp"):
     R = out[key]
     mix = PARK_MIX[key]
-    space = sum(SPACE_YEAR[t] * w for t, w in mix.items())
-    paid = sum(SPACE_YEAR[t] * w * PARK_PAID[t] for t, w in mix.items()) / space
+    private_space = sum(SPACE_YEAR[t] * w for t, w in mix.items())
+    private_paid = sum(SPACE_YEAR[t] * w * PARK_PAID[t] for t, w in mix.items())
+    pub = PARK_PUBLIC[key]
+    space = (1 - pub) * private_space + pub * TPA["resource_per_space"]
+    by = {  # per space-year, by payer (full resource cost)
+        "driver": (1 - pub) * private_paid + pub * TPA["fee_per_space"],
+        "bundled": (1 - pub) * (private_space - private_paid),
+        "city": pub * TPA["net_resource_per_space"],
+    }
+    city_cash = pub * TPA["net_cash_per_space"]
+    paid = by["driver"] / space
     # one space per commuting car, used 240 workdays; shared by its occupants
-    R["parking"] = {"space_year": space, "mix": mix, "paid_share": paid,
-                    "ry": space / OCCUPANCY, "trip": space / OCCUPANCY / TRIPS_PER_RIDER_YEAR}
+    per = lambda x: x / OCCUPANCY
+    R["parking"] = {"space_year": space, "mix": mix, "paid_share": paid, "public_share": pub,
+                    "ry": per(space), "trip": per(space) / TRIPS_PER_RIDER_YEAR,
+                    "by_ry": {k: per(v) for k, v in by.items()}, "city_cash_ry": per(city_cash),
+                    "by_trip": {k: per(v) / TRIPS_PER_RIDER_YEAR for k, v in by.items()}}
 # Subways: TTC commuter lots (ttc-255188-commuter-parking-2025, 2024 actuals): 12,043 spaces at 17 stations;
 # operating costs $12.6 M (TPA operation $4.2 M, Hydro One licences $8.3 M, taxes $0.1 M); parking revenue $7.7 M.
 # Plus the land the City owns under its lots (≈2,900 of the spaces are on Hydro One land, already paid through licences),
@@ -439,10 +498,13 @@ lots_total = lots_cash + lots_land
 for key in ("l1", "l2"):
     L = out[key]
     per_boarding = lots_total / subway_boardings
+    k_ry = TRIPS_PER_RIDER_YEAR / subway_boardings
     L["parking"] = {"ry": per_boarding * TRIPS_PER_RIDER_YEAR, "trip": per_boarding, "paid_share": lots_revenue / lots_total,
+                    "by_ry": {"driver": lots_revenue * k_ry, "bundled": 0.0, "city": (lots_total - lots_revenue) * k_ry},
+                    "city_cash_ry": (lots_cash - lots_revenue) * k_ry,
                     "lots_total_M": lots_total / M, "lots_cash_M": lots_cash / M, "lots_land_M": lots_land / M,
                     "lots_revenue_M": lots_revenue / M, "spaces": 12043, "share_parking": 0.02}
-out["parking"] = {"space_year": SPACE_YEAR, "paid": PARK_PAID, "usd22": USD22}
+out["parking"] = {"space_year": SPACE_YEAR, "paid": PARK_PAID, "usd22": USD22, "tpa": TPA, "public": PARK_PUBLIC}
 
 # ---------------------------------------------------------------- travel time
 # Times are on the road itself: ramps, interchanges and the roads leading to them are not included.

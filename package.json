@@ -5,12 +5,14 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
-    "data": "python3 model.py > /dev/null && python3 backtest.py > /dev/null",
+    "data": "python3 model.py > /dev/null && python3 backtest.py > /dev/null && python3 hourly.py > /dev/null && python3 congestion.py > /dev/null",
     "build": "npm run typecheck && npm run data && site/build.sh && vite build --config site/vite.config.ts",
     "dev": "vite --config site/vite.config.ts",
     "preview": "vite preview --config site/vite.config.ts",
     "typecheck": "tsc --noEmit -p site",
-    "pdf": "typst compile --ignore-system-fonts --font-path fonts line2-vs-401-cost-per-rider.typ"
+    "pdf": "typst compile --ignore-system-fonts --font-path fonts line2-vs-401-cost-per-rider.typ",
+    "sanitize": "python3 sanitize_sources.py",
+    "prepare": "git config core.hooksPath .githooks 2>/dev/null || true"
   },
   "devDependencies": {
     "@types/node": "22.20.7",

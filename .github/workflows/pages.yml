@@ -43,6 +43,10 @@ jobs:
           node-version: 22
           cache: npm
 
+      # Saved web pages in sources/ must not carry scripts or their publishers' API keys
+      # (see sanitize_sources.py; the pre-commit hook in .githooks/ normally cleans them).
+      - run: python3 sanitize_sources.py --check
+
       - run: npm ci
       - run: npm run build
 

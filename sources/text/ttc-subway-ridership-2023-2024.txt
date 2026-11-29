@@ -1,0 +1,57 @@
+Toronto Transit Commission
+Subway Ridership, 2023-2024
+   SUBWAY LINE /                                Boardings            SUBWAY LINE /                               Boardings
+   Station                                     Station usage         Station                                    Station usage
+   LINE 1 YONGE-UNIVERSITY                        625,467            LINE 2 BLOOR-DANFORTH                         403,582
+   Bloor-Yonge                                    156,643            Bathurst                                      30,598
+   College                                        39,137             Bay                                           20,980
+   Davisville                                     15,903             Bloor-Yonge                                   121,531
+   Downsview Park                                  5,618             Broadview                                     11,720
+   Dundas                                         72,406             Castle Frank                                   8,943
+   Dupont                                         11,084             Chester                                        6,197
+   Eglinton                                       60,814             Christie                                      11,407
+   Eglinton West                                  13,982             Coxwell                                       13,450
+   Finch                                          70,775             Donlands                                       6,317
+   Finch West                                     18,345             Dufferin                                      26,800
+   Glencairn                                       5,878             Dundas West                                   23,861
+   Highway 407                                     7,649             Greenwood                                      9,567
+   King                                           35,107             High Park                                      9,173
+   Lawrence                                       21,197             Islington                                     25,023
+   Lawrence West                                  19,742             Jane                                          14,953
+   Museum                                          9,604             Keele                                         16,305
+   North York Centre                              16,699             Kennedy                                       42,881
+   Osgoode                                        19,323             Kipling                                       49,392
+   Pioneer Village                                16,570             Lansdowne                                     17,406
+   Queen                                          36,714             Main Street                                   18,682
+   Queen’s Park                                   34,444             Old Mill                                       6,109
+   Rosedale                                        4,875             Ossington                                     22,109
+   Sheppard West                                  19,495             Pape                                          34,506
+   Sheppard-Yonge                                 57,501             Royal York                                    17,337
+   Spadina                                        11,479             Runnymede                                     15,838
+   St. Andrew                                     34,576             Sherbourne                                    24,689
+   St. Clair                                      27,336             Spadina                                       27,601
+   St. Clair West                                 21,013             St. George                                    108,866
+   St. George                                     101,128            Victoria Park                                 32,276
+   St. Patrick                                    23,989             Warden                                        21,843
+   Summerhill                                      5,045             Woodbine                                      10,803
+   Union                                          136,515
+   Vaughan Metropolitan Centre                    20,394
+   Wellesley                                      17,705
+   Wilson                                         21,579
+   York Mills                                     20,498
+   York University                                20,447
+   Yorkdale                                       19,725
+
+   SUBWAY LINE /                                Boardings
+   Station                                     Station usage
+   LINE 4 SHEPPARD                                38,705
+   Bayview                                         6,205
+   Bessarion                                       3,180
+   Don Mills                                      28,709
+   Leslie                                          3,988
+   Sheppard-Yonge                                 35,327
+This table shows the typical number of customer-boardings made on each subway line and the number of customers travelling to and
+from each station platform on a typical weekday in Sep 2023-Aug 2024.
+As of Nov 2023, there were 70 TTC subway stations. Four stations serve two subway lines, and so are listed twice, once for each
+subway line.
+

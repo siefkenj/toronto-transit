@@ -5,8 +5,8 @@
 //                   adds main.js and style.css beside them.
 //   npm run dev     `typst watch` rebuilds the page and the PDF into .site-dev/ whenever the
 //                   report or its data change; this server serves them with main.ts compiled
-//                   on the fly and reloads the page after each rebuild. Editing model.py or
-//                   backtest.py reruns them, which rewrites the JSON the report reads.
+//                   on the fly and reloads the page after each rebuild. Editing model.py,
+//                   backtest.py, hourly.py or congestion.py reruns them, which rewrites the JSON the report reads.
 
 import { spawn, type ChildProcess } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, statSync, watch } from "node:fs";
@@ -57,8 +57,8 @@ function typstSite(): Plugin {
       const rerunModel = () => {
         clearTimeout(modelTimer);
         modelTimer = setTimeout(() => {
-          log.info("model changed: running model.py and backtest.py");
-          const py = spawn("sh", ["-c", "python3 model.py > /dev/null && python3 backtest.py > /dev/null"], {
+          log.info("model changed: running model.py, backtest.py, hourly.py and congestion.py");
+          const py = spawn("sh", ["-c", "python3 model.py > /dev/null && python3 backtest.py > /dev/null && python3 hourly.py > /dev/null && python3 congestion.py > /dev/null"], {
             cwd: ROOT,
             stdio: ["ignore", "inherit", "inherit"],
           });
@@ -66,7 +66,7 @@ function typstSite(): Plugin {
         }, 300);
       };
       const pyWatcher = watch(ROOT, (_event, file) => {
-        if (file === "model.py" || file === "backtest.py") rerunModel();
+        if (["model.py", "backtest.py", "hourly.py", "congestion.py"].includes(file ?? "")) rerunModel();
       });
 
       // Once Typst has written the page, tell the open page to reload.

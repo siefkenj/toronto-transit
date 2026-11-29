@@ -14,105 +14,17 @@
  light rapid transit, run by the Toronto Transit Commiss...">
     <meta name="twitter:image" content="https://d3d0lqu00lnqvz.cloudfront.net/media/home-page-images/a0103c46-7dc7-4df0-b488-fdc41e4de918-resize.jpg">
 
-        <!-- Google Tag Manager -->
-    <script async>
-        (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-        })(window,document,'script','dataLayer','GTM-NT3GRKD');
-    </script>
+        
+    
     <noscript>
         <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NT3GRKD" height="0" width="0" style="display:none;visibility:hidden" ></iframe>
     </noscript>
-    <!-- End Google Tag Manager -->
+    
 
 
-    <!-- Push user ID -->
-    <script>
-        if (document.querySelector('.mainUserSubMenu') !== null) {
-            dataLayer.push({
-                'userID': ''
-            });
-        }
-    </script>
-    <script>
-        const Laravel = {
-            csrfToken: null,
-            locale: "en"
-        };
-
-        // Fetch CSRF token asynchronously
-        (function() {
-            var csrfTokenPromise = null;
-
-            window.getCsrfToken = function() {
-                if (Laravel.csrfToken) {
-                    return Promise.resolve(Laravel.csrfToken);
-                }
-
-                if (!csrfTokenPromise) {
-                    csrfTokenPromise = fetch('/csrf-token', {
-                        credentials: 'same-origin'
-                    })
-                        .then(function(response) {
-                            return response.json();
-                        })
-                        .then(function(data) {
-                            Laravel.csrfToken = data.token;
-                            return Laravel.csrfToken;
-                        })
-                        .finally(function() {
-                            csrfTokenPromise = null;
-                        });
-                }
-
-                return csrfTokenPromise;
-            };
-
-            window.getCsrfToken().catch(function(error) {
-                console.error('Error fetching CSRF token:', error);
-            });
-
-            // Auto-inject CSRF token into forms before submission
-            document.addEventListener('submit', function(event) {
-                var form = event.target;
-                if (!form.method || form.method.toLowerCase() !== 'post') {
-                    return;
-                }
-
-                function upsertTokenInput(token) {
-                    var existingInput = form.querySelector('input[name="_token"]');
-                    if (!existingInput) {
-                        existingInput = document.createElement('input');
-                        existingInput.type = 'hidden';
-                        existingInput.name = '_token';
-                        form.appendChild(existingInput);
-                    }
-                    existingInput.value = token;
-                }
-
-                if (Laravel.csrfToken) {
-                    upsertTokenInput(Laravel.csrfToken);
-                    return;
-                }
-
-                event.preventDefault();
-                window.getCsrfToken()
-                    .then(function(token) {
-                        if (!token) {
-                            return;
-                        }
-
-                        upsertTokenInput(token);
-                        form.submit();
-                    })
-                    .catch(function(error) {
-                        console.error('Error loading CSRF token before submit:', error);
-                    });
-            });
-        })();
-    </script>
+    
+    
+    
 
     
         <title>Toronto Subway | The Canadian Encyclopedia</title>
@@ -155,7 +67,7 @@
         <link rel="canonical" href="https://thecanadianencyclopedia.ca/en/article/toronto-subway">
         <link rel="alternate" hreflang="fr" href="https://thecanadianencyclopedia.ca/fr/article/metro-de-toronto">
         
-    <!-- preload fonts -->
+    
     <link rel="preload" href="https://thecanadianencyclopedia.ca/fonts/publico/Publico-Roman.ttf?v=da5cf4834925266e3fe9373d7c20987a" as="font" type="font/ttf" crossorigin>
     <link rel="preload" href="https://thecanadianencyclopedia.ca/fonts/publico/Publico-Bold.ttf?v=3ad7881260304548a929a8add091efad" as="font" type="font/ttf" crossorigin>
     <link rel="preload" href="https://thecanadianencyclopedia.ca/fonts/publico/Publico-Italic.ttf?v=a670bc7591f940131b96c1427a8bfcf9" as="font" type="font/ttf" crossorigin>
@@ -164,106 +76,17 @@
     <link rel="preload" href="https://thecanadianencyclopedia.ca/fonts/avenir/Avenir-Heavy.ttf?v=6880b7f440fee3d3d23778d295fda4fc" as="font" type="font/ttf" crossorigin>
     <link rel="preload" href="https://thecanadianencyclopedia.ca/fonts/avenir/Avenir-Oblique.ttf?v=b934234a7cf41ebc3b0ed646c856d94a" as="font" type="font/ttf" crossorigin>
     <link rel="preload" href="https://thecanadianencyclopedia.ca/fonts/avenir/Avenir-HeavyOblique.ttf?v=86f5c8cc80dbc9fdac444dacf0798808" as="font" type="font/ttf" crossorigin>
-    <!-- end preload fonts -->
+    
 
     <link rel="stylesheet" type="text/css" href="https://thecanadianencyclopedia.ca/css/styles.css?v=694c67c93c4b542cf362e14581ccc395">
     <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/Trumbowyg/2.20.0/ui/trumbowyg.min.css">
-        <script>
-            // Polyfill if IE11
-            var isIE11 = !!window.MSInputMethodContext && !!document.documentMode;
-            if (isIE11) {
-                document.write('<script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js"><\/script>');
-            }
+        
+    
+    
 
-            if ('serviceWorker' in navigator ) {
-              window.addEventListener('load', function() {
-                  navigator.serviceWorker.register('/service-worker.js').then(function(registration) {
-                      // Registration was successful
-                      console.log('ServiceWorker registration successful with scope: ', registration.scope);
-                  }, function(err) {
-                      // registration failed :(
-                      console.log('ServiceWorker registration failed: ', err);
-                  });
-              });
-          }
-    </script>
-    <script src="https://code.jquery.com/jquery-2.2.4.min.js" integrity="sha256-BbhdlvQf/xTY9gja0Dq3HiwQF8LaCRTXxZKRutelT44=" crossorigin="anonymous"></script>
-    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
-
-    <!-- schema.org definitions -->
-        <script type="application/ld+json">
-        {
-            "@context": "https://schema.org",
-            "@type": "Article",
-            "mainEntityOfPage": "https://thecanadianencyclopedia.ca/en/article/toronto-subway",
-            "headline": "Toronto Subway",
-            "description": "&lt;p&gt;The Toronto subway is part of a larger public transportation network, including &lt;a href=&quot;http://thecanadianencyclopedia.ca/en/article/streetcars/&quot;&gt;streetcars&lt;/a&gt;, &lt;a href=&quot;http://thecanadianencyclopedia.ca/en/article/bus-transportation/&quot;&gt;buses&lt;/a&gt; and 
- &lt;a href=&quot;http://thecanadianencyclopedia.ca/en/article/subways-and-light-rapid-transit/&quot;&gt;light rapid transit&lt;/a&gt;, run by the Toronto Transit Commission (TTC). It opened on 30 March 1954, making it Canada’s first subway. Since then, it has grown from a single, 12-station line running 7.4 km beneath Yonge Street to a three-line system encompassing 
- 70 stations running 70.1 km. In 2024, the TTC recorded 181 million passenger trips on the Toronto subway.&lt;/p&gt;",
-            "image": [
-                "https://d3d0lqu00lnqvz.cloudfront.net/media/home-page-images/a0103c46-7dc7-4df0-b488-fdc41e4de918-resize.jpg"
-            ],
-                        "author": [
-                            {
-                    "@type": "Person",
-                    "name": "Jamie Bradburn",
-                    "url": "https://thecanadianencyclopedia.ca/en/author/jamie-bradburn"
-                }                        ],
-                                    "revisor": {
-                "@type": "Person",
-                "name": "Jessica Poulin"
-            },
-                                    "publisher": {
-                "@type": "Organization",
-                "@id":"https://thecanadianencyclopedia.ca/#organization",
-                "name": "The Canadian Encyclopedia",
-                "url": "https://thecanadianencyclopedia.ca",
-                "logo": {
-                    "@type": "ImageObject",
-                    "url": "https://thecanadianencyclopedia.ca/images/logo-en.svg"
-                }
-            },
-            "datePublished": "2016-01-26 14:11:16",
-            "dateModified": "2025-06-23 14:47:09"
-        }
-    </script>
-    <script type="application/ld+json">
-        {
-            "@context": "https://schema.org",
-            "@type": "Organization",
-            "additionalType": "Charity",
-            "@id": "https://thecanadianencyclopedia.ca/#organization",
-            "name": "The Canadian Encyclopedia",
-            "url": "https://thecanadianencyclopedia.ca",
-            "description": "The Canadian Encyclopedia is a free, bilingual online resource and the only established national encyclopedia of its kind in the world. It offers the largest collection of authored, accurate and continually updated articles focused on Canada’s history and culture.",
-            "nonprofitStatus": "Nonprofit",
-            "logo": "https://thecanadianencyclopedia.ca/images/logo-en.svg",
-            "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "10 Adelaide Street East, Suite 400",
-                "addressLocality": "Toronto",
-                "addressRegion": "ON",
-                "postalCode": "M5C 1J3",
-                "addressCountry": "CA"
-            },
-            "contactPoint": [
-                {
-                    "@type": "ContactPoint",
-                    "contactType": "Customer Service",
-                    "telephone": "+1-866-701-1867",
-                    "contactOption": "TollFree",
-                    "areaServed": "CA",
-                    "availableLanguage": [
-                        "English"
-                    ],
-                    "email": "mailto:info@historicacanada.ca"
-                }
-            ],
-            "sameAs": [
-                "https://www.facebook.com/TheCanadianEncyclopedia"
-            ]
-        }
-    </script>
+    
+        
+    
 </head>
 <body id="body" data-lang="en" class="haveSidebar en ">
     
@@ -1342,7 +1165,7 @@
                                     </ul>
     </div>
 
-<!-- Related Collections -->
+
     <div class="callouts-layout main-grid__content--full">
     <h3 id="associated_collections" class="callouts-layout__title">Associated Collections</h3>
 
@@ -1371,7 +1194,7 @@
             </div>
 </div>
 
-<!-- Related Articles -->
+
      <div class="callouts-layout main-grid__content--full">
     <h3 id="recommended" class="callouts-layout__title">Recommended</h3>
 
@@ -1753,69 +1576,32 @@
         </svg>
     </div>
 
-    <script type="text/javascript" src="https://thecanadianencyclopedia.ca/js/manifest.js?v=069add80cc340895762d04c204a6279a"></script>
-    <script type="text/javascript" src="https://thecanadianencyclopedia.ca/js/vendor.js?v=bad4c73f65ec1c7706543fa4a9ea4830"></script>
-    <script type="text/javascript" src="https://thecanadianencyclopedia.ca/js/app.js?v=732c999e84505f3f97f812be32adbaba"></script>
-    <script type="text/javascript" src="https://thecanadianencyclopedia.ca/js/layout.js?v=beaebd25c9a5059050695d1edaf766de"></script>
-    <script type="text/javascript" src="https://thecanadianencyclopedia.ca/js/header.js?v=cf920b9df19b6923030539053092c22a"></script>
-    <script type="text/javascript" src="https://thecanadianencyclopedia.ca/js/event-bus.js?v=5e4c1d3e6f42f0c3e6c9410dd9164894"></script>
-    <script type="text/javascript" src="https://thecanadianencyclopedia.ca/js/image-scale.js?v=9c719b6e3da705632a5f6afd99100d6d"></script>
+    
+    
+    
+    
+    
+    
+    
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/Trumbowyg/2.20.0/trumbowyg.min.js"></script>
-<script src="https://www.google.com/recaptcha/api.js?render=6LeIWwglAAAAANriZBXJ8HgScx2u6jGAx0gY0GKm"></script>
-<script src="https://apis.google.com/js/platform.js" async defer></script>
-<script type="text/javascript" src="https://thecanadianencyclopedia.ca/js/translation.js?v=a3f9725a0fa63532641e92a0a162c819"></script>
+    
 
 
-<script type="text/javascript">
-    // Don't have choice to let this here to use blade helper
-            //======== Send Edit form in a Ajax Call ========
-        $("form.form-submit-edit").submit(function(e){
 
-            var form = $(this);
-            var url = form.attr('action');
-            var articleID = $('#articleID').val();
 
-            $('.form-error-list ul').empty();
 
-            $.ajax({
-                type: "POST",
-                url: url,
-                data: form.serialize(), // serializes the form's elements.
-                success: function(data){
-                    // Trigger Close Popup
-                    // Show Thank You Popup + Overlay
-                    $('#popup-edit .popup-close').trigger('click');
-                    $('#popup-thankyou').addClass('open');
-                    $('#overlayPopup').show();
-                    // location.reload();
-                },
-                error: function(data) {
-                    var getErrors = data.responseJSON.errors;
-                    var errorObj = $.parseJSON(getErrors);
 
-                    $.each(errorObj, function () {
-                        var createErrorList = '<li>'+this+'</li>';
-                        $('.form-error-list ul').append(createErrorList);
-                    });
 
-                }
-            });
+    
+    
+    
+    
 
-            e.preventDefault(); // avoid to execute the actual submit of the form.
-        });
-    </script>
 
-    <script src="https://thecanadianencyclopedia.ca/js/media-player.js?v=b88d5e9621d421da17ae8b3a843de13d"></script>
-    <script type="text/javascript" src="https://thecanadianencyclopedia.ca/js/definitions.js?v=28d0129e9c4b87f954874a5d2b5b7a97"></script>
-    <script type="text/javascript" src="https://thecanadianencyclopedia.ca/js/lazyload.min.js?v=c1238b309b71a0d2a1f46179635b599d"></script>
-    <script type="text/javascript" src="https://thecanadianencyclopedia.ca/js/paginations.js?v=6905777e811467f41e2e088210176316"></script>
 
-<script src="https://thecanadianencyclopedia.ca/js/jquery.bxslider.min.js?v=bfd4910619ed60fb9b0845febda829d5"></script>
-<script type="text/javascript" src="https://thecanadianencyclopedia.ca/js/article-sidebar.js?v=e97e053cb7e4027e6a61608b40931fe7"></script>
-<script type="text/javascript" src="https://thecanadianencyclopedia.ca/js/article.js?v=01c826076785255e1e3fc8e97d14f8a0"></script>
 
-    <script type="text/javascript" src="https://thecanadianencyclopedia.ca/js/search.js?v=eacb3b1a84123051ec61eb857ff19bed"></script>
-        <script defer type="text/javascript" src="https://thecanadianencyclopedia.ca/js/donation-banner.js?v=5e68bfdf44f6a88764acc893bd050a88"></script>
+
+    
+        
         </body>
 </html>

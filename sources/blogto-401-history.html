@@ -7,35 +7,19 @@
 <head>
 <link rel="preconnect" href="https://pantry.blogto.com">
 <link rel="preconnect" href="https://display.blogto.com">
-<!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y8FQYHZ5SK"></script>
-<script>
-	window.dataLayer = window.dataLayer || [];
-	// function gtag()
-	// gtag('js', new Date());
-	// gtag('config', 'G-Y8FQYHZ5SK');
-</script>
 
-<!-- Apple login script api -->
 
-<script
- src="https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js">
-</script>
+
+
+
+
+
 
 <link rel="stylesheet" href="https://olytics.omeda.com/olytics/css/v3/p/olytics.css" />
 
 
 
 
-<!-- Adding new (second) GTM tag -->
-
-
-
-
-
-
-<!--   End of New (second) GTM tags -->
-  <!-- Pre-connect links: Establish faster network connections to speed up ad loading -->
 
 
 
@@ -44,303 +28,40 @@
 
 
 
-
-
-
-
-
-
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-T24HWP4');</script>
-<!-- End Google Tag Manager -->
-
-<script>
-    
-        window.adKeywords = '';
-    
-</script>
-
-
-
-
-<script>
-    window.articleName = "a_brief_history_of_highway_401_in_toronto";
-    window.articleType = "City";
-
-    googletag = window.googletag || { cmd: [] };
-
-    googletag.cmd.push(function() {
-        googletag.pubads().setTargeting("article_name", window.articleName);
-        googletag.pubads().setTargeting("article_category", window.articleType);
-
-        if (typeof adKeywords !== "undefined" && adKeywords) {
-            googletag.pubads().setTargeting("keyword", adKeywords);
-        }
-
-        googletag.enableServices();
-    });
-</script>
-
-
-<script type='text/javascript'>
-
-    // Make vfQ available or use existing one if already loaded
-    window.vfQ = window.vfQ || [];
-    window.vfQ.push(() => {
-        // viafoura is loaded and window.vf is available
-        window.vf.$prepublish((channel, event, ...args) => {
-            console.log("Viafora Login Link channel:", channel, "event:", event, "... args:", args);
-        if (channel === 'authentication' && event === 'required' || channel === 'authentication' && event === 'needed') {
-            window.vf.$publish("tray", "close");
-            // add here the handler to trigger your authentication login flow
-
-            console.log("trigger the login modal box");
-            if(args[0].method === 'login') {
-                console.log("args[0].method === 'login'");
-            }
-            else {
-                console.log("args[0].method !== 'login'");
-            }
-            
-            setTimeout(
-            () => {
-                console.log("100 milliseconds later, we try to dispatch that action ...");
-
-                if (args[0].method === 'login') {
-                    window.freshDaily.articleDetailPageAppStore.dispatch({
-                        type: 'DISPLAY_LOGIN_MODAL',
-                        data: {
-                            callerControl: false,
-                            objectId: null,
-                            ratingValue: null
-                        }
-                    }); 
-                }
-                else {
-                    window.freshDaily.articleDetailPageAppStore.dispatch({
-                        type: 'DISPLAY_SIGN_UP_MODAL',
-                        data: {
-                            callerControl: false,
-                            objectId: null,
-                            ratingValue: null
-                        }
-                    }); // <-- you forgot this closing bracket
-                }
-
-            }, 100
-);
-           
-            console.log("window.freshDaily.articleDetailPageAppStore()", window.freshDaily.articleDetailPageAppStore);
-            return false;
-        }
-
-
-
-        else {
-            return { channel, event, args };
-        }
-        });
-
-
-        window.vf.$subscribe('authentication', 'logout', async () => {
-            // add here the handler to trigger your authentication logout flow
-            console.log('this is where we are supposed to log out of the blogTO login system');
-            // add the next string - redirect to the same page
-            var typeMapping = {
-            "real": "real-estate-toronto",
-            "best": "toronto",
-            "eat": "eat_drink",
-            "fashion": "fashion_style",
-            "sports": "sports_play"
-            };
-
-            var rawType = "city";
-            var category = Object.keys(typeMapping).find(key => rawType.includes(key)) 
-                            ? typeMapping[Object.keys(typeMapping).find(key => rawType.includes(key))]
-                            : rawType;
-            // return url is the location of where ever we are 
-
-            
-
-            var returnUrl = `https://staging.blogto.com/${category}/2020/7/a_brief_history_of_highway_401_in_toronto/`;
-            // logout url is the url of what ever site we're on / logout path ? returnUrl=urlencoded(returnUrl)
-            // when we go to the location url it'll be a special django endpoint that will remove all of the cookies pertaining to be logged and issue a 307 redirect to the return url
-            var logoutUrl = ``
-            
-            
-            console.log('viafoura logout');
-            await window.vf.session.logout();
-            console.log('viafoura logout function - return url ');
-            window.freshDaily.AuthManager.logout(returnUrl);
-            
-
-        });
-    });
-
-    
-</script>
- <script>
-window.vf.$subscribe('login', 'failure', function(errorContext) {
-    if (errorContext.error_key == 'login_banned' && errorContext.isPermanent == '1') { 
-            alert('Permanent ban: ' + errorContext.reason)
-            console.log(errorContext.reason);
-    } 
-    else if (errorContext.error_key == 'login_banned' && errorContext.isPermanent == '0') {
-            alert('Banned until: ' + errorContext.endDate + 'because of:' + errorContext.reason)
-            console.log(errorContext.reason);
-            }
-    else {
-            console.log(errorContext.reason);
-    }
-});
-</script> 
-
-
-<script>
-    // Get the current page's query string (e.g. "?apple_login=1")
-    const queryString = window.location.search;
   
-    // Create URLSearchParams object from the query string
-    const urlParams = new URLSearchParams(queryString);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   
-    // Check if apple_login equals "1"
-    if (urlParams.get("apple_login") === "1") {
-      // Your code here, e.g., show a message, redirect, or call a function
-      console.log("apple_login is 1 on this page!");
-    }
-  </script>
-
-<script>
-    /**
-     * Dynamically generates an ad and inserts it into the template when the Viafoura conversations widget requests an ad.
-     * Adapted from: https://support.google.com/dfp_premium/answer/4578089?hl=en#infiniteContents
-     * @param  {String} slotName - id of the element to render the ad in
-     */
-
-    window.articleId = "a_brief_history_of_highway_401_in_toronto";
-
-    function generateCommentAd(slotName) {
-        // Generate next slot name
-        var adUnitString = '/70671651/BlogTO_Viafoura_Comment'; // This string should be replaced by your
-                                                // network code and ad unit you are targeting
-        var size = [300, 250]; // the comment ad positions can accommodate any ad size,
-                              // but we recommend not using very tall ads and using ad size
-                              // mapping for different device sizes. See ad size mapping below
-        // Define the slot itself, call display() to
-        // register the div and refresh() to fetch the ad.
-        googletag.cmd.push(function() {
-            // Destroy any lingering ad slots if they exist in the widget
-            const slots = googletag.pubads().getSlots()
-                .filter((slot) => slot.getSlotElementId() === slotName);
-            googletag.destroySlots(slots);
-            // Define ad sizes based on viewport size
-            // NOTE ads are not responsive but new ads will be rendered to the appropriate size
-            // Adapted from https://support.google.com/dfp_premium/answer/4578089?hl=en#responsiveDesign
-            var mapping = googletag.sizeMapping()
-                .addSize([100, 100], [88, 31]) // Small ad
-                .addSize([320, 400], [[320, 50], [300, 50]]) // Accepts both common mobile banner formats
-                .addSize([320, 700], [300, 250]) // Same width as mapping above, more available height
-                .addSize([750, 200], [300, 250]) // Landscape tablet
-                .build();
-            // Create a new ad slot, pointing to the slotName given to this function
-            var slot = googletag.defineSlot(adUnitString, size, slotName)
-                .defineSizeMapping(mapping)
-                .addService(googletag.pubads());
-            slot.setTargeting('article_id', window.articleId).setTargeting('vf_placement', 'comment');
-                // Add any targeting or any other modifications to the ad here
-                
-            // Display the new ad
-            googletag.display(slotName);
-            googletag.pubads().refresh([slot]);
-        });
-    };
-
-    function generateConversationStarter(slotName) {
-        // Generate next slot name
-        var adUnitString = '/70671651/BlogTO_Viafoura_Comment'; // This string should be replaced by your
-                                                // network code and ad unit you are targeting
-        var size = [300, 250]; // the comment ad positions can accommodate any ad size,
-                              // but we recommend not using very tall ads and using ad size
-                              // mapping for different device sizes. See ad size mapping below
-        // Define the slot itself, call display() to
-        // register the div and refresh() to fetch the ad.
-        googletag.cmd.push(function() {
-            // Destroy any lingering ad slots if they exist in the widget
-            const slots = googletag.pubads().getSlots()
-                .filter((slot) => slot.getSlotElementId() === slotName);
-            googletag.destroySlots(slots);
-            // Define ad sizes based on viewport size
-            // NOTE ads are not responsive but new ads will be rendered to the appropriate size
-            // Adapted from https://support.google.com/dfp_premium/answer/4578089?hl=en#responsiveDesign
-            var mapping = googletag.sizeMapping()
-                .addSize([100, 100], [88, 31]) // Small ad
-                .addSize([320, 400], [[320, 50], [300, 50]]) // Accepts both common mobile banner formats
-                .addSize([320, 700], [300, 250]) // Same width as mapping above, more available height
-                .addSize([750, 200], [300, 250]) // Landscape tablet
-                .build();
-            // Create a new ad slot, pointing to the slotName given to this function
-            var slot = googletag.defineSlot(adUnitString, size, slotName)
-                .defineSizeMapping(mapping)
-                .addService(googletag.pubads());
-            slot.setTargeting('article_id', window.articleId).setTargeting('vf_placement', 'conversationStarter');
-                // Add any targeting or any other modifications to the ad here
-            // Display the new ad
-            googletag.display(slotName);
-            googletag.pubads().refresh([slot]);
-        });
-    };
-
-    function generateContentRecirculationAd(slotName) {
-        // TRENDING CONVERSATIONS AD INTEGRATION CODE HERE
-        // Configure similarly to Comments, except
-        // the ad size is limited to 300x250
-
-        var adUnitString = '/70671651/BlogTo_Viafoura_Trending'; // This string should be replaced by your
-                                                // network code and ad unit you are targeting
-        var size = [300, 250]; // the comment ad positions can accommodate any ad size,
-                              // but we recommend not using very tall ads and using ad size
-                              // mapping for different device sizes. See ad size mapping below
-        // Define the slot itself, call display() to
-        // register the div and refresh() to fetch the ad.
-        googletag.cmd.push(function() {
-            // Destroy any lingering ad slots if they exist in the widget
-            const slots = googletag.pubads().getSlots()
-                .filter((slot) => slot.getSlotElementId() === slotName);
-            googletag.destroySlots(slots);
-            // Define ad sizes based on viewport size
-            // NOTE ads are not responsive but new ads will be rendered to the appropriate size
-            // Adapted from https://support.google.com/dfp_premium/answer/4578089?hl=en#responsiveDesign
-            var mapping = googletag.sizeMapping()
-                .addSize([100, 100], [88, 31]) // Small ad
-                .addSize([320, 400], [[320, 50], [300, 50]]) // Accepts both common mobile banner formats
-                .addSize([320, 700], [300, 250]) // Same width as mapping above, more available height
-                .addSize([750, 200], [300, 250]) // Landscape tablet
-                .build();
-            // Create a new ad slot, pointing to the slotName given to this function
-            var slot = googletag.defineSlot(adUnitString, size, slotName)
-                .defineSizeMapping(mapping)
-                .addService(googletag.pubads());
-            slot.setTargeting('article_id', window.articleId).setTargeting('vf_placement', 'trending');
-                // Add any targeting or any other modifications to the ad here
-            // Display the new ad
-            googletag.display(slotName);
-            googletag.pubads().refresh([slot]);
-        });
-}
-    // Subscribe to the viafoura event when the viafoura object is ready
-    window.vfQ = window.vfQ || [];
-    window.vfQ.push(function() {
-        window.vf.$subscribe('vf-ads', 'requestCommentAd', generateCommentAd);
-        window.vf.$subscribe('vf-ads', 'requestContentRecirculationAd', generateContentRecirculationAd);
-        window.vf.$subscribe('vf-ads', 'requestConversationStarter', generateConversationStarter);
 
 
-    });
-    </script>
+
+
+
 
 
 
@@ -430,70 +151,40 @@ The Toronto portion of the road, built as a…">
     
 
 
-    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
+    
     
 <link rel="icon" type="image/png" href="/favicon.png">
-<script>
 
-
-(function(d, s, id){
-    var js, fjs = d.getElementsByTagName(s)[0];
-    if (d.getElementById(id)) {return;}
-    js = d.createElement(s); js.id = id;
-    js.src = "https://connect.facebook.net/en_US/sdk.js";
-    fjs.parentNode.insertBefore(js, fjs);
-  }(document, 'script', 'facebook-jssdk')
-);
-
-
-</script>
 
 
 
 
 <div id="fb-root"></div>
-<script async defer crossorigin="anonymous" src="https://connect.facebook.net/ur_PK/sdk.js#xfbml=1&version=v22.0"></script>
+
 
 <meta name="robots" content="max-image-preview:large">
 
-<script async src="https://www.googletagservices.com/tag/js/gpt.js"></script>
 
 
-<!-- Permutive script -->
 
-<script>
-    !function(e,o,n,i){if(!e){e=e||{},window.permutive=e,e.q=[];var t=function(){return([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g,function(e){return(e^(window.crypto||window.msCrypto).getRandomValues(new Uint8Array(1))[0]&15>>e/4).toString(16)})};e.config=i||{},e.config.apiKey=o,e.config.workspaceId=n,e.config.environment=e.config.environment||"production",(window.crypto||window.msCrypto)&&(e.config.viewId=t());for(var g=["addon","identify","track","trigger","query","segment","segments","ready","on","once","user","consent"],r=0;r<g.length;r++){var w=g[r];e[w]=function(o){return function(){var n=Array.prototype.slice.call(arguments,0);e.q.push({functionName:o,arguments:n})}}(w)}}}(window.permutive,"0ea2a05e-6882-4e71-856c-188a1c9281d1","a564e303-c351-48a1-b5d1-38585e343734",{});
-    window.googletag=window.googletag||{},window.googletag.cmd=window.googletag.cmd||[],window.googletag.cmd.push(function(){if(0===window.googletag.pubads().getTargeting("permutive").length){var e=window.localStorage.getItem("_pdfps");window.googletag.pubads().setTargeting("permutive",e?JSON.parse(e):[]);var o=window.localStorage.getItem("permutive-id");o&&(window.googletag.pubads().setTargeting("puid",o),window.googletag.pubads().setTargeting("ptime",Date.now().toString())),window.permutive.config.viewId&&window.googletag.pubads().setTargeting("prmtvvid",window.permutive.config.viewId),window.permutive.config.workspaceId&&window.googletag.pubads().setTargeting("prmtvwid",window.permutive.config.workspaceId)}});
-    permutive.addon('web', {});
-  </script>
-  <script async src="https://a564e303-c351-48a1-b5d1-38585e343734.edge.permutive.app/a564e303-c351-48a1-b5d1-38585e343734-web.js"></script>
 
-<!-- End of permutive script -->
 
-<!--[if lt IE 9]>
-<script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.min.js"></script>
-<![endif]-->
 
-<!-- Facebook Pixel Code -->
-<script>
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window,document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-     fbq('init', '833832351168298'); 
-    fbq('track', 'PageView');
-    </script>
+  
+
+
+
+
+
+
+
     <noscript>
      <img height="1" width="1" 
     src="https://www.facebook.com/tr?id=833832351168298&ev=PageView
     &noscript=1"/>
     </noscript>
 
-    <script type="text/javascript">!(function(o,_name){o[_name]=o[_name]||function $(){($.q=$.q||[]).push(arguments)},o[_name].v=o[_name].v||2,o[_name].s="1";!(function(t,o,n,c){function a(n,c){try{a=t.localStorage,(n=JSON.parse(a.getItem("_aQS02NjJGRTdGODExQTY4NzFBQTc1M0FCQjAtMg")).lgk||[])&&(c=t[o].pubads())&&n.forEach((function(t){t&&t[0]&&c.setTargeting(t[0],t[1]||"")}))}catch(f){}var a}try{(c=t[o]=t[o]||{}).cmd=c.cmd||[],typeof c.pubads===n?a():typeof c.cmd.unshift===n?c.cmd.unshift(a):c.cmd.push(a)}catch(f){}})(window,"googletag","function");;})(window,decodeURI(decodeURI('ad%6d%2569%25%372%256%31l')));!(function(t,c,o,$){o=t.createElement(c),t=t.getElementsByTagName(c)[0],o.async=1,o.src="https://coolguesthouse.com/chunks/325e6c/2ed096f6c6_3740527f047f072932395b7f0d4ad5.v1.js",($=0)&&$(o),t.parentNode.insertBefore(o,t)})(document,"script");</script>
+    
 
 
 
@@ -504,22 +195,11 @@ The Toronto portion of the road, built as a…">
 
 
 
-    <script>
-      window.olytics||(window.olytics=[]),window.olytics.methods=["fire","confirm"],window.olytics.factory=function(i){return function(){var t=Array.prototype.slice.call(arguments);return t.unshift(i),window.olytics.push(t),window.olytics}};for(var i=0;i<window.olytics.methods.length;i++){var method=window.olytics.methods[i];window.olytics[method]=window.olytics.factory(method)}olytics.load=function(i){if(!document.getElementById("olyticsImport")){window.a=window.olytics;var t=document.createElement("script");t.async=!0,t.id="olyticsImport",t.type="text/javascript";var o="";void 0!==i&&void 0!==i.oid&&(o=i.oid),t.setAttribute("data-oid",o),t.src="https://olytics.omeda.com/olytics/js/v3/p/olytics.min.js",t.addEventListener("load",function(t){for(olytics.initialize({Olytics:i});window.a.length>0;){var o=window.a.shift(),s=o.shift();olytics[s]&&olytics[s].apply(olytics,o)}},!1);var s=document.getElementsByTagName("script")[0];s.parentNode.insertBefore(t,s)}},olytics.load({oid:"37177c3f52244230a913818760c40356"});
-    </script>
+    
     
     
 
-<script>
-    //blogto.com Page Visit
-        olytics.fire({
-           behaviorId : '2672C9123356A8B',
-           category :  "City",
-           tag : "toronto,history,401,highway,macdonald\u002Dcartier,highway,heroes,bypass",
-           author : "",
-          
-       });
- </script>
+
 
     
     
@@ -527,19 +207,8 @@ The Toronto portion of the road, built as a…">
 
 
     
-    <script>
-
-        var _gaq = _gaq || [];
-        _gaq.push(['_setAccount', 'UA-220979-1']);
-        _gaq.push(['_trackPageview']);
-        (function () {
-            var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
-            ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
-            var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
-        })();
-
-    </script>
-    <script type="text/javascript">var _sf_startpt=(new Date()).getTime()</script>
+    
+    
 
     
     
@@ -551,131 +220,27 @@ The Toronto portion of the road, built as a…">
     
 
     
-    <script type="text/javascript">
-        window.freshDaily = {
-            "initializers": [],
-            "preProcessors": [],
-            "deferredAdvertMap": {},
-            "advertMap": {},
-            "staticRoot": "https://blogto-production2-baselayer-static-assets.blogto.com/static/",
-            "mediaRoot": "https://blogto-production2-baselayer-display.blogto.com/"
-        };
-    </script>
-
-    <script>
-        function onRelatedVideoPlay(videoId, youtubeCode) {
-            const previouslyOpenedVideos = Array.from(document.querySelectorAll(".related-video"));
-
-            previouslyOpenedVideos.map(video => {
-              const youtubeIframe = video.querySelectorAll("iframe");
-
-              if (youtubeIframe) {
-                video.querySelectorAll(".related-video-wrapper")[0].innerHTML = "";
-                video.className = "related-video";
-              }
-            });
-
-            if (youtubeCode) {
-                const customPlayVideoEvent = new CustomEvent("playButtonClick");
-
-                window.dispatchEvent(customPlayVideoEvent);
-
-                document.querySelectorAll(`.related-video[data-video-id="${videoId}"]`)[0].className += " video-active";
-                document.querySelectorAll(`.related-video[data-video-id="${videoId}"] .related-video-wrapper`)[0].innerHTML =
-                    `<iframe width="337"
-                             height="337"
-                             src="https://www.youtube.com/embed/${youtubeCode}?autoplay=1&rel=0"
-                             frameBorder="0"
-                             controls="0"
-                             allow="autoplay"
-                             allowFullScreen/>`;
-            }
-        }
-    </script>
-
-    <script>
-      function sleep(ms) {
-          return new Promise(resolve => setTimeout(resolve, ms));
-      }
-    </script>
-
-    <script>
-        function kebabCaseToCamelCase(string) {
-          return string.replace(/-([a-z])/g, function (g) { return g[1].toUpperCase(); });
-        }
-    </script>
-
+    
 
     
-      <!-- OneSignal Code -->
-      <script src="https://cdn.onesignal.com/sdks/OneSignalSDK.js" async=""></script>
-      <script>
-        window.OneSignal = window.OneSignal || [];
-        OneSignal.push(function() {
-          OneSignal.init({
-            appId: "b9950f9f-a70d-41ac-8bbf-38890d6ca4d7"
-          });
-        });
-      </script>
-      <!-- End OneSignal Code -->
+
+    
+
     
 
 
-     <!-- chartbeat tracking code -->
-     <script type="text/javascript">
-
-       function chartbeatFunction() {
-
-        /** CONFIGURATION START **/
-        var chartbeat_data={uid:40495,domain:"blogto.com",useCanonical:true};
-        var section_value = ''
-        var author_value = ''
+    
+      
+      
+      
+      
+    
 
 
-        var section_data = document.getElementsByClassName("current_section_value");
-        var author_data = document.getElementsByClassName("current_author_value");
-
-
-          
-        if(section_data.length > 0){
-          section_value = section_data[0].innerText;
-        }
-
-        
-        if(author_data.length > 0){
-          author_value = author_data[0].innerText;
-        }
-
-
-
-        var _sf_async_config = window._sf_async_config = (window._sf_async_config || {});
-        _sf_async_config.uid = chartbeat_data.uid;
-        _sf_async_config.domain = chartbeat_data.domain; //CHANGE THIS TO THE ROOT DOMAIN
-        _sf_async_config.flickerControl = false;
-        _sf_async_config.useCanonical = true;
-        _sf_async_config.useCanonicalDomain = true;
-        _sf_async_config.sections = section_value; // CHANGE THIS TO YOUR SECTION NAME(s)
-        _sf_async_config.authors = author_value; // CHANGE THIS TO YOUR AUTHOR NAME(s)
-        /** CONFIGURATION END **/
-        function loadChartbeat() {
-            var e = document.createElement('script');
-            var n = document.getElementsByTagName('script')[0];
-            e.type = 'text/javascript';
-            e.async = true;
-            e.src = '//static.chartbeat.com/js/chartbeat.js';;
-            n.parentNode.insertBefore(e, n);
-        }
-        loadChartbeat();
-
-       }
-
-      chartbeatFunction();
-      document.addEventListener('DOMContentLoaded', (event) => {
-        chartbeatFunction();
-      });
-    </script>
-    <script async src="//static.chartbeat.com/js/chartbeat_mab.js" ></script>
-    <!-- end chartbeat code -->   
+     
+     
+    
+       
 
   
 
@@ -687,207 +252,11 @@ article-detail-page rich-content-page
   
 <input type="hidden" id="site_information" value=""  />
 
-<script type="text/javascript">
-    var conf_dict_list = {};
-    
-      conf_dict_list["name"] = "blogTO";
-    
-      conf_dict_list["city"] = "Toronto";
-    
-      conf_dict_list["slug"] = "toronto";
-    
-      conf_dict_list["site_name"] = "blogto";
-    
-      conf_dict_list["title"] = "blogTO";
-    
-      conf_dict_list["description"] = "Toronto&#x27;s source for local news and culture, restaurant reviews, event listings and the best of the city.";
-    
-      conf_dict_list["site_color"] = "#F61600";
-    
-      conf_dict_list["domain_name"] = "blogto";
-    
-      conf_dict_list["city_lowercase"] = "toronto";
-    
-      conf_dict_list["city_uppercase"] = "TORONTO";
-    
-      conf_dict_list["country_name"] = "Canada";
-    
-      conf_dict_list["country_code"] = "CA";
-    
-      conf_dict_list["email_domain"] = "blogto.com";
-    
-      conf_dict_list["apple_app_id"] = "app-id=435310228";
-    
-      conf_dict_list["brand_logo_image_name"] = "logo-blogTO.svg";
-    
-      conf_dict_list["logo_png"] = "logo-blogTO.png";
-    
-      conf_dict_list["logo_kp"] = "blogto-kp.jpg";
-    
-      conf_dict_list["favicon16"] = "favicon-16x16.png";
-    
-      conf_dict_list["favicon32"] = "favicon-32x32.png";
-    
-      conf_dict_list["android_chrome_icon192"] = "android-chrome-192x192.png";
-    
-      conf_dict_list["android_chrome_icon512"] = "android-chrome-512x512.png";
-    
-      conf_dict_list["og_image_favicon"] = "blogto-1200x630.jpg";
-    
-      conf_dict_list["apple_touch_icon"] = "apple-touch-icon.png";
-    
-      conf_dict_list["twitter_ios_app_id"] = "435310228";
-    
-      conf_dict_list["twitter_ios_app_url"] = "https://itunes.apple.com/ca/app/blogto/id435310228?mt=8";
-    
-      conf_dict_list["android_app_url"] = "";
-    
-      conf_dict_list["us_patio_guide_ios_app_url"] = "http://itunes.apple.com/us/app/toronto-patio-guide/id546531562?ls=1&amp;mt=8";
-    
-      conf_dict_list["ca_patio_guide_ios_app_url"] = "https://itunes.apple.com/ca/app/toronto-patio-guide/id546531562?mt=8";
-    
-      conf_dict_list["feedburner"] = "https://www.blogto.com/rss/articles.xml";
-    
-      conf_dict_list["patio_guide_android_app_url"] = "https://play.google.com/store/apps/details?id=com.blogto.patioguide&amp;feature=nav_result#?t=W251bGwsMSwyLDNd";
-    
-      conf_dict_list["patio_guide_url"] = "https://patios.blogto.com/";
-    
-      conf_dict_list["is_patio_guide_ok"] = "True";
-    
-      conf_dict_list["socket_connection"] = "socket.blogto.com";
-    
-      conf_dict_list["sell_ticket_url"] = "https://sell.universe.com/blogto/";
-    
-      conf_dict_list["editor_mail"] = "mailto:editors@blogto.com";
-    
-      conf_dict_list["coordinates"] = "{&#x27;center&#x27;: {&#x27;x&#x27;: -79.3832, &#x27;y&#x27;: 43.6532}}";
-    
-      conf_dict_list["facebook"] = "https://www.facebook.com/blogto";
-    
-      conf_dict_list["twitter"] = "https://twitter.com/blogTO";
-    
-      conf_dict_list["youtube"] = "https://www.youtube.com/blogto";
-    
-      conf_dict_list["rss"] = "https://www.blogto.com/rss/articles.xml";
-    
-      conf_dict_list["instagram"] = "https://www.instagram.com/blogto/";
-    
-      conf_dict_list["snapchat"] = "https://www.snapchat.com/add/blogto";
-    
-      conf_dict_list["pinterest"] = "https://www.pinterest.com/blogto/";
-    
-      conf_dict_list["flickr"] = "https://www.flickr.com/groups/blogto/";
-    
-      conf_dict_list["weChat"] = "https://mp.weixin.qq.com/s/-G8OJWANII6G3aQXNhrkVw";
-    
-      conf_dict_list["weibo"] = "https://weibo.com/blogto";
-    
-      conf_dict_list["podcast"] = "https://podcasts.apple.com/ca/podcast/only-in-toronto/id1393143157";
-    
-      conf_dict_list["linkedin"] = "https://ca.linkedin.com/company/blogto";
-    
-      conf_dict_list["tiktok"] = "https://www.tiktok.com/@blogto";
-    
-      conf_dict_list["masthead"] = "https://www.blogto.com/masthead/";
-    
-      conf_dict_list["sections"] = "{&#x27;best_of&#x27;: True, &#x27;contests&#x27;: True, &#x27;events&#x27;: True, &#x27;patio_guide&#x27;: True, &#x27;listings&#x27;: True, &#x27;videos&#x27;: True}";
-    
-      conf_dict_list["google_analytics_id"] = "UA-220979-1";
-    
-      conf_dict_list["gtag_id"] = "G-Y8FQYHZ5SK";
-    
-      conf_dict_list["pixel_id"] = "1129511487248605";
-    
-      conf_dict_list["google_addsense"] = "ca-pub-3265858257515661";
-    
-      conf_dict_list["fb_page_id"] = "30843680008";
-    
-      conf_dict_list["onesignal_id"] = "b9950f9f-a70d-41ac-8bbf-38890d6ca4d7";
-    
-      conf_dict_list["domain"] = "https://www.blogto.com";
-    
-      conf_dict_list["base_url"] = "https://www.blogto.com";
-    
-      conf_dict_list["contact"] = "https://www.blogto.com/contact/";
-    
 
-    var dom_site_information = document.getElementById("site_information");
-    dom_site_information.value = JSON.stringify(conf_dict_list);
 
-  </script>
+  
 
-  <script type="text/javascript">
-    if (typeof FB !== "undefined" && FB && typeof FB.getLoginStatus === "function") {
-        FB.getLoginStatus(function (response) {
-            if (response.status === "connected") {
-                const uid = response.authResponse.userID;
-                const accessToken = response.authResponse.accessToken;
 
-                // Send the required data to your server for validation
-                fetch("/api/v2/profiles/facebook/v1/validate/", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                    body: JSON.stringify({
-                        status: response.status,
-                        authResponse: {
-                            userID: uid,
-                            accessToken: accessToken,
-                        },
-                    }),
-                })
-                    .then((res) => {
-                        if (!res.ok) {
-                            throw new Error(`Server responded with status ${res.status}`);
-                        }
-                        return res.json();
-                    })
-                    .catch((err) => {
-                        console.error("Error during authentication:", err);
-                    });
-            } else if (response.status === "not_authorized") {
-                console.log(
-                    "User is logged in to Facebook but has not authorized the app."
-                );
-            } else {
-                console.log("User is not logged in to Facebook.");
-            }
-        });
-    } else {
-        console.warn("Facebook SDK not loaded, skipping FB.getLoginStatus call.");
-    }
-</script>
-
-<script>
-  (function () {
-    const urlParams = new URLSearchParams(window.location.search);
-    const isAppleLogin = urlParams.get("auth_login") === "1";
-    console.log("isAppleLogin:", isAppleLogin);
-
-    if (!isAppleLogin) return;
-
-    const returnUrl = window.location.pathname;
-    console.log("Apple login detected, return URL:", returnUrl);
-
-    // Retry loop: wait for AuthManager to load
-    const interval = setInterval(() => {
-      if (window.freshDaily && typeof window.freshDaily.AuthManager?.login === "function") {
-        console.log("✅ AuthManager is ready. Logging in...");
-        window.freshDaily.AuthManager.login(returnUrl);
-
-        // Optionally clean up the URL
-        // urlParams.delete("auth_login");
-        // const cleanUrl = window.location.pathname + (urlParams.toString() ? "?" + urlParams.toString() : "");
-        // window.history.replaceState({}, "", cleanUrl);
-
-        clearInterval(interval);
-      } else {
-        console.log("⏳ Waiting for AuthManager to load...");
-      }
-    }, 200); // Check every 200ms
-  })();
-</script>
 
 
 <meta name="vf:container_id" content="a_brief_history_of_highway_401_in_toronto" />
@@ -899,26 +268,14 @@ article-detail-page rich-content-page
 
    
 
-<!-- Open Web standard launcher script -->
 
-<!-- <script async src="https://launcher.spot.im/spot/sp_g84zs4UY"></script> -->
 
-<!-- End of Open Web launcher script -->
+
+
+
     
     
-<!-- <div id="header_ad_content" >  
-    
-<div class="mobile_view_only">
-  
- 
-</div>
 
-
-
-
-
-
-</div> -->
 <header class="nav-bar-container"  id="mobile_stickybar">
     <nav class="nav-bar">
         <div class="nav-bar-logo">
@@ -986,11 +343,7 @@ article-detail-page rich-content-page
             </div>
         </div>
     </nav>
-    <script type="text/javascript">
-        (function () {
-            document.body.classList.add("nav-bar-body");
-        })();
-    </script>
+    
 </header>
 
 
@@ -1018,46 +371,7 @@ article-detail-page rich-content-page
      class="advert"
      style="min-height: 250px">
 
-    <script type="text/javascript">
-        googletag.cmd.push(function () {
-            var slot = googletag.defineSlot(
-                "/70671651/blogto",
-                [[970, 250], [970, 90], [728, 90], [320, 50]],
-                "article-top-advert-desktop"
-            );
-
-            if (!slot) {
-                return;
-            }
-
-            slot.addService(googletag.pubads());
-
-            slot.setTargeting("position_name", "article-top-advert-desktop");
-            slot.setTargeting("article_name", "a_brief_history_of_highway_401_in_toronto");
-            
-            slot.setTargeting("article_category", "City");
-            
-            if (typeof adKeywords !== "undefined" && adKeywords) {
-                slot.setTargeting("keyword", adKeywords);
-            }
-
-            window.directGamSlots = window.directGamSlots || [];
-            window.directGamSlots.push(slot);
-
-            googletag.pubads().addEventListener('slotRenderEnded', function (event) {
-                if (event.slot !== slot) { return; }
-                var isOutOfPageOverlay = Array.isArray(event.size) && event.size[0] === 1 && event.size[1] === 1;
-                if (event.isEmpty || isOutOfPageOverlay) {
-                    var wrapper = document.getElementById("article-top-advert-desktop");
-                    if (wrapper && wrapper.parentElement) {
-                        wrapper.parentElement.style.display = 'none';
-                    }
-                }
-            });
-
-            googletag.display("article-top-advert-desktop");
-        });
-    </script>
+    
 </div>
 
 
@@ -1068,46 +382,7 @@ article-detail-page rich-content-page
      class="advert"
      style="min-height: 50px">
 
-    <script type="text/javascript">
-        googletag.cmd.push(function () {
-            var slot = googletag.defineSlot(
-                "/70671651/blogto",
-                [[320, 50]],
-                "article-leaderboard-tablet"
-            );
-
-            if (!slot) {
-                return;
-            }
-
-            slot.addService(googletag.pubads());
-
-            slot.setTargeting("position_name", "article-leaderboard-tablet");
-            slot.setTargeting("article_name", "a_brief_history_of_highway_401_in_toronto");
-            
-            slot.setTargeting("article_category", "City");
-            
-            if (typeof adKeywords !== "undefined" && adKeywords) {
-                slot.setTargeting("keyword", adKeywords);
-            }
-
-            window.directGamSlots = window.directGamSlots || [];
-            window.directGamSlots.push(slot);
-
-            googletag.pubads().addEventListener('slotRenderEnded', function (event) {
-                if (event.slot !== slot) { return; }
-                var isOutOfPageOverlay = Array.isArray(event.size) && event.size[0] === 1 && event.size[1] === 1;
-                if (event.isEmpty || isOutOfPageOverlay) {
-                    var wrapper = document.getElementById("article-leaderboard-tablet");
-                    if (wrapper && wrapper.parentElement) {
-                        wrapper.parentElement.style.display = 'none';
-                    }
-                }
-            });
-
-            googletag.display("article-leaderboard-tablet");
-        });
-    </script>
+    
 </div>
 
 
@@ -1118,46 +393,7 @@ article-detail-page rich-content-page
      class="advert"
      style="min-height: 50px">
 
-    <script type="text/javascript">
-        googletag.cmd.push(function () {
-            var slot = googletag.defineSlot(
-                "/70671651/blogto",
-                [[320, 50], [320, 100]],
-                "article-mob-leaderboard"
-            );
-
-            if (!slot) {
-                return;
-            }
-
-            slot.addService(googletag.pubads());
-
-            slot.setTargeting("position_name", "article-mob-leaderboard");
-            slot.setTargeting("article_name", "a_brief_history_of_highway_401_in_toronto");
-            
-            slot.setTargeting("article_category", "City");
-            
-            if (typeof adKeywords !== "undefined" && adKeywords) {
-                slot.setTargeting("keyword", adKeywords);
-            }
-
-            window.directGamSlots = window.directGamSlots || [];
-            window.directGamSlots.push(slot);
-
-            googletag.pubads().addEventListener('slotRenderEnded', function (event) {
-                if (event.slot !== slot) { return; }
-                var isOutOfPageOverlay = Array.isArray(event.size) && event.size[0] === 1 && event.size[1] === 1;
-                if (event.isEmpty || isOutOfPageOverlay) {
-                    var wrapper = document.getElementById("article-mob-leaderboard");
-                    if (wrapper && wrapper.parentElement) {
-                        wrapper.parentElement.style.display = 'none';
-                    }
-                }
-            });
-
-            googletag.display("article-mob-leaderboard");
-        });
-    </script>
+    
 </div>
 
 
@@ -1178,45 +414,7 @@ article-detail-page rich-content-page
         <div id="70671651/blogTO_Seedtag1x1"
              class="advert"
              style="min-height: 1px">
-            <script type='text/javascript'>
-                (function () {
-                    var advert = {};
-                    var screenTypes = [];
-
-                    advert.id = "70671651/blogTO_Seedtag1x1";
-                    advert.elementId = "70671651/blogTO_Seedtag1x1";
-                    advert.width = 1;
-                    advert.height = 1;
-                    //advert.width = "1";
-                    //advert.height = "1";
-                    advert.boxType = "seedtag_ad";
-                    
-                        screenTypes.push("large");
-                    
-                        screenTypes.push("small-2");
-                    
-                        screenTypes.push("medium");
-                    
-                        screenTypes.push("x-small");
-                    
-                        screenTypes.push("small-1");
-                    
-                    advert.screenTypes = screenTypes;
-                     // additional key-value pairs 
-                    advert.article_id = "null";
-                    advert.article_category = "Not an Article";
-                    advert.advert_position = "null";
-                    
-
-
-
-                    window.freshDaily.advertMap[advert.boxType] = advert;
-
-                    window.freshDaily.preProcessors.push(function () {
-                        window.freshDaily.AdvertManager.initAdvert(advert, googletag);
-                    });
-                })();
-            </script>
+            
         </div>
     
 
@@ -1228,10 +426,10 @@ article-detail-page rich-content-page
 <div class="base-site-content">
     
 
- <!-- Google Tag Manager (noscript) -->
+ 
  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T24HWP4"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
+    
 
 
 
@@ -1284,13 +482,11 @@ article-detail-page rich-content-page
     </div>
 </div>
 
-<script type='text/javascript'>
-    document.getElementById("mobile_stickybar").style.position= "sticky";
-</script>
 
 
 
-<!-- Hello Again World! -->
+
+
 
 <section class="article-detail-lead-section">
     
@@ -1399,46 +595,7 @@ article-detail-page rich-content-page
      class="advert"
      style="min-height: 50px">
 
-    <script type="text/javascript">
-        googletag.cmd.push(function () {
-            var slot = googletag.defineSlot(
-                "/70671651/blogto",
-                [[320, 50]],
-                "first_ad"
-            );
-
-            if (!slot) {
-                return;
-            }
-
-            slot.addService(googletag.pubads());
-
-            slot.setTargeting("position_name", "first_ad");
-            slot.setTargeting("article_name", "a_brief_history_of_highway_401_in_toronto");
-            
-            slot.setTargeting("article_category", "City");
-            
-            if (typeof adKeywords !== "undefined" && adKeywords) {
-                slot.setTargeting("keyword", adKeywords);
-            }
-
-            window.directGamSlots = window.directGamSlots || [];
-            window.directGamSlots.push(slot);
-
-            googletag.pubads().addEventListener('slotRenderEnded', function (event) {
-                if (event.slot !== slot) { return; }
-                var isOutOfPageOverlay = Array.isArray(event.size) && event.size[0] === 1 && event.size[1] === 1;
-                if (event.isEmpty || isOutOfPageOverlay) {
-                    var wrapper = document.getElementById("first_ad");
-                    if (wrapper && wrapper.parentElement) {
-                        wrapper.parentElement.style.display = 'none';
-                    }
-                }
-            });
-
-            googletag.display("first_ad");
-        });
-    </script>
+    
 </div>
 
             </div>
@@ -1454,21 +611,7 @@ article-detail-page rich-content-page
                     <div id="article-detail-sidebar-solid-controls-container"
      class=" article-solid-controls-container solid-controls-container">
 
-    <script type="text/javascript">
-        (function(){
-            var articleId = parseInt("78621", 10);
-            var articleShareUrl = "https://www.blogto.com/city/2014/10/a_brief_history_of_highway_401_in_toronto/";
-            window.freshDaily.initializers.push(function (store) {
-
-                var containerId = "#article-detail-sidebar-solid-controls-container";
-
-                window.freshDaily.initArticleSolidControls(containerId, store, {
-                    shareUrl: articleShareUrl,
-                    articleId:articleId
-                });
-            });
-        })();
-    </script>
+    
 </div>
                 
             
@@ -1484,7 +627,7 @@ article-detail-page rich-content-page
                 
 
 
-<!-- article_body -->
+
 
 
 
@@ -1503,46 +646,7 @@ article-detail-page rich-content-page
      class="advert"
      style="min-height: 250px">
 
-    <script type="text/javascript">
-        googletag.cmd.push(function () {
-            var slot = googletag.defineSlot(
-                "/70671651/blogto",
-                [[300, 250], [300, 600], [320, 50], [320, 100]],
-                "first-ad-in-article"
-            );
-
-            if (!slot) {
-                return;
-            }
-
-            slot.addService(googletag.pubads());
-
-            slot.setTargeting("position_name", "first-ad-in-article");
-            slot.setTargeting("article_name", "a_brief_history_of_highway_401_in_toronto");
-            
-            slot.setTargeting("article_category", "City");
-            
-            if (typeof adKeywords !== "undefined" && adKeywords) {
-                slot.setTargeting("keyword", adKeywords);
-            }
-
-            window.directGamSlots = window.directGamSlots || [];
-            window.directGamSlots.push(slot);
-
-            googletag.pubads().addEventListener('slotRenderEnded', function (event) {
-                if (event.slot !== slot) { return; }
-                var isOutOfPageOverlay = Array.isArray(event.size) && event.size[0] === 1 && event.size[1] === 1;
-                if (event.isEmpty || isOutOfPageOverlay) {
-                    var wrapper = document.getElementById("first-ad-in-article");
-                    if (wrapper && wrapper.parentElement) {
-                        wrapper.parentElement.style.display = 'none';
-                    }
-                }
-            });
-
-            googletag.display("first-ad-in-article");
-        });
-    </script>
+    
 </div>
 
 
@@ -1552,46 +656,7 @@ article-detail-page rich-content-page
      class="advert"
      style="min-height: 250px">
 
-    <script type="text/javascript">
-        googletag.cmd.push(function () {
-            var slot = googletag.defineSlot(
-                "/70671651/blogto",
-                [[300, 250], [300, 600], [320, 50], [320, 100]],
-                "first-ad-in-article-tablet"
-            );
-
-            if (!slot) {
-                return;
-            }
-
-            slot.addService(googletag.pubads());
-
-            slot.setTargeting("position_name", "first-ad-in-article-tablet");
-            slot.setTargeting("article_name", "a_brief_history_of_highway_401_in_toronto");
-            
-            slot.setTargeting("article_category", "City");
-            
-            if (typeof adKeywords !== "undefined" && adKeywords) {
-                slot.setTargeting("keyword", adKeywords);
-            }
-
-            window.directGamSlots = window.directGamSlots || [];
-            window.directGamSlots.push(slot);
-
-            googletag.pubads().addEventListener('slotRenderEnded', function (event) {
-                if (event.slot !== slot) { return; }
-                var isOutOfPageOverlay = Array.isArray(event.size) && event.size[0] === 1 && event.size[1] === 1;
-                if (event.isEmpty || isOutOfPageOverlay) {
-                    var wrapper = document.getElementById("first-ad-in-article-tablet");
-                    if (wrapper && wrapper.parentElement) {
-                        wrapper.parentElement.style.display = 'none';
-                    }
-                }
-            });
-
-            googletag.display("first-ad-in-article-tablet");
-        });
-    </script>
+    
 </div>
 
     </div>
@@ -1600,46 +665,7 @@ article-detail-page rich-content-page
      class="advert"
      style="min-height: 250px">
 
-    <script type="text/javascript">
-        googletag.cmd.push(function () {
-            var slot = googletag.defineSlot(
-                "/70671651/blogto",
-                [[300, 250], [300, 600], [320, 50], [320, 100]],
-                "first-ad-in-article-mobile"
-            );
-
-            if (!slot) {
-                return;
-            }
-
-            slot.addService(googletag.pubads());
-
-            slot.setTargeting("position_name", "first-ad-in-article-mobile");
-            slot.setTargeting("article_name", "a_brief_history_of_highway_401_in_toronto");
-            
-            slot.setTargeting("article_category", "City");
-            
-            if (typeof adKeywords !== "undefined" && adKeywords) {
-                slot.setTargeting("keyword", adKeywords);
-            }
-
-            window.directGamSlots = window.directGamSlots || [];
-            window.directGamSlots.push(slot);
-
-            googletag.pubads().addEventListener('slotRenderEnded', function (event) {
-                if (event.slot !== slot) { return; }
-                var isOutOfPageOverlay = Array.isArray(event.size) && event.size[0] === 1 && event.size[1] === 1;
-                if (event.isEmpty || isOutOfPageOverlay) {
-                    var wrapper = document.getElementById("first-ad-in-article-mobile");
-                    if (wrapper && wrapper.parentElement) {
-                        wrapper.parentElement.style.display = 'none';
-                    }
-                }
-            });
-
-            googletag.display("first-ad-in-article-mobile");
-        });
-    </script>
+    
 </div>
 
     </div>
@@ -1656,37 +682,7 @@ article-detail-page rich-content-page
         <div id="70671651/blogto/BlogTO_Teads_InArticle_OutOfPage_Desktop"
              class="advert"
              style="min-height: 1px">
-            <script type='text/javascript'>
-                (function () {
-                    var advert = {};
-                    var screenTypes = [];
-
-                    advert.id = "70671651/blogto/BlogTO_Teads_InArticle_OutOfPage_Desktop";
-                    advert.elementId = "70671651/blogto/BlogTO_Teads_InArticle_OutOfPage_Desktop";
-                    advert.width = 1;
-                    advert.height = 1;
-                    //advert.width = "1";
-                    //advert.height = "1";
-                    advert.boxType = "InArticle_OutOfPage_desktop";
-                    
-                        screenTypes.push("large");
-                    
-                    advert.screenTypes = screenTypes;
-                     // additional key-value pairs 
-                    advert.article_id = "null";
-                    advert.article_category = "Not an Article";
-                    advert.advert_position = "null";
-                    
-
-
-
-                    window.freshDaily.advertMap[advert.boxType] = advert;
-
-                    window.freshDaily.preProcessors.push(function () {
-                        window.freshDaily.AdvertManager.initAdvert(advert, googletag);
-                    });
-                })();
-            </script>
+            
         </div>
     
 
@@ -1698,39 +694,7 @@ article-detail-page rich-content-page
         <div id="70671651/blogto/BlogTO_Teads_InArticle_OutOfPage_Tablet"
              class="advert"
              style="min-height: 1px">
-            <script type='text/javascript'>
-                (function () {
-                    var advert = {};
-                    var screenTypes = [];
-
-                    advert.id = "70671651/blogto/BlogTO_Teads_InArticle_OutOfPage_Tablet";
-                    advert.elementId = "70671651/blogto/BlogTO_Teads_InArticle_OutOfPage_Tablet";
-                    advert.width = 1;
-                    advert.height = 1;
-                    //advert.width = "1";
-                    //advert.height = "1";
-                    advert.boxType = "InArticle_OutOfPage_tablet";
-                    
-                        screenTypes.push("small-2");
-                    
-                        screenTypes.push("medium");
-                    
-                    advert.screenTypes = screenTypes;
-                     // additional key-value pairs 
-                    advert.article_id = "null";
-                    advert.article_category = "Not an Article";
-                    advert.advert_position = "null";
-                    
-
-
-
-                    window.freshDaily.advertMap[advert.boxType] = advert;
-
-                    window.freshDaily.preProcessors.push(function () {
-                        window.freshDaily.AdvertManager.initAdvert(advert, googletag);
-                    });
-                })();
-            </script>
+            
         </div>
     
 
@@ -1742,39 +706,7 @@ article-detail-page rich-content-page
         <div id="/70671651/blogto/BlogTO_Teads_InArticle_OutOfPage_Mobile"
              class="advert"
              style="min-height: 1px">
-            <script type='text/javascript'>
-                (function () {
-                    var advert = {};
-                    var screenTypes = [];
-
-                    advert.id = "/70671651/blogto/BlogTO_Teads_InArticle_OutOfPage_Mobile";
-                    advert.elementId = "/70671651/blogto/BlogTO_Teads_InArticle_OutOfPage_Mobile";
-                    advert.width = 1;
-                    advert.height = 1;
-                    //advert.width = "1";
-                    //advert.height = "1";
-                    advert.boxType = "InArticle_OutOfPage_mobile";
-                    
-                        screenTypes.push("x-small");
-                    
-                        screenTypes.push("small-1");
-                    
-                    advert.screenTypes = screenTypes;
-                     // additional key-value pairs 
-                    advert.article_id = "null";
-                    advert.article_category = "Not an Article";
-                    advert.advert_position = "null";
-                    
-
-
-
-                    window.freshDaily.advertMap[advert.boxType] = advert;
-
-                    window.freshDaily.preProcessors.push(function () {
-                        window.freshDaily.AdvertManager.initAdvert(advert, googletag);
-                    });
-                })();
-            </script>
+            
         </div>
     
 
@@ -1866,21 +798,7 @@ article-detail-page rich-content-page
             <div id="article-detail-content-solid-controls-container"
      class=" rich-content-solid-controls-container  article-solid-controls-container solid-controls-container">
 
-    <script type="text/javascript">
-        (function(){
-            var articleId = parseInt("78621", 10);
-            var articleShareUrl = "https://www.blogto.com/city/2014/10/a_brief_history_of_highway_401_in_toronto/";
-            window.freshDaily.initializers.push(function (store) {
-
-                var containerId = "#article-detail-content-solid-controls-container";
-
-                window.freshDaily.initArticleSolidControls(containerId, store, {
-                    shareUrl: articleShareUrl,
-                    articleId:articleId
-                });
-            });
-        })();
-    </script>
+    
 </div>
         </div>
 
@@ -1895,18 +813,7 @@ article-detail-page rich-content-page
 
         <div id="article-detail-plain-controls-container" class="plain-controls-container">
 
-    <script type="text/javascript">
-        window.freshDaily.initializers.push(function (store) {
-            var containerId = "#article-detail-plain-controls-container";
-            var articleId = parseInt("78621", 10);
-            var articleShareUrl = "http://www.blogto.com/city/2014/10/a_brief_history_of_highway_401_in_toronto/";
-
-            window.freshDaily.initArticlePlainControls(containerId, store, {
-                articleId: articleId,
-                shareUrl: articleShareUrl
-            });
-        });
-    </script>
+    
 </div>
 
         
@@ -1955,46 +862,7 @@ article-detail-page rich-content-page
      class="advert"
      style="min-height: 250px">
 
-    <script type="text/javascript">
-        googletag.cmd.push(function () {
-            var slot = googletag.defineSlot(
-                "/70671651/blogto",
-                [[300, 250], [300, 600], [320, 50], [320, 100]],
-                "second_ad"
-            );
-
-            if (!slot) {
-                return;
-            }
-
-            slot.addService(googletag.pubads());
-
-            slot.setTargeting("position_name", "second_ad");
-            slot.setTargeting("article_name", "a_brief_history_of_highway_401_in_toronto");
-            
-            slot.setTargeting("article_category", "City");
-            
-            if (typeof adKeywords !== "undefined" && adKeywords) {
-                slot.setTargeting("keyword", adKeywords);
-            }
-
-            window.directGamSlots = window.directGamSlots || [];
-            window.directGamSlots.push(slot);
-
-            googletag.pubads().addEventListener('slotRenderEnded', function (event) {
-                if (event.slot !== slot) { return; }
-                var isOutOfPageOverlay = Array.isArray(event.size) && event.size[0] === 1 && event.size[1] === 1;
-                if (event.isEmpty || isOutOfPageOverlay) {
-                    var wrapper = document.getElementById("second_ad");
-                    if (wrapper && wrapper.parentElement) {
-                        wrapper.parentElement.style.display = 'none';
-                    }
-                }
-            });
-
-            googletag.display("second_ad");
-        });
-    </script>
+    
 </div>
 
     </div>
@@ -2003,46 +871,7 @@ article-detail-page rich-content-page
      class="advert"
      style="min-height: 250px">
 
-    <script type="text/javascript">
-        googletag.cmd.push(function () {
-            var slot = googletag.defineSlot(
-                "/70671651/blogto",
-                [[300, 250], [300, 600], [320, 50], [320, 100]],
-                "third_ad"
-            );
-
-            if (!slot) {
-                return;
-            }
-
-            slot.addService(googletag.pubads());
-
-            slot.setTargeting("position_name", "third_ad");
-            slot.setTargeting("article_name", "a_brief_history_of_highway_401_in_toronto");
-            
-            slot.setTargeting("article_category", "City");
-            
-            if (typeof adKeywords !== "undefined" && adKeywords) {
-                slot.setTargeting("keyword", adKeywords);
-            }
-
-            window.directGamSlots = window.directGamSlots || [];
-            window.directGamSlots.push(slot);
-
-            googletag.pubads().addEventListener('slotRenderEnded', function (event) {
-                if (event.slot !== slot) { return; }
-                var isOutOfPageOverlay = Array.isArray(event.size) && event.size[0] === 1 && event.size[1] === 1;
-                if (event.isEmpty || isOutOfPageOverlay) {
-                    var wrapper = document.getElementById("third_ad");
-                    if (wrapper && wrapper.parentElement) {
-                        wrapper.parentElement.style.display = 'none';
-                    }
-                }
-            });
-
-            googletag.display("third_ad");
-        });
-    </script>
+    
 </div>
 
     </div>
@@ -2063,9 +892,9 @@ article-detail-page rich-content-page
 
 <div class="article-thumbnail">
 
-    <!-- Meta info: category + posted + comment counter -->
+    
     <div class="article-thumbnail-meta-info">
-        <!-- Left side: category + posted -->
+        
         <div class="article-thumbnail-meta-info-left">
             
 
@@ -2080,7 +909,7 @@ article-detail-page rich-content-page
             
         </div>
 
-        <!-- Right side: Viafoura comment counter -->
+        
         <div class="comment-counter-1" style="color: #929292;">
             
             <a href="/city/2026/11/time-capsules-toronto/#viafora-commenting" class="viafoura-commenting-link">
@@ -2095,7 +924,7 @@ article-detail-page rich-content-page
         </div>
     </div>
 
-    <!-- Image / slideshow -->
+    
     <div class="article-thumbnail-picture-container">
         <div class="article-thumbnail-picture-wrapper">
             <div class="article-thumbnail-picture">
@@ -2113,10 +942,10 @@ article-detail-page rich-content-page
         
     </div>
 
-    <!-- Clickable overlay -->
+    
     <a href="/city/2026/11/time-capsules-toronto/" class="article-thumbnail-link"></a>
 
-    <!-- Article title -->
+    
     <p class="article-thumbnail-title">
         <span class="article-thumbnail-title-text highlighted-text">There are time capsules buried around Toronto and here&#x27;s when they&#x27;ll be opened</span>
     </p>
@@ -2131,9 +960,9 @@ article-detail-page rich-content-page
 
 <div class="article-thumbnail">
 
-    <!-- Meta info: category + posted + comment counter -->
+    
     <div class="article-thumbnail-meta-info">
-        <!-- Left side: category + posted -->
+        
         <div class="article-thumbnail-meta-info-left">
             
 
@@ -2148,7 +977,7 @@ article-detail-page rich-content-page
             
         </div>
 
-        <!-- Right side: Viafoura comment counter -->
+        
         <div class="comment-counter-1" style="color: #929292;">
             
             <a href="/city/2026/11/canada-ranks-above-every-other-country-surprising-category/#viafora-commenting" class="viafoura-commenting-link">
@@ -2163,7 +992,7 @@ article-detail-page rich-content-page
         </div>
     </div>
 
-    <!-- Image / slideshow -->
+    
     <div class="article-thumbnail-picture-container">
         <div class="article-thumbnail-picture-wrapper">
             <div class="article-thumbnail-picture">
@@ -2181,10 +1010,10 @@ article-detail-page rich-content-page
         
     </div>
 
-    <!-- Clickable overlay -->
+    
     <a href="/city/2026/11/canada-ranks-above-every-other-country-surprising-category/" class="article-thumbnail-link"></a>
 
-    <!-- Article title -->
+    
     <p class="article-thumbnail-title">
         <span class="article-thumbnail-title-text highlighted-text">Canada ranks above every other country in this surprising category</span>
     </p>
@@ -2199,9 +1028,9 @@ article-detail-page rich-content-page
 
 <div class="article-thumbnail">
 
-    <!-- Meta info: category + posted + comment counter -->
+    
     <div class="article-thumbnail-meta-info">
-        <!-- Left side: category + posted -->
+        
         <div class="article-thumbnail-meta-info-left">
             
 
@@ -2216,7 +1045,7 @@ article-detail-page rich-content-page
             
         </div>
 
-        <!-- Right side: Viafoura comment counter -->
+        
         <div class="comment-counter-1" style="color: #929292;">
             
             <a href="/city/2026/11/ontario-city-renegade-runaway-cows/#viafora-commenting" class="viafoura-commenting-link">
@@ -2231,7 +1060,7 @@ article-detail-page rich-content-page
         </div>
     </div>
 
-    <!-- Image / slideshow -->
+    
     <div class="article-thumbnail-picture-container">
         <div class="article-thumbnail-picture-wrapper">
             <div class="article-thumbnail-picture">
@@ -2249,10 +1078,10 @@ article-detail-page rich-content-page
         
     </div>
 
-    <!-- Clickable overlay -->
+    
     <a href="/city/2026/11/ontario-city-renegade-runaway-cows/" class="article-thumbnail-link"></a>
 
-    <!-- Article title -->
+    
     <p class="article-thumbnail-title">
         <span class="article-thumbnail-title-text highlighted-text">An Ontario city fell victim to a pair of rogue runaway cows last night</span>
     </p>
@@ -2267,9 +1096,9 @@ article-detail-page rich-content-page
 
 <div class="article-thumbnail">
 
-    <!-- Meta info: category + posted + comment counter -->
+    
     <div class="article-thumbnail-meta-info">
-        <!-- Left side: category + posted -->
+        
         <div class="article-thumbnail-meta-info-left">
             
 
@@ -2284,7 +1113,7 @@ article-detail-page rich-content-page
             
         </div>
 
-        <!-- Right side: Viafoura comment counter -->
+        
         <div class="comment-counter-1" style="color: #929292;">
             
             <a href="/city/2026/11/toronto-christmas-market-best-world/#viafora-commenting" class="viafoura-commenting-link">
@@ -2299,7 +1128,7 @@ article-detail-page rich-content-page
         </div>
     </div>
 
-    <!-- Image / slideshow -->
+    
     <div class="article-thumbnail-picture-container">
         <div class="article-thumbnail-picture-wrapper">
             <div class="article-thumbnail-picture">
@@ -2317,10 +1146,10 @@ article-detail-page rich-content-page
         
     </div>
 
-    <!-- Clickable overlay -->
+    
     <a href="/city/2026/11/toronto-christmas-market-best-world/" class="article-thumbnail-link"></a>
 
-    <!-- Article title -->
+    
     <p class="article-thumbnail-title">
         <span class="article-thumbnail-title-text highlighted-text">CNN just named this Toronto Christmas market one of the best in the world</span>
     </p>
@@ -2335,9 +1164,9 @@ article-detail-page rich-content-page
 
 <div class="article-thumbnail">
 
-    <!-- Meta info: category + posted + comment counter -->
+    
     <div class="article-thumbnail-meta-info">
-        <!-- Left side: category + posted -->
+        
         <div class="article-thumbnail-meta-info-left">
             
 
@@ -2352,7 +1181,7 @@ article-detail-page rich-content-page
             
         </div>
 
-        <!-- Right side: Viafoura comment counter -->
+        
         <div class="comment-counter-1" style="color: #929292;">
             
             <a href="/city/2026/11/toronto-holiday-attractions-prices/#viafora-commenting" class="viafoura-commenting-link">
@@ -2367,7 +1196,7 @@ article-detail-page rich-content-page
         </div>
     </div>
 
-    <!-- Image / slideshow -->
+    
     <div class="article-thumbnail-picture-container">
         <div class="article-thumbnail-picture-wrapper">
             <div class="article-thumbnail-picture">
@@ -2385,10 +1214,10 @@ article-detail-page rich-content-page
         
     </div>
 
-    <!-- Clickable overlay -->
+    
     <a href="/city/2026/11/toronto-holiday-attractions-prices/" class="article-thumbnail-link"></a>
 
-    <!-- Article title -->
+    
     <p class="article-thumbnail-title">
         <span class="article-thumbnail-title-text highlighted-text">Have the prices at Toronto&#x27;s holiday attractions gotten completely out of control?</span>
     </p>
@@ -2403,9 +1232,9 @@ article-detail-page rich-content-page
 
 <div class="article-thumbnail">
 
-    <!-- Meta info: category + posted + comment counter -->
+    
     <div class="article-thumbnail-meta-info">
-        <!-- Left side: category + posted -->
+        
         <div class="article-thumbnail-meta-info-left">
             
 
@@ -2420,7 +1249,7 @@ article-detail-page rich-content-page
             
         </div>
 
-        <!-- Right side: Viafoura comment counter -->
+        
         <div class="comment-counter-1" style="color: #929292;">
             
             <a href="/city/2026/11/financial-stress-toronto-holiday-season/#viafora-commenting" class="viafoura-commenting-link">
@@ -2435,7 +1264,7 @@ article-detail-page rich-content-page
         </div>
     </div>
 
-    <!-- Image / slideshow -->
+    
     <div class="article-thumbnail-picture-container">
         <div class="article-thumbnail-picture-wrapper">
             <div class="article-thumbnail-picture">
@@ -2453,10 +1282,10 @@ article-detail-page rich-content-page
         
     </div>
 
-    <!-- Clickable overlay -->
+    
     <a href="/city/2026/11/financial-stress-toronto-holiday-season/" class="article-thumbnail-link"></a>
 
-    <!-- Article title -->
+    
     <p class="article-thumbnail-title">
         <span class="article-thumbnail-title-text highlighted-text">Toronto residents say financial stress is putting a damper on the holiday season</span>
     </p>
@@ -2471,9 +1300,9 @@ article-detail-page rich-content-page
 
 <div class="article-thumbnail">
 
-    <!-- Meta info: category + posted + comment counter -->
+    
     <div class="article-thumbnail-meta-info">
-        <!-- Left side: category + posted -->
+        
         <div class="article-thumbnail-meta-info-left">
             
 
@@ -2488,7 +1317,7 @@ article-detail-page rich-content-page
             
         </div>
 
-        <!-- Right side: Viafoura comment counter -->
+        
         <div class="comment-counter-1" style="color: #929292;">
             
             <a href="/city/2026/11/canada-ranks-among-top-countries-quality-life/#viafora-commenting" class="viafoura-commenting-link">
@@ -2503,7 +1332,7 @@ article-detail-page rich-content-page
         </div>
     </div>
 
-    <!-- Image / slideshow -->
+    
     <div class="article-thumbnail-picture-container">
         <div class="article-thumbnail-picture-wrapper">
             <div class="article-thumbnail-picture">
@@ -2521,10 +1350,10 @@ article-detail-page rich-content-page
         
     </div>
 
-    <!-- Clickable overlay -->
+    
     <a href="/city/2026/11/canada-ranks-among-top-countries-quality-life/" class="article-thumbnail-link"></a>
 
-    <!-- Article title -->
+    
     <p class="article-thumbnail-title">
         <span class="article-thumbnail-title-text highlighted-text">Canada ranks among top 10 countries for quality of life</span>
     </p>
@@ -2539,9 +1368,9 @@ article-detail-page rich-content-page
 
 <div class="article-thumbnail">
 
-    <!-- Meta info: category + posted + comment counter -->
+    
     <div class="article-thumbnail-meta-info">
-        <!-- Left side: category + posted -->
+        
         <div class="article-thumbnail-meta-info-left">
             
 
@@ -2556,7 +1385,7 @@ article-detail-page rich-content-page
             
         </div>
 
-        <!-- Right side: Viafoura comment counter -->
+        
         <div class="comment-counter-1" style="color: #929292;">
             
             <a href="/city/2026/11/toronto-street-construction-summer-2027/#viafora-commenting" class="viafoura-commenting-link">
@@ -2571,7 +1400,7 @@ article-detail-page rich-content-page
         </div>
     </div>
 
-    <!-- Image / slideshow -->
+    
     <div class="article-thumbnail-picture-container">
         <div class="article-thumbnail-picture-wrapper">
             <div class="article-thumbnail-picture">
@@ -2589,10 +1418,10 @@ article-detail-page rich-content-page
         
     </div>
 
-    <!-- Clickable overlay -->
+    
     <a href="/city/2026/11/toronto-street-construction-summer-2027/" class="article-thumbnail-link"></a>
 
-    <!-- Article title -->
+    
     <p class="article-thumbnail-title">
         <span class="article-thumbnail-title-text highlighted-text">Construction along busy Toronto street will complicate commutes through 2027</span>
     </p>
@@ -2612,46 +1441,7 @@ article-detail-page rich-content-page
      class="advert"
      style="min-height: 250px">
 
-    <script type="text/javascript">
-        googletag.cmd.push(function () {
-            var slot = googletag.defineSlot(
-                "/70671651/blogto",
-                [[300, 250], [300, 600], [320, 50], [320, 100], [970, 250], [970, 90], [728, 90]],
-                "fourth_ad"
-            );
-
-            if (!slot) {
-                return;
-            }
-
-            slot.addService(googletag.pubads());
-
-            slot.setTargeting("position_name", "fourth_ad");
-            slot.setTargeting("article_name", "a_brief_history_of_highway_401_in_toronto");
-            
-            slot.setTargeting("article_category", "City");
-            
-            if (typeof adKeywords !== "undefined" && adKeywords) {
-                slot.setTargeting("keyword", adKeywords);
-            }
-
-            window.directGamSlots = window.directGamSlots || [];
-            window.directGamSlots.push(slot);
-
-            googletag.pubads().addEventListener('slotRenderEnded', function (event) {
-                if (event.slot !== slot) { return; }
-                var isOutOfPageOverlay = Array.isArray(event.size) && event.size[0] === 1 && event.size[1] === 1;
-                if (event.isEmpty || isOutOfPageOverlay) {
-                    var wrapper = document.getElementById("fourth_ad");
-                    if (wrapper && wrapper.parentElement) {
-                        wrapper.parentElement.style.display = 'none';
-                    }
-                }
-            });
-
-            googletag.display("fourth_ad");
-        });
-    </script>
+    
 </div>
 
     </div>
@@ -2660,46 +1450,7 @@ article-detail-page rich-content-page
      class="advert"
      style="min-height: 250px">
 
-    <script type="text/javascript">
-        googletag.cmd.push(function () {
-            var slot = googletag.defineSlot(
-                "/70671651/blogto",
-                [[300, 250], [300, 600], [320, 50], [320, 100]],
-                "fifth_ad"
-            );
-
-            if (!slot) {
-                return;
-            }
-
-            slot.addService(googletag.pubads());
-
-            slot.setTargeting("position_name", "fifth_ad");
-            slot.setTargeting("article_name", "a_brief_history_of_highway_401_in_toronto");
-            
-            slot.setTargeting("article_category", "City");
-            
-            if (typeof adKeywords !== "undefined" && adKeywords) {
-                slot.setTargeting("keyword", adKeywords);
-            }
-
-            window.directGamSlots = window.directGamSlots || [];
-            window.directGamSlots.push(slot);
-
-            googletag.pubads().addEventListener('slotRenderEnded', function (event) {
-                if (event.slot !== slot) { return; }
-                var isOutOfPageOverlay = Array.isArray(event.size) && event.size[0] === 1 && event.size[1] === 1;
-                if (event.isEmpty || isOutOfPageOverlay) {
-                    var wrapper = document.getElementById("fifth_ad");
-                    if (wrapper && wrapper.parentElement) {
-                        wrapper.parentElement.style.display = 'none';
-                    }
-                }
-            });
-
-            googletag.display("fifth_ad");
-        });
-    </script>
+    
 </div>
 
     </div>
@@ -2708,95 +1459,19 @@ article-detail-page rich-content-page
      class="advert"
      style="min-height: 250px">
 
-    <script type="text/javascript">
-        googletag.cmd.push(function () {
-            var slot = googletag.defineSlot(
-                "/70671651/blogto",
-                [[300, 250], [300, 600], [320, 50], [320, 100]],
-                "sixth_ad"
-            );
-
-            if (!slot) {
-                return;
-            }
-
-            slot.addService(googletag.pubads());
-
-            slot.setTargeting("position_name", "sixth_ad");
-            slot.setTargeting("article_name", "a_brief_history_of_highway_401_in_toronto");
-            
-            slot.setTargeting("article_category", "City");
-            
-            if (typeof adKeywords !== "undefined" && adKeywords) {
-                slot.setTargeting("keyword", adKeywords);
-            }
-
-            window.directGamSlots = window.directGamSlots || [];
-            window.directGamSlots.push(slot);
-
-            googletag.pubads().addEventListener('slotRenderEnded', function (event) {
-                if (event.slot !== slot) { return; }
-                var isOutOfPageOverlay = Array.isArray(event.size) && event.size[0] === 1 && event.size[1] === 1;
-                if (event.isEmpty || isOutOfPageOverlay) {
-                    var wrapper = document.getElementById("sixth_ad");
-                    if (wrapper && wrapper.parentElement) {
-                        wrapper.parentElement.style.display = 'none';
-                    }
-                }
-            });
-
-            googletag.display("sixth_ad");
-        });
-    </script>
+    
 </div>
 
     </div>
 </section>
 
 
-<script type="text/javascript">
-    (function () {
-        window.freshDaily.customArticleDetailPageReducerGenerators = [];
-    })();
-</script>
+
 
 
 
   
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "NewsArticle",
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://www.blogto.com/city/2014/10/a_brief_history_of_highway_401_in_toronto/"
-  },
-  "headline": "The history behind the construction of Highway 401 in Toronto",
-  "image": [
-  "https://blogto-production2-baselayer-display.blogto.com/articles/2020736-highway401.jpg",
-  "https://www.blogto.com/upload/2014/10/20141013-401-Cloverleaf.jpg",
-  "https://www.blogto.com/upload/2014/10/20141013-401-Map.jpg",
-  "https://www.blogto.com/upload/2014/10/20141013-401-Construction.jpg",
-  "https://www.blogto.com/upload/2014/10/20141013-401-Hazel.jpg",
-  "https://www.blogto.com/upload/2014/10/20141013-401-Woodbine-Alt.jpg"
-],
- "datePublished": "2020-07-26T11:04:13",
-  "author": {
-    "@type": "Person",
-    "name": "Chris Bateman"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "blogTO",
-    "logo": {
-      "@type": "ImageObject",
-      
-      "url": "https://blogto-production2-baselayer-static-assets.blogto.com/static/img/logo/blogto-kp.jpg"
-      
-    }
-  }
-}
-</script>
+
 
 
 
@@ -3044,39 +1719,7 @@ article-detail-page rich-content-page
         <div id="/70671651/blogto/mobile/city/leaderboard_sticky"
              class="advert"
              style="min-height: 50px">
-            <script type='text/javascript'>
-                (function () {
-                    var advert = {};
-                    var screenTypes = [];
-
-                    advert.id = "/70671651/blogto/mobile/city/leaderboard_sticky";
-                    advert.elementId = "/70671651/blogto/mobile/city/leaderboard_sticky";
-                    advert.width = 320;
-                    advert.height = 50;
-                    //advert.width = "320";
-                    //advert.height = "50";
-                    advert.boxType = "mobile_bottom";
-                    
-                        screenTypes.push("x-small");
-                    
-                        screenTypes.push("small-1");
-                    
-                    advert.screenTypes = screenTypes;
-                     // additional key-value pairs 
-                    advert.article_id = "null";
-                    advert.article_category = "Not an Article";
-                    advert.advert_position = "null";
-                    
-
-
-
-                    window.freshDaily.advertMap[advert.boxType] = advert;
-
-                    window.freshDaily.preProcessors.push(function () {
-                        window.freshDaily.AdvertManager.initAdvert(advert, googletag);
-                    });
-                })();
-            </script>
+            
         </div>
     
 
@@ -3088,39 +1731,7 @@ article-detail-page rich-content-page
         <div id="70671651/blogTOrostakeover728x90tablet"
              class="advert"
              style="min-height: 90px">
-            <script type='text/javascript'>
-                (function () {
-                    var advert = {};
-                    var screenTypes = [];
-
-                    advert.id = "70671651/blogTOrostakeover728x90tablet";
-                    advert.elementId = "70671651/blogTOrostakeover728x90tablet";
-                    advert.width = 728;
-                    advert.height = 90;
-                    //advert.width = "728";
-                    //advert.height = "90";
-                    advert.boxType = "tablet_bottom";
-                    
-                        screenTypes.push("small-2");
-                    
-                        screenTypes.push("small-1");
-                    
-                    advert.screenTypes = screenTypes;
-                     // additional key-value pairs 
-                    advert.article_id = "null";
-                    advert.article_category = "Not an Article";
-                    advert.advert_position = "null";
-                    
-
-
-
-                    window.freshDaily.advertMap[advert.boxType] = advert;
-
-                    window.freshDaily.preProcessors.push(function () {
-                        window.freshDaily.AdvertManager.initAdvert(advert, googletag);
-                    });
-                })();
-            </script>
+            
         </div>
     
 
@@ -3128,37 +1739,11 @@ article-detail-page rich-content-page
         </div>
         <button class="blogto-sticky-banner-close" aria-label="Close advertisement">&#x2715;</button>
     </div>
-    <script type="text/javascript">
-        (function () {
-            document.body.classList.add("sticky-banner-body");
-
-            document.querySelector(".blogto-sticky-banner-close").addEventListener("click", function () {
-                document.querySelector(".blogto-sticky-banner").style.display = "none";
-                document.body.classList.remove("sticky-banner-body");
-            });
-        })();
-    </script>
+    
 </div>
 
 
-<script type="text/javascript">
-    googletag.cmd.push(function () {
-        var slot = googletag.defineOutOfPageSlot(
-            "70671651/blogto",
-            googletag.enums.OutOfPageFormat.BOTTOM_ANCHOR
-        );
 
-        if (!slot) {
-            return;
-        }
-
-        slot.addService(googletag.pubads());
-        
-
-        googletag.enableServices();
-        googletag.display(slot);
-    });
-</script>
 
 
 
@@ -3177,126 +1762,32 @@ article-detail-page rich-content-page
     
 
 
-<script type="text/javascript" src="https://blogto-production2-baselayer-static-assets.blogto.com/static/dist/commons-chunk-bootstrap-eb357edafef5fb3ace84.js" ></script>
-<script type="text/javascript" src="https://blogto-production2-baselayer-static-assets.blogto.com/static/dist/blogto-lib-1e84612cec8b72b772aa.js" ></script>
-<script type="text/javascript" src="https://blogto-production2-baselayer-static-assets.blogto.com/static/dist/blogto-app-dd631f9bffc40b4aa693.js" ></script>
-
-
-<script type="text/javascript" src="https://blogto-production2-baselayer-static-assets.blogto.com/static/dist/article-detail-app-5ac97622a89db3f9adea.js" ></script>
-
-<script type="text/javascript">
-    (function () {
-        var ArticleBookmarkData = window.freshDaily.ArticleBookmarkData;
-
-        var sessionLogicList = [];
-        sessionLogicList.push(
-                {
-                    "key": "bookmarkedArticleMap",
-                    "callback": ArticleBookmarkData.fetchBookmarkedArticles
-                });
-
-        window.freshDaily.sessionLogicList = window.freshDaily.sessionLogicList.concat(sessionLogicList);
-    })();
-</script>
-
-
-
-<script>
-    window.fbAsyncInit = function() {
-        FB.init({
-            appId   : '100616073343311',
-            cookie  : true,
-            xfbml   : true,
-            version : 'v22.0'
-        });
-    };
-
-</script>
-
-
-<script type="text/javascript">
-    (function(){
-        var navBarData = {"restaurants": [{"id": 18283, "name": "Four Season Cafe & Bistro", "share_url": "https://www.blogto.com/restaurants/four-season-cafe-bistro-toronto/", "image_url": "https://blogto-production2-baselayer-display.blogto.com/listings/20261104-4SeasonsBistroCafe-13.jpg", "date_published": "2026-11-18T00:00:00", "is_reviewed": true, "date_reviewed": "2026-11-11T12:00:00"}, {"id": 18282, "name": "Raani", "share_url": "https://www.blogto.com/restaurants/raani-toronto/", "image_url": "https://blogto-production2-baselayer-display.blogto.com/listings/20261031-Raani-25.jpg", "date_published": "2026-11-12T00:00:00", "is_reviewed": true, "date_reviewed": "2026-10-29T18:00:00"}, {"id": 18277, "name": "Kajiken Queen Street", "share_url": "https://www.blogto.com/restaurants/kajiken-queen-street-toronto/", "image_url": "https://blogto-production2-baselayer-display.blogto.com/listings/20261027-Kajiken-12.jpg", "date_published": "2026-11-06T12:31:32", "is_reviewed": true, "date_reviewed": "2026-10-22T12:00:00"}, {"id": 18266, "name": "Coco Caf\u00e9", "share_url": "https://www.blogto.com/restaurants/coco-cafe-toronto/", "image_url": "https://blogto-production2-baselayer-display.blogto.com/listings/20261007-CocoCafe-14.jpg", "date_published": "2026-10-20T00:00:00", "is_reviewed": true, "date_reviewed": "2026-10-16T15:18:16"}, {"id": 18287, "name": "CMT8", "share_url": "https://www.blogto.com/restaurants/cmt8-toronto/", "image_url": "https://blogto-production2-baselayer-display.blogto.com/listings/20261104-CMT8-3.jpg", "date_published": "2026-11-23T00:00:00", "is_reviewed": true, "date_reviewed": "2026-10-16T12:00:00"}, {"id": 18271, "name": "Woodlyns", "share_url": "https://www.blogto.com/restaurants/woodlyns-toronto/", "image_url": "https://blogto-production2-baselayer-display.blogto.com/listings/20261004-Woodlyns-6.jpg", "date_published": "2026-10-29T00:00:00", "is_reviewed": true, "date_reviewed": "2026-10-15T18:00:00"}], "places": [{"id": 18283, "name": "Four Season Cafe & Bistro", "share_url": "https://www.blogto.com/restaurants/four-season-cafe-bistro-toronto/", "image_url": "https://blogto-production2-baselayer-display.blogto.com/listings/20261104-4SeasonsBistroCafe-13.jpg", "date_published": "2026-11-18T00:00:00", "is_reviewed": true, "date_reviewed": "2026-11-11T12:00:00"}, {"id": 18288, "name": "The Sugar Post", "share_url": "https://www.blogto.com/bakery/sugar-post-toronto/", "image_url": "https://blogto-production2-baselayer-display.blogto.com/listings/20261117-TheSugarPost-7.jpg", "date_published": "2026-11-20T14:30:00", "is_reviewed": true, "date_reviewed": "2026-11-11T12:00:00"}, {"id": 18282, "name": "Raani", "share_url": "https://www.blogto.com/restaurants/raani-toronto/", "image_url": "https://blogto-production2-baselayer-display.blogto.com/listings/20261031-Raani-25.jpg", "date_published": "2026-11-12T00:00:00", "is_reviewed": true, "date_reviewed": "2026-10-29T18:00:00"}, {"id": 18277, "name": "Kajiken Queen Street", "share_url": "https://www.blogto.com/restaurants/kajiken-queen-street-toronto/", "image_url": "https://blogto-production2-baselayer-display.blogto.com/listings/20261027-Kajiken-12.jpg", "date_published": "2026-11-06T12:31:32", "is_reviewed": true, "date_reviewed": "2026-10-22T12:00:00"}], "articles": [{"id": 136516, "name": "Brooklyn Nets spent American Thanksgiving at this high-end Toronto steakhouse", "image_url": "https://blogto-production2-baselayer-display.blogto.com/articles/20261128-brooklyn-nets-toronto.jpg", "share_url": "https://www.blogto.com/sports_play/2026/11/brooklyn-nets-thanksgiving-toronto-steakhouse/", "date_published": "2026-11-28T06:30:00", "is_slideshow": false}, {"id": 136483, "name": "Ontario town known as Canada's trail capital is a hidden gem in winter", "image_url": "https://blogto-production2-baselayer-display.blogto.com/articles/20261126-uxbridge-ontario.jpg", "share_url": "https://www.blogto.com/travel/2026/11/uxbridge-ontario-winter-travel/", "date_published": "2026-11-28T00:00:00", "is_slideshow": false}, {"id": 136419, "name": "There are time capsules buried around Toronto and here's when they'll be opened", "image_url": "https://blogto-production2-baselayer-display.blogto.com/articles/20261120-toronto-time-capsules.jpeg", "share_url": "https://www.blogto.com/city/2026/11/time-capsules-toronto/", "date_published": "2026-11-28T00:00:00", "is_slideshow": false}, {"id": 136509, "name": "This 9-year-old Toronto DJ has already performed big gigs all around Ontario", "image_url": "https://blogto-production2-baselayer-display.blogto.com/articles/20261127-dj-davie-sak.jpg", "share_url": "https://www.blogto.com/music/2026/11/9-year-old-toronto-dj/", "date_published": "2026-11-28T00:00:00", "is_slideshow": false}], "listing_types": [{"id": 1, "name": "Restaurants", "sentence_name_plural": "Restaurants", "share_url": "https://www.blogto.com/restaurants/"}, {"id": 2, "name": "Bars", "sentence_name_plural": "bars", "share_url": "https://www.blogto.com/bars/"}, {"id": 3, "name": "Cafes", "sentence_name_plural": "Cafes", "share_url": "https://www.blogto.com/cafes/"}, {"id": 9, "name": "Bakeries", "sentence_name_plural": "Bakeries", "share_url": "https://www.blogto.com/bakery/"}, {"id": 6, "name": "Grocery", "sentence_name_plural": "Grocery", "share_url": "https://www.blogto.com/grocery/"}, {"id": 5, "name": "Fashion", "sentence_name_plural": "Fashion", "share_url": "https://www.blogto.com/fashion/"}, {"id": 4, "name": "Design", "sentence_name_plural": "Design", "share_url": "https://www.blogto.com/design/"}, {"id": 8, "name": "Bookstores", "sentence_name_plural": "Bookstores", "share_url": "https://www.blogto.com/bookstores/"}, {"id": 7, "name": "Galleries", "sentence_name_plural": "Galleries", "share_url": "https://www.blogto.com/gallery/"}, {"id": 10, "name": "Fitness", "sentence_name_plural": "Fitness", "share_url": "https://www.blogto.com/fitness/"}, {"id": 12, "name": "Services", "sentence_name_plural": "Services", "share_url": "https://www.blogto.com/services/"}, {"id": 11, "name": "Hotels", "sentence_name_plural": "Hotels", "share_url": "https://www.blogto.com/hotels/"}], "article_type_bundles": [{"id": 3, "name": "Arts", "share_url": "https://www.blogto.com/arts/"}, {"id": 7, "name": "City", "share_url": "https://www.blogto.com/city/"}, {"id": 29, "name": "Community", "share_url": "https://www.blogto.com/community/"}, {"id": 9, "name": "Eat & Drink", "share_url": "https://www.blogto.com/eat_drink/"}, {"id": 11, "name": "Fashion & Style", "share_url": "https://www.blogto.com/fashion_style/"}, {"id": 12, "name": "Film", "share_url": "https://www.blogto.com/film/"}, {"id": 16, "name": "Music", "share_url": "https://www.blogto.com/music/"}, {"id": 20, "name": "Radar", "share_url": "https://www.blogto.com/radar/"}, {"id": 25, "name": "Real Estate", "share_url": "https://www.blogto.com/real-estate-toronto/"}, {"id": 21, "name": "Sports & Play", "share_url": "https://www.blogto.com/sports_play/"}, {"id": 22, "name": "Tech", "share_url": "https://www.blogto.com/tech/"}, {"id": 24, "name": "Travel", "share_url": "https://www.blogto.com/travel/"}]}
-        window.freshDaily.navBarData = navBarData;
-    })();
-</script>
-
-<script type="text/javascript">
-    window.freshDaily.twitterPromise = new Promise(function (resolve, reject) {
-        if(!window.twttr){
-            window.twttr = (function (d, s, id) {
-                var js, fjs = d.getElementsByTagName(s)[0],
-                        t = window.twttr || {};
-                if (d.getElementById(id)) return t;
-                js = d.createElement(s);
-                js.id = id;
-                js.src = "https://platform.twitter.com/widgets.js";
-                fjs.parentNode.insertBefore(js, fjs);
-
-                t._e = [];
-                t.ready = function (f) {
-                    t._e.push(f);
-                };
-
-                return t;
-            }(document, "script", "twitter-wjs"));
-
-            window.twttr.ready(function (twttr){
-                resolve(twttr);
-            });
-        } else {
-            resolve(window.twttr);
-        }
-    });
-</script>
-
-<script type="text/javascript">
-    window.SIGNUP_URL = '/accounts/newsletter/subscribe/';
-
-    (function () {
-        var AuthManager = window.freshDaily.AuthManager;
-        var sessionPromise = AuthManager.initUserSession(window.freshDaily.sessionLogicList);
-        window.freshDaily.sessionPromise = sessionPromise;
-    })();
-</script>
 
 
 
 
-<script type="text/javascript">
-    (function(){
-        var isSlideShow;
 
-        
-        isSlideShow = false;
-        
 
-        var isAgeRestricted = "False" === "True";
-        var staticLatestArticlesLength = parseInt("8");
-        var articleDetailListingsMapData = [];
-        var articleDetailListingsLength = 0;
-        var promptNewsletterType = "";
-        var newsletterType = "news";
 
-        window.freshDaily.Logger.debug(staticLatestArticlesLength);
 
-        window.freshDaily.createArticleDetailApp(
-            $,
-            "7",
-            isSlideShow,
-            staticLatestArticlesLength,
-            articleDetailListingsLength,
-            articleDetailListingsMapData,
-            window.freshDaily.customArticleDetailPageReducerGenerators,
-            "The history behind the construction of Highway 401 in Toronto",
-            isAgeRestricted,
-            promptNewsletterType,
-            newsletterType
-        );
-    })();
-</script>
 
- <script type="text/javascript" async src="//cdn.viafoura.net/entry/index.js"></script>  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   
 
 
 

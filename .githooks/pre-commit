@@ -1,0 +1,11 @@
+#!/bin/sh
+# Strips <script> tags, HTML comments and third-party API keys from files being committed under
+# sources/, and stages the cleaned copies. Enabled by `npm install` (the "prepare" script), or by
+# hand with `git config core.hooksPath .githooks`.
+set -e
+git diff --cached --name-only --diff-filter=ACMR -z -- sources |
+	xargs -0 -r python3 sanitize_sources.py |
+	while IFS= read -r f; do
+		echo "pre-commit: sanitized $f"
+		git add -- "$f"
+	done

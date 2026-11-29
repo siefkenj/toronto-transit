@@ -4,10 +4,10 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, user-scalable=yes">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
-	<!-- CSS -->
+	
 	<link rel="stylesheet" href="https://www.toronto.ca/wp-content/themes/cot/print.css" media="print">
 
-	<!-- Favicons -->
+	
 	<link rel="apple-touch-icon" sizes="180x180" href="https://www.toronto.ca/wp-content/themes/cot/img/apple-touch-icon.png">
 	<link rel="icon" type="image/png" href="https://www.toronto.ca/wp-content/themes/cot/img/favicon-32x32.png" sizes="32x32">
 	<link rel="icon" type="image/png" href="https://www.toronto.ca/wp-content/themes/cot/img/favicon-16x16.png" sizes="16x16">
@@ -33,15 +33,15 @@
 <link rel='stylesheet' id='bootstrap-style-css' href='https://www.toronto.ca/wp-content/themes/cot/css/bootstrap.3.4.1.min.css?ver=1795716165' media='all' >
 <link rel='stylesheet' id='fontawesome-css' href='https://www.toronto.ca/wp-content/themes/cot/assets/fontawesome/css/all.min.css?ver=1795716165' media='all' >
 <link rel='stylesheet' id='cot-style-css' href='https://www.toronto.ca/wp-content/themes/cot/css/cot.css?ver=1795716165' media='all' >
-<script src="https://www.toronto.ca/wp-content/themes/cot/assets/js-cookie/dist/js.cookie.min.js?ver=6.8.12" id="js-cookie-js"></script>
-<script type="module" src="https://www.toronto.ca/resources/cdn/cotui/2.4.3/cotui.esm.js"></script>
-<script nomodule src="https://www.toronto.ca/resources/cdn/cotui/2.4.3/cotui.js"></script>
+
+
+
 <link rel="https://api.w.org/" href="https://www.toronto.ca/wp-json/" ><link rel="canonical" href="https://www.toronto.ca/news/city-of-toronto-and-province-of-ontario-advancing-transfer-of-gardiner-expressway-and-don-valley-parkway/" >
 <meta name="WT.wp_app_name" content="wp-feedback" >
-<!-- From here to the next endbuild tag, all the files will be concatenated into a single file called main.css: -->
+
 <link rel="stylesheet" href="/resources/wp-feedback/styles/main0.1.0.css">
 
-<!-- From here to the next endbuild tag, all the files will be concatenated into a single print-only file called core_print.css: -->
+
 <link rel="stylesheet" href="https://www.toronto.ca/cot/style.css" media="all">
 
             <meta name="description" content="News Release June 4, 2026 The City of Toronto and Province of Ontario are entering the final stages of a historic agreement to upload the Gardiner Expressway (Gardiner) and Don Valley Parkway (DVP) as part of the Ontario-Toronto New Deal. Announced on November 27, 2023, the New Deal is helping the City achieve long-term financial stability and sustainability. The upload of the Gardiner and DVP to the Province relieved the City of its largest state-of-good-repair liability and unlocks approximately $1.9 billion for investment [&hellip;]">
@@ -70,7 +70,7 @@
             			<meta name="WT.bc_n" content="City of Toronto and Province of Ontario advancing transfer of Gardiner Expressway and Don Valley Parkway" >
             <meta name="WT.ti" content="City of Toronto and Province of Ontario advancing transfer of Gardiner Expressway and Don Valley Parkway">
             <meta name="WT.z_scroll" content="yes">
-            <!--  -->
+            
                                     <meta name="WT.sp" content="CoT">
             <meta name="WT.cot_h1" content="City of Toronto and Province of Ontario advancing transfer of Gardiner Expressway and Don Valley Parkway">
             <meta name="WT.page_id" content="1042683">
@@ -94,83 +94,18 @@
             <meta name="DC.Identifier" content="1042683">
 
 
-            <script type="application/ld+json">
-                {"@context": "http://schema.org", "@type": "WebSite", "url": "https://toronto.ca", "sameAs" : [ "https://www.facebook.com/cityofto/","https://twitter.com/TorontoComms","https://youtube.com/thecityoftoronto"], "potentialAction": { "@type": "SearchAction", "target": "https://find.toronto.ca/webui/search.html?query={srch_str}&cname=www1&", "query-input": "required name=srch_str" }}
-            </script>
+            
 
             
-        <script >
-            var jQueryMigrateHelperHasSentDowngrade = false;
-
-			window.onerror = function( msg, url, line, col, error ) {
-				// Break out early, do not processing if a downgrade reqeust was already sent.
-				if ( jQueryMigrateHelperHasSentDowngrade ) {
-					return true;
-                }
-
-				var xhr = new XMLHttpRequest();
-				var nonce = '0d3faae208';
-				var jQueryFunctions = [
-					'andSelf',
-					'browser',
-					'live',
-					'boxModel',
-					'support.boxModel',
-					'size',
-					'swap',
-					'clean',
-					'sub',
-                ];
-				var match_pattern = /\)\.(.+?) is not a function/;
-                var erroredFunction = msg.match( match_pattern );
-
-                // If there was no matching functions, do not try to downgrade.
-                if ( null === erroredFunction || typeof erroredFunction !== 'object' || typeof erroredFunction[1] === "undefined" || -1 === jQueryFunctions.indexOf( erroredFunction[1] ) ) {
-                    return true;
-                }
-
-                // Set that we've now attempted a downgrade request.
-                jQueryMigrateHelperHasSentDowngrade = true;
-
-				xhr.open( 'POST', 'https://www.toronto.ca/wp-admin/admin-ajax.php' );
-				xhr.setRequestHeader( 'Content-Type', 'application/x-www-form-urlencoded' );
-				xhr.onload = function () {
-					var response,
-                        reload = false;
-
-					if ( 200 === xhr.status ) {
-                        try {
-                        	response = JSON.parse( xhr.response );
-
-                        	reload = response.data.reload;
-                        } catch ( e ) {
-                        	reload = false;
-                        }
-                    }
-
-					// Automatically reload the page if a deprecation caused an automatic downgrade, ensure visitors get the best possible experience.
-					if ( reload ) {
-						location.reload();
-                    }
-				};
-
-				xhr.send( encodeURI( 'action=jquery-migrate-downgrade-version&_wpnonce=' + nonce ) );
-
-				// Suppress error alerts in older browsers
-				return true;
-			}
-        </script>
+        
 
 		<style>.recentcomments a{display:inline !important;padding:0 !important;margin:0 !important;}</style>
-    <!--[if lt IE 9]>
-      <script src="https://www.toronto.ca/wp-content/themes/cot/js/html5shiv.min.js"></script>
-      <script src="https://www.toronto.ca/wp-content/themes/cot/js/respond.min.js"></script>
-    <![endif]-->
+    
 
 </head>
 
 <body class="wp-singular news-template-default single single-news postid-1042683 wp-theme-cot has-feedback loaded cot-ver-v1-5-3" itemscope=""  itemtype="http://schema.org/WebPage">
-<!--stopindex-->
+
 	<a id="skippy" class="sr-only sr-only-focusable" href="#main"><span>Skip to content</span></a>
 	<img class="visible-print-block" src="https://www.toronto.ca/wp-content/themes/cot/img/logo-print.svg" width="175" height="53" alt="City of Toronto">
 	<div id="global-alertbox" data-w3-include-html="https://www.toronto.ca/cot/globalalert/"></div>
@@ -187,7 +122,7 @@
 	</div>
 		<div id="header-right">
 			<div id="top-bar">
-<!--				<form id="siteSearch" class="form-inline" action="--><!--searchblox/servlet/SearchServlet" method="get" role="search" name="s">-->
+
 			  
 				<form id="siteSearch" class="form-inline" action="https://find.toronto.ca/webui/search.html" method="get" role="search" name="s">
 					<div role="search" aria-label="site search">
@@ -206,8 +141,8 @@
 			<div data-w3-include-html="https://www.toronto.ca/globalnav/header/" id="main-nav-container"><a href="https://www.toronto.ca/globalnav/header/"></a></div>
 		</div>
 	</div>
-<!--startindex-->
-<!--stopindex-->
+
+
             <nav id="breadcrumbs" aria-label="breadcrumb">
             <div class="container-fluid">
                 <ol class="breadcrumb" itemscope itemtype="http://schema.org/BreadcrumbList">
@@ -217,7 +152,7 @@
                 </ol>
             </div>
             </nav>
-        <!--startindex-->
+        
 	</header>
 		<section id="main" class="content-page" role="main">
 		<div class="container-fluid">
@@ -226,7 +161,7 @@
 
 
 <nav id="actions" aria-label="Page Actions">
-	<!--stopindex-->
+	
 	
 	
 		<div id="sharebutton">
@@ -276,7 +211,7 @@
 	
 			<button id="translate" class="btn btn-default" onclick="window.location.href = 'https://www.toronto.ca/home/translate/'">Translate</button>
 	
-	<!--startindex-->
+	
 </nav>			</div>
 
 			
@@ -348,16 +283,16 @@
 	<a href="https://www.toronto.ca/globalnav/footer/?fb=true"></a>
 </div>
 
-<!-- Google Translate Test -->
+
 
 <div id="translate_btn"></div>
 
-    <!--stopindex-->
+    
     <a href="#header" id="return-to-top">
 			<img src="https://www.toronto.ca/wp-content/themes/cot/img/back-to-top-arrow.png" alt="" >
 			<span class="return-to-top-tip">Back to Top</span>
 		</a>
-    <!--startindex-->
+    
 <div id="cotFooterBottom" class="cotPlaceholder"></div>
 </footer>
 
@@ -368,54 +303,31 @@
     </div>
 </div>
 
-<script src="https://www.toronto.ca/wp-content/themes/cot/js/jquery-3.6.0.min.js" id="jquery-js"></script>
-<script src="https://www.toronto.ca/wp-content/themes/cot/js/jquery-migrate-3.4.0.min.js" id="jquery-migrate-js"></script>
-<script src="https://www.toronto.ca/cot/jquery-additional-custom-js.js" id="jquery-additional-js"></script>
-<script src="https://www.toronto.ca/wp-content/themes/cot/js/jquery.ui.autocomplete.1.13.2.min.js?ver=20240201" id="jquery-ui-autocomplete-js"></script>
-<script src="https://www.toronto.ca/wp-content/themes/cot/js/bootstrap.3.4.1.min.js" id="bootstrap-js"></script>
 
-<!-- Google Translate Test -->
-<script>function translate() {new google.translate.TranslateElement({pageLanguage: 'en'}, 'translate_btn');}</script>
 
-<script type="speculationrules">
-{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"\/*"},{"not":{"href_matches":["\/wp-*.php","\/wp-admin\/*","\/wp-content\/uploads\/*","\/wp-content\/*","\/wp-content\/plugins\/*","\/wp-content\/themes\/cot\/*","\/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
-</script>
-<!-- From here to the next endbuild tag, all the files will be concatenated into a single file called main.js: -->
-<script src="/resources/wp-feedback/scripts/main0.1.0.js"></script>
 
-<script src="https://www.google.com/recaptcha/api.js?render=6LeN_XIUAAAAAEd8X21vFtkJ3_c7uA0xpUGcrGpe"></script><script src="https://www.toronto.ca/scripts/webtrends-infinity.load.js?ver=6.8.12" id="webtrends_script-js"></script>
-<script src="https://www.toronto.ca/wp-content/themes/cot/js/scripts.js?ver=6.8.12" id="cot-js"></script>
-<script src="https://www.toronto.ca/wp-content/themes/cot/js/footer.js?ver=6.8.12" id="footer-js"></script>
-<script src="//translate.google.com/translate_a/element.js?cb=translate&amp;ver=6.8.12" id="google-translate-js"></script>
-<script src="https://www.toronto.ca/wp-content/themes/cot/js/navigation.js?ver=20151215" id="cot-navigation-js"></script>
-<script src="https://www.toronto.ca/wp-content/themes/cot/js/skip-link-focus-fix.js?ver=20151215" id="cot-skip-link-focus-fix-js"></script>
-<script id="cot-search-js-extra">
-var search = {"search_url":"https:\/\/find.toronto.ca\/webui\/search.html","search_autocomplete_url":"https:\/\/find.toronto.ca\/rest\/v2\/api\/search"};
-</script>
-<script src="https://www.toronto.ca/wp-content/themes/cot/js/search.js?ver=20170712" id="cot-search-js"></script>
-<script src="https://www.toronto.ca/cot/script.js?ver=1.0.0" id="script-name-js"></script>
-        <script >
-            /* <![CDATA[ */
-           document.querySelectorAll("ul.nav-menu").forEach(
-               ulist => { 
-                    if (ulist.querySelectorAll("li").length == 0) {
-                        ulist.style.display = "none";
 
-                                            } 
-                }
-           );
-            /* ]]> */
-        </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         
-<script>
+        
 
-    $( document ).ready( function() {
-
-        w3IncludeHTML();
-
-    });
-
-</script>
 
 </body>
 </html>

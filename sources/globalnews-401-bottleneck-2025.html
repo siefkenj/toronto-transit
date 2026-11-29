@@ -3,192 +3,14 @@
 <html lang="en-US">
 <head>
 	    
-    <script type="text/javascript">
-    function gnca_get_location_from_geo_data( geo_data ) {
-
-    	var loc_url = document.location.href.toLowerCase();
-    	if( loc_url.indexOf('gref=') > -1 ) {
-    		if( loc_url.indexOf( 'gref=am980' ) > -1 ) {
-    			return 'gnca-london';
-    		} else if( loc_url.indexOf( 'gref=900chml' ) > -1 ) {
-    			return 'gnca-hamilton';
-    		} else if( loc_url.indexOf( 'gref=channel12' ) > -1 ) {
-    			return 'gnca-durham';
-    		} else if( loc_url.indexOf( 'gref=chextv' ) > -1 ) {
-    			return 'gnca-peterborough';
-    		} else if( loc_url.indexOf( 'gref=ckwstv' ) > -1 ) {
-    			return 'gnca-kingston';
-    		}
-    	}
-
-    	// Handle regions that are "misnamed". For instance, the province of Ontario is in the "Toronto" region.
-    	if( geo_data.region ) {
-    		geo_data.region = geo_data.region.toUpperCase();
-    	} else {
-    		return false;
-    	}
-    	switch (geo_data.region) {
-    		case 'ONTARIO':
-    			if( geo_data.city ) {
-    				var city = geo_data.city.toUpperCase();
-    				if( 'LONDON' === city || 'WOODSTOCK' === city ) {
-    					return 'gnca-london';
-    				} else if( 'GUELPH' === city ) {
-    					return 'gnca-guelph';
-    				} else if( 'HAMILTON' === city ) {
-    					return 'gnca-hamilton';
-    				} else if( 'PETERBOROUGH' === city ) {
-    					return 'gnca-peterborough';
-    				} else if( 'KINGSTON' === city ) {
-    					return 'gnca-kingston';
-    				} else if( (['AJAX','BROCK', 'CLARINGTON','OSHAWA','PICKERING','SCUGOG','UXBRIDGE','WHITBY']).indexOf(city) > -1 ) {
-    					return 'gnca-durham';
-    				} else if( (['BARRIE', 'COLLINGWOOD', 'ORILLIA', 'NEWMARKET', 'INNISFIL', 'WASAGA BEACH']).indexOf(city) > -1 ) {
-    					return 'gnca-barrie';
-    				} else if( 'KITCHENER' === city || 'WATERLOO' === city ) {
-    					return 'gnca-kitchener';
-    				}
-    			}
-
-    			if ( geo_data.longitude < -76.232 ) {
-    			return 'gnca-toronto';
-    			} else {
-    				return 'gnca-ottawa';
-    			}
-
-    		case 'QUEBEC':
-    			if( geo_data.city ) {
-    				var city = geo_data.city.toUpperCase();
-    				if( 'GATINEAU' === city ) {
-    					return 'gnca-ottawa';
-    				}
-    			}
-
-    			return 'gnca-montreal';
-
-    		case 'MANITOBA':
-    			return 'gnca-winnipeg';
-
-    		// If in one of the maritime regions, handle that now
-    		case 'NOVA SCOTIA':
-    			return 'gnca-halifax';
-
-    		case 'NEW BRUNSWICK':
-    			return 'gnca-new-brunswick';
-    	}
-
-    	// If geo_data is not set properly, no more explorations of the location can be done.
-    	if ( 'undefined' === typeof( geo_data.latitude ) || 'undefined' === typeof( geo_data.longitude ) ) {
-    		return false;
-    	}
-
-    	/**
-    	* Handle provinces with multiple regions. These are determined by first look at the region that the was identified.
-    	* Next, the latitude or longitude is investigated to determine which region within the province the is appropriate.
-    	*/
-    	if ( 'BRITISH COLUMBIA' === geo_data.region ) {
-    		if ( geo_data.longitude > -121.000 ) {
-    			return 'gnca-okanagan';
-    		} else {
-    			return 'gnca-bc';
-    		}
-    	}
-
-    	/**
-    	* There are 3 regions in Alberta. To simplify the logic, the function checks for the bottom most, then the top most
-    	* region. If it is not the top or bottom most region, it is assumed to be the middle region.
-    	*/
-    	if ( 'ALBERTA' === geo_data.region ) {
-    		if ( geo_data.latitude > 52.145 ) {     // Demarcation of bottom and middle region
-    			return 'gnca-edmonton';
-    		} else if ( geo_data.latitude < 50.222 ) { // Demarcation of top and middle region
-    			return 'gnca-lethbridge';
-    		} else {
-    			return 'gnca-calgary';
-    		}
-    	}
-
-    	if ( 'SASKATCHEWAN' === geo_data.region ) {
-    		if ( geo_data.latitude < 51.212 ) {
-    			return 'gnca-regina';
-    		} else {
-    			return 'gnca-saskatoon';
-    		}
-    	}
-
-    	return false;
-    }
-    </script>
-    <script type="text/javascript">
-        function geoSetCookie(cname, cvalue, exdays) {
-            var d = new Date();
-            d.setTime(d.getTime() + (exdays*24*60*60*1000));
-            var expires = "expires="+ d.toUTCString();
-            document.cookie = cname + "=" + cvalue + ";" + expires + ";path=/";
-        }
-
-        function geoGetCookie(cname, cvalue, exdays) {
-            var name = cname + "=";
-            var decodedCookie = decodeURIComponent(document.cookie);
-            var ca = decodedCookie.split(';');
-            for (var i = 0; i <ca.length; i++) {
-                var c = ca[i];
-                while (c.charAt(0) == ' ') {
-                    c = c.substring(1);
-                }
-                if (c.indexOf(name) == 0) {
-                    return c.substring(name.length, c.length);
-                }
-            }
-            return "";
-        }
-
-        var cookieName = 'gncaGeoDetected';
-        var geoDetected = geoGetCookie( cookieName );
-
-        console.log( 'geo detected?', geoDetected );
-
-        // Ensure geo detection only takes place once.
-        if ( ! geoDetected ) {
-            // Save a cookie to remember the geo detection attempt.
-            geoSetCookie( cookieName, geoDetected + 1, 1 );
-
-            console.log( 'set geoDetected' );
-
-            // Timeout geo detection request to ensure the cookie is set.
-            setTimeout( function() {
-                // detect region
-                var xhr = new XMLHttpRequest();
-                xhr.open( 'GET', 'https://public-api.wordpress.com/geo/', false );
-                xhr.onreadystatechange = function() {
-                    // Call a function when the state changes.
-                    if ( this.readyState === XMLHttpRequest.DONE && this.status === 200 ) {
-                        var geo = JSON.parse( this.responseText );
-                        var region = gnca_get_location_from_geo_data( geo );
-                        if ( ! region ) {
-                            region = 'gnca-national';
-                        }
-                        var xhttp = new XMLHttpRequest();
-                        xhttp.open( 'POST', '/gnca-ajax/blank', false );
-                        xhttp.setRequestHeader( 'Content-type', 'application/x-www-form-urlencoded' );
-                        xhttp.onreadystatechange = function() { // Call a function when the state changes.
-                            if ( this.readyState === XMLHttpRequest.DONE && this.status === 200 ) {
-                               window.location.reload();
-                            }
-                        };
-                        xhttp.send( 'gnca-region=' + region );
-                    }
-                };
-                xhr.send('');
-            }, 500 );
-        }
-    </script>
-    	<!-- Meta Tags -->
+    
+    
+    	
 	<meta charset="UTF-8">
 	<meta name="theme-color" content="#231F20">
 
 	
-	<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+	
 
 	
 	
@@ -211,11 +33,10 @@
 <meta property="article:tag" content="Politics">
 	
 	<link type="image/jpg" rel="image_src" class="flipboard-image" href="https://globalnews.ca/wp-content/uploads/2025/03/CP145648286.jpg?quality=65&#038;strip=all&#038;w=720&#038;h=379&#038;crop=1">
-		<script type="application/ld+json">
-		{"@context":"http:\/\/schema.org","@type":"NewsArticle","mainEntityOfPage":"https:\/\/globalnews.ca\/news\/11095945\/ontario-highway-401-congestion-lanes-added\/","headline":"Ontario added 134 km of lanes to Highway 401. Its key bottleneck didn&#8217;t get better","datePublished":"2025-04-24T06:00:12-04:00","dateModified":"2025-04-28T19:05:45-04:00","author":{"@type":"Person","name":"Isaac Callan","url":"https:\/\/globalnews.ca\/author\/isaac-callan\/"},"description":"Travel times on Highway 401's bottleneck in Toronto were around 25 minutes in 2016. They worsened to as much as 32 minutes last year and could hit an hour by 2051.","keywords":["Ford government","highway 401","Highway 413","Ontario politics","Region Barrie","Region Durham","Region Guelph","Region Hamilton","Region Kingston","Region Kitchener","Region London","Region Ottawa","Region Peterborough","Region Toronto","Primary Region Toronto"],"articleSection":"Politics","publisher":{"@type":"Organization","name":"Global News","logo":{"@type":"ImageObject","url":"https:\/\/globalnews.ca\/wp-content\/themes\/shaw-globalnews\/_img\/logos\/logo-amp.png?v=2","width":230,"height":60}},"about":"Politics","image":{"@type":"ImageObject","url":"https:\/\/globalnews.ca\/wp-content\/uploads\/2025\/03\/CP145648286.jpg?quality=65&#038;strip=all","width":6123,"height":4082,"caption":"The sun sets over highway 401 traffic during the winter solstice in Belleville, Ont., on Tuesday, December 21, 2021. "},"thumbnailUrl":"https:\/\/globalnews.ca\/wp-content\/uploads\/2025\/03\/CP145648286.jpg?quality=65&#038;strip=all"}	</script>
+		
 	
 	
-<!-- og: starts here -->
+
 <meta property="og:title" content="Ontario added 134 km of lanes to Highway 401. Its key bottleneck didn&#8217;t get better  | Globalnews.ca"/>
 <meta property="og:description" content="Travel times on Highway 401&#039;s bottleneck in Toronto were around 25 minutes in 2016. They worsened to as much as 32 minutes last year and could hit an hour by 2051."/>
 <meta property="og:type" content="article"/>
@@ -223,9 +44,9 @@
 <meta property="og:site_name" content="Global News"/>
 <meta property="og:image" content="https://globalnews.ca/wp-content/uploads/2025/03/CP145648286.jpg?quality=65&strip=all&w=720&h=379&crop=1"/>
 
-<!-- og: ends here -->
 
-<!-- twitter: starts here -->
+
+
 <meta name="twitter:title" content="Ontario added 134 km of lanes to Highway 401. Its key bottleneck didn&#8217;t get better  | Globalnews.ca"/>
 <meta name="twitter:url" content="https://globalnews.ca/news/11095945/ontario-highway-401-congestion-lanes-added/"/>
 <meta name="twitter:description" content="Travel times on Highway 401&#039;s bottleneck in Toronto were around 25 minutes in 2016. They worsened to as much as 32 minutes last year and could hit an hour by 2051."/>
@@ -233,12 +54,12 @@
 <meta name="twitter:site" content="@globalnews"/>
 <meta name="twitter:image" content="https://globalnews.ca/wp-content/uploads/2025/03/CP145648286.jpg?quality=65&strip=all&w=720&h=379&crop=1"/>
 
-<!-- twitter: ends here -->
+
 
 	
 			<meta property="fb:app_id" content="318812448281278">
 	
-	<!-- FB link ownership meta tags -->
+	
 	<meta property="fb:pages" content="114019975312443">
 	<meta property="fb:pages" content="115413405149434">
 	<meta property="fb:pages" content="156752041012592">
@@ -266,7 +87,7 @@
 	<meta property="fb:pages" content="133713529984442">
 	<meta property="fb:pages" content="429228375456">
 
-	<!-- FB link ownership meta tags for FM -->
+	
 	<meta property="fb:pages" content="881072405358139">
 	<meta property="fb:pages" content="12799224100">
 	<meta property="fb:pages" content="257080087687534">
@@ -308,11 +129,11 @@
 	<link rel="shortcut icon" type="image/x-icon" href="https://secure.gravatar.com/blavatar/134ef81f5668dc78080f6bd19ca2310b?s=32" sizes="16x16" />
 	<link rel="icon" type="image/x-icon" href="https://secure.gravatar.com/blavatar/134ef81f5668dc78080f6bd19ca2310b?s=32" sizes="16x16" />
 
-	<!-- PWA styling -->
+	
 	<link rel="stylesheet" media="(display:standalone)" href="https://globalnews.ca/wp-content/themes/shaw-globalnews/assets/dist/css/pwa.css">
 
-	<!-- Parse.ly Headline Testing -->
-		<script src="https://experiments.parsely.com/vip-experiments.js?apiKey=globalnews.ca" data-enable-live-updates="true"></script>
+	
+		
 
 	
 		
@@ -348,51 +169,42 @@ img#wpstats{display:none}
 <link rel='stylesheet' id='primary-critical-tablet-landscape-css' href='https://globalnews.ca/wp-content/themes/shaw-globalnews/assets/dist/css/primary-critical-tablet-landscape.css?ver=BcpIHH1%252F3a3PvLjYglTNA8P6%252BGA%253D' media='(min-width: 1024px)' />
 <link rel='stylesheet' id='primary-critical-desktop-css' href='https://globalnews.ca/wp-content/themes/shaw-globalnews/assets/dist/css/primary-critical-desktop.css?ver=kb9CCtJlz9H67INgFD7r9n61l7U%253D' media='(min-width: 1312px)' />
 <link rel='stylesheet' id='primary_m-css' href='https://globalnews.ca/wp-content/themes/shaw-globalnews/assets/dist/css/primary_m.css?ver=J2AYpO%252BuUMB1Xzv4UirXeK%252FIvaQ%253D' media='all' />
-<script id="jetpack_related-posts-js-extra">
-var related_posts_js_options = {"post_heading":"h4"};
-//# sourceURL=jetpack_related-posts-js-extra
-</script>
-<script type="text/javascript" src="https://globalnews.ca/wp-content/mu-plugins/jetpack-16.4/_inc/build/related-posts/related-posts.min.js?m=1df532d3e2eeg" ></script><script id="adobe_launch_script-js-extra">
-var codexData = {"app":{"brand":"corus","name":"globalnews","version":"0.1","platform":"web"},"misc":{"serializationIdPrefix":"GN"},"view":{"content_id":11095945,"name":"ontario-added-134-km-of-lanes-to-highway-401-its-key-bottleneck-didnt-get-better","type":"content","language":"en_US","hierarchy":["news"]},"events":{"view":true},"content":{"id":"11095945","type":"regular","slug":"ontario-highway-401-congestion-lanes-added","title":"Ontario added 134 km of lanes to Highway 401. Its key bottleneck didn\u2019t get better","tags":["ford-government","highway-401","highway-413","ontario-politics"],"createdDate":"2025-04-24","publishedDate":"2025-04-24","modifiedDate":"2025-04-28","hasVideo":true,"tag":"ontario-politics","authors":["Isaac Callan"],"category":"politics","categories":["politics"],"displayedReadLength":5,"source":"global news","region":"toronto","regions":["barrie","durham","guelph","hamilton","kingston","kitchener","london","ottawa","peterborough","toronto"]}};
-//# sourceURL=adobe_launch_script-js-extra
-</script>
-<script id="adobe_launch_script-js" src="https://assets.adobedtm.com/b75837a7c3df/3f6a47431290/launch-9ae152758693.min.js?ver=0.0.1"></script>
-<script id="dompurify-js" src="https://globalnews.ca/wp-content/themes/shaw-globalnews/assets/dist/vendor/dompurify/purify.min.js?ver=707197c761"></script>
-<script id="gn-runtime-js-extra">
-var gnca_settings = {"video_settings":{"sticky_enabled":true,"anchor_enabled":true,"mini_sticky":true,"muted_autoplay":true,"ad_bidding":true},"ad_settings":{"bidding_enabled":true,"bidding_timeout":1200},"notification_settings":{"region":"gnca-national"},"override_links":{"/london":"/radio/am980"},"svg_sprite_uri":"https://globalnews.ca/wp-content/themes/shaw-globalnews/assets/dist/icons/out/symbol/svg/sprite.symbol.svg?v=fc5vd2ara","js_base_path":"https://globalnews.ca/wp-content/themes/shaw-globalnews","is_admin":"","is_public":"1","is_preprod":"","user_region":"gnca-national","content_region":"","beta":"","template_type":"regular","page_type":"post"};
-//# sourceURL=gn-runtime-js-extra
-</script>
-<script id="gn-runtime-js" defer="defer" src="https://globalnews.ca/wp-content/themes/shaw-globalnews/assets/dist/js/runtime.bundle.js?ver=oKbhk3IfqXpL9a1ctR3MIuHcwig%253D"></script>
-<script id="common~monetize~analytics~main~article~hybrid~video~gallery~longform~interactive~admin~radioplayer~newsletterpage~membershiponly-js" defer="defer" src="https://globalnews.ca/wp-content/themes/shaw-globalnews/assets/dist/js/common~monetize~analytics~main~article~hybrid~video~gallery~longform~interactive~admin~radioplayer~newsletterpage~membershiponly.bundle.js?ver=qK3Yt1gtHhLIwBHx8uMO0MYrYYg%253D"></script>
-<script id="common~monetize~main~article~hybrid~longform~interactive-js" defer="defer" src="https://globalnews.ca/wp-content/themes/shaw-globalnews/assets/dist/js/common~monetize~main~article~hybrid~longform~interactive.bundle.js?ver=Tug%252Bi%252BJ6%252FQ1TiDHe6M%252BaiN4UIAU%253D"></script>
-<script id="common~monetize~main~article~hybrid~video~gallery~longform~interactive-js" defer="defer" src="https://globalnews.ca/wp-content/themes/shaw-globalnews/assets/dist/js/common~monetize~main~article~hybrid~video~gallery~longform~interactive.bundle.js?ver=EPVyrWF7wzib1x%252FYbA8qox8Kygg%253D"></script>
-<script id="common~monetize~main~hybrid~gallery-js" defer="defer" src="https://globalnews.ca/wp-content/themes/shaw-globalnews/assets/dist/js/common~monetize~main~hybrid~gallery.bundle.js?ver=3jDtXysiapMxgSeG9BEw68iVHMY%253D"></script>
-<script id="vendor~monetize-js" defer="defer" src="https://globalnews.ca/wp-content/themes/shaw-globalnews/assets/dist/js/vendor~monetize.bundle.js?ver=TnYbvoQ2vLXgSgQm1bsSGjOZzz0%253D"></script>
-<script id="vendor~monetize~main~article~hybrid~radioplayer-js" defer="defer" src="https://globalnews.ca/wp-content/themes/shaw-globalnews/assets/dist/js/vendor~monetize~main~article~hybrid~radioplayer.bundle.js?ver=9pefce3TAg60ZmXaRb2QQdRWIx8%253D"></script>
-<script id="gn-monetize-js" defer="defer" src="https://globalnews.ca/wp-content/themes/shaw-globalnews/assets/dist/js/monetize.bundle.js?ver=eYJrRsmZsImaXXbcdWTk8mhIuao%253D"></script>
-<script id="vendor~analytics~main~hybrid~video~longform~lodash-js" defer="defer" src="https://globalnews.ca/wp-content/themes/shaw-globalnews/assets/dist/js/vendor~analytics~main~hybrid~video~longform~lodash.bundle.js?ver=G2Vgbzo3huIK%252F3Agj9hgVQP33x4%253D"></script>
-<script id="gn-analytics-js" defer="defer" src="https://globalnews.ca/wp-content/themes/shaw-globalnews/assets/dist/js/analytics.bundle.js?ver=XN%252B3aHlrrMJtlIFG6JgA7HrG38w%253D"></script>
-<script id="common~main~article~hybrid~interactive-js" defer="defer" src="https://globalnews.ca/wp-content/themes/shaw-globalnews/assets/dist/js/common~main~article~hybrid~interactive.bundle.js?ver=qlkkgIAJTFtuCNiLOV%252B8mF55O0g%253D"></script>
-<script id="common~main~article~hybrid~video~interactive-js" defer="defer" src="https://globalnews.ca/wp-content/themes/shaw-globalnews/assets/dist/js/common~main~article~hybrid~video~interactive.bundle.js?ver=3NxwKKC4CV4Nkm3bJuAn489wDOg%253D"></script>
-<script id="common~main~hybrid-js" defer="defer" src="https://globalnews.ca/wp-content/themes/shaw-globalnews/assets/dist/js/common~main~hybrid.bundle.js?ver=1Sh2AdfCMgpgZW5vrwh07g%252F9kEU%253D"></script>
-<script id="common~main~hybrid~newsletterpage-js" defer="defer" src="https://globalnews.ca/wp-content/themes/shaw-globalnews/assets/dist/js/common~main~hybrid~newsletterpage.bundle.js?ver=6rTEkN5rEV%252FjkYWSTVYGNtFNsfY%253D"></script>
-<script id="common~main~hybrid~newsletterpage~membershiponly-js" defer="defer" src="https://globalnews.ca/wp-content/themes/shaw-globalnews/assets/dist/js/common~main~hybrid~newsletterpage~membershiponly.bundle.js?ver=l6XwvbPYOjSgu5rtomHj5OfIeTU%253D"></script>
-<script id="common~main~hybrid~video-js" defer="defer" src="https://globalnews.ca/wp-content/themes/shaw-globalnews/assets/dist/js/common~main~hybrid~video.bundle.js?ver=15pIW9d41Obw3KHGuhopNnWsptw%253D"></script>
-<script id="common~main~longform-js" defer="defer" src="https://globalnews.ca/wp-content/themes/shaw-globalnews/assets/dist/js/common~main~longform.bundle.js?ver=4%252BAfL7lkIZMR%252Bt1sbVHej5fPnJo%253D"></script>
-<script id="common~main~newsletterpage-js" defer="defer" src="https://globalnews.ca/wp-content/themes/shaw-globalnews/assets/dist/js/common~main~newsletterpage.bundle.js?ver=1I61KFZkZCpSmPLbD9I2fVQPCvk%253D"></script>
-<script id="common~main~video-js" defer="defer" src="https://globalnews.ca/wp-content/themes/shaw-globalnews/assets/dist/js/common~main~video.bundle.js?ver=S6eKTR9QGOqJAdwqxtwZFNbzPhY%253D"></script>
-<script id="vendor~main~hybrid-js" defer="defer" src="https://globalnews.ca/wp-content/themes/shaw-globalnews/assets/dist/js/vendor~main~hybrid.bundle.js?ver=SXY2RorNsuBm55RXiSBUvrgJ3m4%253D"></script>
-<script id="vendor~main~hybrid~glidejs-js" defer="defer" src="https://globalnews.ca/wp-content/themes/shaw-globalnews/assets/dist/js/vendor~main~hybrid~glidejs.bundle.js?ver=fyDIiKDXF%252BdOuqcFE4idkpyPJ%252FI%253D"></script>
-<script id="vendor~main~hybrid~quicklink-js" defer="defer" src="https://globalnews.ca/wp-content/themes/shaw-globalnews/assets/dist/js/vendor~main~hybrid~quicklink.bundle.js?ver=7IwZ8ouvFOa71k5LL%252BjYyowsS4I%253D"></script>
-<script id="vendor~main~longform~lodash-js" defer="defer" src="https://globalnews.ca/wp-content/themes/shaw-globalnews/assets/dist/js/vendor~main~longform~lodash.bundle.js?ver=O6FN%252B1L057Xkwfe%252FZoG2XHuqm4A%253D"></script>
-<script id="gn-main-js" defer="defer" src="https://globalnews.ca/wp-content/themes/shaw-globalnews/assets/dist/js/main.bundle.js?ver=5myEj7Ou2Lv85AEJY9NcsA%252FCwaA%253D"></script>
-<script id="common~article~hybrid~gallery-js" defer="defer" src="https://globalnews.ca/wp-content/themes/shaw-globalnews/assets/dist/js/common~article~hybrid~gallery.bundle.js?ver=AO7Q%252F3Qyjhq3DfKfPyjkgjuPBMU%253D"></script>
-<script id="gn-gallery-js" defer="defer" src="https://globalnews.ca/wp-content/themes/shaw-globalnews/assets/dist/js/gallery.bundle.js?ver=Fm2mTbqpX%252FOqojB69rZ7EaOdqAE%253D"></script>
-<script id="common~article~hybrid-js" defer="defer" src="https://globalnews.ca/wp-content/themes/shaw-globalnews/assets/dist/js/common~article~hybrid.bundle.js?ver=ibKh%252BbITcCHAa%252FhwyqI7h0y%252B0fo%253D"></script>
-<script id="common~article~hybrid~video~interactive-js" defer="defer" src="https://globalnews.ca/wp-content/themes/shaw-globalnews/assets/dist/js/common~article~hybrid~video~interactive.bundle.js?ver=VvBIes%252FT8F%252BwOI7dANiG5Ij2fqw%253D"></script>
-<script id="common~article~interactive-js" defer="defer" src="https://globalnews.ca/wp-content/themes/shaw-globalnews/assets/dist/js/common~article~interactive.bundle.js?ver=Oxo5IznrL%252BfsZoG0WSy1aF8ctYA%253D"></script>
-<script id="vendor~article~interactive-js" defer="defer" src="https://globalnews.ca/wp-content/themes/shaw-globalnews/assets/dist/js/vendor~article~interactive.bundle.js?ver=EtlvMdw9IsWMpafTxYnPkA79Tpw%253D"></script>
-<script id="gn-article-js" defer="defer" src="https://globalnews.ca/wp-content/themes/shaw-globalnews/assets/dist/js/article.bundle.js?ver=pBB2k3g2DCK87AC7K2e7359q8QY%253D"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <link rel="https://api.w.org/" href="https://globalnews.ca/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://globalnews.ca/wp-json/wp/v2/posts/11095945" /><link rel="canonical" href="https://globalnews.ca/news/11095945/ontario-highway-401-congestion-lanes-added/" />
 		<link rel="manifest" href="https://globalnews.ca/wp-json/wp/v2/web-app-manifest">
 					<meta name="theme-color" content="#231F20">
@@ -405,126 +217,56 @@ var gnca_settings = {"video_settings":{"sticky_enabled":true,"anchor_enabled":tr
 		<meta name="application-name" content="Global News">
 			<link rel="apple-touch-icon" href="https://globalnews.ca/wp-content/themes/shaw-globalnews/_img/pwa/news_square-144.png" />
 	<meta name="apple-mobile-web-app-status-bar-style" content="default" />
-	<!-- iPhone 12 mini, 11 pro, X, Xs (1125px x 2436px) -->
+	
 	<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3)" href="https://globalnews.ca/wp-content/themes/shaw-globalnews/_img/pwa/ios/launch-1125x2436.png">
-	<!-- iPhone 8, 7, 6s, 6 (750px x 1334px) -->
+	
 	<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)" href="https://globalnews.ca/wp-content/themes/shaw-globalnews/_img/pwa/ios/launch-750x1334.png">
-	<!-- iPhone 8 Plus, 7 Plus, 6s Plus, 6 Plus (1080px x 1920px) -->
+	
 	<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3)" href="https://globalnews.ca/wp-content/themes/shaw-globalnews/_img/pwa/ios/launch-1080x1920.png">
-	<!-- iPhone 5 (640px x 1136px) -->
+	
 	<link rel="apple-touch-startup-image" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2)" href="https://globalnews.ca/wp-content/themes/shaw-globalnews/_img/pwa/ios/launch-640x1136.png">
-	<!-- iPad Pro 9.7", mini 7.9", Air 9.7", 9.7" (1536px x 2048px) -->
+	
 	<link rel="apple-touch-startup-image" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2)" href="https://globalnews.ca/wp-content/themes/shaw-globalnews/_img/pwa/ios/launch-1536x2048.png">
-	<!-- iPad Pro 10.5" (1668px x 2224px) -->
+	
 	<link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2)" href="https://globalnews.ca/wp-content/themes/shaw-globalnews/_img/pwa/ios/launch-1668x2224.png">
-	<!-- iPad Pro 12.9" (2048px x 2732px) -->
+	
 	<link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2)" href="https://globalnews.ca/wp-content/themes/shaw-globalnews/_img/pwa/ios/launch-2048x2732.png">
-	<!-- iPad Pro 11", Pro 10.5" (1668px x 2388px) -->
+	
 	<link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2)" href="https://globalnews.ca/wp-content/themes/shaw-globalnews/_img/pwa/ios/launch-1668x2388.png">
-	<!-- iPad 10.2" (1620px x 2160px) -->
+	
 	<link rel="apple-touch-startup-image" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 1)" href="https://globalnews.ca/wp-content/themes/shaw-globalnews/_img/pwa/ios/launch-1620x2160.png">
-	<!-- iPhone 12 Pro Max (1284px x 2778px) -->
+	
 	<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3)" href="https://globalnews.ca/wp-content/themes/shaw-globalnews/_img/pwa/ios/launch-1284x2778.png">
-	<!-- iPhone 12 Pro, 12 (1170px x 2532px) -->
+	
 	<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" href="https://globalnews.ca/wp-content/themes/shaw-globalnews/_img/pwa/ios/launch-1170x2532.png">
-	<!-- iPhone 11 Pro Max, XS Max (1248px x 2688px) -->
+	
 	<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3)" href="https://globalnews.ca/wp-content/themes/shaw-globalnews/_img/pwa/ios/launch-1242x2688.png">
-	<!-- iPhone 11, XR (828px x 1792px) -->
+	
 	<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2)" href="https://globalnews.ca/wp-content/themes/shaw-globalnews/_img/pwa/ios/launch-828x1792.png">
-	<!-- iPhone 4" SE, iPod touch (640px x 1136px) -->
+	
 	<link rel="apple-touch-startup-image" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2)" href="https://globalnews.ca/wp-content/themes/shaw-globalnews/_img/pwa/ios/launch-640x1136.png">
 	<link rel="alternate" type="application/rss+xml" title="Global News Ontario added 134 km of lanes to Highway 401. Its key bottleneck didn&#8217;t get better Feed" href="https://globalnews.ca/news/11095945/ontario-highway-401-congestion-lanes-added/feed/" />
 <link rel="alternate" type="application/rss+xml" title="Global News  Feed" href="https://globalnews.ca/feed/" />
-			<script>
-									window.gnca_iab_categories = ["Business and Industrial"];
-											</script>
-				<!-- Styles to hide and show AB test widgets -->
+			
+				
 		<style id="gnca-ab-tests">
 		body:not(.gnca-ab-test-search) [data-gnca-ab-test="search"][data-gnca-ab-variation="test"],body.gnca-ab-test-search [data-gnca-ab-test="search"][data-gnca-ab-variation="control"]{ display: none !important; }		</style>
 		
-		<!-- define default googletag -->
-		<script>
-			var googletag = googletag || {};
-			googletag.cmd = googletag.cmd || [];
-		</script>
+		
+		
 
-		<script async="async" src="https://www.googletagservices.com/tag/js/gpt.js"></script>
+		
 
-		<script type="text/javascript">
-			var gnAdSettings = gnAdSettings || {};
-			gnAdSettings.ads = gnAdSettings.ads || [];
-
+		
+			
+					
 				
-
-				gnAdSettings = {"adPath":"\/6872\/globalnews\/website\/toronto","gnLive":false,"isTesting":false,"pageTargeting":{"userregion":"national","contentregion":"barrie,durham,guelph,hamilton,kingston,kitchener,london,ottawa,peterborough,toronto","page":"11095945","template":"single","category":["politics"],"tags":["ford-government","highway-401","highway-413","ontario-politics"],"show":["focus-ontario"],"weathertemp":"7","weatherprec":2.29,"weathercode":"34","server":"prod","contentcat":["Business and Industrial"],"site":"globalnews","network":"shaw","redesign":"true"}};
-		</script>
-			<script>
-				// Load the APS JavaScript Library
-				!function(a9,a,p,s,t,A,g){if(a[a9])return;function q(c,r){a[a9]._Q.push([c,r])}a[a9]={init:function(){q("i",arguments)},fetchBids:function(){q("f",arguments)},setDisplayBids:function(){},targetingKeys:function(){return[]},_Q:[]};A=p.createElement(s);A.async=!0;A.src=t;g=p.getElementsByTagName(s)[0];g.parentNode.insertBefore(A,g)}("apstag",window,document,"script","//c.amazon-adsystem.com/aax2/apstag.js");
-
-				// Initialize the Library
-				apstag.init( {"pubID":"3311","adServer":"googletag"} );
-
-				// Set a flag so inline video (not embedded via iframe) skips the apstag.init
-				window.gncaApstagInit = true;
-		</script>
-					<script>
-				window.OB_ContextKeyValue = "ford-government,highway-401,highway-413,ontario-politics";
-			</script>
-				<!-- Analytics Settings -->
-		<script type="text/javascript">
-			var gnAnalyticsSettings = {
-				"adobe": {"StrackingDomain":"smetrics.globalnews.ca","accounts":"corus-tv-globalnews"}			};
-		</script>
-				<script>
-				var permutiveData = {"content":{"name":"Ontario added 134 km of lanes to Highway 401. Its key bottleneck didn't get better","type":"news","sections":["news","barrie","durham","guelph","hamilton","kingston","kitchener","london","ottawa","peterborough","toronto","politics"],"keywords":["ford-government","highway-401","highway-413","ontario-politics","focus-ontario"],"iab":{"categories":["Business and Industrial"],"tags":[]}},"user":{"client":"web","region":"national"}};
-
-				// Get PWA browser mode
-				var isStandalone = window.matchMedia( '(display-mode: standalone)' ).matches;
-				if ( /^android-app:\/\//.test( document.referrer ) || navigator.standalone || isStandalone ) {
-					permutiveData.user.client = 'pwa';
-				}
-
-				!function(n,e,i){if(!n){n=n||{},window.permutive=n,n.q=[],n.config=i||{},n.config.apiKey=e,n.config.environment=n.config.environment||"production";for(var o=["addon","identify","track","trigger","query","segment","segments","ready","on","once","user","consent"],r=0;r<o.length;r++){var t=o[r];n[t]=function(e){return function(){var i=Array.prototype.slice.call(arguments,0);n.q.push({functionName:e,arguments:i})}}(t)}}}(window.permutive,"2e14a473-6c86-4a13-b06d-59143665c372",{});
-											permutive.addon('web', { "page": permutiveData } )
-								</script>
-			<script async src="https://f7e98148-cb09-4cf1-9b9f-b5aee3465d6e.edge.permutive.app/f7e98148-cb09-4cf1-9b9f-b5aee3465d6e-web.js"></script>
+		
+				
+			
 		</head>
 	<body class="wp-singular post-template-default single single-post postid-11095945 single-format-standard wp-theme-shaw-globalnews reskin-enabled" >
-		<script>
-						if ( ! document.body.classList.contains( 'theme-toggle-disabled' ) ) {
-				// Check user-chosen theme preference
-				var userChosenTheme = null;
-				var documentCookies = document.cookie;
-				if ( documentCookies.includes( 'user_chosen_theme=dark' ) ) {
-					userChosenTheme = 'dark';
-				} else if ( documentCookies.includes( 'user_chosen_theme=light' ) ) {
-					userChosenTheme = 'light';
-				}
-
-				// Check program theme preference
-				var prefersDarkScheme = window.matchMedia( '(prefers-color-scheme: dark)' );
-				var userSystemTheme = prefersDarkScheme.matches ? 'dark' : 'light';
-
-				// Set page variables for theme
-				var gncaThemeSettings = {
-					'userChosenTheme': userChosenTheme,
-					'userSystemTheme': userSystemTheme
-				};
-
-				// Set body class according to stored cookie
-				// Check user preference first, if there is none then check system preference
-				if ( gncaThemeSettings.userChosenTheme ) {
-					document.body.classList.remove( 'light-theme' );
-					document.body.classList.remove( 'dark-theme' );
-					document.body.classList.add( gncaThemeSettings.userChosenTheme + '-theme' );
-				} else if ( gncaThemeSettings.userSystemTheme ) {
-					document.body.classList.remove( 'light-theme' );
-					document.body.classList.remove( 'dark-theme' );
-					document.body.classList.add( gncaThemeSettings.userSystemTheme + '-theme' );
-				}
-			}
-		</script>
+		
 		<div class="l-container">
 			<header id="header" class="l-header">
 	<div class="l-header__inner">
@@ -572,21 +314,7 @@ var gnca_settings = {"video_settings":{"sticky_enabled":true,"anchor_enabled":tr
 	</div>
 </label>
 
-<script>
-	if ( gncaThemeSettings ) {
-		// Make sure the toggle is set in 'checked' position if
-		// user preference is set for dark theme OR
-		// if there is no user preference AND system preference is set for dark theme
-		// Script is added here to prevent a flash or wrong toggle position on page load
-		if ( 'dark' === gncaThemeSettings.userChosenTheme || ( ! gncaThemeSettings.userChosenTheme && 'dark' === gncaThemeSettings.userSystemTheme ) ) {
-			var $toggle = document.querySelector( '#' + 'theme-toggle-mobile' );
-			if ( $toggle ) {
-				$toggle.checked = true;
-				$toggle.setAttribute( 'aria-checked', true );
-			}
-		}
-	}
-</script>
+
 			</div>
 									<a
 				class="l-header__button c-headerButton l-header__secondary" 
@@ -632,21 +360,7 @@ var gnca_settings = {"video_settings":{"sticky_enabled":true,"anchor_enabled":tr
 	</div>
 </label>
 
-<script>
-	if ( gncaThemeSettings ) {
-		// Make sure the toggle is set in 'checked' position if
-		// user preference is set for dark theme OR
-		// if there is no user preference AND system preference is set for dark theme
-		// Script is added here to prevent a flash or wrong toggle position on page load
-		if ( 'dark' === gncaThemeSettings.userChosenTheme || ( ! gncaThemeSettings.userChosenTheme && 'dark' === gncaThemeSettings.userSystemTheme ) ) {
-			var $toggle = document.querySelector( '#' + 'theme-toggle-desktop' );
-			if ( $toggle ) {
-				$toggle.checked = true;
-				$toggle.setAttribute( 'aria-checked', true );
-			}
-		}
-	}
-</script>
+
 			</div>
 								</div>
 	</div>
@@ -946,7 +660,7 @@ var gnca_settings = {"video_settings":{"sticky_enabled":true,"anchor_enabled":tr
 				</button>
 		</h2>
 		<div class="l-panel__grid l-panel__grid--noRadio o-container">
-			<!-- @TODO: integrate with bing search -->
+			
 			<form
 				class="c-search l-panel__search"
 				method="get"
@@ -1017,12 +731,12 @@ var gnca_settings = {"video_settings":{"sticky_enabled":true,"anchor_enabled":tr
 				</div>
 </a>
 		</div>
-		<!-- Button to trigger region menu on desktop -->
+		
 		<button class="c-button c-button--small c-regions__heading--button toggle-switch u-show-tablet-portrait" data-expand="#megaMenu-regionExpand" data-scroll-target="#menuMore" aria-expanded="false" aria-label="Change your local region"  data-trackable="true" data-trackaction="Mega Menu | Region Change | open ${aria-expanded}">
 			<span class="toggle-off">Change</span>
 			<span class="toggle-on">Close</span>
 		</button>
-		<!-- Button to trigger region menu on mobile -->
+		
 		<button class="c-button c-button--small c-regions__heading--button toggle-switch u-hide-tablet-portrait" data-toggle-menu="#menuLocal" data-skip-parent="true" aria-expanded="false" data-trackable="true" data-trackaction="Mega Menu | Region Change | open ${aria-expanded}">
 			<span class="toggle-off">Change</span>
 			<span class="toggle-on">Close</span>
@@ -1549,7 +1263,7 @@ var gnca_settings = {"video_settings":{"sticky_enabled":true,"anchor_enabled":tr
 		<h3 id="reply-title" class="comment-reply-title">Write a comment</h3><form action="https://globalnews.ca/wp-comments-post.php" method="post" id="commentform" class="comment-form">Required fields are marked with an asterisk (*).<p class="comment-form-comment"><label for="comment">Comment</label><br /><textarea id="comment" name="comment" required aria-required="true"></textarea></p><p class="comment-form-author"><label for="author">Name</label> <input id="author" name="author" type="text" value="" size="30" maxlength="245" autocomplete="name" /></p>
 <p class="form-submit"><input name="submit" type="submit" id="submit" class="submit" value="Send" /> <input type='hidden' name='comment_post_ID' value='11095945' id='comment_post_ID' />
 <input type='hidden' name='comment_parent' id='comment_parent' value='0' />
-</p><p style="display: none;"><input type="hidden" id="akismet_comment_nonce" name="akismet_comment_nonce" value="d9cd7d7a96" /></p><p style="display: none !important;" class="akismet-fields-container" data-prefix="ak_"><label>&#916;<textarea name="ak_hp_textarea" cols="45" rows="8" maxlength="100"></textarea></label><input type="hidden" id="ak_js_1" name="ak_js" value="60"/><script>document.getElementById( "ak_js_1" ).setAttribute( "value", ( new Date() ).getTime() );</script></p></form>	</div><!-- #respond -->
+</p><p style="display: none;"><input type="hidden" id="akismet_comment_nonce" name="akismet_comment_nonce" value="d9cd7d7a96" /></p><p style="display: none !important;" class="akismet-fields-container" data-prefix="ak_"><label>&#916;<textarea name="ak_hp_textarea" cols="45" rows="8" maxlength="100"></textarea></label><input type="hidden" id="ak_js_1" name="ak_js" value="60"/></p></form>	</div>
 			</div>
 				</div>
 	</div>
@@ -1558,7 +1272,7 @@ var gnca_settings = {"video_settings":{"sticky_enabled":true,"anchor_enabled":tr
 </section>
 				</div>
 							<div class="l-content">
-				<div class="l-flexitiveGuide contain"></div><!-- "contain" is required for Flexitive -->
+				<div class="l-flexitiveGuide contain"></div>
 				<div class="l-content__inner">
 					<section class="l-notification" id="notification" aria-label="Notification banner" data-header-sticky="true">
 	<div class="l-notification__wrapper">
@@ -1594,17 +1308,7 @@ var gnca_settings = {"video_settings":{"sticky_enabled":true,"anchor_enabled":tr
 																								>
 			</div>
 
-					<script>
-					if ( typeof( gn_monetize ) !== 'undefined' && typeof( gn_monetize.Ads ) !== 'undefined' && gn_monetize.Ads.initialRequestMade() ) {
-						// Ads script has been loaded, create the ad.
-						gn_monetize.Ads.create( {"sizes":"[728,90]","biddable":true,"id":"gpt-ad-72890-1","lazy":false,"targeting":{"pos":1,"slotid":"gpt-ad-72890-1"},"companion":false,"mapping":{"[970,0]":"[[970,90],[728,90]]","[728,0]":"[728,90]","[0,0]":"[[320,100],[320,50]]"}} );
-					} else {
-						// if Ads script not yet loaded, queue up ad data for initialization.
-						var gnAdSettings = gnAdSettings || {};
-						gnAdSettings.ads = gnAdSettings.ads || [];
-						gnAdSettings.ads.push( {"sizes":"[728,90]","biddable":true,"id":"gpt-ad-72890-1","lazy":false,"targeting":{"pos":1,"slotid":"gpt-ad-72890-1"},"companion":false,"mapping":{"[970,0]":"[[970,90],[728,90]]","[728,0]":"[728,90]","[0,0]":"[[320,100],[320,50]]"}} );
-						}
-				</script>
+					
 		</div>				<div class="l-headerAd__countdown">
 				<span class="l-headerAd__message"></span>
 				<button class="l-headerAd__close" data-trackable="true" data-trackAction="Close sticky ad" data-trackdata="{'stickyad': 'close'}">Close X</button>
@@ -1640,7 +1344,7 @@ var gnca_settings = {"video_settings":{"sticky_enabled":true,"anchor_enabled":tr
 			<h1 class="l-article__title">Ontario added 134 km of lanes to Highway 401. Its key bottleneck didn&#8217;t get better</h1>
 
 			
-			<!-- Byline template -->
+			
 			
 	<div id="article-byline" class="c-byline l-article__byline">
 					<div class="c-byline__images c-byline__images--single">
@@ -1688,9 +1392,9 @@ var gnca_settings = {"video_settings":{"sticky_enabled":true,"anchor_enabled":tr
 	</div>
 </div>
 
-			<!-- Message bar -->
 			
-			<!-- Featured image -->
+			
+			
 			
 		<figure class="l-article__featured ">
 			<div class="c-figure__embed">
@@ -2007,17 +1711,7 @@ var gnca_settings = {"video_settings":{"sticky_enabled":true,"anchor_enabled":tr
 																								>
 			</div>
 
-					<script>
-					if ( typeof( gn_monetize ) !== 'undefined' && typeof( gn_monetize.Ads ) !== 'undefined' && gn_monetize.Ads.initialRequestMade() ) {
-						// Ads script has been loaded, create the ad.
-						gn_monetize.Ads.create( {"sizes":"[300,250]","biddable":true,"id":"gpt-ad-300250-10","lazy":false,"targeting":{"pos":10,"slotid":"gpt-ad-300250-10"},"companion":false} );
-					} else {
-						// if Ads script not yet loaded, queue up ad data for initialization.
-						var gnAdSettings = gnAdSettings || {};
-						gnAdSettings.ads = gnAdSettings.ads || [];
-						gnAdSettings.ads.push( {"sizes":"[300,250]","biddable":true,"id":"gpt-ad-300250-10","lazy":false,"targeting":{"pos":10,"slotid":"gpt-ad-300250-10"},"companion":false} );
-						}
-				</script>
+					
 		</div>	<p>Internal modelling shows the trend will continue and compound over the next few decades.</p><p>The government said the 134 km of new lanes were not added in Toronto itself and would have improved congestion in the areas where they were built. The province is pledging that two new highways will help the situation.</p><p>&#8220;Ontario&#8217;s population is growing at unprecedented speeds and we need our critical infrastructure to keep up so people can get where they need to go, when they need to get there,&#8221; a spokesperson for the Ministry of Transportation said in a statement.</p><p>&#8220;Our government is always looking for ways to address gridlock and congestion, which costs our economy $11 billion every (year).&#8221;</p><p>One expert, however, said the kilometres of new lanes added as gridlock continued are evidence Ontario cannot pave its way out of a congestion crisis.</p><div class="l-article__part" data-shortcode="section-heading">	<div class="l-article__sectionHeading c-sectionHeading ">
 				<span class="l-article__sectionAnchor c-sectionHeading__anchor" id="a-toronto-bottleneck"></span>
 						<h2 class="c-sectionHeading__title">
@@ -2031,17 +1725,7 @@ var gnca_settings = {"video_settings":{"sticky_enabled":true,"anchor_enabled":tr
 												loading=lazy												>
 			</div>
 
-					<script>
-					if ( typeof( gn_monetize ) !== 'undefined' && typeof( gn_monetize.Ads ) !== 'undefined' && gn_monetize.Ads.initialRequestMade() ) {
-						// Ads script has been loaded, create the ad.
-						gn_monetize.Ads.create( {"sizes":"[300,250]","biddable":true,"id":"gpt-ad-300250-11","lazy":true,"targeting":{"pos":11,"slotid":"gpt-ad-300250-11"},"companion":false} );
-					} else {
-						// if Ads script not yet loaded, queue up ad data for initialization.
-						var gnAdSettings = gnAdSettings || {};
-						gnAdSettings.ads = gnAdSettings.ads || [];
-						gnAdSettings.ads.push( {"sizes":"[300,250]","biddable":true,"id":"gpt-ad-300250-11","lazy":true,"targeting":{"pos":11,"slotid":"gpt-ad-300250-11"},"companion":false} );
-						}
-				</script>
+					
 		</div>	<p>Internal modelling and GPS traffic data for Highway 401 running through Toronto from Highway 427 to Highway 404 shows the area is a key bottleneck where traffic moves ever more slowly.</p>		<div class="c-inlineSignup" data-newsletter-inline>
 			<div class="c-inlineSignup__image">
 				<img width="170" height="225" loading="lazy" data-src="https://globalnews.ca/wp-content/themes/shaw-globalnews/images/skyline/national.jpg" alt="Get breaking Canada news delivered to your inbox as it happens so you won&#039;t miss a trending story.">
@@ -2074,17 +1758,7 @@ var gnca_settings = {"video_settings":{"sticky_enabled":true,"anchor_enabled":tr
 												loading=lazy												>
 			</div>
 
-					<script>
-					if ( typeof( gn_monetize ) !== 'undefined' && typeof( gn_monetize.Ads ) !== 'undefined' && gn_monetize.Ads.initialRequestMade() ) {
-						// Ads script has been loaded, create the ad.
-						gn_monetize.Ads.create( {"sizes":"[300,250]","biddable":true,"id":"gpt-ad-300250-12","lazy":true,"targeting":{"pos":12,"slotid":"gpt-ad-300250-12"},"companion":false} );
-					} else {
-						// if Ads script not yet loaded, queue up ad data for initialization.
-						var gnAdSettings = gnAdSettings || {};
-						gnAdSettings.ads = gnAdSettings.ads || [];
-						gnAdSettings.ads.push( {"sizes":"[300,250]","biddable":true,"id":"gpt-ad-300250-12","lazy":true,"targeting":{"pos":12,"slotid":"gpt-ad-300250-12"},"companion":false} );
-						}
-				</script>
+					
 		</div>	<p>Matti Siemiatycki, a professor at the University of Toronto who also viewed the internal documents, said new lanes ultimately make congestion worse.</p><p>&#8220;It&#8217;s quite striking when you look at the documents and you see just how much investment is going to be made and how much is being pinned on adding road lanes &#8212; and yet how little impact it is going to have,&#8221; he said.</p><p>&#8220;We&#8217;re a big, growing region, and if we&#8217;re going to try an solve our congestion problem with added highway lanes, this is going to be a recipe for increased frustration and ongoing congestion and gridlock.&#8221;</p><div class="l-article__part" data-shortcode="caption">
 <figure class="c-figure c-figure--alignnone c-figure--expandable"
 	>
@@ -2297,17 +1971,7 @@ var gnca_settings = {"video_settings":{"sticky_enabled":true,"anchor_enabled":tr
 												loading=lazy												>
 			</div>
 
-					<script>
-					if ( typeof( gn_monetize ) !== 'undefined' && typeof( gn_monetize.Ads ) !== 'undefined' && gn_monetize.Ads.initialRequestMade() ) {
-						// Ads script has been loaded, create the ad.
-						gn_monetize.Ads.create( {"sizes":"[300,250]","biddable":true,"id":"gpt-ad-300250-13","lazy":true,"targeting":{"pos":13,"slotid":"gpt-ad-300250-13"},"companion":false} );
-					} else {
-						// if Ads script not yet loaded, queue up ad data for initialization.
-						var gnAdSettings = gnAdSettings || {};
-						gnAdSettings.ads = gnAdSettings.ads || [];
-						gnAdSettings.ads.push( {"sizes":"[300,250]","biddable":true,"id":"gpt-ad-300250-13","lazy":true,"targeting":{"pos":13,"slotid":"gpt-ad-300250-13"},"companion":false} );
-						}
-				</script>
+					
 		</div>	<p>Since 2019, the province has been suggesting that the construction of two new routes, Highway 413 and the Bradford Bypass, will help with gridlock.</p><p>Highway 413 will run from Milton, Ont., through the Region of Peel and into Vaughan, while the Bradford Bypass will connect two highways near Barrie, Ont.</p><p>Ontario&#8217;s traffic modelling shows the two projects won&#8217;t stop travel times on Highway 401 from getting worse &#8212; but they&#8217;ll slightly reduce the intensity of the problem.</p><p>Modelling for the same Toronto bottleneck mentioned earlier showed it would take 61 minutes to travel from Highway 427 to Highway 404 by 2051 if the two highways were not built. That number drops to 55 minutes if you include the two highways, which do not directly connect to any part of the bottleneck.</p><div class="l-article__part" data-shortcode="caption">
 <figure class="c-figure c-figure--alignnone c-figure--expandable"
 	>
@@ -2357,17 +2021,7 @@ var gnca_settings = {"video_settings":{"sticky_enabled":true,"anchor_enabled":tr
 												loading=lazy												>
 			</div>
 
-					<script>
-					if ( typeof( gn_monetize ) !== 'undefined' && typeof( gn_monetize.Ads ) !== 'undefined' && gn_monetize.Ads.initialRequestMade() ) {
-						// Ads script has been loaded, create the ad.
-						gn_monetize.Ads.create( {"sizes":"[300,250]","biddable":true,"id":"gpt-ad-300250-14","lazy":true,"targeting":{"pos":14,"slotid":"gpt-ad-300250-14"},"companion":false} );
-					} else {
-						// if Ads script not yet loaded, queue up ad data for initialization.
-						var gnAdSettings = gnAdSettings || {};
-						gnAdSettings.ads = gnAdSettings.ads || [];
-						gnAdSettings.ads.push( {"sizes":"[300,250]","biddable":true,"id":"gpt-ad-300250-14","lazy":true,"targeting":{"pos":14,"slotid":"gpt-ad-300250-14"},"companion":false} );
-						}
-				</script>
+					
 		</div>	<p>Highway 413 will allow drivers to bypass parts of Toronto and therefore remove traffic from the most congested portion of Highway 401, the province contends.</p><p>&#8220;From the roads, bridges, and highways that people use everyday, to much-needed infrastructure projects like Highway 413, the Bradford Bypass and a future potential tunnel under the 401, we are working to address gridlock and congestion,&#8221; the Ministry of Transportation spokesperson said.</p><p>The government&#8217;s entire Greater Golden Horseshoe plan taken together is projected to result in travel times of 53 minutes along the corridor, at an average speed of 26 km/h by 2051 &#8212; more than double the 25 minutes it took in 2016.</p><p>Siemiatycki said the strategy was expensive and misguided.</p><p>&#8220;Going towards upwards of 50 minutes on a trip that in 2016 took 25 or 26 minutes, that&#8217;s hardly treading water, that&#8217;s getting staggeringly worse,&#8221; he said.</p><p>&#8220;And it&#8217;s just not solving the problem and especially on that corridor of the 401, which is a main trucking route through the region and onto our connections in southwestern Ontario and into the United States.&#8221;</p>				</article>
 
 				<div
@@ -2446,14 +2100,14 @@ var gnca_settings = {"video_settings":{"sticky_enabled":true,"anchor_enabled":tr
 		&copy 2025 Global News, a division of Corus Entertainment Inc.	</div>
 </div>
 			</div>
-		</div> <!-- end of .l-main__content -->
+		</div> 
 
-		<!-- Smart feed -->
+		
 				<div class="l-main__sponsor l-main__content">
 			<div class="l-main__smartfeed l-main__section">
 				<h2 class="sr-only">Sponsored content</h2>
 				<div class="c-outbrain">
-			<script defer src="https://widgets.outbrain.com/outbrain.js" data-outbrain-script></script>
+			
 		<div class="OUTBRAIN" data-src="https://globalnews.ca/news/11095945/ontario-highway-401-congestion-lanes-added/" data-widget-id="AR_5" data-ob-template="GlobalNews.ca" ></div>
 </div>
 			</div>
@@ -2512,17 +2166,7 @@ var gnca_settings = {"video_settings":{"sticky_enabled":true,"anchor_enabled":tr
 																								>
 			</div>
 
-					<script>
-					if ( typeof( gn_monetize ) !== 'undefined' && typeof( gn_monetize.Ads ) !== 'undefined' && gn_monetize.Ads.initialRequestMade() ) {
-						// Ads script has been loaded, create the ad.
-						gn_monetize.Ads.create( {"sizes":"[[300,250],[300,600]]","biddable":true,"id":"gpt-ad-300250300600-1","lazy":false,"targeting":{"pos":1,"slotid":"gpt-ad-300250300600-1"},"companion":false,"mapping":{"[1024,0]":"[[300,250],[300,600]]","[0,0]":"[]"}} );
-					} else {
-						// if Ads script not yet loaded, queue up ad data for initialization.
-						var gnAdSettings = gnAdSettings || {};
-						gnAdSettings.ads = gnAdSettings.ads || [];
-						gnAdSettings.ads.push( {"sizes":"[[300,250],[300,600]]","biddable":true,"id":"gpt-ad-300250300600-1","lazy":false,"targeting":{"pos":1,"slotid":"gpt-ad-300250300600-1"},"companion":false,"mapping":{"[1024,0]":"[[300,250],[300,600]]","[0,0]":"[]"}} );
-						}
-				</script>
+					
 		</div>		</div>
 
 		<div class="u-hide-tablet-landscape">
@@ -2876,17 +2520,7 @@ var gnca_settings = {"video_settings":{"sticky_enabled":true,"anchor_enabled":tr
 																								>
 			</div>
 
-					<script>
-					if ( typeof( gn_monetize ) !== 'undefined' && typeof( gn_monetize.Ads ) !== 'undefined' && gn_monetize.Ads.initialRequestMade() ) {
-						// Ads script has been loaded, create the ad.
-						gn_monetize.Ads.create( {"sizes":"[300,150]","biddable":false,"id":"gpt-ad-300150-1","lazy":false,"targeting":{"pos":1,"slotid":"gpt-ad-300150-1","strnativekey":"w3JqtE5R2zBzdkCVjBgA3YD9"},"companion":false} );
-					} else {
-						// if Ads script not yet loaded, queue up ad data for initialization.
-						var gnAdSettings = gnAdSettings || {};
-						gnAdSettings.ads = gnAdSettings.ads || [];
-						gnAdSettings.ads.push( {"sizes":"[300,150]","biddable":false,"id":"gpt-ad-300150-1","lazy":false,"targeting":{"pos":1,"slotid":"gpt-ad-300150-1","strnativekey":"w3JqtE5R2zBzdkCVjBgA3YD9"},"companion":false} );
-						}
-				</script>
+					
 		</li>				</ul>
 			<div class="l-sidebar__widgetFooter">
 			
@@ -2943,24 +2577,14 @@ var gnca_settings = {"video_settings":{"sticky_enabled":true,"anchor_enabled":tr
 												loading=lazy												>
 			</div>
 
-					<script>
-					if ( typeof( gn_monetize ) !== 'undefined' && typeof( gn_monetize.Ads ) !== 'undefined' && gn_monetize.Ads.initialRequestMade() ) {
-						// Ads script has been loaded, create the ad.
-						gn_monetize.Ads.create( {"sizes":"[[300,250],[300,600]]","biddable":true,"id":"gpt-ad-300250300600-2","lazy":true,"targeting":{"pos":2,"slotid":"gpt-ad-300250300600-2"},"companion":false} );
-					} else {
-						// if Ads script not yet loaded, queue up ad data for initialization.
-						var gnAdSettings = gnAdSettings || {};
-						gnAdSettings.ads = gnAdSettings.ads || [];
-						gnAdSettings.ads.push( {"sizes":"[[300,250],[300,600]]","biddable":true,"id":"gpt-ad-300250300600-2","lazy":true,"targeting":{"pos":2,"slotid":"gpt-ad-300250300600-2"},"companion":false} );
-						}
-				</script>
+					
 		</div>		</div>
 	
 	</aside>
 
-	</div> <!-- end of .l-main__grid -->
+	</div> 
 
-	<!-- Popup markup: Report Error -->
+	
 		<div class="l-popup  " id="report-an-error" aria-hidden=true>
 		<div class="l-popup__overlay" tabindex="-1" data-micromodal-close>
 			<div class="l-popup__dialog"
@@ -3001,9 +2625,9 @@ var gnca_settings = {"video_settings":{"sticky_enabled":true,"anchor_enabled":tr
 		</div>
 	</div>
 	
-	<!-- Popup markup: Age Gate -->
 	
-	<!-- Popup markup: Newsletter Signup -->
+	
+	
 		<div class="l-popup  l-popup--newsletter l-popup--fullHeigthMobile" id="newsletter-signup" aria-hidden=true>
 		<div class="l-popup__overlay" tabindex="-1" data-micromodal-close>
 			<div class="l-popup__dialog"
@@ -3046,68 +2670,19 @@ var gnca_settings = {"video_settings":{"sticky_enabled":true,"anchor_enabled":tr
 	</div>
 	</main>
 
-<!-- Logs for automation -->
-		<script>
-			var gncaAutomatedTestLogs = [
-							];
-		</script>
-			<!-- Evidon start -->
-		<script>
-			(function (id) {
-				function append(scriptid, url, async, event) {
-					var d = document, sn = 'script', f = d.getElementsByTagName(sn)[0];
-					if (!f) f = d.head;
-					var s = d.createElement(sn);
-					s.async = true;
-					s.id = scriptid;
-					s.src = url;
-					if (event) {
-						s.addEventListener('load', event);
-					}
-					f.parentNode.insertBefore(s, f);
 
-					return s;
-				}
-
-				window.evidon = {};
-				window.evidon.id = id;
-
-				var cdn = '//c.evidon.com/', rootDomain = document.domain.replace( '.ca', '' ).replace( '.com' , '' ), noticecdn = cdn + 'sitenotice/';
-				append('evidon-notice', noticecdn + 'evidon-sitenotice-tag.js', false);
-				append('evidon-location', cdn + 'geo/country.js', true);
-				append('evidon-themes', noticecdn + id + '/snthemes.js', true);
-				// Fire an event onload so we can attach our own cookie consent button once Evidon is fully loaded
-				if (rootDomain) append('evidon-settings', noticecdn + id + '/' + rootDomain + '/settings.js', true, () => window.dispatchEvent(new Event('evidonReady')));
-
-				window.evidon.consentDeclinedCallback = function () {
-					// this is executed if the user explicitly declines giving consent by
-					// using a Decline button
-					window.evidon.notice.dropSuppressionCookie(30);
-				}
-			})(6153);
-		</script>
-		<!-- Evidon end -->
-			<!-- Slimcut scripts -->
-		<script>
-		(function() {
-			window.addEventListener( 'embedPlayersInit', function( evt ) {
-				if ( evt.detail && ! evt.detail.hasAutoplay ) {				
-					var slimcut = document.createElement('script');
-					slimcut.src = "https://s3.us-west-2.amazonaws.com/application-mia-player-prod.rubiconproject.com/pub.js";
-					slimcut.async = true;
-					slimcut.dataset.publisherId = "64043";
-					var node = document.getElementsByTagName('script')[0];
-					node.parentNode.insertBefore( slimcut, node );	
-				}
-			})
-		})();
-		</script>
+		
+			
+		
+		
+			
+		
 						</div>
-				<!--/.l-main-->
+				
 			</div>
-			<!--/.l-content__inner -->
+			
 		</div>
-		<!--/.l-content contain (for wallpaper)-->
+		
 
 		<section class="c-adChoices" aria-label="Ad Choices Privacy Policy">
    <a href="https://www.corusent.com/privacy-policy/#how-do-we-work-with-third-parties-regarding-online-interest-based-advertising" target="_blank" rel="noreferrer">
@@ -3128,7 +2703,7 @@ var gnca_settings = {"video_settings":{"sticky_enabled":true,"anchor_enabled":tr
 			</div>
 
 			<div class="l-footer__row">
-				<!-- Social nav -->
+				
 				<nav id="footer-social" class="l-footer__socialLinks c-social c-social--dark" aria-label="Social links menu in footer">
 				
 <div class="c-social c-social--dark">
@@ -3213,13 +2788,13 @@ var gnca_settings = {"video_settings":{"sticky_enabled":true,"anchor_enabled":tr
 			</div>
 			
 			<div class="l-footer__row l-footer__row--wide">
-				<!-- Main footer nav -->
+				
 				<nav class="l-footer__nav" aria-label="Site Links">
 					<ul id="footer-menu" class="c-nav c-nav--footer"><li class="c-nav__item"><a href="https://globalnews.ca/pages/about/" class="c-nav__link" data-analytics="{&quot;name&quot;:&quot;footer-menu:1:about&quot;}">About</a></li><li class="c-nav__item"><a href="https://globalnews.ca/pages/principles-practices/" class="c-nav__link" data-analytics="{&quot;name&quot;:&quot;footer-menu:2:principles-practices&quot;}">Principles &#038; Practices</a></li><li class="c-nav__item"><a href="https://globalnews.ca/branded-content/" class="c-nav__link" data-analytics="{&quot;name&quot;:&quot;footer-menu:3:branded-content&quot;}">Branded Content</a></li><li class="c-nav__item"><a href="https://globalnews.ca/pages/contact-us/" class="c-nav__link" data-analytics="{&quot;name&quot;:&quot;footer-menu:4:contact-us&quot;}">Contact us</a></li><li class="c-nav__item"><a href="https://globalnews.ca/pages/feeds/" class="c-nav__link" data-analytics="{&quot;name&quot;:&quot;footer-menu:5:rss&quot;}">RSS</a></li><li class="c-nav__item"><a href="https://globalnews.ca/pages/email-alerts/" class="c-nav__link" data-analytics="{&quot;name&quot;:&quot;footer-menu:6:newsletters&quot;}">Newsletters</a></li><li class="c-nav__item"><a href="https://globalnews.ca/pages/notifications/" class="c-nav__link" data-analytics="{&quot;name&quot;:&quot;footer-menu:7:notifications&quot;}">Notifications</a></li><li class="c-nav__item"><a href="https://globalnews.ca/pages/alexa/" class="c-nav__link" data-analytics="{&quot;name&quot;:&quot;footer-menu:8:smart-home&quot;}">Smart home</a></li><li class="c-nav__item"><a href="https://globalnews.ca/pages/advertisers-election-registry/" class="c-nav__link" data-analytics="{&quot;name&quot;:&quot;footer-menu:9:advertisers-election-registry&quot;}">Advertisers Election Registry</a></li><li class="c-nav__item"><a href="https://globalnews.ca/pages/global-news-licensing-requests/" class="c-nav__link" data-analytics="{&quot;name&quot;:&quot;footer-menu:10:global-news-licensing-requests&quot;}">Global News Licensing Requests</a></li><li class="c-nav__item"><button id="cookieConsent" class="c-nav__link">Cookie consent</button></li></ul>				</nav>
 			</div>
 			
 			<div class="l-footer__row l-footer__row--wide">
-				<!-- Copyright -->
+				
 								<small class="l-footer__copyright">&copy;2026 Global News, a division of Corus Entertainment Inc. Corus News. All rights reserved.</small>
 			</div>
 
@@ -3233,12 +2808,12 @@ var gnca_settings = {"video_settings":{"sticky_enabled":true,"anchor_enabled":tr
 				</a>
 			</div>
 			<div class="l-footer__row l-footer__row--corusNav">
-				<!-- Corus footer nav -->
+				
 				<nav class="l-footer__nav" aria-label="Corus Policies">
 					<ul id="footerCorporate-menu" class="c-nav c-nav--corus"><li class="c-nav__item"><a target="_blank" rel="noreferrer" href="https://www.corusent.com/privacy-policy/" class="c-nav__link" data-analytics="{&quot;name&quot;:&quot;footercorporate-menu:1:privacy-policy&quot;}">Privacy Policy</a></li><li class="c-nav__item"><a target="_blank" rel="noreferrer" href="https://www.corusent.com/" class="c-nav__link" data-analytics="{&quot;name&quot;:&quot;footercorporate-menu:2:copyright&quot;}">Copyright</a></li><li class="c-nav__item"><a target="_blank" rel="noreferrer" href="https://www.corusent.com/terms-of-use/" class="c-nav__link" data-analytics="{&quot;name&quot;:&quot;footercorporate-menu:3:terms-of-use&quot;}">Terms of Use</a></li><li class="c-nav__item"><a target="_blank" rel="noreferrer" href="https://www.corusent.com/advertising/" class="c-nav__link" data-analytics="{&quot;name&quot;:&quot;footercorporate-menu:4:advertise&quot;}">Advertise</a></li><li class="c-nav__item"><a target="_blank" rel="noreferrer" href="https://www.corusent.com/terms-and-conditions/" class="c-nav__link" data-analytics="{&quot;name&quot;:&quot;footercorporate-menu:5:advertising-standards-terms&quot;}">Advertising Standards Terms</a></li><li class="c-nav__item"><a target="_blank" rel="noreferrer" href="https://www.corusent.com/media-centre/brands/" class="c-nav__link" data-analytics="{&quot;name&quot;:&quot;footercorporate-menu:6:corus-entertainment&quot;}">Corus Entertainment</a></li><li class="c-nav__item"><a target="_blank" rel="noreferrer" href="https://www.corusent.com/accessibility/" class="c-nav__link" data-analytics="{&quot;name&quot;:&quot;footercorporate-menu:7:accessibility&quot;}">Accessibility</a></li></ul>				</nav>
 			</div>
 			<div class="l-footer__row l-footer__row--membershipCopyright">
-				<!-- Corus footer copyright for membership pages -->
+				
 								<small class="l-footer__copyright">&copy;2026 Corus Entertainment Inc. All rights reserved.</small>
 			</div>
 		</div>
@@ -3251,74 +2826,27 @@ var gnca_settings = {"video_settings":{"sticky_enabled":true,"anchor_enabled":tr
 																								>
 			</div>
 
-					<script>
-					if ( typeof( gn_monetize ) !== 'undefined' && typeof( gn_monetize.Ads ) !== 'undefined' && gn_monetize.Ads.initialRequestMade() ) {
-						// Ads script has been loaded, create the ad.
-						gn_monetize.Ads.create( {"sizes":"[1,1]","biddable":false,"id":"gpt-ad-11-1","lazy":false,"targeting":{"pos":1,"slotid":"gpt-ad-11-1"},"companion":false,"mapping":{"[1480,0]":"[1,1]","[0,0]":"[]"},"outOfPage":true} );
-					} else {
-						// if Ads script not yet loaded, queue up ad data for initialization.
-						var gnAdSettings = gnAdSettings || {};
-						gnAdSettings.ads = gnAdSettings.ads || [];
-						gnAdSettings.ads.push( {"sizes":"[1,1]","biddable":false,"id":"gpt-ad-11-1","lazy":false,"targeting":{"pos":1,"slotid":"gpt-ad-11-1"},"companion":false,"mapping":{"[1480,0]":"[1,1]","[0,0]":"[]"},"outOfPage":true} );
-						}
-				</script>
+					
 		</div>	</footer>
-<script type="speculationrules">
-{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/shaw-globalnews/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
-</script>
-		<!-- Adobe Analytics code version: JS-2.6.0. -->
-		<script type="text/javascript">
-			var gnPageData = {"context_data":{"hourofday":"10","dayofweek":"Saturday","weekdayweekend":"Weekend","userregion":"national","region":"barrie,durham,guelph,hamilton,kingston,kitchener,london,ottawa,peterborough,toronto","title":"Ontario added 134 km of lanes to Highway 401. Its key bottleneck didn't get better","publishdate":"2025\/04\/24 06:00:12","template":"regular","trending":"ontario highway 401 congestion lanes added","author.name":"Isaac Callan","author.region":"toronto","program":"Focus Ontario","source":"global news","category":"Politics","tag":"Ford government,highway 401,Highway 413,Ontario politics","primarytag":"Ontario politics","primaryregion":"toronto","primarycategory":"Politics","contenttype":"news","contentid":11095945},"sections":["news","ontario highway 401 congestion lanes added"],"props":[]};
-		</script>
-				<!-- End Adobe Analytics code -->
-			<script>
-			var _comscore = _comscore || []; 
-			_comscore.push({ c1: "2", c2: "3005670", c3: "", options: { url_append: "comscorekw=national" } });
-			(function() { var s = document.createElement("script"), el = document.getElementsByTagName("script")[0]; s.async = true; s.src = (document.location.protocol == "https:" ? "https://sb" : "http://b") + ".scorecardresearch.com/beacon.js"; el.parentNode.insertBefore(s, el); })();
-		</script>
+
+		
+		
+				
+			
 		<noscript>
 			<img src="https://sb.scorecardresearch.com/p?c1=2&c2=3005670&c3=&c4=&c5=&c6=&c15=&cv=2.0&cj=1" alt="" />
 		</noscript>
-		<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>	<script type="module">
-		import { Workbox } from "https:\/\/globalnews.ca\/wp-content\/plugins\/pwa\/wp-includes\/js\/workbox-v7.3.0\/workbox-window.prod.js";
+			
+	
 
-		if ( 'serviceWorker' in navigator ) {
-			window.wp = window.wp || {};
-			window.wp.serviceWorkerWindow = new Workbox(
-				"https:\/\/globalnews.ca\/wp.serviceworker",
-				{"scope":"\/"}			);
-			window.wp.serviceWorkerWindow.register();
-		}
-	</script>
-	<script type="text/javascript" src="https://globalnews.ca/_static/??/wp-content/plugins/corus-wpp-adobe-analytics-main/includes/frontend/adobe_analytics.js,/wp-includes/js/dist/hooks.min.js?m=d87b89b36ae6j" ></script><script id="wp-i18n-js" src="https://globalnews.ca/wp-includes/js/dist/i18n.min.js?ver=1dfe7db3940c23ea9216"></script>
-<script id="wp-i18n-js-after">
-wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
-//# sourceURL=wp-i18n-js-after
-</script>
-<script id="wp-parsely-loader-js-before">
-window.wpParselySiteId = 'globalnews.ca';
-//# sourceURL=wp-parsely-loader-js-before
-</script>
-<script id="wp-parsely-loader-js" src="https://globalnews.ca/wp-content/mu-plugins/wp-parsely-3.26/build/loader.js?ver=ecf94842061bea03d54b"></script>
-<script id="parsely-cfg" data-parsely-site="globalnews.ca" src="https://cdn.parsely.com/keys/globalnews.ca/p.js?ver=3.26.1"></script>
-<script id="comment-form-ajax-script-js-extra">
-var comment_form_ajax_data = {"ajax_url":"https://globalnews.ca/wp-admin/admin-ajax.php","nonce":"d05e3c2ca4"};
-//# sourceURL=comment-form-ajax-script-js-extra
-</script>
-<script type="text/javascript" src="https://globalnews.ca/wp-content/themes/shaw-globalnews/assets/dist/ajax-js/comment-form.js?m=8fffc70489dfg" ></script><script id="jetpack-stats-js-before">
-_stq = window._stq || [];
-_stq.push([ "view", {"v":"ext","blog":"176892389","post":"11095945","tz":"-5","srv":"globalnews.ca","hp":"vip","j":"1:16.4"} ]);
-_stq.push([ "clickTrackerInit", "176892389", "11095945" ]);
-//# sourceURL=jetpack-stats-js-before
-</script>
-<script data-wp-strategy="defer" defer fetchpriority="low" id="jetpack-stats-js" src="https://stats.wp.com/e-202648.js"></script>
-<script id="gnca-one-signal-js-extra">
-var GN_OneSignalSettings = {"isCurator":"","appId":"8beb7996-b996-4ce8-a474-d488ab96be6b"};
-//# sourceURL=gnca-one-signal-js-extra
-</script>
-<script type="text/javascript" src="https://globalnews.ca/_static/??/wp-content/themes/shaw-globalnews/js/one-signal.js,/wp-content/mu-plugins/akismet/_inc/akismet-frontend.js?m=008297cc566ej" ></script>		<script>
-		if (window._satellite) { _satellite.track( 'track' ) };
-		</script>
+
+
+
+
+
+
+
+		
 		
 		<div class="l-dynamicElement"></div>
 

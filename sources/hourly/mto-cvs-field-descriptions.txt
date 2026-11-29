@@ -1,0 +1,301 @@
+Site_ID String: survey site id
+
+New_Site_N String: new survey site name
+
+Area String: MTO areas
+
+Highway String: highway
+
+Direction String: travelling direction
+
+Descriptio String: description
+
+Location_T String: survey site location
+
+Other_Veh_ Double: hourly other vehicle counts in weekdays (00-01)
+
+Other_Veh1 Double: hourly other vehicle counts in weekdays (01-02)
+
+Other_Ve_1 Double: hourly other vehicle counts in weekdays (02-03)
+
+Other_Ve_2 Double: hourly other vehicle counts in weekdays (03-04)
+
+Other_Ve_3 Double: hourly other vehicle counts in weekdays (04-05)
+
+Other_Ve_4 Double: hourly other vehicle counts in weekdays (05-06)
+
+Other_Ve_5 Double: hourly other vehicle counts in weekdays (06-07)
+
+Other_Ve_6 Double: hourly other vehicle counts in weekdays (07-08)
+
+Other_Ve_7 Double: hourly other vehicle counts in weekdays (08-09)
+
+Other_Ve_8 Double: hourly other vehicle counts in weekdays (09-10)
+
+Other_Ve_9 Double: hourly other vehicle counts in weekdays (10-11)
+
+Other_V_10 Double: hourly other vehicle counts in weekdays (11-12)
+
+Other_V_11 Double: hourly other vehicle counts in weekdays (12-13)
+
+Other_V_12 Double: hourly other vehicle counts in weekdays (13-14)
+
+Other_V_13 Double: hourly other vehicle counts in weekdays (14-15)
+
+Other_V_14 Double: hourly other vehicle counts in weekdays (15-16)
+
+Other_V_15 Double: hourly other vehicle counts in weekdays (16-17)
+
+Other_V_16 Double: hourly other vehicle counts in weekdays (17-18)
+
+Other_V_17 Double: hourly other vehicle counts in weekdays (18-19)
+
+Other_V_18 Double: hourly other vehicle counts in weekdays (19-20)
+
+Other_V_19 Double: hourly other vehicle counts in weekdays (20-21)
+
+Other_V_20 Double: hourly other vehicle counts in weekdays (21-22)
+
+Other_V_21 Double: hourly other vehicle counts in weekdays (22-23)
+
+Other_V_22 Double: hourly other vehicle counts in weekdays (23-24)
+
+Tot_Trucks Double: hourly truck counts in weekdays (00-01)
+
+Tot_Truc_1 Double: hourly truck counts in weekdays (01-02)
+
+Tot_Truc_2 Double: hourly truck counts in weekdays (02-03)
+
+Tot_Truc_3 Double: hourly truck counts in weekdays (03-04)
+
+Tot_Truc_4 Double: hourly truck counts in weekdays (04-05)
+
+Tot_Truc_5 Double: hourly truck counts in weekdays (05-06)
+
+Tot_Truc_6 Double: hourly truck counts in weekdays (06-07)
+
+Tot_Truc_7 Double: hourly truck counts in weekdays (07-08)
+
+Tot_Truc_8 Double: hourly truck counts in weekdays (08-09)
+
+Tot_Truc_9 Double: hourly truck counts in weekdays (09-10)
+
+Tot_Tru_10 Double: hourly truck counts in weekdays (10-11)
+
+Tot_Tru_11 Double: hourly truck counts in weekdays (11-12)
+
+Tot_Tru_12 Double: hourly truck counts in weekdays (12-13)
+
+Tot_Tru_13 Double: hourly truck counts in weekdays (13-14)
+
+Tot_Tru_14 Double: hourly truck counts in weekdays (14-15)
+
+Tot_Tru_15 Double: hourly truck counts in weekdays (15-16)
+
+Tot_Tru_16 Double: hourly truck counts in weekdays (16-17)
+
+Tot_Tru_17 Double: hourly truck counts in weekdays (17-18)
+
+Tot_Tru_18 Double: hourly truck counts in weekdays (18-19)
+
+Tot_Tru_19 Double: hourly truck counts in weekdays (19-20)
+
+Tot_Tru_20 Double: hourly truck counts in weekdays (20-21)
+
+Tot_Tru_21 Double: hourly truck counts in weekdays (21-22)
+
+Tot_Tru_22 Double: hourly truck counts in weekdays (22-23)
+
+Tot_Tru_23 Double: hourly truck counts in weekdays (23-24)
+
+Tot_Veh_me Integer: hourly total vehicle counts in weekdays (00-01)
+
+Tot_Veh__1 Double: hourly total vehicle counts in weekdays (01 - 02)
+
+Tot_Veh__2 Integer: hourly total vehicle counts in weekdays (02-03)
+
+Tot_Veh__3 Double: hourly total vehicle counts in weekdays (03-04)
+
+Tot_Veh__4 Double: hourly total vehicle counts in weekdays (04-05)
+
+Tot_Veh__5 Double: hourly total vehicle counts in weekdays (05-06)
+
+Tot_Veh__6 Double: hourly total vehicle counts in weekdays (06-07)
+
+Tot_Veh__7 Double: hourly total vehicle counts in weekdays (07-08)
+
+Tot_Veh__8 Double: hourly total vehicle counts in weekdays (08-09)
+
+Tot_Veh__9 Double: hourly total vehicle counts in weekdays (09-10)
+
+Tot_Veh_10 Double: hourly total vehicle counts in weekdays (10-11)
+
+Tot_Veh_11 Double: hourly total vehicle counts in weekdays (11-12)
+
+Tot_Veh_12 Double: hourly total vehicle counts in weekdays (12-13)
+
+Tot_Veh_13 Double: hourly total vehicle counts in weekdays (13-14)
+
+Tot_Veh_14 Double: hourly total vehicle counts in weekdays (14-15)
+
+Tot_Veh_15 Double: hourly total vehicle counts in weekdays (15-16)
+
+Tot_Veh_16 Double: hourly total vehicle counts in weekdays (16-17)
+
+Tot_Veh_17 Double: hourly total vehicle counts in weekdays (17-18)
+
+Tot_Veh_18 Double: hourly total vehicle counts in weekdays (18-19)
+
+Tot_Veh_19 Double: hourly total vehicle counts in weekdays (19-20)
+
+Tot_Veh_20 Double: hourly total vehicle counts in weekdays (20-21)
+
+Tot_Veh_21 Integer: hourly total vehicle counts in weekdays (21-22)
+
+Tot_Veh_22 Double: hourly total vehicle counts in weekdays (22-23)
+
+Tot_Veh_23 Double: hourly total vehicle counts in weekdays (23-24)
+
+Other_V_23 Double: hourly other vehicle counts at weekend (00-01)
+
+Other_V_24 Double: hourly other vehicle counts at weekend (01-02)
+
+Other_V_25 Double: hourly other vehicle counts at weekend (02-03)
+
+Other_V_26 Double: hourly other vehicle counts at weekend (03-04)
+
+Other_V_27 Double: hourly other vehicle counts at weekend (04-05)
+
+Other_V_28 Double: hourly other vehicle counts at weekend (05-06)
+
+Other_V_29 Double: hourly other vehicle counts at weekend (06-07)
+
+Other_V_30 Double: hourly other vehicle counts at weekend (07-08)
+
+Other_V_31 Double: hourly other vehicle counts at weekend (08-09)
+
+Other_V_32 Double: hourly other vehicle counts at weekend (09-10)
+
+Other_V_33 Double: hourly other vehicle counts at weekend (10-11)
+
+Other_V_34 Double: hourly other vehicle counts at weekend (11-12)
+
+Other_V_35 Double: hourly other vehicle counts at weekend (12-13)
+
+Other_V_36 Double: hourly other vehicle counts at weekend (13-14)
+
+Other_V_37 Double: hourly other vehicle counts at weekend (14-15)
+
+Other_V_38 Double: hourly other vehicle counts at weekend (15-16)
+
+Other_V_39 Double: hourly other vehicle counts at weekend (16-17)
+
+Other_V_40 Double: hourly other vehicle counts at weekend (17-18)
+
+Other_V_41 Double: hourly other vehicle counts at weekend (18-19)
+
+Other_V_42 Double: hourly other vehicle counts at weekend (19-20)
+
+Other_V_43 Double: hourly other vehicle counts at weekend (20-21)
+
+Other_V_44 Double: hourly other vehicle counts at weekend (21-22)
+
+Other_V_45 Double: hourly other vehicle counts at weekend (22-23)
+
+Other_V_46 Double: hourly other vehicle counts at weekend (23-24)
+
+Tot_Tru_24 Double: hourly Truck counts at weekend (00-01)
+
+Tot_Tru_25 Double: hourly Truck counts at weekend (01-02)
+
+Tot_Tru_26 Double: hourly Truck counts at weekend (02-03)
+
+Tot_Tru_27 Double: hourly Truck counts at weekend (03-04)
+
+Tot_Tru_28 Double: hourly Truck counts at weekend (04-05)
+
+Tot_Tru_29 Double: hourly Truck counts at weekend (05-06)
+
+Tot_Tru_30 Double: hourly Truck counts at weekend (06-07)
+
+Tot_Tru_31 Double: hourly Truck counts at weekend (07-08)
+
+Tot_Tru_32 Double: hourly Truck counts at weekend (08-09)
+
+Tot_Tru_33 Double: hourly Truck counts at weekend (09-10)
+
+Tot_Tru_34 Double: hourly Truck counts at weekend (10-11)
+
+Tot_Tru_35 Double: hourly Truck counts at weekend (11-12)
+
+Tot_Tru_36 Double: hourly Truck counts at weekend (12-13)
+
+Tot_Tru_37 Double: hourly Truck counts at weekend (13-14)
+
+Tot_Tru_38 Double: hourly Truck counts at weekend (14-15)
+
+Tot_Tru_39 Double: hourly Truck counts at weekend (15-16)
+
+Tot_Tru_40 Double: hourly Truck counts at weekend (16-17)
+
+Tot_Tru_41 Double: hourly Truck counts at weekend (17-18)
+
+Tot_Tru_42 Double: hourly Truck counts at weekend (18-19)
+
+Tot_Tru_43 Double: hourly Truck counts at weekend (19-20)
+
+Tot_Tru_44 Double: hourly Truck counts at weekend (20-21)
+
+Tot_Tru_45 Double: hourly Truck counts at weekend (21-22)
+
+Tot_Tru_46 Double: hourly Truck counts at weekend (22-23)
+
+Tot_Tru_47 Double: hourly Truck counts at weekend (23-24)
+
+Tot_Veh_24 Double: hourly total vehicle counts at weekend (00-01)
+
+Tot_Veh_25 Double: hourly total vehicle counts at weekend (01-02)
+
+Tot_Veh_26 Double: hourly total vehicle counts at weekend (02-03)
+
+Tot_Veh_27 Integer: hourly total vehicle counts at weekend (03-04)
+
+Tot_Veh_28 Double: hourly total vehicle counts at weekend (04-05)
+
+Tot_Veh_29 Double: hourly total vehicle counts at weekend (05--06)
+
+Tot_Veh_30 Integer: hourly total vehicle counts at weekend (06-07)
+
+Tot_Veh_31 Double: hourly total vehicle counts at weekend (07-08)
+
+Tot_Veh_32 Double: hourly total vehicle counts at weekend (08-09)
+
+Tot_Veh_33 Double: hourly total vehicle counts at weekend (09-10)
+
+Tot_Veh_34 Integer: hourly total vehicle counts at weekend (10-11)
+
+Tot_Veh_35 Double: hourly total vehicle counts at weekend (11-12)
+
+Tot_Veh_36 Double: hourly total vehicle counts at weekend (12-13)
+
+Tot_Veh_37 Double: hourly total vehicle counts at weekend (13-14)
+
+Tot_Veh_38 Double: hourly total vehicle counts at weekend (14-15)
+
+Tot_Veh_39 Double: hourly total vehicle counts at weekend (15-16)
+
+Tot_Veh_40 Double: hourly total vehicle counts at weekend (16-17)
+
+Tot_Veh_41 Double: hourly total vehicle counts at weekend (17-18)
+
+Tot_Veh_42 Double: hourly total vehicle counts at weekend (18-19)
+
+Tot_Veh_43 Double: hourly total vehicle counts at weekend (19-20)
+
+Tot_Veh_44 Double: hourly total vehicle counts at weekend (20-21)
+
+Tot_Veh_45 Double: hourly total vehicle counts at weekend (21-22)
+
+Tot_Veh_46 Double: hourly total vehicle counts at weekend (22-23)
+
+Tot_Veh_47 Double: hourly total vehicle counts at weekend (23-24)

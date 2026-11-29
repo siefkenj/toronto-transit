@@ -6,172 +6,17 @@
 	<title>Quick Preliminary Notes on Rolling Stock Costs | Pedestrian Observations</title>
 	<link rel="profile" href="http://gmpg.org/xfn/11" />
 	<link rel="pingback" href="https://pedestrianobservations.com/xmlrpc.php" />
-	<!--[if lt IE 9]>
-	<script src="https://s0.wp.com/wp-content/themes/pub/blaskan/js/html5.js?m=1339795805i" type="text/javascript"></script>
-	<![endif]-->
+	
 	<meta name='robots' content='max-image-preview:large' />
 
-<!-- Async WordPress.com Remote Login -->
-<script id="wpcom_remote_login_js">
-var wpcom_remote_login_extra_auth = '';
-function wpcom_remote_login_remove_dom_node_id( element_id ) {
-	var dom_node = document.getElementById( element_id );
-	if ( dom_node ) { dom_node.parentNode.removeChild( dom_node ); }
-}
-function wpcom_remote_login_remove_dom_node_classes( class_name ) {
-	var dom_nodes = document.querySelectorAll( '.' + class_name );
-	for ( var i = 0; i < dom_nodes.length; i++ ) {
-		dom_nodes[ i ].parentNode.removeChild( dom_nodes[ i ] );
-	}
-}
-function wpcom_remote_login_final_cleanup() {
-	wpcom_remote_login_remove_dom_node_classes( "wpcom_remote_login_msg" );
-	wpcom_remote_login_remove_dom_node_id( "wpcom_remote_login_key" );
-	wpcom_remote_login_remove_dom_node_id( "wpcom_remote_login_validate" );
-	wpcom_remote_login_remove_dom_node_id( "wpcom_remote_login_js" );
-	wpcom_remote_login_remove_dom_node_id( "wpcom_request_access_iframe" );
-	wpcom_remote_login_remove_dom_node_id( "wpcom_request_access_styles" );
-}
 
-// Watch for messages back from the remote login
-window.addEventListener( "message", function( e ) {
-	if ( e.origin === "https://r-login.wordpress.com" ) {
-		var data = {};
-		try {
-			data = JSON.parse( e.data );
-		} catch( e ) {
-			wpcom_remote_login_final_cleanup();
-			return;
-		}
 
-		if ( data.msg === 'LOGIN' ) {
-			// Clean up the login check iframe
-			wpcom_remote_login_remove_dom_node_id( "wpcom_remote_login_key" );
-
-			var id_regex = new RegExp( /^[0-9]+$/ );
-			var token_regex = new RegExp( /^.*|.*|.*$/ );
-			if (
-				token_regex.test( data.token )
-				&& id_regex.test( data.wpcomid )
-			) {
-				// We have everything we need to ask for a login
-				var script = document.createElement( "script" );
-				script.setAttribute( "id", "wpcom_remote_login_validate" );
-				script.src = '/remote-login.php?wpcom_remote_login=validate'
-					+ '&wpcomid=' + data.wpcomid
-					+ '&token=' + encodeURIComponent( data.token )
-					+ '&host=' + window.location.protocol
-					+ '//' + window.location.hostname
-					+ '&postid=11319'
-					+ '&is_singular=1';
-				document.body.appendChild( script );
-			}
-
-			return;
-		}
-
-		// Safari ITP, not logged in, so redirect
-		if ( data.msg === 'LOGIN-REDIRECT' ) {
-			window.location = 'https://wordpress.com/log-in?redirect_to=' + window.location.href;
-			return;
-		}
-
-		// Safari ITP, storage access failed, remove the request
-		if ( data.msg === 'LOGIN-REMOVE' ) {
-			var css_zap = 'html { -webkit-transition: margin-top 1s; transition: margin-top 1s; } /* 9001 */ html { margin-top: 0 !important; } * html body { margin-top: 0 !important; } @media screen and ( max-width: 782px ) { html { margin-top: 0 !important; } * html body { margin-top: 0 !important; } }';
-			var style_zap = document.createElement( 'style' );
-			style_zap.type = 'text/css';
-			style_zap.appendChild( document.createTextNode( css_zap ) );
-			document.body.appendChild( style_zap );
-
-			var e = document.getElementById( 'wpcom_request_access_iframe' );
-			e.parentNode.removeChild( e );
-
-			document.cookie = 'wordpress_com_login_access=denied; path=/; max-age=31536000';
-
-			return;
-		}
-
-		// Safari ITP
-		if ( data.msg === 'REQUEST_ACCESS' ) {
-			console.log( 'request access: safari' );
-
-			// Check ITP iframe enable/disable knob
-			if ( wpcom_remote_login_extra_auth !== 'safari_itp_iframe' ) {
-				return;
-			}
-
-			// If we are in a "private window" there is no ITP.
-			var private_window = false;
-			try {
-				var opendb = window.openDatabase( null, null, null, null );
-			} catch( e ) {
-				private_window = true;
-			}
-
-			if ( private_window ) {
-				console.log( 'private window' );
-				return;
-			}
-
-			var iframe = document.createElement( 'iframe' );
-			iframe.id = 'wpcom_request_access_iframe';
-			iframe.setAttribute( 'scrolling', 'no' );
-			iframe.setAttribute( 'sandbox', 'allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-top-navigation-by-user-activation' );
-			iframe.src = 'https://r-login.wordpress.com/remote-login.php?wpcom_remote_login=request_access&origin=' + encodeURIComponent( data.origin ) + '&wpcomid=' + encodeURIComponent( data.wpcomid );
-
-			var css = 'html { -webkit-transition: margin-top 1s; transition: margin-top 1s; } /* 9001 */ html { margin-top: 46px !important; } * html body { margin-top: 46px !important; } @media screen and ( max-width: 660px ) { html { margin-top: 71px !important; } * html body { margin-top: 71px !important; } #wpcom_request_access_iframe { display: block; height: 71px !important; } } #wpcom_request_access_iframe { border: 0px; height: 46px; position: fixed; top: 0; left: 0; width: 100%; min-width: 100%; z-index: 99999; background: #23282d; } ';
-
-			var style = document.createElement( 'style' );
-			style.type = 'text/css';
-			style.id = 'wpcom_request_access_styles';
-			style.appendChild( document.createTextNode( css ) );
-			document.body.appendChild( style );
-
-			document.body.appendChild( iframe );
-		}
-
-		if ( data.msg === 'DONE' ) {
-			wpcom_remote_login_final_cleanup();
-		}
-	}
-}, false );
-
-// Inject the remote login iframe after the page has had a chance to load
-// more critical resources
-window.addEventListener( "DOMContentLoaded", function( e ) {
-	var iframe = document.createElement( "iframe" );
-	iframe.style.display = "none";
-	iframe.setAttribute( "scrolling", "no" );
-	iframe.setAttribute( "id", "wpcom_remote_login_key" );
-	iframe.src = "https://r-login.wordpress.com/remote-login.php"
-		+ "?wpcom_remote_login=key"
-		+ "&origin=aHR0cHM6Ly9wZWRlc3RyaWFub2JzZXJ2YXRpb25zLmNvbQ%3D%3D"
-		+ "&wpcomid=22407799"
-		+ "&time=" + Math.floor( Date.now() / 1000 );
-	document.body.appendChild( iframe );
-}, false );
-</script>
 <link rel='dns-prefetch' href='//s0.wp.com' />
 <link rel="alternate" type="application/rss+xml" title="Pedestrian Observations &raquo; Feed" href="https://pedestrianobservations.com/feed/" />
 <link rel="alternate" type="application/rss+xml" title="Pedestrian Observations &raquo; Comments Feed" href="https://pedestrianobservations.com/comments/feed/" />
 <link rel="alternate" type="application/rss+xml" title="Pedestrian Observations &raquo; Quick Preliminary Notes on Rolling Stock&nbsp;Costs Comments Feed" href="https://pedestrianobservations.com/2024/07/13/quick-preliminary-notes-on-rolling-stock-costs/feed/" />
-	<script type="text/javascript">
-		/* <![CDATA[ */
-		function addLoadEvent(func) {
-			var oldonload = window.onload;
-			if (typeof window.onload != 'function') {
-				window.onload = func;
-			} else {
-				window.onload = function () {
-					oldonload();
-					func();
-				}
-			}
-		}
-		/* ]]> */
-	</script>
-	<script type="application/ld+json">{"@context":"https:\/\/schema.org","@graph":[{"@type":"Person","@id":"https:\/\/pedestrianobservations.com\/author\/abstractnonsense\/#person","name":"Alon Levy","image":"https:\/\/secure.gravatar.com\/avatar\/8bc9a3eccb95cdb638e0d921f5dda721bdc635b7f19b0b0e6b760cc76ac9bd1a?s=512&d=identicon&r=g","url":"http:\/\/pedestrianobservations.wordpress.com\/","worksFor":{"@id":"https:\/\/pedestrianobservations.com\/#organization"}},{"@type":"Article","headline":"Quick Preliminary Notes on Rolling Stock Costs","datePublished":"2024-07-14T04:03:17+00:00","dateModified":"2024-07-14T04:03:17+00:00","mainEntityOfPage":{"@type":"WebPage","@id":"https:\/\/pedestrianobservations.com\/2024\/07\/13\/quick-preliminary-notes-on-rolling-stock-costs\/"},"description":"At the Transit Costs Project, we're starting to build a database not just of infrastructure construction costs but also rolling stock acquisition costs. The database is extremely incomplete and not at all ready for public consumption, so please read the following preliminaries with the understanding that more data may reverse some conclusions. All costs below","publisher":{"@id":"https:\/\/pedestrianobservations.com\/#organization"},"author":{"@id":"https:\/\/pedestrianobservations.com\/author\/abstractnonsense\/#person"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https:\/\/pedestrianobservations.com\/"},{"@type":"ListItem","position":2,"name":"Quick Preliminary Notes on Rolling Stock Costs"}]}]}</script><style id="wp-img-auto-sizes-contain-inline-css">
+	
+	<style id="wp-img-auto-sizes-contain-inline-css">
 img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 /*# sourceURL=wp-img-auto-sizes-contain-inline-css */
 </style>
@@ -233,33 +78,18 @@ ol,ul{box-sizing:border-box}:root :where(.wp-block-list.has-background){padding:
 /*# sourceURL=jetpack-global-styles-frontend-style-inline-css */
 </style>
 <link crossorigin='anonymous' rel='stylesheet' id='all-css-16-1' href='/_static/??-eJyNjcsKAjEMRX/ImhmUURfip0inLW3GNCmmQfx7H7gRN+7ugcs5cGsuCPfEHaq5RpaRFZbUmw+XD4MaQ5VolBS0+GuKPsb7eyLndVBdwd+iM3KA2ZAiqAT05Eiy6Bf8KHtJ9RkvW8gks6fX4VSP426/mQ7TMA7LA38FSqA=&cssminify=yes' type='text/css' media='all' />
-<script id="jetpack_related-posts-js-extra">
-var related_posts_js_options = {"post_heading":"h4"};
-//# sourceURL=jetpack_related-posts-js-extra
-</script>
-<script id="blaskan-js-extra">
-var objectL10n = {"blaskan_navigation_title":"- Navigation -"};
-//# sourceURL=blaskan-js-extra
-</script>
-<script id="wpcom-actionbar-placeholder-js-extra">
-var actionbardata = {"siteID":"22407799","postID":"11319","siteURL":"https://pedestrianobservations.com","xhrURL":"https://pedestrianobservations.com/wp-admin/admin-ajax.php","nonce":"d738fc1453","isLoggedIn":"","statusMessage":"","statusSubscribed":"","subsEmailDefault":"instantly","proxyScriptUrl":"https://s0.wp.com/wp-content/js/wpcom-proxy-request.js?m=1513050504i&amp;ver=20211021","shortlink":"https://wp.me/p1w1i7-2Wz","i18n":{"followedText":"New posts from this site will now appear in your \u003Ca href=\"https://wordpress.com/reader\"\u003EReader\u003C/a\u003E","foldBar":"Collapse this bar","unfoldBar":"Expand this bar","shortLinkCopied":"Copied to clipboard."}};
-//# sourceURL=wpcom-actionbar-placeholder-js-extra
-</script>
-<script id="jetpack-mu-wpcom-settings-js-before">
-var JETPACK_MU_WPCOM_SETTINGS = {"assetsUrl":"https://s0.wp.com/wp-content/mu-plugins/jetpack-mu-wpcom-plugin/sun/jetpack_vendor/automattic/jetpack-mu-wpcom/src/build/"};
-//# sourceURL=jetpack-mu-wpcom-settings-js-before
-</script>
-<script crossorigin='anonymous' type='text/javascript'  src='/_static/??-eJx1jVEKwjAQRC9kuhSL2g/xKJKmoSZNtmt2Q+3tTaFCBf0ahnkzAzMpM6FYFIhZUciDQwZvhbQZNw+cEe4ODXTZhR6SDVpsr2hi4W9XRYeV5wPsdn1hgihK02v5ZGUs5N7yGvpntmnZZD/wF1LRDamc/nqTh42lQrmDLmgeNa51NsmRFPYWr/W5bS7N6Vi3/g0zp16E'></script>
-<script id="rlt-proxy-js-after">
-	rltInitialize( {"token":null,"iframeOrigins":["https:\/\/widgets.wp.com"]} );
-//# sourceURL=rlt-proxy-js-after
-</script>
+
+
+
+
+
+
 <link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://pedestrianobservations.wordpress.com/xmlrpc.php?rsd" />
 <meta name="generator" content="WordPress.com" />
 <link rel="canonical" href="https://pedestrianobservations.com/2024/07/13/quick-preliminary-notes-on-rolling-stock-costs/" />
 <link rel='shortlink' href='https://wp.me/p1w1i7-2Wz' />
 <link rel="alternate" type="application/json+oembed" href="https://public-api.wordpress.com/oembed/?format=json&amp;url=https%3A%2F%2Fpedestrianobservations.com%2F2024%2F07%2F13%2Fquick-preliminary-notes-on-rolling-stock-costs%2F&amp;for=wpcom-auto-discovery" /><link rel="alternate" type="application/xml+oembed" href="https://public-api.wordpress.com/oembed/?format=xml&amp;url=https%3A%2F%2Fpedestrianobservations.com%2F2024%2F07%2F13%2Fquick-preliminary-notes-on-rolling-stock-costs%2F&amp;for=wpcom-auto-discovery" />
-<!-- Jetpack Open Graph Tags -->
+
 <meta property="og:type" content="article" />
 <meta property="og:title" content="Quick Preliminary Notes on Rolling Stock Costs" />
 <meta property="og:url" content="https://pedestrianobservations.com/2024/07/13/quick-preliminary-notes-on-rolling-stock-costs/" />
@@ -272,7 +102,7 @@ var JETPACK_MU_WPCOM_SETTINGS = {"assetsUrl":"https://s0.wp.com/wp-content/mu-pl
 <meta name="twitter:text:title" content="Quick Preliminary Notes on Rolling Stock&nbsp;Costs" />
 <meta name="twitter:card" content="summary" />
 
-<!-- End Jetpack Open Graph Tags -->
+
 <link rel="shortcut icon" type="image/x-icon" href="https://s0.wp.com/i/favicon.ico?m=1713425267i" sizes="16x16 24x24 32x32 48x48" />
 <link rel="icon" type="image/x-icon" href="https://s0.wp.com/i/favicon.ico?m=1713425267i" sizes="16x16 24x24 32x32 48x48" />
 <link rel="apple-touch-icon" href="https://s0.wp.com/i/webclip.png?m=1713868326i" />
@@ -367,7 +197,7 @@ Provides support for themes that do not bundle this CSS yet.
 <li class="page_item page-item-1781"><a href="https://pedestrianobservations.com/support-me/">Support Me!</a></li>
 </ul></div>
 </nav>		</header>
-		<!-- / #header -->
+		
 
 	<section id="content" role="main">
 		
@@ -462,7 +292,7 @@ Provides support for themes that do not bundle this CSS yet.
 	<h3 class="jp-relatedposts-headline"><em>Related</em></h3>
 </div></div>			
 					</div>
-		<!-- / .content -->
+		
 
 		<footer>
 							<span class="author"><span class="author-label">Written by</span> <a href="https://pedestrianobservations.com/author/abstractnonsense/" rel="author">Alon Levy</a></span>
@@ -471,7 +301,7 @@ Provides support for themes that do not bundle this CSS yet.
 						
 					</footer>
 	</article>
-	<!-- / #post-11319 -->
+	
 
 	<section id="comments">
 	
@@ -490,9 +320,9 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2024/07/13/quick-preliminary-notes-on-rolling-stock-costs/?replytocom=160724#respond" data-commentid="160724" data-postid="11319" data-belowelement="comment-160724" data-respondelement="respond" data-replyto="Reply to jlee39491a928620" aria-label="Reply to jlee39491a928620">Reply</a>
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
+		</li>
 		<li class="comment byuser comment-author-borners odd alt thread-odd thread-alt depth-1" id="comment-160729">
 			<article>
 				<header class="comment-header">
@@ -507,7 +337,7 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2024/07/13/quick-preliminary-notes-on-rolling-stock-costs/?replytocom=160729#respond" data-commentid="160729" data-postid="11319" data-belowelement="comment-160729" data-respondelement="respond" data-replyto="Reply to Borners" aria-label="Reply to Borners">Reply</a>
-							</div><!-- .reply -->
+							</div>
 			  </article>
 		<ul class="children">
 		<li class="comment byuser comment-author-meirkh even depth-2" id="comment-160736">
@@ -522,9 +352,9 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2024/07/13/quick-preliminary-notes-on-rolling-stock-costs/?replytocom=160736#respond" data-commentid="160736" data-postid="11319" data-belowelement="comment-160736" data-respondelement="respond" data-replyto="Reply to meirk" aria-label="Reply to meirk">Reply</a>
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
+		</li>
 		<li class="comment odd alt depth-2" id="comment-160741">
 			<article>
 				<header class="comment-header">
@@ -537,7 +367,7 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2024/07/13/quick-preliminary-notes-on-rolling-stock-costs/?replytocom=160741#respond" data-commentid="160741" data-postid="11319" data-belowelement="comment-160741" data-respondelement="respond" data-replyto="Reply to C.Lee" aria-label="Reply to C.Lee">Reply</a>
-							</div><!-- .reply -->
+							</div>
 			  </article>
 		<ul class="children">
 		<li class="comment byuser comment-author-abstractnonsense bypostauthor even depth-3" id="comment-160745">
@@ -553,7 +383,7 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2024/07/13/quick-preliminary-notes-on-rolling-stock-costs/?replytocom=160745#respond" data-commentid="160745" data-postid="11319" data-belowelement="comment-160745" data-respondelement="respond" data-replyto="Reply to Alon Levy" aria-label="Reply to Alon Levy">Reply</a>
-							</div><!-- .reply -->
+							</div>
 			  </article>
 		<ul class="children">
 		<li class="comment byuser comment-author-bqrail odd alt depth-4" id="comment-160751">
@@ -568,7 +398,7 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2024/07/13/quick-preliminary-notes-on-rolling-stock-costs/?replytocom=160751#respond" data-commentid="160751" data-postid="11319" data-belowelement="comment-160751" data-respondelement="respond" data-replyto="Reply to bqrail" aria-label="Reply to bqrail">Reply</a>
-							</div><!-- .reply -->
+							</div>
 			  </article>
 		<ul class="children">
 		<li class="comment byuser comment-author-borners even depth-5" id="comment-160772">
@@ -584,9 +414,9 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
+		</li>
 		<li class="comment byuser comment-author-abstractnonsense bypostauthor odd alt depth-5" id="comment-160780">
 			<article>
 				<header class="comment-header">
@@ -599,9 +429,9 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
+		</li>
 		<li class="comment byuser comment-author-borners even depth-5" id="comment-160781">
 			<article>
 				<header class="comment-header">
@@ -615,9 +445,9 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
+		</li>
 		<li class="comment odd alt depth-5" id="comment-160801">
 			<article>
 				<header class="comment-header">
@@ -630,9 +460,9 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
+		</li>
 		<li class="comment byuser comment-author-borners even depth-5" id="comment-160809">
 			<article>
 				<header class="comment-header">
@@ -648,9 +478,9 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
+		</li>
 		<li class="comment byuser comment-author-abstractnonsense bypostauthor odd alt depth-5" id="comment-160810">
 			<article>
 				<header class="comment-header">
@@ -663,9 +493,9 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
+		</li>
 		<li class="comment byuser comment-author-borners even depth-5" id="comment-160814">
 			<article>
 				<header class="comment-header">
@@ -680,9 +510,9 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
+		</li>
 		<li class="comment byuser comment-author-matthewhutton1 odd alt depth-5" id="comment-160879">
 			<article>
 				<header class="comment-header">
@@ -696,9 +526,9 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
+		</li>
 		<li class="comment even depth-5" id="comment-160909">
 			<article>
 				<header class="comment-header">
@@ -716,9 +546,9 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
+		</li>
 		<li class="comment byuser comment-author-abstractnonsense bypostauthor odd alt depth-5" id="comment-160921">
 			<article>
 				<header class="comment-header">
@@ -732,9 +562,9 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
+		</li>
 		<li class="comment byuser comment-author-matthewhutton1 even depth-5" id="comment-160913">
 			<article>
 				<header class="comment-header">
@@ -748,9 +578,9 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
+		</li>
 		<li class="comment odd alt depth-5" id="comment-160933">
 			<article>
 				<header class="comment-header">
@@ -765,9 +595,9 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
+		</li>
 		<li class="comment byuser comment-author-abstractnonsense bypostauthor even depth-5" id="comment-160939">
 			<article>
 				<header class="comment-header">
@@ -780,9 +610,9 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
+		</li>
 		<li class="comment odd alt depth-5" id="comment-160961">
 			<article>
 				<header class="comment-header">
@@ -795,15 +625,15 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
-</ul><!-- .children -->
-</li><!-- #comment-## -->
-</ul><!-- .children -->
-</li><!-- #comment-## -->
-</ul><!-- .children -->
-</li><!-- #comment-## -->
+		</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
 		<li class="comment byuser comment-author-abstractnonsense bypostauthor even depth-2" id="comment-160744">
 			<article>
 				<header class="comment-header">
@@ -816,7 +646,7 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2024/07/13/quick-preliminary-notes-on-rolling-stock-costs/?replytocom=160744#respond" data-commentid="160744" data-postid="11319" data-belowelement="comment-160744" data-respondelement="respond" data-replyto="Reply to Alon Levy" aria-label="Reply to Alon Levy">Reply</a>
-							</div><!-- .reply -->
+							</div>
 			  </article>
 		<ul class="children">
 		<li class="comment odd alt depth-3" id="comment-160836">
@@ -833,7 +663,7 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2024/07/13/quick-preliminary-notes-on-rolling-stock-costs/?replytocom=160836#respond" data-commentid="160836" data-postid="11319" data-belowelement="comment-160836" data-respondelement="respond" data-replyto="Reply to Sassy" aria-label="Reply to Sassy">Reply</a>
-							</div><!-- .reply -->
+							</div>
 			  </article>
 		<ul class="children">
 		<li class="comment byuser comment-author-abstractnonsense bypostauthor even depth-4" id="comment-160839">
@@ -848,7 +678,7 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2024/07/13/quick-preliminary-notes-on-rolling-stock-costs/?replytocom=160839#respond" data-commentid="160839" data-postid="11319" data-belowelement="comment-160839" data-respondelement="respond" data-replyto="Reply to Alon Levy" aria-label="Reply to Alon Levy">Reply</a>
-							</div><!-- .reply -->
+							</div>
 			  </article>
 		<ul class="children">
 		<li class="comment byuser comment-author-jlee39491a928620 odd alt depth-5" id="comment-160840">
@@ -863,9 +693,9 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
+		</li>
 		<li class="comment byuser comment-author-henrymiller74 even depth-5" id="comment-160999">
 			<article>
 				<header class="comment-header">
@@ -879,11 +709,11 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
-</ul><!-- .children -->
-</li><!-- #comment-## -->
+		</li>
+</ul>
+</li>
 		<li class="comment byuser comment-author-dralaindumas odd alt depth-4" id="comment-160852">
 			<article>
 				<header class="comment-header">
@@ -896,7 +726,7 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2024/07/13/quick-preliminary-notes-on-rolling-stock-costs/?replytocom=160852#respond" data-commentid="160852" data-postid="11319" data-belowelement="comment-160852" data-respondelement="respond" data-replyto="Reply to dralaindumas" aria-label="Reply to dralaindumas">Reply</a>
-							</div><!-- .reply -->
+							</div>
 			  </article>
 		<ul class="children">
 		<li class="comment even depth-5" id="comment-160854">
@@ -911,13 +741,13 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
-</ul><!-- .children -->
-</li><!-- #comment-## -->
-</ul><!-- .children -->
-</li><!-- #comment-## -->
+		</li>
+</ul>
+</li>
+</ul>
+</li>
 		<li class="comment byuser comment-author-wiesmann odd alt depth-3" id="comment-160844">
 			<article>
 				<header class="comment-header">
@@ -930,11 +760,11 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2024/07/13/quick-preliminary-notes-on-rolling-stock-costs/?replytocom=160844#respond" data-commentid="160844" data-postid="11319" data-belowelement="comment-160844" data-respondelement="respond" data-replyto="Reply to wiesmann" aria-label="Reply to wiesmann">Reply</a>
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
-</ul><!-- .children -->
-</li><!-- #comment-## -->
+		</li>
+</ul>
+</li>
 		<li class="comment byuser comment-author-matthewhutton1 even depth-2" id="comment-160754">
 			<article>
 				<header class="comment-header">
@@ -948,7 +778,7 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2024/07/13/quick-preliminary-notes-on-rolling-stock-costs/?replytocom=160754#respond" data-commentid="160754" data-postid="11319" data-belowelement="comment-160754" data-respondelement="respond" data-replyto="Reply to Matthew Hutton" aria-label="Reply to Matthew Hutton">Reply</a>
-							</div><!-- .reply -->
+							</div>
 			  </article>
 		<ul class="children">
 		<li class="comment byuser comment-author-matthewhutton1 odd alt depth-3" id="comment-160755">
@@ -964,7 +794,7 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2024/07/13/quick-preliminary-notes-on-rolling-stock-costs/?replytocom=160755#respond" data-commentid="160755" data-postid="11319" data-belowelement="comment-160755" data-respondelement="respond" data-replyto="Reply to Matthew Hutton" aria-label="Reply to Matthew Hutton">Reply</a>
-							</div><!-- .reply -->
+							</div>
 			  </article>
 		<ul class="children">
 		<li class="comment byuser comment-author-abstractnonsense bypostauthor even depth-4" id="comment-160757">
@@ -979,7 +809,7 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2024/07/13/quick-preliminary-notes-on-rolling-stock-costs/?replytocom=160757#respond" data-commentid="160757" data-postid="11319" data-belowelement="comment-160757" data-respondelement="respond" data-replyto="Reply to Alon Levy" aria-label="Reply to Alon Levy">Reply</a>
-							</div><!-- .reply -->
+							</div>
 			  </article>
 		<ul class="children">
 		<li class="comment byuser comment-author-matthewhutton1 odd alt depth-5" id="comment-160759">
@@ -995,9 +825,9 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
+		</li>
 		<li class="comment byuser comment-author-henrymiller74 even depth-5" id="comment-161001">
 			<article>
 				<header class="comment-header">
@@ -1011,17 +841,17 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
-</ul><!-- .children -->
-</li><!-- #comment-## -->
-</ul><!-- .children -->
-</li><!-- #comment-## -->
-</ul><!-- .children -->
-</li><!-- #comment-## -->
-</ul><!-- .children -->
-</li><!-- #comment-## -->
+		</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
 		<li class="comment byuser comment-author-dralaindumas odd alt thread-even depth-1" id="comment-160730">
 			<article>
 				<header class="comment-header">
@@ -1034,7 +864,7 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2024/07/13/quick-preliminary-notes-on-rolling-stock-costs/?replytocom=160730#respond" data-commentid="160730" data-postid="11319" data-belowelement="comment-160730" data-respondelement="respond" data-replyto="Reply to dralaindumas" aria-label="Reply to dralaindumas">Reply</a>
-							</div><!-- .reply -->
+							</div>
 			  </article>
 		<ul class="children">
 		<li class="comment even depth-2" id="comment-160742">
@@ -1049,7 +879,7 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2024/07/13/quick-preliminary-notes-on-rolling-stock-costs/?replytocom=160742#respond" data-commentid="160742" data-postid="11319" data-belowelement="comment-160742" data-respondelement="respond" data-replyto="Reply to C.Lee" aria-label="Reply to C.Lee">Reply</a>
-							</div><!-- .reply -->
+							</div>
 			  </article>
 		<ul class="children">
 		<li class="comment byuser comment-author-dralaindumas odd alt depth-3" id="comment-160753">
@@ -1065,7 +895,7 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2024/07/13/quick-preliminary-notes-on-rolling-stock-costs/?replytocom=160753#respond" data-commentid="160753" data-postid="11319" data-belowelement="comment-160753" data-respondelement="respond" data-replyto="Reply to dralaindumas" aria-label="Reply to dralaindumas">Reply</a>
-							</div><!-- .reply -->
+							</div>
 			  </article>
 		<ul class="children">
 		<li class="comment byuser comment-author-michaelrjames even depth-4" id="comment-160758">
@@ -1080,13 +910,13 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2024/07/13/quick-preliminary-notes-on-rolling-stock-costs/?replytocom=160758#respond" data-commentid="160758" data-postid="11319" data-belowelement="comment-160758" data-respondelement="respond" data-replyto="Reply to Michael" aria-label="Reply to Michael">Reply</a>
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
-</ul><!-- .children -->
-</li><!-- #comment-## -->
-</ul><!-- .children -->
-</li><!-- #comment-## -->
+		</li>
+</ul>
+</li>
+</ul>
+</li>
 		<li class="comment byuser comment-author-abstractnonsense bypostauthor odd alt depth-2" id="comment-160743">
 			<article>
 				<header class="comment-header">
@@ -1099,9 +929,9 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2024/07/13/quick-preliminary-notes-on-rolling-stock-costs/?replytocom=160743#respond" data-commentid="160743" data-postid="11319" data-belowelement="comment-160743" data-respondelement="respond" data-replyto="Reply to Alon Levy" aria-label="Reply to Alon Levy">Reply</a>
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
+		</li>
 		<li class="comment byuser comment-author-borners even depth-2" id="comment-160778">
 			<article>
 				<header class="comment-header">
@@ -1114,7 +944,7 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2024/07/13/quick-preliminary-notes-on-rolling-stock-costs/?replytocom=160778#respond" data-commentid="160778" data-postid="11319" data-belowelement="comment-160778" data-respondelement="respond" data-replyto="Reply to Borners" aria-label="Reply to Borners">Reply</a>
-							</div><!-- .reply -->
+							</div>
 			  </article>
 		<ul class="children">
 		<li class="comment byuser comment-author-dralaindumas odd alt depth-3" id="comment-160800">
@@ -1130,7 +960,7 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2024/07/13/quick-preliminary-notes-on-rolling-stock-costs/?replytocom=160800#respond" data-commentid="160800" data-postid="11319" data-belowelement="comment-160800" data-respondelement="respond" data-replyto="Reply to dralaindumas" aria-label="Reply to dralaindumas">Reply</a>
-							</div><!-- .reply -->
+							</div>
 			  </article>
 		<ul class="children">
 		<li class="comment byuser comment-author-matthewhutton1 even depth-4" id="comment-160802">
@@ -1145,7 +975,7 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2024/07/13/quick-preliminary-notes-on-rolling-stock-costs/?replytocom=160802#respond" data-commentid="160802" data-postid="11319" data-belowelement="comment-160802" data-respondelement="respond" data-replyto="Reply to Matthew Hutton" aria-label="Reply to Matthew Hutton">Reply</a>
-							</div><!-- .reply -->
+							</div>
 			  </article>
 		<ul class="children">
 		<li class="comment byuser comment-author-dralaindumas odd alt depth-5" id="comment-160812">
@@ -1161,9 +991,9 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
+		</li>
 		<li class="comment byuser comment-author-matthewhutton1 even depth-5" id="comment-160813">
 			<article>
 				<header class="comment-header">
@@ -1177,9 +1007,9 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
+		</li>
 		<li class="comment odd alt depth-5" id="comment-160877">
 			<article>
 				<header class="comment-header">
@@ -1192,9 +1022,9 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
+		</li>
 		<li class="comment byuser comment-author-dralaindumas even depth-5" id="comment-160883">
 			<article>
 				<header class="comment-header">
@@ -1207,9 +1037,9 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
+		</li>
 		<li class="comment byuser comment-author-matthewhutton1 odd alt depth-5" id="comment-160885">
 			<article>
 				<header class="comment-header">
@@ -1222,11 +1052,11 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
-</ul><!-- .children -->
-</li><!-- #comment-## -->
+		</li>
+</ul>
+</li>
 		<li class="comment byuser comment-author-borners even depth-4" id="comment-160815">
 			<article>
 				<header class="comment-header">
@@ -1242,7 +1072,7 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2024/07/13/quick-preliminary-notes-on-rolling-stock-costs/?replytocom=160815#respond" data-commentid="160815" data-postid="11319" data-belowelement="comment-160815" data-respondelement="respond" data-replyto="Reply to Borners" aria-label="Reply to Borners">Reply</a>
-							</div><!-- .reply -->
+							</div>
 			  </article>
 		<ul class="children">
 		<li class="comment odd alt depth-5" id="comment-160837">
@@ -1257,9 +1087,9 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
+		</li>
 		<li class="comment byuser comment-author-dralaindumas even depth-5" id="comment-160851">
 			<article>
 				<header class="comment-header">
@@ -1272,9 +1102,9 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
+		</li>
 		<li class="comment byuser comment-author-dralaindumas odd alt depth-5" id="comment-160853">
 			<article>
 				<header class="comment-header">
@@ -1288,9 +1118,9 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
+		</li>
 		<li class="comment byuser comment-author-matthewhutton1 even depth-5" id="comment-160855">
 			<article>
 				<header class="comment-header">
@@ -1303,9 +1133,9 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
+		</li>
 		<li class="comment byuser comment-author-dralaindumas odd alt depth-5" id="comment-160872">
 			<article>
 				<header class="comment-header">
@@ -1318,9 +1148,9 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
+		</li>
 		<li class="comment byuser comment-author-borners even depth-5" id="comment-160859">
 			<article>
 				<header class="comment-header">
@@ -1337,9 +1167,9 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
+		</li>
 		<li class="comment byuser comment-author-dralaindumas odd alt depth-5" id="comment-160928">
 			<article>
 				<header class="comment-header">
@@ -1353,9 +1183,9 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
+		</li>
 		<li class="comment byuser comment-author-matthewhutton1 even depth-5" id="comment-160863">
 			<article>
 				<header class="comment-header">
@@ -1369,9 +1199,9 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
+		</li>
 		<li class="comment odd alt depth-5" id="comment-160881">
 			<article>
 				<header class="comment-header">
@@ -1386,9 +1216,9 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
+		</li>
 		<li class="comment byuser comment-author-dralaindumas even depth-5" id="comment-160974">
 			<article>
 				<header class="comment-header">
@@ -1402,17 +1232,17 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
-</ul><!-- .children -->
-</li><!-- #comment-## -->
-</ul><!-- .children -->
-</li><!-- #comment-## -->
-</ul><!-- .children -->
-</li><!-- #comment-## -->
-</ul><!-- .children -->
-</li><!-- #comment-## -->
+		</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
 		<li class="comment byuser comment-author-bqrail odd alt thread-odd thread-alt depth-1" id="comment-160749">
 			<article>
 				<header class="comment-header">
@@ -1432,7 +1262,7 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2024/07/13/quick-preliminary-notes-on-rolling-stock-costs/?replytocom=160749#respond" data-commentid="160749" data-postid="11319" data-belowelement="comment-160749" data-respondelement="respond" data-replyto="Reply to bqrail" aria-label="Reply to bqrail">Reply</a>
-							</div><!-- .reply -->
+							</div>
 			  </article>
 		<ul class="children">
 		<li class="comment byuser comment-author-abstractnonsense bypostauthor even depth-2" id="comment-160752">
@@ -1448,7 +1278,7 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2024/07/13/quick-preliminary-notes-on-rolling-stock-costs/?replytocom=160752#respond" data-commentid="160752" data-postid="11319" data-belowelement="comment-160752" data-respondelement="respond" data-replyto="Reply to Alon Levy" aria-label="Reply to Alon Levy">Reply</a>
-							</div><!-- .reply -->
+							</div>
 			  </article>
 		<ul class="children">
 		<li class="comment odd alt depth-3" id="comment-160838">
@@ -1463,7 +1293,7 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2024/07/13/quick-preliminary-notes-on-rolling-stock-costs/?replytocom=160838#respond" data-commentid="160838" data-postid="11319" data-belowelement="comment-160838" data-respondelement="respond" data-replyto="Reply to Sassy" aria-label="Reply to Sassy">Reply</a>
-							</div><!-- .reply -->
+							</div>
 			  </article>
 		<ul class="children">
 		<li class="comment even depth-4" id="comment-160841">
@@ -1478,7 +1308,7 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2024/07/13/quick-preliminary-notes-on-rolling-stock-costs/?replytocom=160841#respond" data-commentid="160841" data-postid="11319" data-belowelement="comment-160841" data-respondelement="respond" data-replyto="Reply to Andrew in Ezo" aria-label="Reply to Andrew in Ezo">Reply</a>
-							</div><!-- .reply -->
+							</div>
 			  </article>
 		<ul class="children">
 		<li class="comment byuser comment-author-bqrail odd alt depth-5" id="comment-160856">
@@ -1493,9 +1323,9 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
+		</li>
 		<li class="comment even depth-5" id="comment-160858">
 			<article>
 				<header class="comment-header">
@@ -1509,17 +1339,17 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
-</ul><!-- .children -->
-</li><!-- #comment-## -->
-</ul><!-- .children -->
-</li><!-- #comment-## -->
-</ul><!-- .children -->
-</li><!-- #comment-## -->
-</ul><!-- .children -->
-</li><!-- #comment-## -->
+		</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
 		<li class="comment odd alt thread-even depth-1" id="comment-160750">
 			<article>
 				<header class="comment-header">
@@ -1532,9 +1362,9 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2024/07/13/quick-preliminary-notes-on-rolling-stock-costs/?replytocom=160750#respond" data-commentid="160750" data-postid="11319" data-belowelement="comment-160750" data-respondelement="respond" data-replyto="Reply to kaptrice" aria-label="Reply to kaptrice">Reply</a>
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
+		</li>
 		<li class="comment even thread-odd thread-alt depth-1" id="comment-160764">
 			<article>
 				<header class="comment-header">
@@ -1548,7 +1378,7 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2024/07/13/quick-preliminary-notes-on-rolling-stock-costs/?replytocom=160764#respond" data-commentid="160764" data-postid="11319" data-belowelement="comment-160764" data-respondelement="respond" data-replyto="Reply to Sid" aria-label="Reply to Sid">Reply</a>
-							</div><!-- .reply -->
+							</div>
 			  </article>
 		<ul class="children">
 		<li class="comment byuser comment-author-abstractnonsense bypostauthor odd alt depth-2" id="comment-160765">
@@ -1563,7 +1393,7 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2024/07/13/quick-preliminary-notes-on-rolling-stock-costs/?replytocom=160765#respond" data-commentid="160765" data-postid="11319" data-belowelement="comment-160765" data-respondelement="respond" data-replyto="Reply to Alon Levy" aria-label="Reply to Alon Levy">Reply</a>
-							</div><!-- .reply -->
+							</div>
 			  </article>
 		<ul class="children">
 		<li class="comment even depth-3" id="comment-160766">
@@ -1579,9 +1409,9 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2024/07/13/quick-preliminary-notes-on-rolling-stock-costs/?replytocom=160766#respond" data-commentid="160766" data-postid="11319" data-belowelement="comment-160766" data-respondelement="respond" data-replyto="Reply to Sid" aria-label="Reply to Sid">Reply</a>
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
+		</li>
 		<li class="comment odd alt depth-3" id="comment-160842">
 			<article>
 				<header class="comment-header">
@@ -1597,7 +1427,7 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2024/07/13/quick-preliminary-notes-on-rolling-stock-costs/?replytocom=160842#respond" data-commentid="160842" data-postid="11319" data-belowelement="comment-160842" data-respondelement="respond" data-replyto="Reply to Sassy" aria-label="Reply to Sassy">Reply</a>
-							</div><!-- .reply -->
+							</div>
 			  </article>
 		<ul class="children">
 		<li class="comment byuser comment-author-jlee39491a928620 even depth-4" id="comment-160843">
@@ -1612,15 +1442,15 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2024/07/13/quick-preliminary-notes-on-rolling-stock-costs/?replytocom=160843#respond" data-commentid="160843" data-postid="11319" data-belowelement="comment-160843" data-respondelement="respond" data-replyto="Reply to jlee39491a928620" aria-label="Reply to jlee39491a928620">Reply</a>
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
-</ul><!-- .children -->
-</li><!-- #comment-## -->
-</ul><!-- .children -->
-</li><!-- #comment-## -->
-</ul><!-- .children -->
-</li><!-- #comment-## -->
+		</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
 		<li class="comment byuser comment-author-wiesmann odd alt thread-even depth-1" id="comment-160777">
 			<article>
 				<header class="comment-header">
@@ -1633,7 +1463,7 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2024/07/13/quick-preliminary-notes-on-rolling-stock-costs/?replytocom=160777#respond" data-commentid="160777" data-postid="11319" data-belowelement="comment-160777" data-respondelement="respond" data-replyto="Reply to wiesmann" aria-label="Reply to wiesmann">Reply</a>
-							</div><!-- .reply -->
+							</div>
 			  </article>
 		<ul class="children">
 		<li class="comment byuser comment-author-abstractnonsense bypostauthor even depth-2" id="comment-160779">
@@ -1648,11 +1478,11 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2024/07/13/quick-preliminary-notes-on-rolling-stock-costs/?replytocom=160779#respond" data-commentid="160779" data-postid="11319" data-belowelement="comment-160779" data-respondelement="respond" data-replyto="Reply to Alon Levy" aria-label="Reply to Alon Levy">Reply</a>
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
-</ul><!-- .children -->
-</li><!-- #comment-## -->
+		</li>
+</ul>
+</li>
 		<li class="comment byuser comment-author-eldomtom2 odd alt thread-odd thread-alt depth-1" id="comment-160792">
 			<article>
 				<header class="comment-header">
@@ -1665,7 +1495,7 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2024/07/13/quick-preliminary-notes-on-rolling-stock-costs/?replytocom=160792#respond" data-commentid="160792" data-postid="11319" data-belowelement="comment-160792" data-respondelement="respond" data-replyto="Reply to eldomtom2" aria-label="Reply to eldomtom2">Reply</a>
-							</div><!-- .reply -->
+							</div>
 			  </article>
 		<ul class="children">
 		<li class="comment byuser comment-author-abstractnonsense bypostauthor even depth-2" id="comment-160811">
@@ -1680,7 +1510,7 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2024/07/13/quick-preliminary-notes-on-rolling-stock-costs/?replytocom=160811#respond" data-commentid="160811" data-postid="11319" data-belowelement="comment-160811" data-respondelement="respond" data-replyto="Reply to Alon Levy" aria-label="Reply to Alon Levy">Reply</a>
-							</div><!-- .reply -->
+							</div>
 			  </article>
 		<ul class="children">
 		<li class="comment byuser comment-author-borners odd alt depth-3" id="comment-160857">
@@ -1695,38 +1525,36 @@ Provides support for themes that do not bundle this CSS yet.
 
 			<div class="reply">
 				<a rel="nofollow" class="comment-reply-link" href="https://pedestrianobservations.com/2024/07/13/quick-preliminary-notes-on-rolling-stock-costs/?replytocom=160857#respond" data-commentid="160857" data-postid="11319" data-belowelement="comment-160857" data-respondelement="respond" data-replyto="Reply to Borners" aria-label="Reply to Borners">Reply</a>
-							</div><!-- .reply -->
+							</div>
 			  </article>
-		</li><!-- #comment-## -->
-</ul><!-- .children -->
-</li><!-- #comment-## -->
-</ul><!-- .children -->
-</li><!-- #comment-## -->
+		</li>
+</ul>
+</li>
+</ul>
+</li>
 		<li class="pingback">
 			<time>2024-12-16 - 22:49</time>
-			Pingback: <a href="https://pedestrianobservations.com/2024/12/16/quick-note-commuter-rail-rolling-stock-costs/" class="url" rel="ugc">Quick Note: Commuter Rail Rolling Stock Costs | Pedestrian Observations</a>		</li><!-- #comment-## -->
+			Pingback: <a href="https://pedestrianobservations.com/2024/12/16/quick-note-commuter-rail-rolling-stock-costs/" class="url" rel="ugc">Quick Note: Commuter Rail Rolling Stock Costs | Pedestrian Observations</a>		</li>
 </ol>
 
 			
 		<div id="respond" class="comment-respond">
 		<h3 id="reply-title" class="comment-reply-title">Leave a Reply <small><a rel="nofollow" id="cancel-comment-reply-link" href="/2024/07/13/quick-preliminary-notes-on-rolling-stock-costs/#respond" style="display:none;">Cancel reply</a></small></h3><form action="https://pedestrianobservations.com/wp-comments-post.php" method="post" id="commentform" class="comment-form"><div class="jetpack-comments" data-jetpack-comments="{&quot;postId&quot;:11319,&quot;loginUrl&quot;:&quot;https://pedestrianobservations.wordpress.com/wp-login.php?redirect_to=https%3A%2F%2Fpedestrianobservations.com%2F2024%2F07%2F13%2Fquick-preliminary-notes-on-rolling-stock-costs%2F&quot;,&quot;logoutUrl&quot;:&quot;&quot;,&quot;submit&quot;:{&quot;id&quot;:&quot;submit&quot;,&quot;name&quot;:&quot;submit&quot;,&quot;class&quot;:&quot;submit&quot;,&quot;wrapClass&quot;:&quot;&quot;,&quot;label&quot;:&quot;Comment&quot;},&quot;subscriptions&quot;:[{&quot;name&quot;:&quot;subscribe&quot;,&quot;label&quot;:&quot;Notify me of new comments by email.&quot;,&quot;checked&quot;:false},{&quot;name&quot;:&quot;subscribe_blog&quot;,&quot;label&quot;:&quot;Subscribe to keep up with Pedestrian Observations.&quot;,&quot;checked&quot;:false}]}"><div class="jetpack-comments__plain"><p class="comment-form-author"><label for="author">Name</label><input id="author" name="author" type="text" value="" required /></p><p class="comment-form-email"><label for="email">Email</label><input id="email" name="email" type="email" value="" required /></p><p class="comment-form-url"><label for="url">Website</label><input id="url" name="url" type="text" value="" maxlength="200" /></p></div><div class="jetpack-comments__box"><textarea id="comment" name="comment" class="jetpack-comments__textarea" rows="2" required maxlength="65525" aria-label="Comment" placeholder="Write a comment..."></textarea><div class="jetpack-comments__actions"><span class="jetpack-comments__submit"><input name="submit" type="submit" id="submit" class="submit" value="Comment" /></span><span class="jetpack-comments__identity"></span></div></div></div><noscript><style>.jetpack-comments{display:none!important}</style><p>Turn on JavaScript to leave a comment.</p></noscript><input type='hidden' name='comment_post_ID' value='11319' id='comment_post_ID' />
 <input type='hidden' name='comment_parent' id='comment_parent' value='0' />
-<p style="display: none;"><input type="hidden" id="akismet_comment_nonce" name="akismet_comment_nonce" value="724084fafa" /></p><p style="display: none !important;" class="akismet-fields-container" data-prefix="ak_"><label>&#916;<textarea name="ak_hp_textarea" cols="45" rows="8" maxlength="100"></textarea></label><input type="hidden" id="ak_js_1" name="ak_js" value="181"/><script>
-document.getElementById( "ak_js_1" ).setAttribute( "value", ( new Date() ).getTime() );
-</script>
-</p></form>	</div><!-- #respond -->
+<p style="display: none;"><input type="hidden" id="akismet_comment_nonce" name="akismet_comment_nonce" value="724084fafa" /></p><p style="display: none !important;" class="akismet-fields-container" data-prefix="ak_"><label>&#916;<textarea name="ak_hp_textarea" cols="45" rows="8" maxlength="100"></textarea></label><input type="hidden" id="ak_js_1" name="ak_js" value="181"/>
+</p></form>	</div>
 	<p class="akismet_comment_form_privacy_notice">This site uses Akismet to reduce spam. <a href="https://akismet.com/privacy/" target="_blank" rel="nofollow noopener">Learn how your comment data is processed.</a></p>
 </section>
-<!-- / #comments -->
+
 			<nav class="navigation" role="navigation">
 			<div class="nav-previous"><a href="https://pedestrianobservations.com/2024/07/09/reports-on-high-speed-rail-and-the-northeast-corridor/" rel="prev">Reports on High-Speed Rail and the Northeast&nbsp;Corridor</a></div>
 			<div class="nav-next"><a href="https://pedestrianobservations.com/2024/07/17/project-2025-and-public-transportation/" rel="next">Project 2025 and Public&nbsp;Transportation</a></div>
 		</nav>
-		<!-- / .navigation -->
+		
 	
 
 	</section>
-	<!-- / #content -->
+	
 
 
 	<aside id="primary" role="complementary">
@@ -2180,73 +2008,19 @@ document.getElementById( "ak_js_1" ).setAttribute( "value", ( new Date() ).getTi
 			<div class="colophon">
 				<a href="https://wordpress.com/?ref=footer_blog" rel="nofollow">Blog at WordPress.com.</a>			</div>
 		</footer>
-		<!-- / #footer -->
+		
 	</div>
-	<!-- / #wrapper -->
+	
 </div>
-<!-- / #site -->
 
-<!--  -->
-<script type="speculationrules">
-{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/files/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/pub/blaskan/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
-</script>
-<script id="grofiles-cards-js" src="//0.gravatar.com/js/hovercards/hovercards.min.js?ver=202648fffb5f6f8dc7a9c7ad08f16ba2e694fddff32cc1793b3fe3b32aaa232a52550e"></script>
-<script id="wpgroho-js-extra">
-var WPGroHo = {"my_hash":""};
-//# sourceURL=wpgroho-js-extra
-</script>
-<script crossorigin='anonymous' type='text/javascript'  src='/wp-content/mu-plugins/gravatar-hovercards/wpgroho.js?m=1795391107i'></script>
 
-	<script>
-		// Initialize and attach hovercards to all gravatars
-		( function() {
-			function init() {
-				if ( typeof Gravatar === 'undefined' ) {
-					return;
-				}
 
-				if ( typeof Gravatar.init !== 'function' ) {
-					return;
-				}
 
-				Gravatar.profile_cb = function ( hash, id ) {
-					WPGroHo.syncProfileData( hash, id );
-				};
 
-				Gravatar.my_hash = WPGroHo.my_hash;
-				Gravatar.init(
-					'body',
-					'#wp-admin-bar-my-account',
-					{
-						i18n: {
-							'Edit your profile →': 'Edit your profile →',
-							'View profile →': 'View profile →',
-							'Contact': 'Contact',
-							'Send money': 'Send money',
-							'Sorry, we are unable to load this Gravatar profile.': 'Sorry, we are unable to load this Gravatar profile.',
-							'Gravatar not found.': 'Gravatar not found.',
-							'Too Many Requests.': 'Too Many Requests.',
-							'Internal Server Error.': 'Internal Server Error.',
-							'Is this you?': 'Is this you?',
-							'Claim your free profile.': 'Claim your free profile.',
-							'Email': 'Email',
-							'Home Phone': 'Home Phone',
-							'Work Phone': 'Work Phone',
-							'Cell Phone': 'Cell Phone',
-							'Contact Form': 'Contact Form',
-							'Calendar': 'Calendar',
-						},
-					}
-				);
-			}
 
-			if ( document.readyState !== 'loading' ) {
-				init();
-			} else {
-				document.addEventListener( 'DOMContentLoaded', init );
-			}
-		} )();
-	</script>
+
+
+	
 
 		<div style="display:none">
 	<div class="grofile-hash-map-dce630f66c986a51500fd9c030b8eeb5">
@@ -2342,105 +2116,23 @@ var WPGroHo = {"my_hash":""};
 				</li>
 			</ul>
 		</div>
-		<script>
-window.addEventListener( "DOMContentLoaded", function () {
-				var link = document.createElement( "link" );
-				link.href = "\/wp-content\/mu-plugins\/jetpack-plugin\/sun\/jetpack_vendor\/automattic\/jetpack-newsletter\/src\/..\/build\/action-bar.css?ver=53f8c839663979c89a1c";
-				link.rel = "stylesheet";
-				document.head.appendChild( link );
+		
 
-				var script = document.createElement( "script" );
-				script.src = "\/wp-content\/mu-plugins\/jetpack-plugin\/sun\/jetpack_vendor\/automattic\/jetpack-newsletter\/src\/..\/build\/action-bar.js?ver=53f8c839663979c89a1c";
-				document.body.appendChild( script );
-			} );
-</script>
-
-	<script type="text/javascript">
-		window.WPCOM_sharing_counts = {"https://pedestrianobservations.com/2024/07/13/quick-preliminary-notes-on-rolling-stock-costs/":11319};
-	</script>
+	
 				
-	<script type="text/javascript">
-		(function () {
-			var wpcom_reblog = {
-				source: 'toolbar',
+	
 
-				toggle_reblog_box_flair: function (obj_id, post_id) {
 
-					// Go to site selector. This will redirect to their blog if they only have one.
-					const postEndpoint = `https://wordpress.com/post`;
 
-					// Ideally we would use the permalink here, but fortunately this will be replaced with the 
-					// post permalink in the editor.
-					const originalURL = `${ document.location.href }?page_id=${ post_id }`; 
-					
-					const url =
-						postEndpoint +
-						'?url=' +
-						encodeURIComponent( originalURL ) +
-						'&is_post_share=true' +
-						'&v=5';
 
-					const redirect = function () {
-						if (
-							! window.open( url, '_blank' )
-						) {
-							location.href = url;
-						}
-					};
 
-					if ( /Firefox/.test( navigator.userAgent ) ) {
-						setTimeout( redirect, 0 );
-					} else {
-						redirect();
-					}
-				},
-			};
 
-			window.wpcom_reblog = wpcom_reblog;
-		})();
-	</script>
-<script crossorigin='anonymous' type='text/javascript'  src='/_static/??/wp-content/mu-plugins/likes/queuehandler.js,/wp-includes/js/comment-reply.min.js?m=1793640403j'></script>
-<script id="jetpack-comments-js-before">
-window.JetpackComments = {"version":"0.9.2","styleUrl":"/wp-content/mu-plugins/jetpack-mu-wpcom-plugin/sun/jetpack_vendor/automattic/jetpack-comments/build/comments.css?m=1794418792i\u0026minify=false\u0026ver=d21f50099c7017d45a34-1794418792","requireNameEmail":true,"mustLogIn":false,"site":{"name":"Pedestrian Observations","iconUrl":""},"manageSubscriptionsUrl":"https://subscribe.wordpress.com/?site=pedestrianobservations.com","tracks":{"platform":"simple"},"strings":{"reply":"Reply","commentLabel":"Comment","replyLabel":"Reply","placeholder":"Write a comment...","replyPlaceholder":"Write a reply...","name":"Name","email":"Email","emailHint":"Address never made public","emailHasAccount":"That email belongs to a WordPress.com account. Log in with WordPress.com to use it, or enter a different email.","website":"Website (optional)","intro":"Enter your name and email to comment.","continueAsGuest":"Continue as a guest","postWithoutSaving":"No, thanks. I just want to post a comment","save":"Save","saveDetails":"Save my name, email, and website in this browser for the next time I comment.","close":"Close","manageSubscriptions":"Manage subscription","mustLogIn":"You must be logged in to post a comment.","logIn":"Log in","logInWithWordPress":"Log in with WordPress.com","logOut":"Log out","change":"Change","editProfile":"Edit profile","addYourName":"Add your name","cancel":"Cancel","signInFailed":"We could not sign you in. Please try again.","tooLong":"This comment is too long to post. Shorten it to send it.","signInRateLimited":"Too many sign-in attempts. Please wait a moment and try again."},"assetsUrl":"https://s0.wp.com/wp-content/mu-plugins/jetpack-mu-wpcom-plugin/sun/jetpack_vendor/automattic/jetpack-comments/build/","loaderUrl":"https://s0.wp.com/wp-content/mu-plugins/jetpack-mu-wpcom-plugin/sun/jetpack_vendor/automattic/jetpack-comments/build/editor-loader.js?m=1795193423i&amp;minify=false\u0026ver=34577d80df19df0dfccb","maxLength":65525,"blocks":true,"editorLocale":{"block title\u0004Paragraph":["Paragraph"],"block title\u0004List":["List"],"block title\u0004List Item":["List Item"],"block title\u0004Quote":["Quote"],"block title\u0004Code":["Code"],"block title\u0004Embed":["Embed"],"block title\u0004Image":["Image"]},"editor":{"blockTools":"Block tools","addBlock":"Add block","embedUrl":"https://public-api.wordpress.com/wpcom/v2/sites/22407799/comments/embed","images":true,"imageError":"This image could not be loaded. Check its URL and try again."},"isLoggedIn":false,"avatarUrl":"https://0.gravatar.com/avatar/?s=80\u0026d=identicon\u0026forcedefault=y\u0026r=G","commenter":{"author":"","email":"","url":""},"user":null,"identity":{"blogId":22407799,"canSignIn":true,"connect":{"url":"https://public-api.wordpress.com/connect/?comment_identity=1\u0026blog_id=22407799\u0026challenge=EOWV9IUJiVpdSNh8Rp4GFdEQJu23g18usSNdVw1Sto8\u0026origin=https%3A%2F%2Fpedestrianobservations.com\u0026expires=1795886096\u0026signature=19ee9868e082a9dc7f1a1e0bc83302532d96d9ec6f5dfea7aed93f22347a9ea4","expires":1795886096,"challenge":"EOWV9IUJiVpdSNh8Rp4GFdEQJu23g18usSNdVw1Sto8"},"connectUrl":"https://public-api.wordpress.com/wpcom/v2/sites/22407799/comments/identity/connect","emailUrl":"https://public-api.wordpress.com/wpcom/v2/sites/22407799/comments/identity/email","origin":"https://public-api.wordpress.com","codeField":"jetpack_comment_identity_code","passportField":"jetpack_comment_identity_passport","displayCookie":"jetpack_comment_identity_display","cookieHash":"653166773dc88127bd3afe0b6dfe5ea7","cookiePath":"/","cookieDomain":"","defaultAvatar":"https://0.gravatar.com/avatar/?s=80\u0026d=identicon\u0026forcedefault=y\u0026r=G","logoutUrl":"/wp-admin/admin-ajax.php","logoutAction":"jetpack_comments_identity_logout"}};(function(){function n(){Array.prototype.forEach.call(document.forms,function(f){var i;if(f.querySelector(".jetpack-comments")&&!f.querySelector('[name="jetpack_comments_form_nonce"]')){i=document.createElement("input");i.type="hidden";i.name="jetpack_comments_form_nonce";i.value="28a799eab3";f.appendChild(i);}});}n();document.addEventListener("DOMContentLoaded",n);})();window.addEventListener("load",function(){Array.prototype.forEach.call(document.querySelectorAll(".jetpack-comments"),function(e){if(!/\bis-(mounted|plain)\b/.test(e.className)){e.className+=" is-plain";}});});
-//# sourceURL=jetpack-comments-js-before
-</script>
-<script data-wp-strategy="defer" defer id="jetpack-comments-js" src="/wp-content/mu-plugins/jetpack-mu-wpcom-plugin/sun/jetpack_vendor/automattic/jetpack-comments/build/comments.js?m=1795456012i&#038;minify=false&#038;ver=d21f50099c7017d45a34-1794418792"></script>
-<script id="sharing-js-js-extra">
-var sharing_js_options = {"lang":"en","counts":"1","is_stats_active":"1"};
-//# sourceURL=sharing-js-js-extra
-</script>
-<script crossorigin='anonymous' type='text/javascript'  src='/_static/??/wp-content/mu-plugins/akismet-3.0/_inc/akismet-frontend.js,/wp-content/mu-plugins/jetpack-plugin/sun/_inc/build/sharedaddy/sharing.min.js?m=1795088731j'></script>
-<script id="sharing-js-js-after">
-window.WPCOM_sharing_popups = window.WPCOM_sharing_popups || {};
-window.WPCOM_sharing_popups[ "mastodon" ] = "menubar=1,resizable=1,width=460,height=400";
-window.WPCOM_sharing_popups = window.WPCOM_sharing_popups || {};
-window.WPCOM_sharing_popups[ "bluesky" ] = "menubar=1,resizable=1,width=600,height=400";
-window.WPCOM_sharing_popups = window.WPCOM_sharing_popups || {};
-window.WPCOM_sharing_popups[ "facebook" ] = "menubar=1,resizable=1,width=600,height=400";
-window.WPCOM_sharing_popups = window.WPCOM_sharing_popups || {};
-window.WPCOM_sharing_popups[ "x" ] = "menubar=1,resizable=1,width=600,height=350";
-//# sourceURL=sharing-js-js-after
-</script>
-<script id="wp-emoji-settings" type="application/json">
-{"baseUrl":"https://s0.wp.com/wp-content/mu-plugins/wpcom-smileys/twemoji/2/72x72/","ext":".png","svgUrl":"https://s0.wp.com/wp-content/mu-plugins/wpcom-smileys/twemoji/2/svg/","svgExt":".svg","source":{"concatemoji":"/wp-includes/js/wp-emoji-release.min.js?m=1794848738i&ver=7.2-beta4-65336"}}
-</script>
-<script type="module">
-/*! This file is auto-generated */
-var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const o=JSON.parse(t.text),s=(window._wpemojiSettings=o,"wpEmojiSettingsSupports"),i=["flag","emoji"];function c(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function p(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function f(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\udec8")}}function l(e,t,n,r){let a;if(!(a=("undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0})))throw new Error("Unable to obtain a 2D context for the emoji support tests.");a.textBaseline="top",a.font="600 32px Arial";const o={};return e.forEach(e=>{o[e]=t(a,e,n,r)}),o}function g(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}o.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{var e=function(){try{var e=sessionStorage.getItem(s);if(null===e)return null;var t=JSON.parse(e);if("object"==typeof t&&"number"==typeof t.timestamp&&(new Date).valueOf()<t.timestamp+604800&&"object"==typeof t.supportTests)return t.supportTests}catch(e){}return null}();if(e)t(e);else{if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&"function"==typeof URL.createObjectURL&&"undefined"!=typeof Blob)try{var n="postMessage("+l.toString()+"("+[JSON.stringify(i),u.toString(),p.toString(),f.toString()].join(",")+"));",r=new Blob([n],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{c(e.data),a.terminate(),t(e.data)})}catch(e){}e=l(i,u,p,f);c(e),t(e)}}).then(e=>{for(const a in e){var t=a,n=e[t];o.supports[t]=n,o.supports.everything=o.supports.everything&&n,"flag"!==t&&(o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&n)}var r;o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&!o.supports.flag,o.supports.everything||((r=o.source||{}).concatemoji?g(r.concatemoji):r.wpemoji&&r.twemoji&&(g(r.twemoji),g(r.wpemoji)))});
-//# sourceURL=/wp-includes/js/wp-emoji-loader.min.js
-</script>
+
+
 	<iframe src='https://widgets.wp.com/likes/master.html?ver=20261128#ver=20261128' scrolling='no' id='likes-master' name='likes-master' style='display:none;'></iframe>
 	<div id='likes-other-gravatars' role="dialog" aria-hidden="true" tabindex="-1"><div class="likes-text"><span>%d</span></div><ul class="wpl-avatars sd-like-gravatars"></ul></div>
-	<script src="//stats.wp.com/w.js?71" defer></script> <script type="text/javascript">
-_tkq = window._tkq || [];
-_stq = window._stq || [];
-_tkq.push(['storeContext', {'blog_id':'22407799','blog_tz':'-5','user_lang':'en','blog_lang':'en','user_id':'0'}]);
-		// Prevent sending pageview tracking from WP-Admin pages.
-		_stq.push(['view', {'blog':'22407799','v':'wpcom','tz':'-5','user_id':'0','post':'11319','subd':'pedestrianobservations'}]);
-		_stq.push(['extra', {'crypt':'UE5tW3cvZGRQblRdcDBLWTROSHxUbV9hQzl5N0UvZSt4RzhOOC1rT2taMjlHJmosJkZ+V2otX0RbOG9XRGpoK35YQ3RYWEw0VDlza1RiR3pzL3xpR0ZEdGFRP3VdL2otYmIlbHJsMiZBMFJ5aTd5Q3ZaZWUrRS9URGF6V1J+a1JvWT8tbEFbKyw0VzhlLEZiUi84S3xdMz8tejJBU3x4W0RkZnBQS3RYSzVaNjh4cklDX04yZm8wMEFtc282L3NbZmpZcj9qdGpObUUuLCw9cEd6ak5IaGlMMSslLWQ4d2s9bC9pMExlZ0JTLjE1OFt3'}]);
-_stq.push([ 'clickTrackerInit', '22407799', '11319' ]);
-</script>
+	 
 <noscript><img src="https://pixel.wp.com/b.gif?v=noscript" style="height:1px;width:1px;overflow:hidden;position:absolute;bottom:1px;" alt="" /></noscript>
 <meta id="bilmur" property="bilmur:data" content="" data-provider="wordpress.com" data-service="simple" data-site-tz="Etc/GMT+5" data-custom-props="{&quot;font_type&quot;:&quot;unknown&quot;,&quot;enq_jquery&quot;:&quot;1&quot;,&quot;logged_in&quot;:&quot;0&quot;,&quot;wptheme&quot;:&quot;pub\/blaskan&quot;,&quot;wptheme_is_block&quot;:&quot;0&quot;}"   >
-		<script defer src="/wp-content/js/bilmur.min.js?i=22&amp;m=202648"></script> 	</body>
+		 	</body>
 </html>
