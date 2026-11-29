@@ -1,0 +1,237 @@
+year,basis,type,from,to,count,source
+2016,actual,FW,Bathurst,Jane,2,ttc-closures-2016-review.pdf
+2016,actual,FW,Bloor,Lawrence,1,ttc-closures-2016-review.pdf
+2016,actual,FW,Bloor,Osgoode,1,ttc-closures-2016-review.pdf
+2016,actual,FW,Finch,Lawrence,1,ttc-closures-2016-review.pdf
+2016,actual,FW,Kennedy,McCowan,4,ttc-closures-2016-review.pdf
+2016,actual,FW,Kennedy,Victoria Park,2,ttc-closures-2016-review.pdf
+2016,actual,FW,Sheppard-Yonge,Don Mills,2,ttc-closures-2016-review.pdf
+2016,actual,FW,St Clair West,Downsview,3,ttc-closures-2016-review.pdf
+2016,actual,FW,St George,Lawrence West,6,ttc-closures-2016-review.pdf
+2016,actual,FW,St George,Main Street,1,ttc-closures-2016-review.pdf
+2016,actual,FW,St George,Pape,11,ttc-closures-2016-review.pdf
+2016,actual,FW,St George,Union,1,ttc-closures-2016-review.pdf
+2016,actual,FW,Wilson,Downsview,3,ttc-closures-2016-review.pdf
+2017,forecast,FW,Davisville,Lawrence,4,ttc-closures-2016-review.pdf
+2017,forecast,FW,Kennedy,McCowan,3,ttc-closures-2016-review.pdf
+2017,forecast,FW,Kennedy,Warden,1,ttc-closures-2016-review.pdf
+2017,forecast,FW,King,St Andrew,1,ttc-closures-2016-review.pdf
+2017,forecast,FW,Kipling,Islington,2,ttc-closures-2016-review.pdf
+2017,forecast,FW,Lawrence West,Downsview,1,ttc-closures-2016-review.pdf
+2017,forecast,FW,Sheppard-Yonge,Don Mills,1,ttc-closures-2016-review.pdf
+2017,forecast,FW,St George,Broadview,5,ttc-closures-2016-review.pdf
+2017,forecast,FW,St George,Downsview,11,ttc-closures-2016-review.pdf
+2017,forecast,FW,Wilson,Downsview,2,ttc-closures-2016-review.pdf
+2018,forecast,FW,Bloor,Union,4,ttc-closures-2017-review.pdf
+2018,forecast,FW,Kennedy,McCowan,1,ttc-closures-2017-review.pdf
+2018,forecast,FW,Kipling,Jane,1,ttc-closures-2017-review.pdf
+2018,forecast,FW,Lawrence West,Finch West,4,ttc-closures-2017-review.pdf
+2018,forecast,FW,St Clair,Finch,1,ttc-closures-2017-review.pdf
+2018,forecast,FW,St Clair,Lawrence,15,ttc-closures-2017-review.pdf
+2018,forecast,FW,St Clair,Sheppard-Yonge,8,ttc-closures-2017-review.pdf
+2018,forecast,FW,St Clair West,Union,4,ttc-closures-2017-review.pdf
+2018,forecast,FW,Woodbine,Kennedy,1,ttc-closures-2017-review.pdf
+2018,forecast,LO,St George,Broadview,7,ttc-closures-2017-review.pdf
+2018,forecast,MD3,Wilson,Finch West,1,ttc-closures-2017-review.pdf
+2018,forecast,SD,Kennedy,McCowan,3,ttc-closures-2017-review.pdf
+2019,forecast,EA,Bloor,St Andrew,3,ttc-closures-2018-review.pdf
+2019,forecast,EA,Bloor,Union,2,ttc-closures-2018-review.pdf
+2019,forecast,EA,Eglinton,Bloor,7,ttc-closures-2018-review.pdf
+2019,forecast,EA,Finch,Eglinton,1,ttc-closures-2018-review.pdf
+2019,forecast,EA,Finch,Lawrence,1,ttc-closures-2018-review.pdf
+2019,forecast,EA,Islington,Kipling,1,ttc-closures-2018-review.pdf
+2019,forecast,EA,Kennedy,Victoria Park,1,ttc-closures-2018-review.pdf
+2019,forecast,EA,Lawrence West,St Clair West,1,ttc-closures-2018-review.pdf
+2019,forecast,EA,St Clair West,Union,3,ttc-closures-2018-review.pdf
+2019,forecast,EA,St George,Greenwood,5,ttc-closures-2018-review.pdf
+2019,forecast,EA,Wilson,St Clair West,2,ttc-closures-2018-review.pdf
+2019,forecast,EA,York Mills,Eglinton,1,ttc-closures-2018-review.pdf
+2019,forecast,FW,Bloor,Osgoode,1,ttc-closures-2018-review.pdf
+2019,forecast,FW,Jane,Ossington,1,ttc-closures-2018-review.pdf
+2019,forecast,FW,Kennedy,McCowan,1,ttc-closures-2018-review.pdf
+2019,forecast,FW,Kennedy,Victoria Park,1,ttc-closures-2018-review.pdf
+2019,forecast,FW,Lawrence,Bloor,2,ttc-closures-2018-review.pdf
+2019,forecast,FW,St Clair,Lawrence,5,ttc-closures-2018-review.pdf
+2019,forecast,FW,St Clair,Sheppard-Yonge,4,ttc-closures-2018-review.pdf
+2019,forecast,FW,St Clair,Union,3,ttc-closures-2018-review.pdf
+2019,forecast,FW,St Clair,York Mills,1,ttc-closures-2018-review.pdf
+2019,forecast,FW,St Clair West,Union,5,ttc-closures-2018-review.pdf
+2019,forecast,FW,St George,Greenwood,1,ttc-closures-2018-review.pdf
+2019,forecast,FW,St George,King,3,ttc-closures-2018-review.pdf
+2019,forecast,FW,St George,St Andrew,3,ttc-closures-2018-review.pdf
+2019,forecast,LO,Bloor,Osgoode,1,ttc-closures-2018-review.pdf
+2019,forecast,LO,Broadview,St George,6,ttc-closures-2018-review.pdf
+2019,forecast,LO,Sheppard West,Wilson,1,ttc-closures-2018-review.pdf
+2019,forecast,SD,Kennedy,McCowan,2,ttc-closures-2018-review.pdf
+2019,forecast,SD,Kennedy,Victoria Park,2,ttc-closures-2018-review.pdf
+2019,forecast,SD,St Clair,Lawrence,2,ttc-closures-2018-review.pdf
+2020,forecast,EA,Finch,Lawrence,4,ttc-closures-2019-review.pdf
+2020,forecast,EA,Finch,Sheppard-Yonge,1,ttc-closures-2019-review.pdf
+2020,forecast,EA,Jane,Ossington,1,ttc-closures-2019-review.pdf
+2020,forecast,EA,Keele,Ossington,2,ttc-closures-2019-review.pdf
+2020,forecast,EA,Lawrence,Bloor,3,ttc-closures-2019-review.pdf
+2020,forecast,EA,Lawrence West,St Clair West,1,ttc-closures-2019-review.pdf
+2020,forecast,EA,Sheppard-Yonge,St Clair,6,ttc-closures-2019-review.pdf
+2020,forecast,EA,Spadina,Osgoode,4,ttc-closures-2019-review.pdf
+2020,forecast,EA,St Clair,Bloor,3,ttc-closures-2019-review.pdf
+2020,forecast,EA,St George,Woodbine,1,ttc-closures-2019-review.pdf
+2020,forecast,EA,Victoria Park,Kennedy,1,ttc-closures-2019-review.pdf
+2020,forecast,EA,Wilson,St Clair West,1,ttc-closures-2019-review.pdf
+2020,forecast,FW,Finch,Lawrence,3,ttc-closures-2019-review.pdf
+2020,forecast,FW,Finch,St Clair,1,ttc-closures-2019-review.pdf
+2020,forecast,FW,Jane,Ossington,1,ttc-closures-2019-review.pdf
+2020,forecast,FW,Kennedy,Warden,4,ttc-closures-2019-review.pdf
+2020,forecast,FW,Lawrence,Bloor,1,ttc-closures-2019-review.pdf
+2020,forecast,FW,Lawrence,St Clair,11,ttc-closures-2019-review.pdf
+2020,forecast,FW,McCowan,Kennedy,1,ttc-closures-2019-review.pdf
+2020,forecast,FW,Sheppard-Yonge,St Clair,6,ttc-closures-2019-review.pdf
+2020,forecast,FW,Spadina,Bloor,1,ttc-closures-2019-review.pdf
+2020,forecast,FW,Spadina,Osgoode,1,ttc-closures-2019-review.pdf
+2020,forecast,FW,St Clair,Union,2,ttc-closures-2019-review.pdf
+2020,forecast,FW,St George,St Andrew,1,ttc-closures-2019-review.pdf
+2020,forecast,FW,St George,Woodbine,1,ttc-closures-2019-review.pdf
+2020,forecast,LO,St George,Broadview,8,ttc-closures-2019-review.pdf
+2020,forecast,SD,Bloor,St Andrew,4,ttc-closures-2019-review.pdf
+2020,forecast,SD,Kennedy,Warden,1,ttc-closures-2019-review.pdf
+2020,forecast,SD,Lawrence,St Clair,3,ttc-closures-2019-review.pdf
+2020,forecast,SD,McCowan,Kennedy,2,ttc-closures-2019-review.pdf
+2020,forecast,SD,Osgoode,King,1,ttc-closures-2019-review.pdf
+2020,forecast,SD,Spadina,Bloor,2,ttc-closures-2019-review.pdf
+2020,forecast,SD,St Clair,King,4,ttc-closures-2019-review.pdf
+2020,forecast,SD,St George,St Andrew,1,ttc-closures-2019-review.pdf
+2021,forecast,EA,Finch,Eglinton,25,ttc-closures-2020-review.pdf
+2021,forecast,EA,Keele,Ossington,1,ttc-closures-2020-review.pdf
+2021,forecast,EA,King,St Andrew,1,ttc-closures-2020-review.pdf
+2021,forecast,EA,Kipling,Islington,1,ttc-closures-2020-review.pdf
+2021,forecast,EA,Mccowan,Kennedy,1,ttc-closures-2020-review.pdf
+2021,forecast,EA,Sheppard West,Lawrence,3,ttc-closures-2020-review.pdf
+2021,forecast,EA,Sheppard West,Wilson,4,ttc-closures-2020-review.pdf
+2021,forecast,EA,Spadina,Osgoode,2,ttc-closures-2020-review.pdf
+2021,forecast,EA,St Clair,King,5,ttc-closures-2020-review.pdf
+2021,forecast,EA,St Clair West,Osgoode,3,ttc-closures-2020-review.pdf
+2021,forecast,EA,St George,Broadview,2,ttc-closures-2020-review.pdf
+2021,forecast,EA,Warden,Kennedy,1,ttc-closures-2020-review.pdf
+2021,forecast,EA,Wilson,St Clair West,2,ttc-closures-2020-review.pdf
+2021,forecast,EA,Woodbine,Kennedy,1,ttc-closures-2020-review.pdf
+2021,forecast,FW,Finch,St Clair,8,ttc-closures-2020-review.pdf
+2021,forecast,FW,Greenwood Wye,Greenwood,1,ttc-closures-2020-review.pdf
+2021,forecast,FW,King,St Andrew,1,ttc-closures-2020-review.pdf
+2021,forecast,FW,Kipling,Jane,5,ttc-closures-2020-review.pdf
+2021,forecast,FW,Lawrence,Bloor,6,ttc-closures-2020-review.pdf
+2021,forecast,FW,Lawrence,St Clair,11,ttc-closures-2020-review.pdf
+2021,forecast,FW,Sheppard West,Lawrence,1,ttc-closures-2020-review.pdf
+2021,forecast,FW,Sheppard West,Wilson,2,ttc-closures-2020-review.pdf
+2021,forecast,FW,Spadina,Osgoode,1,ttc-closures-2020-review.pdf
+2021,forecast,FW,St Clair West,Osgoode,1,ttc-closures-2020-review.pdf
+2021,forecast,LO,St George,Broadview,6,ttc-closures-2020-review.pdf
+2021,forecast,SD,Mccowan,Kennedy,1,ttc-closures-2020-review.pdf
+2021,forecast,SD,Wilson,St Clair West,1,ttc-closures-2020-review.pdf
+2022,forecast,EA,Bloor,Osgoode,4,ttc-closures-2021-review.pdf
+2022,forecast,EA,Broadview,Woodbine,3,ttc-closures-2021-review.pdf
+2022,forecast,EA,Eglinton,Bloor,3,ttc-closures-2021-review.pdf
+2022,forecast,EA,Eglinton,Finch,9,ttc-closures-2021-review.pdf
+2022,forecast,EA,Jane,Ossington,3,ttc-closures-2021-review.pdf
+2022,forecast,EA,Keele,Ossington,1,ttc-closures-2021-review.pdf
+2022,forecast,EA,King,Osgoode,2,ttc-closures-2021-review.pdf
+2022,forecast,EA,Kipling,Islington,1,ttc-closures-2021-review.pdf
+2022,forecast,EA,Kipling,Jane,1,ttc-closures-2021-review.pdf
+2022,forecast,EA,Ossington,St George,3,ttc-closures-2021-review.pdf
+2022,forecast,EA,St Clair,Finch,1,ttc-closures-2021-review.pdf
+2022,forecast,EA,St Clair,Lawrence,2,ttc-closures-2021-review.pdf
+2022,forecast,EA,St Clair West,Sheppard West,3,ttc-closures-2021-review.pdf
+2022,forecast,EA,St George,Woodbine,6,ttc-closures-2021-review.pdf
+2022,forecast,EA,Woodbine,Kennedy,2,ttc-closures-2021-review.pdf
+2022,forecast,FW,Broadview,Woodbine,1,ttc-closures-2021-review.pdf
+2022,forecast,FW,Eglinton,Sheppard,1,ttc-closures-2021-review.pdf
+2022,forecast,FW,Jane,Ossington,3,ttc-closures-2021-review.pdf
+2022,forecast,FW,Kennedy,Warden,1,ttc-closures-2021-review.pdf
+2022,forecast,FW,Kipling,Islington,1,ttc-closures-2021-review.pdf
+2022,forecast,FW,Sheppard West,Wilson,1,ttc-closures-2021-review.pdf
+2022,forecast,FW,St Clair,Finch,10,ttc-closures-2021-review.pdf
+2022,forecast,FW,St Clair,Lawrence,6,ttc-closures-2021-review.pdf
+2022,forecast,FW,St Clair,Sheppard,6,ttc-closures-2021-review.pdf
+2022,forecast,FW,St George,Woodbine,2,ttc-closures-2021-review.pdf
+2022,forecast,LO,St George,Broadview,8,ttc-closures-2021-review.pdf
+2023,forecast,EA,Broadview,Woodbine,2,ttc-closures-2022-review.pdf
+2023,forecast,EA,Eglinton,Sheppard,5,ttc-closures-2022-review.pdf
+2023,forecast,EA,Kipling,Islington,5,ttc-closures-2022-review.pdf
+2023,forecast,EA,Kipling,Keele,2,ttc-closures-2022-review.pdf
+2023,forecast,EA,Osgoode,College,3,ttc-closures-2022-review.pdf
+2023,forecast,EA,Osgoode,King,3,ttc-closures-2022-review.pdf
+2023,forecast,EA,St Clair,Lawrence,3,ttc-closures-2022-review.pdf
+2023,forecast,EA,St Clair West,Sheppard West,3,ttc-closures-2022-review.pdf
+2023,forecast,EA,Woodbine,Kennedy,3,ttc-closures-2022-review.pdf
+2023,forecast,FW,Bloor,York Mills,1,ttc-closures-2022-review.pdf
+2023,forecast,FW,Broadview,Woodbine,1,ttc-closures-2022-review.pdf
+2023,forecast,FW,Eglinton,Sheppard,1,ttc-closures-2022-review.pdf
+2023,forecast,FW,Kipling,Islington,2,ttc-closures-2022-review.pdf
+2023,forecast,FW,St Clair,Lawrence,1,ttc-closures-2022-review.pdf
+2023,forecast,FW,St Clair,Sheppard,3,ttc-closures-2022-review.pdf
+2023,forecast,FW,St Clair West,Sheppard West,1,ttc-closures-2022-review.pdf
+2023,forecast,FW,St Clair West,St Andrew,2,ttc-closures-2022-review.pdf
+2023,forecast,FW,St George,St Andrew,6,ttc-closures-2022-review.pdf
+2023,forecast,FW,Victoria Park,Kennedy,3,ttc-closures-2022-review.pdf
+2023,forecast,FW,Warden,Kennedy,3,ttc-closures-2022-review.pdf
+2023,forecast,LO,St George,Broadview,8,ttc-closures-2022-review.pdf
+2023,forecast,SD,St Clair,Sheppard,1,ttc-closures-2022-review.pdf
+2024,forecast,EA,College,Osgoode,3,ttc-closures-2023-review.pdf
+2024,forecast,EA,Eglinton,Sheppard-Yonge,10,ttc-closures-2023-review.pdf
+2024,forecast,EA,Eglinton,York Mills,2,ttc-closures-2023-review.pdf
+2024,forecast,EA,Jane,Ossington,3,ttc-closures-2023-review.pdf
+2024,forecast,EA,Kennedy,Victoria Park,7,ttc-closures-2023-review.pdf
+2024,forecast,EA,Lawrence West,St George,2,ttc-closures-2023-review.pdf
+2024,forecast,EA,Sheppard West,St Clair West,3,ttc-closures-2023-review.pdf
+2024,forecast,EA,St Clair,College,3,ttc-closures-2023-review.pdf
+2024,forecast,EA,St Clair,Sheppard-Yonge,4,ttc-closures-2023-review.pdf
+2024,forecast,EA,St Clair West,St Andrew,1,ttc-closures-2023-review.pdf
+2024,forecast,EA,St George,Woodbine,3,ttc-closures-2023-review.pdf
+2024,forecast,EA,Warden,Kennedy,5,ttc-closures-2023-review.pdf
+2024,forecast,FW,Broadview,Woodbine,3,ttc-closures-2023-review.pdf
+2024,forecast,FW,Kipling,Jane,2,ttc-closures-2023-review.pdf
+2024,forecast,FW,Kipling,Keele,1,ttc-closures-2023-review.pdf
+2024,forecast,FW,Lawrence,St Clair,1,ttc-closures-2023-review.pdf
+2024,forecast,FW,Sheppard West,St Clair West,1,ttc-closures-2023-review.pdf
+2024,forecast,FW,St Clair,Sheppard-Yonge,2,ttc-closures-2023-review.pdf
+2024,forecast,FW,St Clair West,St Andrew,1,ttc-closures-2023-review.pdf
+2024,forecast,FW,St George,St Andrew,3,ttc-closures-2023-review.pdf
+2024,forecast,FW,St George,Woodbine,2,ttc-closures-2023-review.pdf
+2024,forecast,FW,Warden,Kennedy,6,ttc-closures-2023-review.pdf
+2024,forecast,LO,St George,Broadview,8,ttc-closures-2023-review.pdf
+2024,forecast,SLO,Vaughan Metropolitan Centre,Finch West,8,ttc-closures-2023-review.pdf
+2025,forecast,EA,Bloor,Osgoode,4,ttc-closures-2024-review.pdf
+2025,forecast,EA,Finch,Eglinton,4,ttc-closures-2024-review.pdf
+2025,forecast,EA,Finch,York Mills,4,ttc-closures-2024-review.pdf
+2025,forecast,EA,Jane,Ossington,4,ttc-closures-2024-review.pdf
+2025,forecast,EA,Kipling,Islington,10,ttc-closures-2024-review.pdf
+2025,forecast,EA,Kipling,Jane,3,ttc-closures-2024-review.pdf
+2025,forecast,EA,Lawrence West,St George,1,ttc-closures-2024-review.pdf
+2025,forecast,EA,Osgoode,College,3,ttc-closures-2024-review.pdf
+2025,forecast,EA,Ossington,Christie,1,ttc-closures-2024-review.pdf
+2025,forecast,EA,Sheppard,College,4,ttc-closures-2024-review.pdf
+2025,forecast,EA,Sheppard West,Spadina,4,ttc-closures-2024-review.pdf
+2025,forecast,EA,St George,St Andrew,1,ttc-closures-2024-review.pdf
+2025,forecast,EA,Victoria Park,Kennedy,3,ttc-closures-2024-review.pdf
+2025,forecast,EA,Warden,Kennedy,3,ttc-closures-2024-review.pdf
+2025,forecast,FW,Bloor,Osgoode,1,ttc-closures-2024-review.pdf
+2025,forecast,FW,Broadview,Woodbine,2,ttc-closures-2024-review.pdf
+2025,forecast,FW,College,Osgoode,1,ttc-closures-2024-review.pdf
+2025,forecast,FW,Finch,York Mills,1,ttc-closures-2024-review.pdf
+2025,forecast,FW,Jane,Ossington,1,ttc-closures-2024-review.pdf
+2025,forecast,FW,Jane,St George,1,ttc-closures-2024-review.pdf
+2025,forecast,FW,Keele,Ossington,1,ttc-closures-2024-review.pdf
+2025,forecast,FW,Kipling,Islington,5,ttc-closures-2024-review.pdf
+2025,forecast,FW,Kipling,Jane,3,ttc-closures-2024-review.pdf
+2025,forecast,FW,Lawrence,Bloor,2,ttc-closures-2024-review.pdf
+2025,forecast,FW,Lawrence,St Clair,3,ttc-closures-2024-review.pdf
+2025,forecast,FW,Lawrence West,St George,1,ttc-closures-2024-review.pdf
+2025,forecast,FW,Osgoode,College,2,ttc-closures-2024-review.pdf
+2025,forecast,FW,Ossington,St George,1,ttc-closures-2024-review.pdf
+2025,forecast,FW,Sheppard,College,1,ttc-closures-2024-review.pdf
+2025,forecast,FW,Sheppard West,Spadina,1,ttc-closures-2024-review.pdf
+2025,forecast,FW,St Clair West,St George,1,ttc-closures-2024-review.pdf
+2025,forecast,FW,St George,St Andrew,2,ttc-closures-2024-review.pdf
+2025,forecast,FW,St George,Woodbine,2,ttc-closures-2024-review.pdf
+2025,forecast,FW,Warden,Kennedy,6,ttc-closures-2024-review.pdf
+2025,forecast,LO,St George,Broadview,10,ttc-closures-2024-review.pdf
+2025,forecast,SD,York Mills,St Clair,1,ttc-closures-2024-review.pdf
+2025,forecast,SLO,Vmc,Finch West,12,ttc-closures-2024-review.pdf

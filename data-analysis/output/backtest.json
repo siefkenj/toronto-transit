@@ -1,0 +1,1110 @@
+{
+ "_meta": {
+  "name": "backtest",
+  "script": "data-analysis/backtest.py",
+  "description": "Back-testing the estimates: run each B/C/D estimating method on cases where the answer is published,",
+  "reads": [
+   "model",
+   "sources/backtest/"
+  ]
+ },
+ "tests": [
+  {
+   "key": "mode_share",
+   "grade": "C",
+   "title": "Subway share of operating cost",
+   "method": "Subway's share of the agency's vehicle-km (our 36% for the TTC; its car-km share is 35%)",
+   "cases": [
+    {
+     "label": "Boston",
+     "est": 0.38528500685176065,
+     "act": 0.2878211022065932,
+     "where": "other",
+     "note": "car-km rule 39%, actual 29%",
+     "ratio": 1.3386266812890235
+    },
+    {
+     "label": "New York",
+     "est": 0.784661225891445,
+     "act": 0.6242424568638277,
+     "where": "other",
+     "note": "car-km rule 78%, actual 62%",
+     "ratio": 1.2569815097703472
+    },
+    {
+     "label": "Philadelphia",
+     "est": 0.2685264893861624,
+     "act": 0.24980534934877288,
+     "where": "other",
+     "note": "car-km rule 27%, actual 25%",
+     "ratio": 1.0749429108952007
+    },
+    {
+     "label": "Washington",
+     "est": 0.7188127434193222,
+     "act": 0.6193957765470629,
+     "where": "other",
+     "note": "car-km rule 72%, actual 62%",
+     "ratio": 1.1605063686847814
+    },
+    {
+     "label": "Atlanta",
+     "est": 0.43990145947142206,
+     "act": 0.46651067506413324,
+     "where": "other",
+     "note": "car-km rule 44%, actual 47%",
+     "ratio": 0.9429611860670646
+    },
+    {
+     "label": "Miami",
+     "est": 0.22638386784352893,
+     "act": 0.21142115793287822,
+     "where": "other",
+     "note": "car-km rule 23%, actual 21%",
+     "ratio": 1.0707720554411166
+    },
+    {
+     "label": "Chicago",
+     "est": 0.583908688549326,
+     "act": 0.43547527433292127,
+     "where": "other",
+     "note": "car-km rule 58%, actual 44%",
+     "ratio": 1.340853827909704
+    },
+    {
+     "label": "Los Angeles",
+     "est": 0.05471819110708235,
+     "act": 0.10341874194422856,
+     "where": "other",
+     "note": "car-km rule 5%, actual 10%",
+     "ratio": 0.529093567359296
+    }
+   ],
+   "used_for": "Subway operating cost (both lines)",
+   "sigma": 0.2881292125855703,
+   "bias": 1.0523028755840278,
+   "n": 8,
+   "note": ""
+  },
+  {
+   "key": "fare_split",
+   "grade": "B",
+   "title": "Splitting fare revenue by boardings",
+   "method": "Each mode gets fare revenue in proportion to its boardings (how we split TTC fares between lines)",
+   "cases": [
+    {
+     "label": "Boston",
+     "est": 0.38494595834146916,
+     "act": 0.5049028717525413,
+     "where": "other",
+     "note": "boardings rule 38%, actual 50%",
+     "ratio": 0.7624158622930859
+    },
+    {
+     "label": "New York",
+     "est": 0.7613400068224281,
+     "act": 0.8209826241951691,
+     "where": "other",
+     "note": "boardings rule 76%, actual 82%",
+     "ratio": 0.9273521562880698
+    },
+    {
+     "label": "Philadelphia",
+     "est": 0.30947500646472087,
+     "act": 0.2593395558562194,
+     "where": "other",
+     "note": "boardings rule 31%, actual 26%",
+     "ratio": 1.1933197211006914
+    },
+    {
+     "label": "Washington",
+     "est": 0.5497897738314178,
+     "act": 0.8574641900830039,
+     "where": "other",
+     "note": "boardings rule 55%, actual 86%",
+     "ratio": 0.6411810314529838
+    },
+    {
+     "label": "Atlanta",
+     "est": 0.480143924252303,
+     "act": 0.5677789680973623,
+     "where": "other",
+     "note": "boardings rule 48%, actual 57%",
+     "ratio": 0.8456528882379601
+    },
+    {
+     "label": "Miami",
+     "est": 0.1837454093531282,
+     "act": 0.207891878985674,
+     "where": "other",
+     "note": "boardings rule 18%, actual 21%",
+     "ratio": 0.8838508278901566
+    },
+    {
+     "label": "Chicago",
+     "est": 0.4122400873286537,
+     "act": 0.4619950134545076,
+     "where": "other",
+     "note": "boardings rule 41%, actual 46%",
+     "ratio": 0.8923041923032503
+    },
+    {
+     "label": "Los Angeles",
+     "est": 0.07607460162770373,
+     "act": 0.08546884802821086,
+     "where": "other",
+     "note": "boardings rule 8%, actual 9%",
+     "ratio": 0.8900857257675175
+    }
+   ],
+   "used_for": "Fares paid by each line's riders",
+   "sigma": 0.2173505474112967,
+   "bias": 0.8676333690612852,
+   "n": 8,
+   "note": "US systems mostly charge more for rail; the TTC's flat fare makes this rule safer in Toronto"
+  },
+  {
+   "key": "kwh",
+   "grade": "C",
+   "title": "Subway traction energy per car-km",
+   "method": "3.0 kWh per car-km (used for the subway CO2 estimate)",
+   "cases": [
+    {
+     "label": "Boston (MBTA)",
+     "est": 3.0,
+     "act": 4.963985010702496,
+     "where": "other",
+     "note": "4.96 kWh/car-km",
+     "ratio": 0.6043531544780882
+    },
+    {
+     "label": "New York (MTA subway)",
+     "est": 3.0,
+     "act": 2.7319834770351146,
+     "where": "other",
+     "note": "2.73 kWh/car-km",
+     "ratio": 1.0981032737634822
+    },
+    {
+     "label": "Philadelphia\u2013NJ (PATCO)",
+     "est": 3.0,
+     "act": 5.169341095021645,
+     "where": "other",
+     "note": "5.17 kWh/car-km",
+     "ratio": 0.5803447566826577
+    },
+    {
+     "label": "New York\u2013NJ (PATH)",
+     "est": 3.0,
+     "act": 4.756354249949002,
+     "where": "other",
+     "note": "4.76 kWh/car-km",
+     "ratio": 0.6307351896743533
+    },
+    {
+     "label": "Philadelphia (SEPTA)",
+     "est": 3.0,
+     "act": 4.945102028011971,
+     "where": "other",
+     "note": "4.95 kWh/car-km",
+     "ratio": 0.6066608905147423
+    },
+    {
+     "label": "Washington (Metro)",
+     "est": 3.0,
+     "act": 3.890826451786345,
+     "where": "other",
+     "note": "3.89 kWh/car-km",
+     "ratio": 0.7710444136161994
+    },
+    {
+     "label": "Baltimore",
+     "est": 3.0,
+     "act": 5.7453488169928715,
+     "where": "other",
+     "note": "5.75 kWh/car-km",
+     "ratio": 0.5221615076054176
+    },
+    {
+     "label": "Atlanta (MARTA)",
+     "est": 3.0,
+     "act": 2.534894646365059,
+     "where": "other",
+     "note": "2.53 kWh/car-km",
+     "ratio": 1.1834811376882604
+    },
+    {
+     "label": "Miami",
+     "est": 3.0,
+     "act": 4.8411810629258,
+     "where": "other",
+     "note": "4.84 kWh/car-km",
+     "ratio": 0.6196834947930929
+    },
+    {
+     "label": "Chicago (CTA)",
+     "est": 3.0,
+     "act": 3.2210693998993585,
+     "where": "other",
+     "note": "3.22 kWh/car-km",
+     "ratio": 0.9313677004580324
+    },
+    {
+     "label": "San Francisco (BART)",
+     "est": 3.0,
+     "act": 2.4737439038155897,
+     "where": "other",
+     "note": "2.47 kWh/car-km",
+     "ratio": 1.2127366924978347
+    },
+    {
+     "label": "Los Angeles",
+     "est": 3.0,
+     "act": 6.909875935206631,
+     "where": "other",
+     "note": "6.91 kWh/car-km",
+     "ratio": 0.4341611959651326
+    }
+   ],
+   "used_for": "Subway CO2 (not a cost)",
+   "sigma": 0.45700258030359875,
+   "bias": 0.7257113963335773,
+   "n": 12,
+   "note": ""
+  },
+  {
+   "key": "trip_len",
+   "grade": "D",
+   "title": "Trip length from line length",
+   "method": "Trip \u2248 0.26 \u00d7 line length (the ratio implied by our Line 1 and Line 2 assumptions)",
+   "cases": [
+    {
+     "label": "PATCO (Philadelphia\u2013NJ)",
+     "est": 6.59830560114504,
+     "act": 13.8438989568,
+     "where": "other",
+     "note": "25 km line, 13.8 km trips",
+     "ratio": 0.4766219127815875
+    },
+    {
+     "label": "Staten Island",
+     "est": 5.990842545801529,
+     "act": 9.4631036544,
+     "where": "other",
+     "note": "23 km line, 9.5 km trips",
+     "ratio": 0.6330737530298535
+    },
+    {
+     "label": "Baltimore",
+     "est": 6.158418561068703,
+     "act": 8.45710272,
+     "where": "other",
+     "note": "24 km line, 8.5 km trips",
+     "ratio": 0.7281948398834989
+    },
+    {
+     "label": "Miami",
+     "est": 10.439985751145041,
+     "act": 11.2837545216,
+     "where": "other",
+     "note": "40 km line, 11.3 km trips",
+     "ratio": 0.9252226934891423
+    },
+    {
+     "label": "San Juan",
+     "est": 4.319271793511452,
+     "act": 7.1562699648,
+     "where": "other",
+     "note": "17 km line, 7.2 km trips",
+     "ratio": 0.6035646803092852
+    },
+    {
+     "label": "Cleveland",
+     "est": 7.976618326717559,
+     "act": 11.5544461824,
+     "where": "other",
+     "note": "31 km line, 11.6 km trips",
+     "ratio": 0.6903505543059025
+    },
+    {
+     "label": "Honolulu",
+     "est": 4.465900806870231,
+     "act": 7.289201779200001,
+     "where": "other",
+     "note": "17 km line, 7.3 km trips",
+     "ratio": 0.6126735055700939
+    }
+   ],
+   "used_for": "Trip length (subways: per passenger-km figures only; roads: everything per rider-year)",
+   "sigma": 0.46245326221196714,
+   "bias": 0.6553137109282366,
+   "n": 7,
+   "note": ""
+  },
+  {
+   "key": "occupancy",
+   "grade": "C",
+   "title": "Car occupancy on GTHA expressways",
+   "method": "1.15 people per car",
+   "cases": [
+    {
+     "label": "GTHA expressways 2016, peak direction",
+     "est": 1.15,
+     "act": 1.15,
+     "where": "toronto",
+     "note": "measured 1.15",
+     "ratio": 1.0
+    },
+    {
+     "label": "GTHA expressways 2016, counter-peak",
+     "est": 1.15,
+     "act": 1.16,
+     "where": "toronto",
+     "note": "measured 1.16",
+     "ratio": 0.9913793103448276
+    },
+    {
+     "label": "GTHA expressways 2022, peak direction",
+     "est": 1.15,
+     "act": 1.09,
+     "where": "toronto",
+     "note": "measured 1.09",
+     "ratio": 1.055045871559633
+    },
+    {
+     "label": "GTHA expressways 2022, counter-peak",
+     "est": 1.15,
+     "act": 1.08,
+     "where": "toronto",
+     "note": "measured 1.08",
+     "ratio": 1.0648148148148147
+    }
+   ],
+   "used_for": "All road per-rider-year figures",
+   "sigma": 0.04150357418541992,
+   "bias": 1.0272977090387247,
+   "n": 4,
+   "note": ""
+  },
+  {
+   "key": "trucks",
+   "grade": "C",
+   "title": "Truck share of traffic",
+   "method": "8% of vehicles are medium or heavy trucks",
+   "cases": [
+    {
+     "label": "Toronto\u2013Peel screenline 2022 (crosses 401, 427, 409, QEW)",
+     "est": 0.08,
+     "act": 0.07632494494936536,
+     "where": "toronto",
+     "note": "13-hour count, both directions",
+     "ratio": 1.0481501172791243
+    },
+    {
+     "label": "Toronto\u2013Peel screenline 2016",
+     "est": 0.08,
+     "act": 0.07976242462244351,
+     "where": "toronto",
+     "note": "13-hour count, both directions",
+     "ratio": 1.0029785375592712
+    },
+    {
+     "label": "401 at its busiest point (MTO: up to 40,000 trucks/day)",
+     "est": 0.08,
+     "act": 0.09302325581395349,
+     "where": "toronto",
+     "note": "\u2248430,000 vehicles/day there",
+     "ratio": 0.86
+    },
+    {
+     "label": "US urban Interstates 2024 (FHWA VM-1)",
+     "est": 0.08,
+     "act": 0.1228468585376404,
+     "where": "other",
+     "note": "single-unit + combination trucks",
+     "ratio": 0.6512173038229376
+    }
+   ],
+   "used_for": "Road cost shared by cars; car trips",
+   "sigma": 0.22854612358471693,
+   "bias": 0.8759612154845583,
+   "n": 4,
+   "note": ""
+  },
+  {
+   "key": "weekday",
+   "grade": "C",
+   "title": "Weekday to annual-average traffic",
+   "method": "Average day = 0.90 \u00d7 average weekday",
+   "cases": [
+    {
+     "label": "407 ETR 2024",
+     "est": 0.9,
+     "act": 0.8673182538648947,
+     "where": "toronto",
+     "note": "114.7 M trips; 361,270 per workday",
+     "ratio": 1.0376813770371727
+    },
+    {
+     "label": "407 ETR 2023",
+     "est": 0.9,
+     "act": 0.8658155074193704,
+     "where": "toronto",
+     "note": "110.8 M trips; 350,747 per workday",
+     "ratio": 1.0394824212406626
+    }
+   ],
+   "used_for": "Gardiner\u2013DVP traffic",
+   "sigma": 0.037865776826022275,
+   "bias": 1.0385815087314743,
+   "n": 2,
+   "note": ""
+  },
+  {
+   "key": "fuel",
+   "grade": "C",
+   "title": "On-road fuel use",
+   "method": "Cars 9 L/100 km; trucks 35 L/100 km",
+   "cases": [
+    {
+     "label": "US light-duty fleet 2024 (FHWA VM-1)",
+     "est": 9.0,
+     "act": 10.051923076923078,
+     "where": "other",
+     "note": "10.1 L/100 km",
+     "ratio": 0.8953510617945283
+    },
+    {
+     "label": "US short-wheelbase cars & SUVs 2024",
+     "est": 9.0,
+     "act": 9.1880859375,
+     "where": "other",
+     "note": "9.2 L/100 km",
+     "ratio": 0.9795293667495695
+    },
+    {
+     "label": "Canadian light vehicles 2009 (NRCan vehicle survey)",
+     "est": 9.0,
+     "act": 10.65,
+     "where": "canada",
+     "note": "10.6\u201310.7 L/100 km",
+     "ratio": 0.8450704225352113
+    },
+    {
+     "label": "US combination trucks 2024",
+     "est": 35.0,
+     "act": 33.12887323943662,
+     "where": "other",
+     "note": "33.1 L/100 km",
+     "ratio": 1.056480241481198
+    },
+    {
+     "label": "US single-unit trucks 2024",
+     "est": 35.0,
+     "act": 29.03888888888889,
+     "where": "other",
+     "note": "29.0 L/100 km",
+     "ratio": 1.2052802754926344
+    }
+   ],
+   "used_for": "Fuel taxes and CO2 (not the public cost)",
+   "sigma": 0.12558953953231738,
+   "bias": 0.988486241413313,
+   "n": 5,
+   "note": ""
+  },
+  {
+   "key": "om_rule",
+   "grade": "C",
+   "title": "Road upkeep (O&M) per lane-km",
+   "method": "Lane-km \u00d7 MTO's provincewide average ($15.6k) \u00d7 2 for urban roads (\u00d7 1 for inter-urban networks)",
+   "cases": [
+    {
+     "label": "Gardiner (City of Toronto, 2011: $12 M/yr)",
+     "est": 3126148.6042362535,
+     "act": 16103419.516263552,
+     "where": "toronto",
+     "note": "elevated structure",
+     "ratio": 0.19412948914850156
+    },
+    {
+     "label": "DVP (City of Toronto, 2015: \u2248$0.4 M/yr)",
+     "est": 2810978.308986277,
+     "act": 508372.82780410745,
+     "where": "toronto",
+     "note": "probably excludes winter work",
+     "ratio": 5.529363796110358
+    },
+    {
+     "label": "German federal motorways (2005)",
+     "est": 15616.546161034872,
+     "act": 18903.84,
+     "where": "other",
+     "note": "federal spending only",
+     "ratio": 0.8261044402108181
+    },
+    {
+     "label": "Austrian motorways, ASFINAG (2006)",
+     "est": 15616.546161034872,
+     "act": 52034.880000000005,
+     "where": "other",
+     "note": "routine maintenance and operation",
+     "ratio": 0.3001168862315983
+    },
+    {
+     "label": "Swiss national roads (2005)",
+     "est": 15616.546161034872,
+     "act": 85401.6,
+     "where": "other",
+     "note": "includes management and finance",
+     "ratio": 0.18286011223483953
+    }
+   ],
+   "used_for": "401 O&M; the DVP part of Gardiner\u2013DVP O&M",
+   "sigma": 1.4130283842581208,
+   "bias": 0.5463138481963472,
+   "n": 5,
+   "note": ""
+  },
+  {
+   "key": "fleet",
+   "grade": "B",
+   "title": "Pricing a fleet from one order",
+   "method": "Per-car cost of the 2010 funding announcement (78 cars) \u00d7 fleet size",
+   "cases": [
+    {
+     "label": "Toronto Rocket: all 420 contracted cars",
+     "est": 1274538461.5384614,
+     "act": 883082493.1255729,
+     "where": "toronto",
+     "note": "contract value excludes the TTC's own costs",
+     "ratio": 1.4432835793487122
+    }
+   ],
+   "used_for": "Line 1 trains",
+   "sigma": 0.36692078116925175,
+   "bias": 1.4432835793487122,
+   "n": 1,
+   "note": ""
+  },
+  {
+   "key": "hist_road",
+   "grade": "D",
+   "title": "Old road cost from other roads",
+   "method": "Predict each road's cost from the other two roads' average cost per lane-km (leave-one-out)",
+   "cases": [
+    {
+     "label": "Gardiner, Humber\u2013Don (1965, mostly elevated)",
+     "est": 186147138.20630464,
+     "act": 986470238.0952381,
+     "where": "toronto",
+     "note": "actual $12.2 M per lane-km (2024 $)",
+     "ratio": 0.18870020707946913
+    },
+    {
+     "label": "Don Valley Parkway (1966)",
+     "est": 357063616.86862123,
+     "act": 367771428.57142854,
+     "where": "toronto",
+     "note": "actual $4.1 M per lane-km (2024 $)",
+     "ratio": 0.9708846014917452
+    },
+    {
+     "label": "401 Toronto Bypass (1956)",
+     "est": 1044068367.8695705,
+     "act": 191279720.27972028,
+     "where": "toronto",
+     "note": "actual $1.3 M per lane-km (2024 $)",
+     "ratio": 5.458332782705685
+    }
+   ],
+   "used_for": "401 original construction (its 1960s widening cost is unpublished)",
+   "sigma": 1.3738078799903666,
+   "bias": 0.9999999999999999,
+   "n": 3,
+   "note": ""
+  },
+  {
+   "key": "repl_road",
+   "grade": "D",
+   "title": "Road rebuild cost per lane-km",
+   "method": "$22.5 M per lane-km all-in (our 401 replacement cost)",
+   "cases": [
+    {
+     "label": "Hwy 427 extension, Vaughan (2017 contract)",
+     "est": 22500000.0,
+     "act": 12338957.055214722,
+     "where": "toronto",
+     "note": "$12.3 M per lane-km. new lanes; contract includes 30 years of maintenance",
+     "ratio": 1.823492852703543
+    },
+    {
+     "label": "Hwy 401 widening, Mississauga\u2013Milton (2018 contract)",
+     "est": 22500000.0,
+     "act": 8574364.484424455,
+     "where": "toronto",
+     "note": "$8.6 M per lane-km. per added lane-km",
+     "ratio": 2.624101184510153
+    },
+    {
+     "label": "US urban freeway, normal cost (FHWA)",
+     "est": 22500000.0,
+     "act": 15530167.80609074,
+     "where": "other",
+     "note": "$15.5 M per lane-km. added lane",
+     "ratio": 1.4487931026202934
+    },
+    {
+     "label": "US urban freeway, high cost (FHWA)",
+     "est": 22500000.0,
+     "act": 64761808.203853324,
+     "where": "other",
+     "note": "$64.8 M per lane-km. added lane",
+     "ratio": 0.34742698859142185
+    },
+    {
+     "label": "Gardiner elevated rehabilitation (City, 2015 estimate)",
+     "est": 22500000.0,
+     "act": 78676747.16015948,
+     "where": "toronto",
+     "note": "$78.7 M per lane-km. \u22487 km \u00d7 6 lanes",
+     "ratio": 0.2859803031027394
+    }
+   ],
+   "used_for": "401 and Gardiner\u2013DVP replacement cost",
+   "sigma": 0.9070638759220173,
+   "bias": 0.9281499322536502,
+   "n": 5,
+   "note": ""
+  },
+  {
+   "key": "repl_sub",
+   "grade": "C",
+   "title": "Subway rebuild cost per km",
+   "method": "$1.15 B per km (our Line 1 and Line 2 replacement cost)",
+   "cases": [
+    {
+     "label": "Toronto\u2013York Spadina extension (built, 2017)",
+     "est": 1150000000.0,
+     "act": 459123983.44985014,
+     "where": "toronto",
+     "note": "$0.46 B per km",
+     "ratio": 2.504770043505283
+    },
+    {
+     "label": "Sheppard subway (built, 2002)",
+     "est": 1150000000.0,
+     "act": 286694545.45454544,
+     "where": "toronto",
+     "note": "$0.29 B per km",
+     "ratio": 4.0112378077396285
+    },
+    {
+     "label": "Vancouver Broadway subway (2018 budget)",
+     "est": 1150000000.0,
+     "act": 598841368.7892896,
+     "where": "canada",
+     "note": "$0.60 B per km",
+     "ratio": 1.9203750107061208
+    },
+    {
+     "label": "Yonge North extension (2019 estimate)",
+     "est": 1150000000.0,
+     "act": 828161764.7058823,
+     "where": "toronto",
+     "note": "$0.83 B per km",
+     "ratio": 1.3886175974429549
+    },
+    {
+     "label": "Scarborough extension (2025 estimate)",
+     "est": 1150000000.0,
+     "act": 1281411037.1966646,
+     "where": "toronto",
+     "note": "$1.28 B per km",
+     "ratio": 0.897448177530801
+    },
+    {
+     "label": "Ontario Line (2026 estimate)",
+     "est": 1150000000.0,
+     "act": 2135685061.9944408,
+     "where": "toronto",
+     "note": "$2.14 B per km",
+     "ratio": 0.5384689065184806
+    }
+   ],
+   "used_for": "Line 1 and Line 2 replacement cost",
+   "sigma": 0.7854036628115704,
+   "bias": 1.532371849842778,
+   "n": 6,
+   "note": ""
+  },
+  {
+   "key": "overrun",
+   "grade": "C",
+   "title": "Early estimates vs. later figures",
+   "method": "Use the project's early published estimate",
+   "cases": [
+    {
+     "label": "Toronto\u2013York Spadina: 2006 estimate \u2192 2016 final",
+     "est": 3082318973.4188824,
+     "act": 4009968847.3520246,
+     "where": "toronto",
+     "note": "+30% in real terms",
+     "ratio": 0.7686640696608619
+    },
+    {
+     "label": "Scarborough extension: 2019 \u2192 2025 estimate",
+     "est": 6506985294.117647,
+     "act": 9995006090.133984,
+     "where": "toronto",
+     "note": "+54% in real terms",
+     "ratio": 0.6510236447520185
+    },
+    {
+     "label": "Ontario Line: 2019 \u2192 2026 estimate",
+     "est": 12895661764.705883,
+     "act": 33316686967.113277,
+     "where": "toronto",
+     "note": "+158% in real terms",
+     "ratio": 0.38706314878892734
+    }
+   ],
+   "used_for": "Replacement costs built from current estimates",
+   "sigma": 0.6203122068521895,
+   "bias": 0.5785910651426106,
+   "n": 3,
+   "note": "World sample (Flyvbjerg et al., 258 projects): rail +44.7% (sd 38.4), roads +20.4% (sd 29.9), bridges and tunnels +33.8% (sd 62.4)"
+  },
+  {
+   "key": "budget",
+   "grade": "A",
+   "title": "Published budgets vs. spending",
+   "method": "Take the published budget as the cost",
+   "cases": [
+    {
+     "label": "TTC base capital 2023 (infrastructure)",
+     "est": 871.1,
+     "act": 783.2,
+     "where": "toronto",
+     "note": "90% spent",
+     "ratio": 1.1122318692543411
+    },
+    {
+     "label": "TTC base capital 2023 (vehicles)",
+     "est": 490.9,
+     "act": 419.6,
+     "where": "toronto",
+     "note": "85% spent",
+     "ratio": 1.1699237368922781
+    },
+    {
+     "label": "TTC base capital 2023 (total)",
+     "est": 1362.0,
+     "act": 1202.8,
+     "where": "toronto",
+     "note": "88% spent",
+     "ratio": 1.1323578317259728
+    }
+   ],
+   "used_for": "Gardiner\u2013DVP renewal; Line 2 trains; Line 1 signalling",
+   "sigma": 0.1308880020253723,
+   "bias": 1.1379212086065686,
+   "n": 3,
+   "note": "Year-end projection at period 9; underspending is mostly delay, so it moves costs later more than it lowers them"
+  }
+ ],
+ "pool": {
+  "A": 0.1308880020253723,
+  "B": 0.30155606453348294,
+  "C": 0.6099733966121614,
+  "D": 0.9872480245370273
+ },
+ "pool_c_ex_om": 0.37414495698812134,
+ "sigma_used": {
+  "A": 0.1308880020253723,
+  "B": 0.30155606453348294,
+  "C": 0.6099733966121614,
+  "D": 0.9872480245370273,
+  "mode_share": 0.2881292125855703,
+  "fleet": 0.36692078116925175,
+  "repl_sub": 0.7854036628115704,
+  "repl_road": 0.9070638759220173,
+  "om_rule": 1.4130283842581208,
+  "occupancy": 0.04150357418541992,
+  "trucks": 0.22854612358471693,
+  "weekday": 0.037865776826022275,
+  "trip_len": 0.46245326221196714,
+  "hist_road": 1.3738078799903666
+ },
+ "use": {
+  "l1": {
+   "amort_hist": "A",
+   "amort_repl": "repl_sub",
+   "trains": "fleet",
+   "atc": "A",
+   "other_sogr": "C",
+   "opex": "mode_share",
+   "boardings": null
+  },
+  "l2": {
+   "amort_hist": "B",
+   "amort_repl": "repl_sub",
+   "trains": "A",
+   "atc": "C",
+   "other_sogr": "C",
+   "opex": "mode_share",
+   "boardings": null
+  },
+  "h401": {
+   "amort_hist": "hist_road",
+   "amort_repl": "repl_road",
+   "rehab": "C",
+   "om": "om_rule",
+   "trip": "trip_len",
+   "occ": "occupancy",
+   "trucks": "trucks",
+   "vkm": "A"
+  },
+  "gdvp": {
+   "amort_hist": "B",
+   "amort_repl": "repl_road",
+   "rehab": "A",
+   "om_gardiner": "B",
+   "om_dvp": "om_rule",
+   "trip": "trip_len",
+   "occ": "occupancy",
+   "trucks": "trucks",
+   "vkm": "weekday"
+  }
+ },
+ "mc": {
+  "l1": {
+   "hist": {
+    "p05": 1219.2965997446875,
+    "p10": 1323.288819592514,
+    "p50": 1793.357758241837,
+    "p90": 2535.99301870885,
+    "p95": 2815.2657781346925,
+    "central": 1722.4987897797532
+   },
+   "repl": {
+    "p05": 1616.1351494249823,
+    "p10": 1792.7345474627891,
+    "p50": 2631.9285710336,
+    "p90": 4261.419551835136,
+    "p95": 5046.355862499652,
+    "central": 2439.167139272309
+   },
+   "net_hist": {
+    "p05": 565.6905091666537,
+    "p10": 669.6827290144804,
+    "p50": 1139.7516676638033,
+    "p90": 1882.3869281308164,
+    "p95": 2161.659687556659,
+    "central": 1068.8926992017196
+   },
+   "net_repl": {
+    "p05": 962.5290588469486,
+    "p10": 1139.1284568847555,
+    "p50": 1978.322480455566,
+    "p90": 3607.8134612571025,
+    "p95": 4392.749771921618,
+    "central": 1785.5610486942755
+   }
+  },
+  "l2": {
+   "hist": {
+    "p05": 1288.4393962693698,
+    "p10": 1394.8411532951213,
+    "p50": 1888.0397020724,
+    "p90": 2658.4331161366363,
+    "p95": 2984.91719155431,
+    "central": 1795.803930299522
+   },
+   "repl": {
+    "p05": 1770.9158366741538,
+    "p10": 1951.3994231543143,
+    "p50": 2829.482282583156,
+    "p90": 4570.876752848007,
+    "p95": 5391.0553959633335,
+    "central": 2610.604153362726
+   },
+   "net_hist": {
+    "p05": 648.9257787993783,
+    "p10": 755.3275358251299,
+    "p50": 1248.5260846024084,
+    "p90": 2018.9194986666446,
+    "p95": 2345.4035740843187,
+    "central": 1156.2903128295306
+   },
+   "net_repl": {
+    "p05": 1131.4022192041623,
+    "p10": 1311.8858056843228,
+    "p50": 2189.968665113165,
+    "p90": 3931.3631353780147,
+    "p95": 4751.541778493342,
+    "central": 1971.0905358927344
+   }
+  },
+  "h401": {
+   "hist": {
+    "p05": 46.947842357186786,
+    "p10": 62.27697738521513,
+    "p50": 163.43291629283465,
+    "p90": 461.47298937488654,
+    "p95": 638.1667605002791,
+    "central": 125.94912343128797
+   },
+   "repl": {
+    "p05": 80.58497079826246,
+    "p10": 105.25358056008533,
+    "p50": 270.07750666148706,
+    "p90": 731.29086805124,
+    "p95": 999.3890461225548,
+    "central": 229.7209074889565
+   },
+   "net_hist": {
+    "p05": 46.947842357186786,
+    "p10": 62.27697738521513,
+    "p50": 163.43291629283465,
+    "p90": 461.47298937488654,
+    "p95": 638.1667605002791,
+    "central": 125.94912343128797
+   },
+   "net_repl": {
+    "p05": 80.58497079826246,
+    "p10": 105.25358056008533,
+    "p50": 270.07750666148706,
+    "p90": 731.29086805124,
+    "p95": 999.3890461225548,
+    "central": 229.7209074889565
+   }
+  },
+  "gdvp": {
+   "hist": {
+    "p05": 305.28510191117545,
+    "p10": 364.7916139983362,
+    "p50": 675.6641742741206,
+    "p90": 1246.2000309960256,
+    "p95": 1491.3926808841054,
+    "central": 658.725705820672
+   },
+   "repl": {
+    "p05": 399.96673716590686,
+    "p10": 488.358805107931,
+    "p50": 982.3842340137007,
+    "p90": 2134.337090840302,
+    "p95": 2722.386873729255,
+    "central": 907.40680714064
+   },
+   "net_hist": {
+    "p05": 305.28510191117545,
+    "p10": 364.7916139983362,
+    "p50": 675.6641742741206,
+    "p90": 1246.2000309960256,
+    "p95": 1491.3926808841054,
+    "central": 658.725705820672
+   },
+   "net_repl": {
+    "p05": 399.96673716590686,
+    "p10": 488.358805107931,
+    "p50": 982.3842340137007,
+    "p90": 2134.337090840302,
+    "p95": 2722.386873729255,
+    "central": 907.40680714064
+   }
+  },
+  "ratios": {
+   "l2_h401_hist": {
+    "p05": 2.802989467274748,
+    "p10": 3.945437921436223,
+    "p50": 11.614115417397343,
+    "p90": 32.482361759310834,
+    "p95": 43.626567270576466,
+    "central": 14.258169341521697
+   },
+   "l2_h401_repl": {
+    "p05": 2.6683408308818546,
+    "p10": 3.6201169176315964,
+    "p50": 10.69703234473505,
+    "p90": 30.97714321586794,
+    "p95": 41.25192335204989,
+    "central": 11.364242732186781
+   },
+   "l1_h401_hist": {
+    "p05": 2.6635233654679906,
+    "p10": 3.748557462006659,
+    "p50": 11.087388406973979,
+    "p90": 31.0443430947283,
+    "p95": 41.41758620151285,
+    "central": 13.676147501887689
+   },
+   "gdvp_h401_hist": {
+    "p05": 0.8704931339766915,
+    "p10": 1.2404488870438546,
+    "p50": 4.078118622052486,
+    "p90": 13.059541612060618,
+    "p95": 18.361461510559067,
+    "central": 5.230093611410026
+   },
+   "l2_h401_net": {
+    "p05": 1.6778492608954698,
+    "p10": 2.3864745369821505,
+    "p50": 7.5925708414567845,
+    "p90": 22.465261241709438,
+    "p95": 30.744059450652394,
+    "central": 9.180614214122334
+   },
+   "l1_h401_net": {
+    "p05": 1.477609038603739,
+    "p10": 2.1431802879377186,
+    "p50": 6.883657037369958,
+    "p90": 20.7407754183767,
+    "p95": 28.340735399110336,
+    "central": 8.486702170538393
+   }
+  },
+  "p_l2_gt_h401_hist": 0.9954,
+  "p_gdvp_gt_h401_hist": 0.93265
+ },
+ "N": 20000,
+ "xcheck": {
+  "trip_407": 23.176210531823056,
+  "h401_window": 12.474091271977802,
+  "gdvp_window": 13.607844737811181,
+  "h401_window_15": 9.65389067011599,
+  "gdvp_window_15": 10.331221187494489
+ },
+ "hints": {
+  "subway_share_bias": 1.0523028755840278,
+  "subway_share_if_corrected": 0.342106829082074,
+  "fleet_bias": 1.4432835793487122,
+  "occupancy_2022": 1.085,
+  "trip_implied": {
+   "l1": 15.254042513390281,
+   "l2": 10.407706089865243
+  },
+  "trip_ratio_us": 0.3972406904528719,
+  "dvp_om_city_2024": 0.5083728278041074,
+  "dvp_om_rule_M": 2.810978308986277
+ },
+ "flyvbjerg": {
+  "rail": [
+   44.7,
+   38.4,
+   58
+  ],
+  "bridges_tunnels": [
+   33.8,
+   62.4,
+   33
+  ],
+  "roads": [
+   20.4,
+   29.9,
+   167
+  ]
+ },
+ "line_share_sigma": 0.05,
+ "board_sigma": 0.05
+}

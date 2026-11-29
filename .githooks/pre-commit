@@ -4,7 +4,7 @@
 # hand with `git config core.hooksPath .githooks`.
 set -e
 git diff --cached --name-only --diff-filter=ACMR -z -- sources |
-	xargs -0 -r python3 sanitize_sources.py |
+	xargs -0 -r python3 data-analysis/sanitize_sources.py |
 	while IFS= read -r f; do
 		echo "pre-commit: sanitized $f"
 		git add -- "$f"

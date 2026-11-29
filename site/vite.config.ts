@@ -5,8 +5,8 @@
 //                   adds main.js and style.css beside them.
 //   npm run dev     `typst watch` rebuilds the page and the PDF into .site-dev/ whenever the
 //                   report or its data change; this server serves them with main.ts compiled
-//                   on the fly and reloads the page after each rebuild. Editing model.py,
-//                   backtest.py, hourly.py or congestion.py reruns them, which rewrites the JSON the report reads.
+//                   on the fly and reloads the page after each rebuild. Editing a script in
+//                   data-analysis/ reruns the analysis (run_all.py), which rewrites the JSON the report reads.
 
 import { spawn, type ChildProcess } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, statSync, watch } from "node:fs";
@@ -16,13 +16,13 @@ import { defineConfig, type Plugin, type ViteDevServer } from "vite";
 /** The repository's root, one level up: Vite serves and builds from there. */
 const ROOT = resolve(import.meta.dirname, "..");
 /** The report, compiled to both the page and the PDF. */
-const REPORT = "line2-vs-401-cost-per-rider.typ";
+const REPORT = "report/toronto-transit-report.typ";
 /** The PDF's name beside the page (PDF-NAME in the report). */
 const PDF = "toronto-transit-costs.pdf";
 /** Where `npm run dev` has Typst write the page. */
 const DEV_OUT = ".site-dev";
 /** Fonts: only the vendored ones and Typst's own, so every machine renders the same. */
-const FONT_ARGS = ["--ignore-system-fonts", "--font-path", "fonts"];
+const FONT_ARGS = ["--root", ".", "--ignore-system-fonts", "--font-path", "report/fonts"];
 
 const TYPES: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
@@ -52,21 +52,21 @@ function typstSite(): Plugin {
       run("typst", ["watch", ...FONT_ARGS, "--no-serve", "--features", "html", "--format", "html", REPORT, `${DEV_OUT}/index.html`]);
       run("typst", ["watch", ...FONT_ARGS, REPORT, `${DEV_OUT}/${PDF}`]);
 
-      // The model: rerun it when its code changes (typst watch then sees the new JSON).
+      // The analysis: rerun it when a script changes (typst watch then sees the new JSON).
       let modelTimer: ReturnType<typeof setTimeout> | undefined;
       const rerunModel = () => {
         clearTimeout(modelTimer);
         modelTimer = setTimeout(() => {
-          log.info("model changed: running model.py, backtest.py, hourly.py and congestion.py");
-          const py = spawn("sh", ["-c", "python3 model.py > /dev/null && python3 backtest.py > /dev/null && python3 hourly.py > /dev/null && python3 congestion.py > /dev/null"], {
+          log.info("analysis changed: running data-analysis/run_all.py");
+          const py = spawn("python3", ["data-analysis/run_all.py", "--quiet"], {
             cwd: ROOT,
             stdio: ["ignore", "inherit", "inherit"],
           });
-          py.on("exit", (code) => code !== 0 && log.error("the model failed; the page shows the last good numbers"));
+          py.on("exit", (code) => code !== 0 && log.error("the analysis failed; the page shows the last good numbers"));
         }, 300);
       };
-      const pyWatcher = watch(ROOT, (_event, file) => {
-        if (["model.py", "backtest.py", "hourly.py", "congestion.py"].includes(file ?? "")) rerunModel();
+      const pyWatcher = watch(resolve(ROOT, "data-analysis"), (_event, file) => {
+        if (file?.endsWith(".py")) rerunModel();
       });
 
       // Once Typst has written the page, tell the open page to reload.
@@ -133,7 +133,7 @@ export default defineConfig({
     // On every interface, so the page can be opened from a phone on the same network.
     host: "0.0.0.0",
     port: 5173,
-    watch: { ignored: [`**/${DEV_OUT}/**`, "**/_site/**", "**/sources/**"] },
+    watch: { ignored: [`**/${DEV_OUT}/**`, "**/_site/**", "**/sources/**", "**/data-analysis/**", "**/report/**"] },
   },
   preview: { host: "0.0.0.0", port: 4173 },
   build: {

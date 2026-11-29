@@ -1,0 +1,193 @@
+"""People per hour through key points of each corridor, by hour of an average weekday, in each direction.
+
+Writes data-analysis/output/hourly.json, which report/toronto-transit-report.typ reads (section "Through the day").
+Data are in sources/hourly/ (text in sources/text/).
+
+No agency publishes hourly flows at these points, so each series combines a published daily or period total
+at the busiest point with an hourly shape measured somewhere similar. Grades say which part is which.
+
+All inputs are from before 2020, so that pandemic-era travel (2020-2024) does not distort the pattern: the flows
+describe a typical pre-pandemic weekday (2012-2016 data), not 2024.
+"""
+import csv
+import json
+from collections import defaultdict
+
+from common import write_output
+
+HOURS = list(range(24))
+
+def norm(xs):
+    s = sum(xs)
+    return [x / s for x in xs]
+
+def avg(*series):
+    return [sum(v) / len(v) for v in zip(*series)]
+
+# ---------------------------------------------------------------- expressway occupancy by hour
+# GTHA Cordon Count 2016 (dmg-cordon-2022-trends, Table 10, 2016 rows), expressways, persons per vehicle,
+# peak and counter-peak directions averaged: 6-10 h 1.13; 10-15 h 1.175; 15-19 h 1.165.
+# Outside 6-19 h no counts: 1.17 assumed.
+def ppv(h):
+    if 6 <= h < 10:
+        return 1.13
+    if 10 <= h < 15:
+        return 1.175
+    if 15 <= h < 19:
+        return 1.165
+    return 1.17
+
+def people(veh, truck_share):
+    """Cars carry ppv(h) people, trucks one."""
+    return [v * ((1 - t) * ppv(h) + t) for h, v, t in zip(HOURS, veh, truck_share)]
+
+# ---------------------------------------------------------------- Highway 401, Weston Road - Highway 400
+# Daily: AADT 416,500 in 2016 (wiki-401, MTO volume table; 2021: 424,600), the busiest point on the corridor.
+# Average day = 0.90 x average weekday (the model's factor, back-tested against the 407 ETR at ±4%).
+# Hourly shape: MTO Commercial Vehicle Survey, modelled 2012 weekday hourly counts (mto-cvs-hourly-401.json; field
+# descriptions in mto-cvs-field-descriptions.txt) at the two 401 stations nearest Toronto that have data: east of James Snow
+# Parkway, Milton (ON0032 EB, ON0033 WB) and east of Thickson Road, Whitby (ON0034 EB, ON0034W WB). The Toronto
+# stations (ON0115/0116 at Hwy 400, ON0139/0140 at Kennedy) carry no counts.
+cvs = {f["attributes"]["Site_ID"]: f["attributes"] for f in json.load(open("sources/hourly/mto-cvs-hourly-401.json"))["features"]}
+
+def cvs_series(site, prefix):
+    a = cvs[site]
+    return [a[k] for k in a if k.startswith(prefix)][:24]  # first 24 fields: weekday hours 00-01 ... 23-24
+
+h401_weekday = 416_500 / 0.90
+H401 = {}
+for direction, sites in (("eastbound", ("ON0032", "ON0034")), ("westbound", ("ON0033", "ON0034W"))):
+    shape = avg(*(norm(cvs_series(s, "Tot_Veh")) for s in sites))
+    truck_ratio = avg(*([t / v for t, v in zip(cvs_series(s, "Tot_Tru"), cvs_series(s, "Tot_Veh"))] for s in sites))
+    veh = [h401_weekday / 2 * x for x in shape]
+    # trucks: the stations' hourly pattern, rescaled so the day averages the model's 8% for this stretch
+    day_share = sum(v * r for v, r in zip(veh, truck_ratio)) / sum(veh)
+    ts = [r * 0.08 / day_share for r in truck_ratio]
+    H401[direction] = {"vehicles": veh, "people": people(veh, ts)}
+
+# ---------------------------------------------------------------- Gardiner Expressway and Don Valley Parkway
+# Daily: weekday volumes from the City's 2015 tolling study (toronto-83671-road-pricing-2015, p. 1), split evenly by
+# direction, at three points:
+#   east of Highway 427: 228,000, the ten-lane section (five each way), the corridor's busiest point. It lies upstream
+#     of the corridor's bottleneck, where the road narrows to three lanes each way east of the Humber.
+#   west of Spadina Ave: 164,000 on three lanes each way, the elevated downtown section: the bottleneck.
+#   DVP north of Bloor St / Bayview Ave: 110,000 on three lanes each way.
+# Hourly shape: no pre-2020 hourly count of either road is published (the City's open-data counts of their main lanes
+# start in 2022), so all three borrow the 401's at Milton (MTO CVS 2012), where eastbound is likewise the inbound
+# commute into Toronto (ON0032) and westbound the outbound (ON0033). The inbound direction is eastbound on the
+# Gardiner and southbound on the DVP. Trucks: the model's 5%, flat. Like the 401's, these are borrowed shapes: they say
+# how large each road's volume is against its capacity, not in which hours it reaches capacity (the speeds do that).
+def borrowed(day, inbound, outbound):
+    out = {}
+    for direction, site in ((inbound, "ON0032"), (outbound, "ON0033")):
+        veh = [day / 2 * x for x in norm(cvs_series(site, "Tot_Veh"))]
+        out[direction] = {"vehicles": veh, "people": people(veh, [0.05] * 24)}
+    return out
+
+GPOINTS = {
+    "g427": {"label": "Gardiner east of Hwy 427", "day": 228_000, "lanes": 5,
+             "flows": borrowed(228_000, "eastbound (inbound)", "westbound (outbound)")},
+    "gspa": {"label": "Gardiner west of Spadina Ave", "day": 164_000, "lanes": 3,
+             "flows": borrowed(164_000, "eastbound (inbound)", "westbound (outbound)")},
+    "dvp": {"label": "DVP north of Bloor St", "day": 110_000, "lanes": 3,
+            "flows": borrowed(110_000, "southbound (inbound)", "northbound (outbound)")},
+}
+
+# ---------------------------------------------------------------- subways: Central Area cordon counts, 2016
+# GTHA Cordon Count Program, Toronto 2016 (sources/hourly/cc2016_toronto_{am,pm,13}.csv):
+# subway passengers crossing each screenline, counted by the TTC, for 6-9 h, 15-18 h and 6-19 h.
+# Line 2: Central Area Cordon East (the Don River: Broadview - Castle Frank), one station from its busiest stretch.
+# Line 1: Central Area Cordon North, both branches together (Yonge and University). Its single busiest stretch,
+# southbound below Bloor-Yonge, also carries riders who transfer there and is not counted on the cordon.
+# Left at 2016 levels (pre-pandemic), like the road flows.
+SUBWAY_2016_TO_2024 = 1.0
+def cordon(screen):
+    out = {}
+    for per in ("am", "pm", "13"):
+        rows = list(csv.reader(open(f"sources/hourly/cc2016_toronto_{per}.csv", encoding="latin-1")))
+        col = [i for i, x in enumerate(rows[0]) if "SUBWAY" in x.upper()][0]
+        for r in rows[1:]:
+            if r[1] in (screen + "I", screen + "O"):
+                out[(r[1][-1], per)] = float(r[col])
+    return out
+
+def periods(c, d):
+    am, pm, day = c[(d, "am")], c[(d, "pm")], c[(d, "13")]
+    s = SUBWAY_2016_TO_2024
+    # hourly averages over each counted period; 9-15 h and 18-19 h are what the 13-hour count leaves (7 hours)
+    return {"am": am / 3 * s, "pm": pm / 3 * s, "midday": (day - am - pm) / 7 * s, "am_total": am * s,
+            "pm_total": pm * s, "day_total": day * s}
+
+def steps(p):
+    """Hourly values from period averages, 6-19 h only (none counted outside)."""
+    v = [None] * 24
+    for h in range(6, 19):
+        v[h] = p["am"] if h < 9 else p["pm"] if 15 <= h < 18 else p["midday"]
+    return v
+
+c2, c1 = cordon("1035"), cordon("1058")
+SUB = {
+    "l2": {"westbound (inbound)": periods(c2, "I"), "eastbound (outbound)": periods(c2, "O")},
+    "l1": {"southbound (inbound)": periods(c1, "I"), "northbound (outbound)": periods(c1, "O")},
+}
+
+# ---------------------------------------------------------------- capacity, people per hour per direction
+# Roads: the Highway Capacity Manual's capacity of a basic freeway segment (HCM 7th ed., TRB 2022, ch. 12): the
+# highest flow a lane sustains for 15 minutes, c = 2,200 + 10 x (FFS - 50) passenger cars/h/lane (FFS in mi/h,
+# at most 2,400), reached at a density of 45 cars per mile per lane. Below c, speed stays near the free-flow speed
+# (FFS); at c it has fallen to c / 45. A truck counts as 2 cars on level ground (f_HV = 1 / (1 + P_T)).
+# FFS = posted limit + 10 km/h (ASSUMPTION; HCM estimates FFS from ramp density and lane geometry).
+# The user's criterion, the most cars a road carries while moving at >= 80% of the speed limit, gives the same
+# number here: the speed at capacity (c / 45) is above 80% of the limit on both roads, so the curve never drops that
+# low until the flow breaks down into a queue. After breakdown, the queue discharges 6-10% below c (Hall and
+# Agyemang-Duah 1991, QEW detector data), and a point inside the queue passes even less.
+MPH = 1.609344
+def hcm(limit_kmh, lanes, truck_share, occupancy=1.085):
+    ffs = (limit_kmh + 10) / MPH
+    c_pc = min(2400.0, 2200 + 10 * (ffs - 50))
+    speed_cap = c_pc / 45 * MPH
+    veh = c_pc / (1 + truck_share) * lanes  # vehicles per hour, one direction
+    return {"limit": limit_kmh, "ffs_kmh": limit_kmh + 10, "c_pc_lane": c_pc, "speed_at_capacity": speed_cap,
+            "eighty_pct_limit": 0.8 * limit_kmh, "criterion_met": speed_cap >= 0.8 * limit_kmh, "lanes": lanes,
+            "veh_lane": c_pc / (1 + truck_share), "veh": veh, "people": veh * ((1 - truck_share) * occupancy + truck_share)}
+
+# ≈8 lanes each way on the 401 at Weston Rd; on the Gardiner-DVP, the lanes at each counted point
+ROAD_CAP = {"h401": hcm(100, 8, 0.08, 1.16), **{k: hcm(90, P["lanes"], 0.05, 1.16) for k, P in GPOINTS.items()}}
+CAP = {
+    "l1": 2 * 28_000,  # two branches, each scheduled for 28,000 an hour (wiki-line1)
+    "l2": 26_000,  # wiki-line2; ≈33,000 with automatic train control
+    **{k: ROAD_CAP[k]["people"] for k in ROAD_CAP},
+}
+
+out = {
+    "hours": HOURS,
+    "h401": {"label": "Highway 401, Weston Rd – Hwy 400", "dirs": {d: v["people"] for d, v in H401.items()},
+             "vehicles": {d: v["vehicles"] for d, v in H401.items()}, "daily_vehicles": h401_weekday,
+             "daily_people": sum(sum(v["people"]) for v in H401.values()), "capacity": CAP["h401"]},
+    **{k: {"label": P["label"], "dirs": {d: v["people"] for d, v in P["flows"].items()},
+           "vehicles": {d: v["vehicles"] for d, v in P["flows"].items()}, "daily_vehicles": P["day"], "lanes": P["lanes"],
+           "daily_people": sum(sum(v["people"]) for v in P["flows"].values()), "capacity": CAP[k]}
+       for k, P in GPOINTS.items()},
+    "l1": {"label": "Line 1, both branches entering downtown", "dirs": {d: steps(p) for d, p in SUB["l1"].items()},
+           "periods": SUB["l1"], "capacity": CAP["l1"]},
+    "l2": {"label": "Line 2, crossing the Don River", "dirs": {d: steps(p) for d, p in SUB["l2"].items()},
+           "periods": SUB["l2"], "capacity": CAP["l2"]},
+    "subway_scale": SUBWAY_2016_TO_2024,
+    "road_capacity": ROAD_CAP,
+}
+out["subway_scaled"] = False
+out["h401"]["lanes"] = 8
+for k in ("h401", *GPOINTS):
+    out[k]["peak"] = max(max(v) for v in out[k]["dirs"].values())
+    out[k]["peak_veh_lane"] = max(max(v) for v in out[k]["vehicles"].values()) / out[k]["lanes"]
+    out[k]["peak_share_of_capacity"] = out[k]["peak_veh_lane"] / ROAD_CAP[k]["veh_lane"]
+    out[k]["day_veh_lane"] = out[k]["daily_vehicles"] / 2 / out[k]["lanes"]
+    out[k]["sixteen_h_people"] = sum(sum(v[6:19]) for v in out[k]["dirs"].values())
+for k in ("l1", "l2"):
+    out[k]["peak"] = max(max(x for x in v if x is not None) for v in out[k]["dirs"].values())
+    out[k]["sixteen_h_people"] = sum(p["day_total"] for p in out[k]["periods"].values())
+write_output("hourly", out, doc=__doc__, reads=["sources/hourly/"])
+
+for k in ("l1", "l2", "h401", *GPOINTS):
+    o = out[k]
+    print(k, o["label"], "peak/h", round(o["peak"]), "6-19h people", round(o["sixteen_h_people"]), "cap/dir", round(o["capacity"]))

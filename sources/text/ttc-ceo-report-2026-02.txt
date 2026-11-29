@@ -1,0 +1,439 @@
+CEO’s Report
+Toronto Transit Commission
+February 2026
+
+
+The CEO's Report offers a rotating review of service delivery
+performance across the TTC's transit modes. The current edition
+highlights Subway service, featuring key performance indicators
+(KPIs) through the end of November 2025, and Station Makeovers.
+                                                                                                                                                                        SECTION
+
+
+CEO’s commentary                                                                                                                                                         1
+    As we begin 2026, the TTC continues to navigate a period of significant change          Safety and security
+    while staying firmly focused on delivering safe, reliable, and customer-centered        Safety is paramount. Reported offences against customers have declined
+    service to the people of Toronto. This month’s CEO Report paints a clear picture of     meaningfully over the past three years. Customer feelings of personal safety rose
+    encouraging progress, persistent challenges, and a shared commitment across the         to 62%, a six-point increase from last year.
+    organization to keep improving. Transparency matters, and I want to speak directly
+                                                                                            At the same time, we are reporting increases in certain categories of offences
+    to the results we’re reporting and how we intend to act on them.
+                                                                                            against both customers and employees. Offences against employees, while down
+    This month’s CEO’s Report takes a closer look at subway service and the stations        month-to-month, remain higher than last year. These numbers are reminders that
+    makeover pilot.                                                                         safety must remain a shared effort between the TTC, the City, the Toronto Police
+                                                                                            Service (TPS), public health partners, and the community itself.
+    Ridership and customer sentiment
+    Demand for transit continues to grow. Subway ridership reached 7.3 million weekly       Our actions reflect that urgency. We have expanded frontline presence, launched
+    boardings in November, a meaningful recovery that reflects more people returning        the TPS Neighbourhood Community Officer program on Line 1, increased visibility
+    to workplaces, schools, and activities across the city. While we remain below pre-      in stations, advanced fall-prevention campaigns, and invested in infrastructure
+    pandemic levels, the trend is moving in the right direction, and ridership on           improvements that address the causes of both injuries and service disruptions. We
+    weekends is particularly strong, with Saturday boardings now slightly above             are also working closely with union partners on long-term measures to protect
+    pre-COVID levels.                                                                       workers, including national advocacy for stronger Criminal Code protections for
+                                                                                            transit staff.
+    Customer satisfaction also improved, rising to 74% on the subway and 72%
+    system-wide. These increases matter, especially after a period of decline last year.    Service reliability
+    But the gap to our target of 84% is still significant. Customers told us clearly that   This month’s report shows a mixed picture of reliability across the system. Subway
+    reliability, real-time information accuracy, and cleanliness are the areas where they   performance on Line 1 continues to improve, with better headway adherence and
+    most want to see progress. These results reinforce that while customers are             lower staff-related delays. Our TR and T1 fleets continue to exceed North American
+    noticing improvements, we have more to do before their day-to-day experience            industry standards for reliability, with Mean Distance Between Failures (MDBF) well
+    consistently meets expectations.                                                        above target.
+
+
+
+
+2    February 2026
+                                                                                                                                                                         SECTION
+
+
+CEO’s commentary                                                                                                                                                           1
+    However, Line 2 performance was below target, driven largely by restricted speed         Looking ahead
+    zones between Islington and Kipling earlier in the fall. Those restrictions have since   The TTC is in a rebuilding moment. We are seeing real signs of progress, and the
+    been lifted, and performance is improving, but it is clear that sustained progress       work our staff are doing every day is both meaningful and measurable. But we also
+    requires continued investment in track, signal, and switch infrastructure. Unplanned     face challenges: some structural, some operational, some tied to the city’s changing
+    delay minutes also rose in November, driven largely by passenger-related incidents,      travel patterns.
+    particularly disorderly behaviour and medical emergencies, which accounted for
+                                                                                             Our commitment is to face those challenges directly, with transparency, urgency,
+    more than half of all external delays.
+                                                                                             and accountability. We will continue strengthening reliability, deepening our
+    We are responding through both operational measures (such as targeted                    partnership with the City and community agencies, improving safety, and staying
+    inspections, debris checks, and enhanced training) and external collaboration, with      laser-focused on the customer experience.
+    a focus on community safety and mental-health supports that reduce pressure on
+                                                                                             Thank you for your continued support as we move forward.
+    the transit system.
+
+    Accessibility, cleanliness, and customer comfort
+    We continue to make progress on the Easier Access Program, with 63 of 70
+    stations now accessible, and Lawrence, Warden, Christie, and Summerhill stations
+    added in December. Elevator and escalator availability remains slightly below target
+    due primarily to construction and planned modernization, but excluding those
+    factors, the system meets or exceeds our goals.
+                                                                                                Mandeep S. Lali
+    Cleanliness scores also remain strong across vehicles and stations. The City-
+                                                                                                Chief Executive Officer
+    funded Station Makeovers pilot delivered impressive improvements, with                      Toronto Transit Commission
+    cleanliness scores at all six pilot stations rising above 85%, and we have identified
+    operating offsets to extend the cleanliness enhancements through 2026, even as
+    City funding sunsets.
+
+
+
+
+3    February 2026
+    Table of contents
+    Subway Performance metrics
+         Customer experience …………………………………..…………………………………………...5
+         Subway Service Reliability ……..…………………………………...……………………………...6
+         Accessibility and Comfort ……..…..……….………………………...……………………………..7
+         Asset Reliability ……..…..……….………………………......……………………………………...8
+         Safety and Security…………………………………………………………………………………..9
+
+    Overall TTC Performance metrics …………............................................................10
+    Station Makeovers ……..........................................……...................................................11
+
+
+             Legend
+               Green - On or above target
+               Yellow – increased y/y less than 4 pts, within 1 pt, temporary deviation, or making notable improvements
+                Red - Off target
+
+
+
+
+4   February 2026
+                                                                                                                                                                                SECTION
+
+ Subway and Stations Performance Metrics: Customer Experience – November 2025
+                                                                                                                                                   IN FOCUS                       1
+                                                                                                                                            Subway Use & Satisfaction
+
+Weekly Customer Boardings – November                                                                                               Executive Summary
+                                                                                            Customer Satisfaction – Subway         Subway boardings increased 2% y/y and an additional
+                                              Pre-COVID    2024    2025                                                            800K weekly increase from July levels while maintaining
+                                1,800                                                            74%, July 74%, no change          customer satisfaction levels and increased commuting
+                                1,600                                                          10 pts below target of 84%          trips.
+                                                                                               7 pts increase m/m
+                                1,400
+                                                                                               3 pts increase same month y/y       • Increase of 2% y/y in subway demand Monday-
+ Subway Boardings
+
+
+
+
+                                1,200
+                                                                                                                                     Saturday. Subway Use is at 78% of pre-COVID versus
+                    Thousands
+
+
+
+
+                                1,000                                                                                                overall network at 80%.
+                                 800                                                                                               • Customer satisfaction and NPS on Subway rose 7 and 3
+                                 600                                                                                                 pts in November vs prior month, recovering from slight
+                                                                                                                                     dip in September/October.
+                                 400
+
+                                 200                                                         Net Promoter Score – NPS              TTC Actions & Timing
+                                                                                             Net % customers who promote the TTC   • Ridership Growth Strategy: examining travel patterns,
+                                   -
+                                        Sun   Mon    Tue     Wed          Thu   Fri   Sat                                            post-pandemic ridership shifts, and financial
+                                                                                                    4 pts, July 2 pts, +2 pts        constraints, integrated approaches to attract new
+                    7.3 million
+                         Customer boardings per week                                            3 pts increase from last month       riders and retain existing customers, will be presented
+ July 2025 6.5 million, +800K.                                                                  1 pt decrease same month y/y         on March 2 SPC and final strategy to the Board in April.
+ +1% m/m , +2% from y/y                                                                                                            • Active monitoring for additional return-to-office
+ *Morning and afternoon peak periods 55% of weekday subway boardings
+                                                                                                                                     commutes through Q1 2026, and Lines 5 and 6 use.
+ • Weekday – 1,188K daily boardings, Jul 1,067K (+15%), +2% y/y, -22% pre-COVID
+                                                                                                                                   • Preparation for demand rise through 4 provincial
+ • Saturday – 770K daily boardings, Jul 724K (+11%), +4% y/y, +2% pre-COVID                                                          projects.
+ • Sunday – 585K daily boardings, Jul 549K (+7%), -2% y/y, -8% pre-COVID                                                           Partner Support
+                                                                                                                                   • Continued collaboration on land use plans aligning
+                                                                                                                                     transit with population and job growth. Congestion
+                                                                                                                                     Management Plan, and City-Wide Mobility Plan.
+
+
+5 February 2026
+                                                                                                                                                                                                               SECTION
+
+    Subway and Stations Performance Metrics: Subway Service Reliability
+    Headway Adherence – End Terminal
+    Previously named On Time Performance                                                       Subway Delay Minutes                                                                   IN FOCUS
+                                                                                                                                                                                                                1
+        Line 1 – 89.6%, July 82.4%, +7.2 pts                                                          89
+                                                                                                                                                                                   Subway Reliability
+        Line 2 – 80.0%, July 90.8%, -10.8 pts                                                                    278
+                                                                                                                                                               Executive Summary:
+        Line 4 – 97.2%, July 97.3%, +0.1 pts
+                                                                        External                                                           Operational         To improve subway reliability, the TTC is implementing
+       Line 1 0.4 pts below target of 90%                                                       916
+       2.4 pts increase from last month                                  delay                                                     1,863     delay             operational and external strategies across Lines 1 and 2, with
+       3.1 pts increase from same month y/y                             minutes                                                             minutes            support from partners to sustain progress.
+       Line 2 10 pts below target of 90%                                           109                                                                         Operational Actions:
+       9.3 pts decrease from last month                                                                                                                        Line 1 Focus on OPTO-related delays between SEC and RCS
+       9.30 pts increase from same month y/y                                             395                                                                   continues, with increased staff training to spot trains. Proactive
+                                                                                                                                                               track debris checks to mitigate delays due to track-level
+         88.2% overall subway, July 89.3%, -1.1 pts                                                                                                            fires. Line 2 The TTC has increased joint switch inspections,
+                                                                                                                                            104
+                                                                                               756                                                             enhanced QA, including golden asset category for end terminal
+                                                                                                                                           150
+Service Availability                                                                                                                                           switches and key joints, and improved technician training to
+                                                                                                                                 601
+Vehicles & Operators in Service vs Schedule                                                                206                                                 reduce switch-related delays. RSZs between Kipling-Islington
+                                                                                                                 282 163                                       impacted OTP and Capacity, have since improved. Overall decline
+       100%, Jul 100%, no change                                                                                           150     125                         in Staff-related delay m/m and since September across all Lines.
+    Target of 100% met                                                                                                                                         All lines: Additional security features to offset growing graffiti.
+    2.8 pts decrease from last month
+    4.0 pts decrease from same month y/y
+                                                                                   6,187 Unplanned Delay Time*                                                 Real time alerts for Subway and Surface added to TTC.ca Q4
+                                                                           July 5,597 mins, +10.5%                                                             2025. Real time map in development for launch post Line 5.
+                                                                           20.1% increase m/m 10.4% increase from same month y/y                               Service Alerts imbedded in GTFS.RT on City open data Oct 2025.
+    Scheduled Capacity                                                                                                                                         External Factors:
+                                                                                                            Nov July                                Nov July
+    % vehicles/schedule at timing points (Previously Subway Capacity)       External Delays                 54% 51%
+                                                                                                                                                               Passenger-related delays, which now account for 54% of
+                                                                                                                             Operational Delays     46% 49%
+       Line 1 – 97.9%, July 88.3%, +99.6 pts                                Injured or Ill customer 15% 11%                                                    unplanned delays, are being addressed through a Community
+                                                                                                                             Equipment              30% 26%
+       Line 2 – 87.4%​, July 99.7%, -12.3pts                                Disorderly Patron       12% 11%                  Staff-related           10% 15%
+                                                                                                                                                               Safety Action Plan; Video AI pilot track intrusion.
+       Line 4 – 99.7%, July 100%, -0.3 pts                                  Assault, Priority One    6% 7%                   Speed Control            2% 2%    Partner Support:
+                                                                            Unauthorized at Tra      5% 4%                   Automatic Train Control 2% 2%     Continued collaboration with City services and mental health
+    Line 2 8.6 pts below target of 96%
+                                                                            Alarm Activated          5% 5%
+    11.4 pts decreased from last month
+                                                                            Door due to Customer 2% 3%
+                                                                                                                             Fire/Smoke/Other         2% -     partners, and Toronto Police Services to reduce non-transit
+    12.2 pts decrease from same month y/y                                                                                   *excludes restricted speed zones   behaviour, affecting customer experience and impacts on
+                                                                            Unsanitary Vehicle       2% 2%
+        93.7% overall subway, Jul 95.9%, -2.2 pts                           Fire/Weather/Othe        7% 8%                                                     service. (Safety & Security slide 9).
+
+
+6       February 2026
+                                                                                                                                                                           SECTION
+
+ Subway and Stations Performance Metrics: Accessibility and Comfort – November 2025
+                                                                                                                                              IN FOCUS
+                                                                                                                                                                             1
+                                                                                                                                   Elevator & Escalator Availability
+ Elevator Availability                                                      Subway Cleanliness Score
+                                                                                                                              Executive Summary
+      Line 1 – (76 elev) 97.8%, July 95.7%, -2.1 pts                          Line 1 – 94.2%, July 94.7%, -0.3 pts
+                                                                                                                              The TTC continues to advance system accessibility
+      Line 2 – (53 elev) 96.8%, July 98.6%, -1.8 pts                          Line 2 – 91.8%, July 92.3%, -0.5 pts            through proactive servicing, focused infrastructure
+      SRT – (2 elev) 99.6%, July 99.2%, +0.4 pts                              Line 4 – 93.6%, July 94.6%, -1 pts              upgrades, and equipment renewal. Temporary
+      Line 4 – (13 elev) 98.7%, July 97.4%, +1.3 pts                                                                          reductions in elevator and escalator availability are due
+    Line 1 – 0.2 pts below target of 98%.
+                                                                               93.1% overall, July 93.7%, -0.6 pts            to construction and planned modernization. Network
+                                                                            Cleanliness Score in Q3                           accessibility is on track, with four additional stations
+    Availability other than construction 99.2%                                                                                becoming fully accessible as of December 2025:
+    Line 2 – 1.2 pts below target; 2.0% due to Corrective Maintenance,      3.1 pts above target of 90%
+                                                                                                                              Lawrence, Warden, Christie, and Summerhill.
+    0.51% due to Construction. Availability other than construction 97.3%   0.6 pts decrease from last quarter
+    Victoria Park Station and St Clair Station are under construction       0.3 pts decrease from Q3 2024                     TTC Actions & Timing
+    and continue to be out of service                                                                                         Escalators:
+                                                                                                                              • Excluding Emergency, Water and Construction, all
+      97.5% overall, July 96.8%, +0.7 pts                                                                                        Lines meet target 97%. 2026 overhaul program
+                                                                                                                                 increases from two to three concurrent overhauls,
+                                                                            Stations Cleanliness Score                           while creating short-term availability impacts shifts
+                                                                                                                                 to steady-state SOGR.
+  Escalator Availability                                                       Line 1 – 81.68%, July 80.23%, +1.45 pts
+                                                                                                                              • Proactive flooding mitigation, including pump
+                                                                               Line 2 – 77.17%, July 75.70%, +1.47 pts           recalibration, power-wash.
+    Line 1 – (190 esc) 95.8%, July 88.9%, +6.9 pts
+                                                                               Line 4 – 75.80%, July 74.89%, +0.91 pts
+    Line 2 – (99 esc) 95.6%, July 96.7%, -1.1 pts
+    SRT – (2 esc) 98.3%, July 94.3%, +4 pts                                                                                   Elevators:
+                                                                               79.54% overall, July 77.98, +1.56 pts          • 63 of 70 stations are now accessible (90%) as part
+    Line 4 – (20 esc) 97.5%, July 95.8%, +1.7 pts
+                                                                            Cleanliness Score in Q3                              of Easier Access Program, with Lawrence,
+                                                                            3.54 pts above target of 76%                         Warden, Christie and Summerhill, accessible in
+  Line 1 1.2% below target 97%, 0.002% Water; 0.70% Emerg, 0.77% Const,     1.56 pts increase from last quarter                  December 2025.
+  Line 2 1.4% below target 97%, 0.45% due to Emerg; 1.18% Construction
+                                                                            2.52 pts increase compared to same quarter last
+  Line 3 1.3% above target 97%,                                             year                                              Partner Support
+  Line 4 0.5% above target 97%,                                                                                               • No City action is required; uncontrollable factors
+  Excluding Emergency, Water and Construction, all Lines meet target 97%                                                        account for remaining gaps.
+  November replacements at Spadina, Museum, Broadview, and Yorkdale
+  stations
+       9 5.9% overall, Jul 92.0%, +3.9 pts
+
+7 February 2026
+                                                                                                                                         SECTION
+
+     Subway and Stations Performance Metrics: Asset Reliability – November 2025
+                                                                                                              IN FOCUS                    1
+    Mean Distance Between Failures            PRESTO Self-Serve Reload Machine                              Asset Reliability
+    (MDBF)                                    (SSRM) devices in Stations                    Executive Summary
+                                                                                            The TTC’s subway fleets continue to exceed North
+     TR - Line1                                                                             American reliability standards. This month, both the TR
+                                                  99.98%, July 99.97%, +0.01 pts
+         648,000 km July 730,000 km, -11%     SSRM available in November
+                                                                                            and T1 trains remain on target for mean distance
+                                                                                            between failures (MDBF), with performance significantly
+     (12-month moving average)                0.48 pts above target of 99.50%               surpassing expectations and demonstrating strong y/y
+     776,000 km (November 2025 actual)        0.03 pts increase from last month
+                                                                                            improvement.
+     Target of 600,000 km met                 0.03 pts increase from same month last year
+     27% increase m/m (actual)                                                              TTC Actions & Timing
+     2% increase same month y/y (actual)                                                    TR trains: Achieved 648,000 km MDBF, a 27% m/m and
+                                                                                            2% y/y increase, surpassing the TTC target.
+     T1 - Line 2                                                                            T1 trains (Line 2): Reached 373,000 km MDBF, a 113%
+         373,000 km July 420,000 km, -11%                                                   m/m and 121% y/y increase.
+      (12-month moving average),              PRESTO Fare Vending Machine                   Fare gate availability has fully recovered to 99.66%, with
+      738,000 km (November 2025 actual)       (FVM) devices in Stations                     the temporary 1.62% dip in July—caused by a backend
+      Target of 330,000 km met                                                              system migration—now fully resolved and performance
+      113% increase m/m (actual)
+                                                                                            back above target.
+      121% increase same month y/y (actual)       99.20%, July 99.32%, -0.12 pts
+                                              FVM available in November
+                                              0.20 pts above target of 99%                  Partner Support
+     Fare gate availability                   0.14 pts decrease from last month             December 2025, the TTC awarded a single-source
+         99.66%, July 98.02%, +1.64 pts       0.06 pts decrease from same month last year   contract to Alstom for new Line 2 subway trains, with
+      0.16% above target of 99.50%                                                          matched federal-provincial funding supporting ongoing
+      0.03% decrease m/m                                                                    reliability and advances for TTCs Line 2 service. Contract
+      0.38% decrease same month y/y                                                         achieves 55% Canadian content and supports nearly 950
+      Line 1 – 99.69%                                                                       direct Canadian jobs.
+      Line 2 – 99.60%
+      Line 4 – 99.61%
+
+    8
+February 2026
+                                                                                                                                                                   SECTION
+
+ Subway and Stations Performance Metrics: Safety and Security – November 2025
+                                                                                                                                            IN FOCUS
+                                                                                                                                         Safety & Security
+                                                                                                                                                                     1
+                                                     Offences Against Customers (OAC)                                   Executive Summary
+  Customer Injury Incident Rate (CIIR)                                                                                  The TTC is strengthening community safety through
+                                                                                                                        focused initiatives aimed at lowering the incident rate and
+                                                          2.49, July 2.63, -0.05%
+  1.95, July 2.00, -2.5%                             Offences against customers per 1 million boardings
+                                                                                                                        enhancing the sense of security for both customers and
+                                                                                                                        employees.
+  Injury incidents per 1 million vehicle boardings    76 (actual)
+  14% decrease from last month                        5.76% increase m/m                                                Customer Safety & Security
+  2.67 12-month rolling average                       2.62 12-month rolling average (Nov 2025)                          • OAC: Offences declined 10.56% y/y - 12-months rolling
+  2% increase y/y 12-month rolling average            10.56% decrease y/y 12-month rolling average                        average (12 m.a.), increased 5.76% m/m
+                                                                                                                        • CIIR: Increase in y/y customer injury incidents is due to
+                                                                                                                          an increase in falls, which account for 94% of all in-
+                                                     Customer Satisfaction with Personal Safety                           station subway injuries.
+
+                                                          62%, July 64%, -2 pts                                         Employee Safety & Security
+                                                          6% increase m/m; 1% increase y/y
+                                                                                                                        • OAE: Despite the y/y increase, offences declined 2.75%
+                                                                                                                          m/m, while LTIR Injuries decreased 20% m/m and 30%
+                                                                                                                          since July.
+
+  Lost-Time Injuries Rate (LTIR)                     Offences Against Employees (OAE)                                   TTC Actions
+                                                                                                                        • Special Constables focused station deployment, fare
+  4.86, July 7.07, -31%                             18.8, July 18.94, -0.7%                                             gate hardening, and increased Revenue Protection at
+                                                                                                                          stations.
+  Injuries per 100 employees annualized              Offences per 100 employees on annualized basis                     • Ongoing staff de-escalation training, risk assessments,
+  20% decrease from last month                       55 (actual)                                                          and collaboration with unions and JHSCs, increased
+  5.26 12-month rolling average                      2.75% decrease m/m                                                   promotion of the SafeTTC app and safety features.
+  7% decrease y/y 12-month rolling average           15.65 12-month rolling average (Nov 2025)                          • Fall-prevention communications campaign for CIIR.
+                                                     8.69% increase y/y 12-month rolling average
+                                                                                                                        Partner Support Continued multidisciplinary approach
+                                                                                                                        with City of Toronto, TPS, TPH. NEW: enhanced social
+                                                     Note: OAC and OAE data may adjust as investigative cases close .
+                                                                                                                        supports: Toronto Community Crisis Service pilot Nov 15,
+                                                                                                                        January 12, 2026 launch Neighbourhood Community
+                                                                                                                        Officer program along Line 1 (Union to Eglinton stations).
+
+
+
+9 February 2026
+                                                                                                                                                                                                                    SECTION
+
+                                   Overall TTC Performance Metrics – November 2025
+                                                                                                                                                                                              IN FOCUS
+                                                                                                                                                                                                                      2
+            Revenue Rides – Conventional                                                    On Time Performance                    Customer Satisfaction                                  Revenue Ridership
+                                                                                                                                                                              Executive Summary
+                              10
+                                       Prior Year         2025 Budget         2025 Actual   Target 90%                               72%, July 72%, no change                 Fare revenue in Period 11 2025 totalled $84.28 million,
+Weekly Ridership (Millions)
+
+
+
+
+                                                                                                                                  12 pts below target of 84%                  in Period 11, 5.7% below budget, but 0.8% above the
+                                                                                             88.2% Subway, Jul 89.3%, -1.1 pts    6 pts increase from last month              same period in 2024. Average weekly ridership 8.4
+                              9                                                              73.0% Bus, Jul 75.0%, -2 pts         1 pt decrease y/y
+                                                                                             55.0% Streetcar, Jul 57.0%, -2 pts                                               million, up 2.9% from Period 10. Open Payment &
+                                                                                                                                   Subway 74% (+7%) m/m, July 74%             Virtual PRESTO account for 37.3% (increase from 35%)
+                              8                                                                                                    Bus 70% (+5%) m/m, July 75%, -5 pts
+                                                                                                                                                                              of weekly payments. Conventional Service CSAT 72%
+                                                                                                                                   Streetcar 58% (-6%) m/m, July 61%,-3 pts
+                              7                                                                                                                                               and Wheel-Trans CSAT 89%.
+
+                              6
+                                                                                              92.8% Wheel-Trans                     89% customer satisfaction for Wheel-      Divers of variance:
+                                                                                              Jul 94.4%, -1.6 pts                 trans customers in 2025
+                                   1   2   3    4   5   6    7   8   9     10 11 12                                                                                           • Hybrid work patterns slower than signaled.
+                                                                                              Adherence to Schedule
+                                                        Financial Period                                                                                                      • International student policy continues pull through.
+                                                                                                                                                                              • Macroeconomic instability impacts discretionary
+                                   33.6 million, July 31.5 million,+6.7%                                                          Net Promoter Score                            travel and some work trips.
+                              Revenue Rides in Period 11 (Nov 2 – 29)
+                              7.5% below budget
+                                                                                                                                     2, July 7pts, -5 pts                     Actions & Forecast
+                              2.7% decrease from prior year P11                                                                   Net % customers who promote the TTC
+                                                                                                                                                                              • Year-to-date fare revenue reached $920.76 million
+                              Period 11 YTD 5.4% below budget, -1.1% P11 y/y                                                      2 pts above prior month
+                                                                                                                                                                                falling $38.9 million short of budget.
+                                                                                                                                  2 pts decrease same month y/y
+                                                                                                                                    Subway 4, July 12 pts, -8 pts             • Surface routes Bunching & Gapping Pilot year end
+                                                                                                                                    Bus –2, July 14 pts, -16 pts                improvement 5% timing points and 7% end terminal
+                              Wheel-Trans Ridership                                                                                 Streetcar –9, July –13 pts, +4 pts          in 16-week Phase 2 leveraging route supervision and
+                                                                                                                                                                                AI pilot Headway management, expanding to all
+                                    348,621, July 315,196, +11%                                                                                                                 streetcars through Q1.
+                              Customer trips (Period 11)                                                                                                                      • Stop-level analysis developed for B&G pilot to extend
+                              5% increased from last month
+                                                                                                                                                                                to all surface routes Q2 2026.
+                              13.2% increased from same month last year
+                                                                                                                                                                              • AI pilot for Planning Scenarios in testing stage
+                                                                                                                                                                              • Ridership Growth Strategy (slide 5).
+
+
+
+                       10 February 2026
+Special Projects                                                                                                                                                  SECTION
+
+
+Station Makeovers
+                                                                          Project Overview                                      Results
+                                                                                                                                                                   2
+ Corporate Plan Alignment – Strategic Direction 2                         The Station Cleanliness and Restoration Project       The initiative combined targeted operating
+                                                                          was launched in March 2025 as a City-funded pilot     investments, capital restoration funding, and a
+The TTC’s Six-Station Cleanliness Pilot will improve conditions at TMU,   under the Back on Track Plan, with the objective of   pilot that flattened the Group Station
+Scarborough Centre, Kennedy, Spadina, Lansdowne, and Finch by             delivering visible, measurable, and sustained         Manager management model, supported by strong
+deep-cleaning, repairing, and restoring customer-facing finishes.         improvements to station cleanliness, condition,       cross-departmental collaboration. Over the course
+                                                                          aesthetics, accessibility, and customer experience    of 2025, the project delivered sustained, system-
+                                                                          at six strategically selected TTC stations. The six   verified improvements, with independent third-
+                                                                          stations were:                                        party cleanliness audit scores across the six pilot
+                                                                          • Kennedy                                             stations, improving by 17.58% overall between
+                                                                          • Scarborough Town Centre                             March and October 2025. By October, all six
+                                                                          • Spadina                                             stations exceeded 85% cleanliness scores,
+                                                                          • Lansdowne                                           demonstrating the effectiveness of the approach.
+                                                                          • Finch
+                                                                          • TMU (formerly known as Dundas Station)              Next Steps
+                                                                                                                                The Station Cleanliness and Restoration Project
+                                                                          Project Scope and Objective                           demonstrates that focused investment, enhanced
+                                                                          The project was designed to address both physical     accountability, and co-ordinated delivery can
+                                                                          cleanliness and underlying asset condition,           deliver rapid and sustained improvements to
+  Above: Art at TMU Station (formerly Dundas Station).                    recognizing that sustainable station improvements     station conditions and customer experience.
+                                                                          require co-ordinated operating and ongoing capital
+                                                                          funding sources. Key focus areas included:            While operating funding concluded at the end of
+                                                                          • Cleanliness of station assets and features          2025, the TTC has found operating offsets to
+                                                                          • Station aesthetics and overall appearance           extend the cleanliness initiatives in 2026 in the
+                                                                          • Track bed and track wall cleaning                   absence of new, sustained City of Toronto funding.
+                                                                          • Restoration of customer-facing finishes             Capital work will continue through Q3 2026,
+                                                                          • Accessibility and customer comfort                  ensuring the durability of improvements. The
+                                                                             enhancements                                       results and lessons learned from this pilot will
+                                                                                                                                inform future station cleanliness, restoration, and
+Above: From left to right, before and after photos of improvements at                                                           governance strategies across the TTC system.
+Spadina Station.
+    11       February 2026
+

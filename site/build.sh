@@ -5,14 +5,15 @@
 #
 # The page is the report compiled with Typst's HTML export, which is experimental: prose
 # and tables become HTML, and every chart an inline SVG (see "web page" in the report).
-# Only the vendored fonts (fonts/) and Typst's own are used, so every machine renders the same.
+# Only the vendored fonts (report/fonts/) and Typst's own are used, so every machine renders the same. Typst runs
+# with the repository as its root, because the report reads data-analysis/output/.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 out="${1:-_site}"
-report="line2-vs-401-cost-per-rider.typ"
+report="report/toronto-transit-report.typ"
 pdf="toronto-transit-costs.pdf"
-fonts=(--ignore-system-fonts --font-path fonts)
+fonts=(--root . --ignore-system-fonts --font-path report/fonts)
 
 rm -rf "$out"
 mkdir -p "$out"

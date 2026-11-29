@@ -1,7 +1,7 @@
 # Built output (CI builds the site and the PDF; see .github/workflows/pages.yml)
 _site/
 .site-dev/
-/line2-vs-401-cost-per-rider.pdf
+/report/*.pdf
 
 # Tooling
 node_modules/

@@ -1,0 +1,119 @@
+{
+ "_meta": {
+  "name": "gta_flows",
+  "script": "data-analysis/gta_flows.py",
+  "description": "Who pays for transportation in Ontario, how much of it is spent in the GTA, and on what: the money stream of the",
+  "reads": [
+   "model",
+   "sources/funding/"
+  ]
+ },
+ "M": {
+  "ontario": 14315692140.0,
+  "canada": 2013291627.0,
+  "ont_gta": 9742089335.8,
+  "ont_rest": 4573602804.2,
+  "can_gta": 1256246734.7,
+  "can_rest": 757044892.3,
+  "mun_gta": 6186507566.358321,
+  "gta": 17184843636.858322,
+  "rest": 5330647696.5,
+  "gta_roads": 5248186391.882083,
+  "gta_transit": 11936657244.976238,
+  "corridors": {
+   "l1": 549385590.8966231,
+   "l2": 405297217.7423898,
+   "h401": 82493236.9288279,
+   "gdvp": 207714397.82524985
+  },
+  "other_roads": 4957978757.128005,
+  "other_transit": 10981974436.337225
+ },
+ "parts": {
+  "metrolinx_total": 8981421000.0,
+  "metrolinx_gta": 8084351600.0,
+  "mx_gta_share": 0.9,
+  "highways_total": 4039000000.0,
+  "highways_gta": 1211700000.0,
+  "hwy_gta_share": 0.3,
+  "fed_via_ontario_to_metrolinx": 340239088.0,
+  "fed_infra_to_ontario": 1222000000.0,
+  "muni": {
+   "toronto_roads": {
+    "gross": 1601765749.1099997,
+    "public": 1524195391.1099997,
+    "ont": 214202726.0,
+    "can": -1019440.0,
+    "own": 1311012105.1099997,
+    "user_fees": 77502698.0
+   },
+   "toronto_transit": {
+    "gross": 3957066329.24,
+    "public": 2909632372.24,
+    "ont": 465585234.0,
+    "can": 614320788.0,
+    "own": 1829726350.2399998,
+    "user_fees": 1031507753.0
+   },
+   "gta_other_roads": {
+    "gross": 2629378883.7720833,
+    "public": 2512291000.7720833,
+    "ont": 50648302.0,
+    "can": 258104439.5,
+    "own": 2203538259.2720833,
+    "user_fees": 82555186.0
+   },
+   "gta_other_transit": {
+    "gross": 1325095035.7362385,
+    "public": 942673272.7362385,
+    "ont": 32543653.0,
+    "can": 77362768.0,
+    "own": 832766851.7362385,
+    "user_fees": 381705144.0
+   },
+   "rest_roads": {
+    "gross": 5133523466.75,
+    "public": 4919241125.75,
+    "ont": 414797273.0,
+    "can": 564332656.5,
+    "own": 3940111196.25,
+    "user_fees": 144856589.0
+   },
+   "rest_transit": {
+    "gross": 1633003992.94,
+    "public": 1261932512.94,
+    "ont": 128012040.0,
+    "can": 158688327.0,
+    "own": 975232145.94,
+    "user_fees": 367849190.0
+   }
+  },
+  "ccbf": {
+   "rest": 449379527.0,
+   "gta_other": 289970961.0,
+   "toronto": 335210971.0
+  },
+  "pgt_cap": {
+   "rest": 26046038.0,
+   "gta_other": 17420118.0,
+   "toronto": 116431065.0
+  }
+ },
+ "pop": {
+  "ontario": 14223942,
+  "toronto": 2794356,
+  "durham": 696992,
+  "york": 1173334,
+  "peel": 1451022,
+  "halton": 596637,
+  "gta": 6712341,
+  "rest": 7511601,
+  "users": {
+   "l1": 514899.55284925556,
+   "l2": 337109.12428695644,
+   "h401": 724068.7499999999,
+   "gdvp": 306174.83203125
+  },
+  "other_gta": 4830088.740832538
+ }
+}

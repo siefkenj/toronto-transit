@@ -1,0 +1,635 @@
+{
+ "_meta": {
+  "name": "disruptions",
+  "script": "data-analysis/disruptions.py",
+  "description": "Subway trips affected by planned closures and reduced speed zones (slow zones), TTC Lines 1-4, 2016-2026.",
+  "reads": [
+   "sources/disruptions/"
+  ]
+ },
+ "years": [
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025,
+  2026
+ ],
+ "basis": {
+  "2016": "actual",
+  "2017": "actual",
+  "2018": "actual",
+  "2019": "actual",
+  "2020": "actual",
+  "2021": "actual",
+  "2022": "actual",
+  "2023": "actual",
+  "2024": "actual",
+  "2025": "planned",
+  "2026": "preliminary plan"
+ },
+ "late_share": 0.03,
+ "lo_share": 0.15,
+ "rsz_minutes": 2,
+ "dayfactor_pre": {
+  "sat": 0.49564270152505446,
+  "sun": 0.4174901185770751
+ },
+ "dayfactor_now": {
+  "sat": 0.6481481481481481,
+  "sun": 0.49242424242424243
+ },
+ "by_year": {
+  "2016": {
+   "full_weekend_M": 7.065886932808509,
+   "single_day_M": 0.0,
+   "late_opening_M": 0.0,
+   "early_closure_M": 0.0,
+   "multi_day_M": 0.0,
+   "slow_zone_M": 0.0,
+   "slow_zone_estimated": false,
+   "slow_zone_observed_days": 0,
+   "slow_zone_days": 0.0,
+   "slow_zone_delay_hours_M": 0.0,
+   "line_trips_M": 394.65382488878015,
+   "closure_counts": {
+    "FW_line1": 16.0,
+    "FW_line2": 16.0,
+    "FW_line3": 4.0,
+    "FW_line4": 2.0
+   }
+  },
+  "2017": {
+   "full_weekend_M": 5.106314299411607,
+   "single_day_M": 0.0,
+   "late_opening_M": 0.0,
+   "early_closure_M": 0.0,
+   "multi_day_M": 0.0,
+   "slow_zone_M": 0.0,
+   "slow_zone_estimated": false,
+   "slow_zone_observed_days": 0,
+   "slow_zone_days": 0.0,
+   "slow_zone_delay_hours_M": 0.0,
+   "line_trips_M": 380.55525587552324,
+   "closure_counts": {
+    "FW_line1": 20.0,
+    "FW_line2": 10.0,
+    "FW_line3": 4.0,
+    "FW_line4": 1.0
+   }
+  },
+  "2018": {
+   "full_weekend_M": 5.646995995461402,
+   "single_day_M": 0.05439370988842466,
+   "late_opening_M": 0.13352922979499002,
+   "early_closure_M": 0.0,
+   "multi_day_M": 0.0,
+   "slow_zone_M": 0.0,
+   "slow_zone_estimated": false,
+   "slow_zone_observed_days": 0,
+   "slow_zone_days": 0.0,
+   "slow_zone_delay_hours_M": 0.0,
+   "line_trips_M": 428.12906134445785,
+   "closure_counts": {
+    "FW_line1": 21.3,
+    "FW_line2": 1.1,
+    "FW_line3": 0.6,
+    "LO_line2": 6.0,
+    "SD_line3": 3.0
+   }
+  },
+  "2019": {
+   "full_weekend_M": 4.985271217965992,
+   "single_day_M": 0.3147604454094195,
+   "late_opening_M": 0.18653114464822051,
+   "early_closure_M": 1.1357832395175895,
+   "multi_day_M": 0.0,
+   "slow_zone_M": 0.0,
+   "slow_zone_estimated": false,
+   "slow_zone_observed_days": 0,
+   "slow_zone_days": 0.0,
+   "slow_zone_delay_hours_M": 0.0,
+   "line_trips_M": 456.75401152832404,
+   "closure_counts": {
+    "EA_line1": 84.0,
+    "EA_line2": 28.0,
+    "FW_line1": 13.1,
+    "FW_line2": 1.5,
+    "FW_line3": 0.5,
+    "LO_line1": 2.0,
+    "LO_line2": 6.0,
+    "SD_line1": 1.7,
+    "SD_line2": 1.7,
+    "SD_line3": 1.7
+   }
+  },
+  "2020": {
+   "full_weekend_M": 3.1541384036428726,
+   "single_day_M": 1.1768916282759205,
+   "late_opening_M": 0.07172673113892505,
+   "early_closure_M": 0.39298339028760304,
+   "multi_day_M": 1.3639993037963594,
+   "slow_zone_M": 0.0,
+   "slow_zone_estimated": false,
+   "slow_zone_observed_days": 0,
+   "slow_zone_days": 0.0,
+   "slow_zone_delay_hours_M": 0.0,
+   "line_trips_M": 174.70779255445433,
+   "closure_counts": {
+    "EA_line1": 113.4,
+    "EA_line2": 24.6,
+    "FW_line1": 21.4,
+    "FW_line2": 4.8,
+    "FW_line3": 0.8,
+    "LO_line2": 7.0,
+    "SD_line1": 10.8,
+    "SD_line2": 0.7,
+    "SD_line3": 1.4
+   }
+  },
+  "2021": {
+   "full_weekend_M": 2.256483226096525,
+   "single_day_M": 0.08521563720104874,
+   "late_opening_M": 0.10808393642914765,
+   "early_closure_M": 0.3450999170417908,
+   "multi_day_M": 3.3589979838684627,
+   "slow_zone_M": 0.0,
+   "slow_zone_estimated": false,
+   "slow_zone_observed_days": 0,
+   "slow_zone_days": 0.0,
+   "slow_zone_delay_hours_M": 0.0,
+   "line_trips_M": 141.56897374051243,
+   "closure_counts": {
+    "EA_line1": 116.8,
+    "EA_line2": 15.6,
+    "EA_line3": 2.6,
+    "FW_line1": 20.7,
+    "FW_line2": 3.3,
+    "LO_line2": 13.0,
+    "SD_line1": 2.5,
+    "SD_line3": 2.5
+   }
+  },
+  "2022": {
+   "full_weekend_M": 3.7705007810863083,
+   "single_day_M": 0.4713125976357885,
+   "late_opening_M": 0.11278134074152438,
+   "early_closure_M": 0.5359950765120856,
+   "multi_day_M": 0.0,
+   "slow_zone_M": 0.0,
+   "slow_zone_estimated": false,
+   "slow_zone_observed_days": 0,
+   "slow_zone_days": 0.0,
+   "slow_zone_delay_hours_M": 0.0,
+   "line_trips_M": 248.4761278258701,
+   "closure_counts": {
+    "EA_line1": 63.3,
+    "EA_line2": 52.7,
+    "FW_line1": 18.0,
+    "FW_line2": 6.0,
+    "LO_line2": 8.0,
+    "SD": 6
+   }
+  },
+  "2023": {
+   "full_weekend_M": 2.687668582757448,
+   "single_day_M": 0.44078912735504516,
+   "late_opening_M": 0.183290212607422,
+   "early_closure_M": 0.6417196142434825,
+   "multi_day_M": 0.0,
+   "slow_zone_M": 127.86550406083543,
+   "slow_zone_estimated": true,
+   "slow_zone_observed_days": 0,
+   "slow_zone_days": 3632.0491803278687,
+   "slow_zone_delay_hours_M": 7.020476204830253,
+   "line_trips_M": 331.36421815766454,
+   "closure_counts": {
+    "EA_line1": 76.2,
+    "EA_line2": 53.8,
+    "FW_line1": 9.4,
+    "FW_line2": 5.6,
+    "LO_line2": 10.0,
+    "SD_line1": 4.0
+   }
+  },
+  "2024": {
+   "full_weekend_M": 4.4126757312107285,
+   "single_day_M": 0.17650702924842912,
+   "late_opening_M": 0.11882157285849348,
+   "early_closure_M": 0.8686760736484052,
+   "multi_day_M": 0.0,
+   "slow_zone_M": 138.15231494287778,
+   "slow_zone_estimated": false,
+   "slow_zone_observed_days": 366,
+   "slow_zone_days": 3642.0,
+   "slow_zone_delay_hours_M": 7.585275221980393,
+   "line_trips_M": 349.04502384217017,
+   "closure_counts": {
+    "EA_line1": 102.9,
+    "EA_line2": 66.1,
+    "FW_line1": 9.1,
+    "FW_line2": 15.9,
+    "LO_line2": 6.0,
+    "SD": 2
+   }
+  },
+  "2025": {
+   "full_weekend_M": 7.851219014108676,
+   "single_day_M": 0.11955679795073045,
+   "late_opening_M": 0.2026909687624774,
+   "early_closure_M": 1.1740773106869136,
+   "multi_day_M": 0.0,
+   "slow_zone_M": 148.97649924125173,
+   "slow_zone_estimated": false,
+   "slow_zone_observed_days": 365,
+   "slow_zone_days": 4717.0,
+   "slow_zone_delay_hours_M": 8.804513844832469,
+   "line_trips_M": 357.24964241239303,
+   "closure_counts": {
+    "EA_line1": 110.7,
+    "EA_line2": 106.3,
+    "FW_line1": 16.0,
+    "FW_line2": 22.0,
+    "LO_line2": 10.0,
+    "SD_line1": 1.0
+   }
+  },
+  "2026": {
+   "full_weekend_M": 11.376484615912211,
+   "single_day_M": 0.11955679795073045,
+   "late_opening_M": 0.2026909687624774,
+   "early_closure_M": 1.1740773106869136,
+   "multi_day_M": 0.0,
+   "slow_zone_M": 146.78393936300236,
+   "slow_zone_estimated": false,
+   "slow_zone_observed_days": 303,
+   "slow_zone_days": 4330.0,
+   "slow_zone_delay_hours_M": 9.252041720766512,
+   "line_trips_M": 357.24964241239303,
+   "closure_counts": {
+    "EA_line1": 110.7,
+    "EA_line2": 106.3,
+    "FW_line1": 26.0,
+    "FW_line2": 23.0,
+    "FW_line4": 5.0,
+    "LO_line2": 10.0,
+    "SD_line1": 1.0
+   }
+  }
+ },
+ "snapshots": [
+  {
+   "date": "2024-02-05",
+   "zones": 5,
+   "stated": null
+  },
+  {
+   "date": "2024-02-13",
+   "zones": 9,
+   "stated": null
+  },
+  {
+   "date": "2024-02-16",
+   "zones": 8,
+   "stated": null
+  },
+  {
+   "date": "2024-02-17",
+   "zones": 9,
+   "stated": null
+  },
+  {
+   "date": "2024-03-08",
+   "zones": 7,
+   "stated": null
+  },
+  {
+   "date": "2024-04-30",
+   "zones": 5,
+   "stated": null
+  },
+  {
+   "date": "2024-05-10",
+   "zones": 11,
+   "stated": null
+  },
+  {
+   "date": "2024-05-16",
+   "zones": 9,
+   "stated": null
+  },
+  {
+   "date": "2024-06-15",
+   "zones": 9,
+   "stated": null
+  },
+  {
+   "date": "2024-08-04",
+   "zones": 9,
+   "stated": null
+  },
+  {
+   "date": "2024-08-04",
+   "zones": 9,
+   "stated": null
+  },
+  {
+   "date": "2024-08-05",
+   "zones": 9,
+   "stated": null
+  },
+  {
+   "date": "2024-08-06",
+   "zones": 9,
+   "stated": null
+  },
+  {
+   "date": "2024-08-09",
+   "zones": 9,
+   "stated": null
+  },
+  {
+   "date": "2024-09-07",
+   "zones": 9,
+   "stated": null
+  },
+  {
+   "date": "2024-09-22",
+   "zones": 8,
+   "stated": null
+  },
+  {
+   "date": "2024-10-04",
+   "zones": 7,
+   "stated": null
+  },
+  {
+   "date": "2024-10-07",
+   "zones": 23,
+   "stated": 24
+  },
+  {
+   "date": "2024-11-14",
+   "zones": 18,
+   "stated": 17
+  },
+  {
+   "date": "2024-11-17",
+   "zones": 17,
+   "stated": 16
+  },
+  {
+   "date": "2024-11-22",
+   "zones": 16,
+   "stated": 15
+  },
+  {
+   "date": "2024-11-26",
+   "zones": 18,
+   "stated": 16
+  },
+  {
+   "date": "2024-12-05",
+   "zones": 19,
+   "stated": 19
+  },
+  {
+   "date": "2024-12-08",
+   "zones": 18,
+   "stated": 17
+  },
+  {
+   "date": "2024-12-11",
+   "zones": 12,
+   "stated": 12
+  },
+  {
+   "date": "2024-12-12",
+   "zones": 11,
+   "stated": 11
+  },
+  {
+   "date": "2024-12-13",
+   "zones": 11,
+   "stated": 11
+  },
+  {
+   "date": "2024-12-27",
+   "zones": 10,
+   "stated": 10
+  },
+  {
+   "date": "2025-01-05",
+   "zones": 10,
+   "stated": 10
+  },
+  {
+   "date": "2025-01-12",
+   "zones": 12,
+   "stated": 12
+  },
+  {
+   "date": "2025-01-20",
+   "zones": 11,
+   "stated": 10
+  },
+  {
+   "date": "2025-01-26",
+   "zones": 11,
+   "stated": 13
+  },
+  {
+   "date": "2025-01-29",
+   "zones": 11,
+   "stated": 13
+  },
+  {
+   "date": "2025-01-29",
+   "zones": 11,
+   "stated": 13
+  },
+  {
+   "date": "2025-02-07",
+   "zones": 10,
+   "stated": 11
+  },
+  {
+   "date": "2025-06-15",
+   "zones": 10,
+   "stated": 13
+  },
+  {
+   "date": "2025-07-13",
+   "zones": 25,
+   "stated": 27
+  },
+  {
+   "date": "2025-07-19",
+   "zones": 25,
+   "stated": 28
+  },
+  {
+   "date": "2025-07-30",
+   "zones": 19,
+   "stated": 27
+  },
+  {
+   "date": "2025-07-31",
+   "zones": 25,
+   "stated": 25
+  },
+  {
+   "date": "2025-08-01",
+   "zones": 23,
+   "stated": 23
+  },
+  {
+   "date": "2025-08-05",
+   "zones": 22,
+   "stated": 22
+  },
+  {
+   "date": "2025-08-06",
+   "zones": 22,
+   "stated": 22
+  },
+  {
+   "date": "2025-10-03",
+   "zones": 14,
+   "stated": 14
+  },
+  {
+   "date": "2025-10-07",
+   "zones": 11,
+   "stated": 11
+  },
+  {
+   "date": "2025-12-15",
+   "zones": 10,
+   "stated": 10
+  },
+  {
+   "date": "2026-01-05",
+   "zones": 11,
+   "stated": 11
+  },
+  {
+   "date": "2026-01-23",
+   "zones": 12,
+   "stated": 12
+  },
+  {
+   "date": "2026-01-25",
+   "zones": 12,
+   "stated": 12
+  },
+  {
+   "date": "2026-02-26",
+   "zones": 12,
+   "stated": 12
+  },
+  {
+   "date": "2026-03-19",
+   "zones": 12,
+   "stated": 12
+  },
+  {
+   "date": "2026-03-26",
+   "zones": 12,
+   "stated": 12
+  },
+  {
+   "date": "2026-03-31",
+   "zones": 9,
+   "stated": 9
+  },
+  {
+   "date": "2026-04-07",
+   "zones": 8,
+   "stated": 8
+  },
+  {
+   "date": "2026-04-10",
+   "zones": 7,
+   "stated": 7
+  },
+  {
+   "date": "2026-04-11",
+   "zones": 7,
+   "stated": 7
+  },
+  {
+   "date": "2026-04-30",
+   "zones": 12,
+   "stated": 12
+  },
+  {
+   "date": "2026-05-17",
+   "zones": 10,
+   "stated": 10
+  },
+  {
+   "date": "2026-05-24",
+   "zones": 10,
+   "stated": 10
+  },
+  {
+   "date": "2026-05-29",
+   "zones": 7,
+   "stated": 7
+  },
+  {
+   "date": "2026-06-04",
+   "zones": 6,
+   "stated": 6
+  },
+  {
+   "date": "2026-06-18",
+   "zones": 2,
+   "stated": 2
+  },
+  {
+   "date": "2026-08-07",
+   "zones": 19,
+   "stated": 19
+  },
+  {
+   "date": "2026-08-09",
+   "zones": 19,
+   "stated": 19
+  },
+  {
+   "date": "2026-10-03",
+   "zones": 16,
+   "stated": 16
+  },
+  {
+   "date": "2026-10-25",
+   "zones": 11,
+   "stated": 11
+  },
+  {
+   "date": "2026-10-25",
+   "zones": 11,
+   "stated": 11
+  },
+  {
+   "date": "2026-10-28",
+   "zones": 11,
+   "stated": 11
+  },
+  {
+   "date": "2026-10-30",
+   "zones": 12,
+   "stated": 12
+  }
+ ],
+ "unplaced_closures": [
+  "2021 FW Greenwood Wye - Greenwood"
+ ]
+}

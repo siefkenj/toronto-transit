@@ -1,0 +1,133 @@
+{
+ "congestion": {
+  "name": "congestion",
+  "script": "data-analysis/congestion.py",
+  "description": "Speeds and travel times on the Gardiner Expressway and the Don Valley Parkway by time of day, 2016 weekdays.",
+  "reads": [
+   "sources/congestion/"
+  ],
+  "file": "data-analysis/output/congestion.json",
+  "keys": [
+   "year",
+   "weekdays",
+   "bin_minutes",
+   "names",
+   "routes",
+   "segments",
+   "mto",
+   "slow_hours",
+   "point_speeds",
+   "point_segs",
+   "point_ffs"
+  ]
+ },
+ "model": {
+  "name": "model",
+  "script": "data-analysis/model.py",
+  "description": "Cost model: TTC Lines 1 and 2 vs. Highway 401 (Hwy 427 - Kennedy Rd) and the Gardiner-DVP, 2024 CAD.",
+  "reads": [
+   "congestion",
+   "sources/"
+  ],
+  "file": "data-analysis/output/model.json",
+  "keys": [
+   "rider_year_trips",
+   "cpi_2024",
+   "l2",
+   "l1",
+   "subway_boardings_base_M",
+   "ridership_2019",
+   "conv_net_city",
+   "city_own_operating",
+   "h401",
+   "gdvp",
+   "grades_M",
+   "grid_g_per_kwh",
+   "parking",
+   "time",
+   "sens",
+   "optimal"
+  ]
+ },
+ "backtest": {
+  "name": "backtest",
+  "script": "data-analysis/backtest.py",
+  "description": "Back-testing the estimates: run each B/C/D estimating method on cases where the answer is published,",
+  "reads": [
+   "model",
+   "sources/backtest/"
+  ],
+  "file": "data-analysis/output/backtest.json",
+  "keys": [
+   "tests",
+   "pool",
+   "pool_c_ex_om",
+   "sigma_used",
+   "use",
+   "mc",
+   "N",
+   "xcheck",
+   "hints",
+   "flyvbjerg",
+   "line_share_sigma",
+   "board_sigma"
+  ]
+ },
+ "hourly": {
+  "name": "hourly",
+  "script": "data-analysis/hourly.py",
+  "description": "People per hour through key points of each corridor, by hour of an average weekday, in each direction.",
+  "reads": [
+   "sources/hourly/"
+  ],
+  "file": "data-analysis/output/hourly.json",
+  "keys": [
+   "hours",
+   "h401",
+   "g427",
+   "gspa",
+   "dvp",
+   "l1",
+   "l2",
+   "subway_scale",
+   "road_capacity",
+   "subway_scaled"
+  ]
+ },
+ "gta_flows": {
+  "name": "gta_flows",
+  "script": "data-analysis/gta_flows.py",
+  "description": "Who pays for transportation in Ontario, how much of it is spent in the GTA, and on what: the money stream of the",
+  "reads": [
+   "model",
+   "sources/funding/"
+  ],
+  "file": "data-analysis/output/gta_flows.json",
+  "keys": [
+   "M",
+   "parts",
+   "pop"
+  ]
+ },
+ "disruptions": {
+  "name": "disruptions",
+  "script": "data-analysis/disruptions.py",
+  "description": "Subway trips affected by planned closures and reduced speed zones (slow zones), TTC Lines 1-4, 2016-2026.",
+  "reads": [
+   "sources/disruptions/"
+  ],
+  "file": "data-analysis/output/disruptions.json",
+  "keys": [
+   "years",
+   "basis",
+   "late_share",
+   "lo_share",
+   "rsz_minutes",
+   "dayfactor_pre",
+   "dayfactor_now",
+   "by_year",
+   "snapshots",
+   "unplaced_closures"
+  ]
+ }
+}

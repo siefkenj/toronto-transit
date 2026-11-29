@@ -1,0 +1,413 @@
+"""Back-testing the estimates: run each B/C/D estimating method on cases where the answer is published,
+then use the errors to put error bars on the totals.
+
+Reads the model's output and the downloaded data in sources/backtest/; writes data-analysis/output/backtest.json,
+which report/toronto-transit-report.typ reads for the "How good are the estimates?" section.
+Run after model.py (data-analysis/run_all.py runs both in order).
+
+Every test compares   ratio = (what our method predicts) / (the published value).
+Error size is measured as the root-mean-square of ln(ratio) over a test's cases ("sigma"):
+sigma 0.10 means a typical miss of about 10%; sigma 0.69 means a typical miss of a factor of 2.
+"""
+import csv
+import json
+import math
+import random
+
+from common import read_output, write_output
+
+M = 1e6
+d = read_output("model")
+CPI = {}
+for row in csv.reader(open("sources/cpi-annual-statcan-via-bc.csv", encoding="utf-8-sig")):
+    try:
+        CPI[int(row[0].strip())] = float(row[2])
+    except (ValueError, IndexError):
+        pass
+to24 = lambda y: CPI[2024] / CPI[y]
+
+def sigma(ratios):
+    return math.sqrt(sum(math.log(r) ** 2 for r in ratios) / len(ratios))
+
+def bias(ratios):
+    return math.exp(sum(math.log(r) for r in ratios) / len(ratios))
+
+TESTS = []
+
+def test(key, grade, title, method, cases, used_for, region_note=""):
+    """cases: list of dicts with label, est, act, where ('toronto' | 'canada' | 'other'), note."""
+    rs = [c["est"] / c["act"] for c in cases]
+    for c, r in zip(cases, rs):
+        c["ratio"] = r
+    T = {"key": key, "grade": grade, "title": title, "method": method, "cases": cases, "used_for": used_for,
+         "sigma": sigma(rs), "bias": bias(rs), "n": len(cases), "note": region_note}
+    TESTS.append(T)
+    return T
+
+# ====================================================================== NTD (US National Transit Database, 2024)
+# sources/backtest/ntd-*.json: data.transportation.gov datasets ekg5-frzt (metrics), wwdp-t4re (service), 8ehq-7his (energy)
+ntd = json.load(open("sources/backtest/ntd-metrics-2023-2024.json"))
+KEEP = {"HR", "MB", "LR", "SR", "TB", "RB", "CB"}  # modes comparable to TTC "conventional" (no commuter rail, paratransit, vanpool)
+CITY = {"10003": "Boston", "20008": "New York", "30019": "Philadelphia", "30030": "Washington", "40022": "Atlanta",
+        "40034": "Miami", "50066": "Chicago", "90154": "Los Angeles"}
+agencies = {}
+for r in ntd:
+    if r["report_year"] != "2024" or r["mode"] not in KEEP or r["ntd_id"] not in CITY:
+        continue
+    a = agencies.setdefault(r["ntd_id"], {})
+    m = a.setdefault(r["mode"], {"opex": 0.0, "upt": 0.0, "vrm": 0.0, "fare": 0.0})
+    for k, f in (("opex", "total_operating_expenses"), ("upt", "unlinked_passenger_trips"),
+                 ("vrm", "vehicle_revenue_miles"), ("fare", "fare_revenues_earned")):
+        m[k] += float(r.get(f) or 0)
+share = {}
+for i, a in agencies.items():
+    tot = {k: sum(v[k] for v in a.values()) for k in ("opex", "upt", "vrm", "fare")}
+    share[i] = {k: a["HR"][k] / tot[k] for k in tot}
+
+# T1 (C): subway share of agency operating cost. Our 36% for the TTC equals the subway's share of vehicle-km
+# (81.4 of 232.2 M km = 35.0%, ttc-2024-conventional). Same rule applied to US agencies:
+ttc_carkm_share = 81.363 / 232.205
+test("mode_share", "C", "Subway share of operating cost",
+     "Subway's share of the agency's vehicle-km (our 36% for the TTC; its car-km share is 35%)",
+     [{"label": CITY[i], "est": s["vrm"], "act": s["opex"], "where": "other",
+       "note": f"car-km rule {s['vrm']:.0%}, actual {s['opex']:.0%}"} for i, s in share.items()],
+     "Subway operating cost (both lines)")
+
+# T2 (B): fares split by boardings
+test("fare_split", "B", "Splitting fare revenue by boardings",
+     "Each mode gets fare revenue in proportion to its boardings (how we split TTC fares between lines)",
+     [{"label": CITY[i], "est": s["upt"], "act": s["fare"], "where": "other",
+       "note": f"boardings rule {s['upt']:.0%}, actual {s['fare']:.0%}"} for i, s in share.items()],
+     "Fares paid by each line's riders", "US systems mostly charge more for rail; the TTC's flat fare makes this rule safer in Toronto")
+
+# T3 (C): traction electricity per car-km (3.0 kWh/car-km in the subway CO2 estimate)
+svc = {(r["_5_digit_ntd_id"], r["report_year"]): r for r in json.load(open("sources/backtest/ntd-service-HR-all.json"))}
+eng = json.load(open("sources/backtest/ntd-energy-HR-all.json"))
+HR_CITY = {"10003": "Boston (MBTA)", "20008": "New York (MTA subway)", "20075": "Philadelphia–NJ (PATCO)", "20098": "New York–NJ (PATH)",
+           "30019": "Philadelphia (SEPTA)", "30030": "Washington (Metro)", "30034": "Baltimore", "40022": "Atlanta (MARTA)",
+           "40034": "Miami", "50066": "Chicago (CTA)", "90003": "San Francisco (BART)", "90154": "Los Angeles"}
+kwh_cases = []
+for e in eng:
+    if e["report_year"] != "2024":
+        continue
+    s = svc.get((e["ntd_id"], "2024"))
+    kwh = float(e.get("electric_propulsion_kwh") or 0)
+    if not s or kwh <= 0:
+        continue
+    car_km = float(s["actual_vehicles_passenger_car_miles"]) * 1.609344
+    if car_km < 5e6:  # skip very small systems
+        continue
+    kwh_cases.append({"label": HR_CITY.get(e["ntd_id"], e["agency"][:30]), "est": 3.0,
+                      "act": kwh / car_km, "where": "other", "note": f"{kwh / car_km:.2f} kWh/car-km"})
+test("kwh", "C", "Subway traction energy per car-km", "3.0 kWh per car-km (used for the subway CO2 estimate)",
+     kwh_cases, "Subway CO2 (not a cost)")
+
+# T4 (D): average trip length on a subway line, from line length.
+# Single-line US heavy-rail systems: route length = directional route miles / 2.
+SINGLE = {"90002": "Honolulu", "40094": "San Juan", "40034": "Miami", "30034": "Baltimore", "20075": "PATCO (Philadelphia–NJ)",
+          "20099": "Staten Island", "50015": "Cleveland"}
+pts = []
+for (i, y), s in svc.items():
+    if y == "2024" and i in SINGLE:
+        L = float(s["directional_route_miles"]) / 2 * 1.609344
+        t = float(s["average_passenger_trip_length_aptl_"]) * 1.609344
+        pts.append((SINGLE[i], L, t))
+ratio_ours = {"l2": d["l2"]["trip_km"] / d["l2"]["length_km"], "l1": d["l1"]["trip_km"] / d["l1"]["length_km"]}
+# Method under test: trip = (our ratio, ~0.26 of line length) x line length
+r_mean = (ratio_ours["l1"] + ratio_ours["l2"]) / 2
+test("trip_len", "D", "Trip length from line length",
+     f"Trip ≈ {r_mean:.2f} × line length (the ratio implied by our Line 1 and Line 2 assumptions)",
+     [{"label": n, "est": r_mean * L, "act": t, "where": "other", "note": f"{L:.0f} km line, {t:.1f} km trips"} for n, L, t in pts],
+     "Trip length (subways: per passenger-km figures only; roads: everything per rider-year)")
+# what the US systems imply for Toronto (geometric-mean ratio)
+r_us = math.exp(sum(math.log(t / L) for _, L, t in pts) / len(pts))
+trip_implied = {k: r_us * d[k]["length_km"] for k in ("l1", "l2")}
+
+# ====================================================================== roads
+# T5 (C): car occupancy 1.15. GTHA Cordon Count 2001-2022 (dmg-cordon-2022-trends), Table 10, expressways, 6:00-19:00
+test("occupancy", "C", "Car occupancy on GTHA expressways", "1.15 people per car",
+     [{"label": "GTHA expressways 2016, peak direction", "est": 1.15, "act": 1.15, "where": "toronto", "note": "measured 1.15"},
+      {"label": "GTHA expressways 2016, counter-peak", "est": 1.15, "act": 1.16, "where": "toronto", "note": "measured 1.16"},
+      {"label": "GTHA expressways 2022, peak direction", "est": 1.15, "act": 1.09, "where": "toronto", "note": "measured 1.09"},
+      {"label": "GTHA expressways 2022, counter-peak", "est": 1.15, "act": 1.08, "where": "toronto", "note": "measured 1.08"}],
+     "All road per-rider-year figures")
+
+# T6 (C): truck share 8%
+test("trucks", "C", "Truck share of traffic", "8% of vehicles are medium or heavy trucks",
+     [{"label": "Toronto–Peel screenline 2022 (crosses 401, 427, 409, QEW)", "est": 0.08, "act": (28049 + 23111) / (315345 + 354947),
+       "where": "toronto", "note": "13-hour count, both directions"},
+      {"label": "Toronto–Peel screenline 2016", "est": 0.08, "act": (35113 + 28999) / (425339 + 378448), "where": "toronto",
+       "note": "13-hour count, both directions"},
+      {"label": "401 at its busiest point (MTO: up to 40,000 trucks/day)", "est": 0.08, "act": 40000 / 430000, "where": "toronto",
+       "note": "≈430,000 vehicles/day there"},
+      {"label": "US urban Interstates 2024 (FHWA VM-1)", "est": 0.08, "act": (21600 + 49968) / 582579, "where": "other",
+       "note": "single-unit + combination trucks"}],
+     "Road cost shared by cars; car trips")
+
+# T7 (C): weekday-to-annual-average factor 0.90 (Gardiner-DVP traffic)
+test("weekday", "C", "Weekday to annual-average traffic", "Average day = 0.90 × average weekday",
+     [{"label": "407 ETR 2024", "est": 0.90, "act": 114.681e6 / (361270 * 366), "where": "toronto",
+       "note": "114.7 M trips; 361,270 per workday"},
+      {"label": "407 ETR 2023", "est": 0.90, "act": 110.844e6 / (350747 * 365), "where": "toronto",
+       "note": "110.8 M trips; 350,747 per workday"}],
+     "Gardiner–DVP traffic")
+
+# T8 (C): fuel use 9 L/100 km (cars), 35 L/100 km (trucks): on-road fleet averages
+L100 = lambda mpg: 235.215 / mpg
+test("fuel", "C", "On-road fuel use", "Cars 9 L/100 km; trucks 35 L/100 km",
+     [{"label": "US light-duty fleet 2024 (FHWA VM-1)", "est": 9.0, "act": L100(23.4), "where": "other", "note": f"{L100(23.4):.1f} L/100 km"},
+      {"label": "US short-wheelbase cars & SUVs 2024", "est": 9.0, "act": L100(25.6), "where": "other", "note": f"{L100(25.6):.1f} L/100 km"},
+      {"label": "Canadian light vehicles 2009 (NRCan vehicle survey)", "est": 9.0, "act": 10.65, "where": "canada", "note": "10.6–10.7 L/100 km"},
+      {"label": "US combination trucks 2024", "est": 35.0, "act": L100(7.1), "where": "other", "note": f"{L100(7.1):.1f} L/100 km"},
+      {"label": "US single-unit trucks 2024", "est": 35.0, "act": L100(8.1), "where": "other", "note": f"{L100(8.1):.1f} L/100 km"}],
+     "Fuel taxes and CO2 (not the public cost)")
+
+# T9 (C): road O&M = lane-km x MTO provincial average ($15.6k/lane-km) x 2 for urban roads
+mto = 635e6 / 40662
+EUR05 = 2.16  # 2005 EUR -> 2024 CAD (as in model.py)
+gard_lane_km = 13.5 * 6 + 35 * 18 / 33  # through lanes + its share of ramps
+dvp_lane_km = 15.0 * 6
+test("om_rule", "C", "Road upkeep (O&M) per lane-km",
+     "Lane-km × MTO's provincewide average ($15.6k) × 2 for urban roads (× 1 for inter-urban networks)",
+     [{"label": "Gardiner (City of Toronto, 2011: $12 M/yr)", "est": gard_lane_km * mto * 2, "act": 12e6 * to24(2011),
+       "where": "toronto", "note": "elevated structure"},
+      {"label": "DVP (City of Toronto, 2015: ≈$0.4 M/yr)", "est": dvp_lane_km * mto * 2, "act": 0.4e6 * to24(2015),
+       "where": "toronto", "note": "probably excludes winter work"},
+      {"label": "German federal motorways (2005)", "est": mto, "act": 39383 / 4.5 * EUR05, "where": "other",
+       "note": "federal spending only"},
+      {"label": "Austrian motorways, ASFINAG (2006)", "est": mto, "act": 108406 / 4.5 * EUR05, "where": "other", "note": "routine maintenance and operation"},
+      {"label": "Swiss national roads (2005)", "est": mto, "act": (78867 + 99053) / 4.5 * EUR05, "where": "other",
+       "note": "includes management and finance"}],
+     "401 O&M; the DVP part of Gardiner–DVP O&M")
+
+# T10 (B): pricing a whole train fleet from one funding announcement (Line 1 trains)
+tr_announce = 236.7e6 / 78  # 2010, all-in announced cost per car (canada.ca H114/10)
+tr_contract = (473e6 * CPI[2010] / CPI[2006] + 378e6) / 420  # 2006 base order 234 cars + 2010 option 186 cars (Bombardier / Metro Magazine)
+test("fleet", "B", "Pricing a fleet from one order",
+     "Per-car cost of the 2010 funding announcement (78 cars) × fleet size",
+     [{"label": "Toronto Rocket: all 420 contracted cars", "est": tr_announce * 420, "act": tr_contract * 420, "where": "toronto",
+       "note": "contract value excludes the TTC's own costs"}],
+     "Line 1 trains")
+
+# T11 (D): 1950s-60s Toronto expressway construction costs, leave-one-out
+hist = [("Gardiner, Humber–Don (1965, mostly elevated)", 103e6 * to24(1965), 13.5 * 6),
+        ("Don Valley Parkway (1966)", 40e6 * to24(1966), 15.0 * 6),
+        ("401 Toronto Bypass (1956)", 17e6 * to24(1956), 37 * 4)]
+cases = []
+for j, (lab, cost, lk) in enumerate(hist):
+    others = [c / l for k, (_, c, l) in enumerate(hist) if k != j]
+    pred = math.exp(sum(math.log(x) for x in others) / len(others)) * lk
+    cases.append({"label": lab, "est": pred, "act": cost, "where": "toronto",
+                  "note": f"actual ${cost / lk / M:.1f} M per lane-km (2024 $)"})
+test("hist_road", "D", "Old road cost from other roads",
+     "Predict each road's cost from the other two roads' average cost per lane-km (leave-one-out)",
+     cases, "401 original construction (its 1960s widening cost is unpublished)")
+
+# T12 (D): road replacement cost per lane-km vs. built or contracted projects (2024 C$)
+PPP = 1.22
+road_ours = d["optimal"]["bench"]["road_per_lane_km"]["h401_repl"]
+road_cmp = [
+    ("Hwy 427 extension, Vaughan (2017 contract)", 616e6 * to24(2017) / (4.5 * 8 + 2.1 * 6 + 1.5 * 2 + 2.5 * 4), "toronto",
+     "new lanes; contract includes 30 years of maintenance"),
+    ("Hwy 401 widening, Mississauga–Milton (2018 contract)", 639.8e6 * to24(2018) / (18 * 5), "toronto", "per added lane-km"),
+    ("US urban freeway, normal cost (FHWA)", d["optimal"]["bench"]["road_per_lane_km"]["fhwa_urban_normal"], "other", "added lane"),
+    ("US urban freeway, high cost (FHWA)", d["optimal"]["bench"]["road_per_lane_km"]["fhwa_urban_high"], "other", "added lane"),
+    ("Gardiner elevated rehabilitation (City, 2015 estimate)", 2.6e9 * to24(2015) / (7 * 6), "toronto", "≈7 km × 6 lanes"),
+]
+test("repl_road", "D", "Road rebuild cost per lane-km", f"${road_ours / M:.1f} M per lane-km all-in (our 401 replacement cost)",
+     [{"label": n, "est": road_ours, "act": v, "where": w, "note": f"${v / M:.1f} M per lane-km. {nt}"} for n, v, w, nt in road_cmp],
+     "401 and Gardiner–DVP replacement cost")
+
+# T13 (C): subway replacement cost per km vs. Canadian projects (2024 C$/km)
+sub_ours = 1.15e9
+sub_cmp = [
+    ("Toronto–York Spadina extension (built, 2017)", 3.2e9 * to24(2017) / 8.6, "toronto"),
+    ("Sheppard subway (built, 2002)", 0.98e9 * to24(2002) / 5.5, "toronto"),
+    ("Vancouver Broadway subway (2018 budget)", 2.83e9 * to24(2018) / 5.7, "canada"),
+    ("Yonge North extension (2019 estimate)", 5.6e9 * to24(2019) / 8.0, "toronto"),
+    ("Scarborough extension (2025 estimate)", 10.2e9 * to24(2025) / 7.8, "toronto"),
+    ("Ontario Line (2026 estimate)", 34e9 * to24(2025) / 15.6, "toronto"),
+]
+test("repl_sub", "C", "Subway rebuild cost per km", "$1.15 B per km (our Line 1 and Line 2 replacement cost)",
+     [{"label": n, "est": sub_ours, "act": v, "where": w, "note": f"${v / 1e9:.2f} B per km"} for n, v, w in sub_cmp],
+     "Line 1 and Line 2 replacement cost")
+
+# T14 (C/D, forecasting): how far early estimates of Toronto projects sat below the later figure (real terms)
+grow = [
+    ("Toronto–York Spadina: 2006 estimate → 2016 final", 2.09e9 * to24(2006), 3.2e9 * to24(2016)),
+    ("Scarborough extension: 2019 → 2025 estimate", 5.5e9 * to24(2019), 10.2e9 * to24(2025)),
+    ("Ontario Line: 2019 → 2026 estimate", 10.9e9 * to24(2019), 34e9 * to24(2025)),
+]
+test("overrun", "C", "Early estimates vs. later figures", "Use the project's early published estimate",
+     [{"label": n, "est": a, "act": b, "where": "toronto", "note": f"+{b / a - 1:.0%} in real terms"} for n, a, b in grow],
+     "Replacement costs built from current estimates",
+     "World sample (Flyvbjerg et al., 258 projects): rail +44.7% (sd 38.4), roads +20.4% (sd 29.9), bridges and tunnels +33.8% (sd 62.4)")
+FLYV = {"rail": (44.7, 38.4, 58), "bridges_tunnels": (33.8, 62.4, 33), "roads": (20.4, 29.9, 167)}
+
+# T15 (A): published capital plans vs. what is spent. TTC 2023 capital budget, Table 9 (ttc-2024-budget-capital-plan)
+test("budget", "A", "Published budgets vs. spending", "Take the published budget as the cost",
+     [{"label": "TTC base capital 2023 (infrastructure)", "est": 871.1, "act": 783.2, "where": "toronto", "note": "90% spent"},
+      {"label": "TTC base capital 2023 (vehicles)", "est": 490.9, "act": 419.6, "where": "toronto", "note": "85% spent"},
+      {"label": "TTC base capital 2023 (total)", "est": 1362.0, "act": 1202.8, "where": "toronto", "note": "88% spent"}],
+     "Gardiner–DVP renewal; Line 2 trains; Line 1 signalling",
+     "Year-end projection at period 9; underspending is mostly delay, so it moves costs later more than it lowers them")
+
+T = {t["key"]: t for t in TESTS}
+
+# ---------------------------------------------------------------- pooled error by grade
+# Pool = root-mean-square of the test sigmas (each test weighted equally, not each case).
+POOL = {}
+for gr in "ABCD":
+    ss = [t["sigma"] for t in TESTS if t["grade"] == gr and t["key"] not in ("overrun",)]
+    POOL[gr] = math.sqrt(sum(s * s for s in ss) / len(ss)) if ss else None
+POOL["A"] = max(POOL["A"], 0.10)  # floor: CPI conversion and scope differences
+_c = [t["sigma"] for t in TESTS if t["grade"] == "C" and t["key"] not in ("overrun", "om_rule")]
+POOL_C_EX_OM = math.sqrt(sum(x * x for x in _c) / len(_c))
+
+# ---------------------------------------------------------------- 407 cross-check of road trip length
+# If trips on a long road average 23.2 km (407 ETR 2024: 2,657.9 M vkm / 114.7 M trips), what is the
+# average distance driven inside a 27-km window of it? Exponential trip lengths, uniform entry points.
+def window_mean(mean_km, window, road=400.0, n=200000, seed=1):
+    rnd = random.Random(seed)
+    tot, cnt = 0.0, 0
+    a0 = (road - window) / 2
+    a1 = a0 + window
+    for _ in range(n):
+        s = rnd.uniform(0, road)
+        e = s + rnd.expovariate(1 / mean_km)
+        ov = min(e, a1) - max(s, a0)
+        if ov > 0:
+            tot += ov
+            cnt += 1
+    return tot / cnt
+trip407 = 2657.871e6 / 114.681e6
+xcheck = {"trip_407": trip407, "h401_window": window_mean(trip407, 27), "gdvp_window": window_mean(trip407, 33),
+          "h401_window_15": window_mean(15, 27), "gdvp_window_15": window_mean(15, 33)}
+
+# ---------------------------------------------------------------- Monte Carlo on the totals
+# Each uncertain input gets a log-normal error with the sigma of its own back-test where one exists,
+# otherwise its grade's pooled sigma. Centred on our estimate (no bias correction). Inputs independent.
+S = {
+    "A": POOL["A"], "B": POOL["B"], "C": POOL["C"], "D": POOL["D"],
+    "mode_share": T["mode_share"]["sigma"], "fleet": T["fleet"]["sigma"],
+    "repl_sub": math.sqrt(T["repl_sub"]["sigma"] ** 2), "repl_road": T["repl_road"]["sigma"],
+    "om_rule": T["om_rule"]["sigma"], "occupancy": T["occupancy"]["sigma"], "trucks": T["trucks"]["sigma"],
+    "weekday": T["weekday"]["sigma"], "trip_len": T["trip_len"]["sigma"], "hist_road": T["hist_road"]["sigma"],
+}
+# what each line item uses (key into S)
+USE = {
+    "l1": {"amort_hist": "A", "amort_repl": "repl_sub", "trains": "fleet", "atc": "A", "other_sogr": "C", "opex": "mode_share", "boardings": None},
+    "l2": {"amort_hist": "B", "amort_repl": "repl_sub", "trains": "A", "atc": "C", "other_sogr": "C", "opex": "mode_share", "boardings": None},
+    "h401": {"amort_hist": "hist_road", "amort_repl": "repl_road", "rehab": "C", "om": "om_rule",
+             "trip": "trip_len", "occ": "occupancy", "trucks": "trucks", "vkm": "A"},
+    "gdvp": {"amort_hist": "B", "amort_repl": "repl_road", "rehab": "A", "om_gardiner": "B", "om_dvp": "om_rule",
+             "trip": "trip_len", "occ": "occupancy", "trucks": "trucks", "vkm": "weekday"},
+}
+LINE_SHARE_SIGMA = 0.05  # route-km, boardings and car-km keys agree within about 5%
+BOARD_SIGMA = 0.05  # weekday line counts are published; only the weekday-to-annual step is shared
+
+def ln(rnd, s):
+    return math.exp(rnd.gauss(0, s)) if s else 1.0
+
+def pct(xs, p):
+    xs = sorted(xs)
+    k = (len(xs) - 1) * p
+    f = math.floor(k)
+    return xs[f] + (xs[min(f + 1, len(xs) - 1)] - xs[f]) * (k - f)
+
+N = 20000
+rnd = random.Random(2024)
+sims = {k: {"hist": [], "repl": [], "net_hist": [], "net_repl": []} for k in USE}
+ratio_sims = {"l2_h401_hist": [], "l2_h401_repl": [], "l1_h401_hist": [], "gdvp_h401_hist": [], "l2_h401_net": [], "l1_h401_net": []}
+dvp_om = 15.0 * 6 * mto * 2
+for _ in range(N):
+    res = {}
+    for key in ("l1", "l2"):
+        L = d[key]
+        u = USE[key]
+        k = 480 / (L["boardings_M"] * M)
+        a = {x: L["annual_M"][x] * M for x in ("amort_hist", "amort_repl", "trains", "atc", "other_sogr", "opex")}
+        f = {x: ln(rnd, S[u[x]]) for x in a}
+        f["opex"] *= ln(rnd, LINE_SHARE_SIGMA)
+        fb = ln(rnd, BOARD_SIGMA)
+        common = sum(a[x] * f[x] for x in ("trains", "atc", "other_sogr", "opex"))
+        hist = (common + a["amort_hist"] * f["amort_hist"]) * k / fb
+        repl = (common + a["amort_repl"] * f["amort_repl"]) * k / fb
+        res[key] = (hist, repl)
+    for key in ("h401", "gdvp"):
+        R = d[key]
+        u = USE[key]
+        a = {x: R["annual_M"][x] * M for x in ("amort_hist", "amort_repl", "rehab", "om")}
+        f = {x: ln(rnd, S[u[x]]) for x in ("amort_hist", "amort_repl", "rehab")}
+        if key == "gdvp":
+            om = (a["om"] - dvp_om) * ln(rnd, S[u["om_gardiner"]]) + dvp_om * ln(rnd, S[u["om_dvp"]])
+        else:
+            om = a["om"] * ln(rnd, S[u["om"]])
+        ts0 = R["truck_share"]
+        ts = min(0.3, ts0 * ln(rnd, S[u["trucks"]]))
+        seg_km = 27 if key == "h401" else 33
+        trip = min(seg_km, R["trip_km"] * ln(rnd, S[u["trip"]]))
+        scale = (trip / R["trip_km"]) / (ln(rnd, S[u["occ"]]) * ln(rnd, S[u["vkm"]])) * (1 + 1.5 * ts0) / (1 + 1.5 * ts)
+        k = R["k"]  # $/rider-year per $ of annual cost, at central inputs
+        cur = a["rehab"] * f["rehab"] + om
+        res[key] = ((cur + a["amort_hist"] * f["amort_hist"]) * k * scale, (cur + a["amort_repl"] * f["amort_repl"]) * k * scale)
+    for key in res:
+        sims[key]["hist"].append(res[key][0])
+        sims[key]["repl"].append(res[key][1])
+        nonpub = d[key]["nonpublic_ry"]  # fares and TTC revenue are published (A); held fixed
+        sims[key]["net_hist"].append(res[key][0] - nonpub)
+        sims[key]["net_repl"].append(res[key][1] - nonpub)
+    ratio_sims["l2_h401_net"].append((res["l2"][0] - d["l2"]["nonpublic_ry"]) / res["h401"][0])
+    ratio_sims["l1_h401_net"].append((res["l1"][0] - d["l1"]["nonpublic_ry"]) / res["h401"][0])
+    ratio_sims["l2_h401_hist"].append(res["l2"][0] / res["h401"][0])
+    ratio_sims["l2_h401_repl"].append(res["l2"][1] / res["h401"][1])
+    ratio_sims["l1_h401_hist"].append(res["l1"][0] / res["h401"][0])
+    ratio_sims["gdvp_h401_hist"].append(res["gdvp"][0] / res["h401"][0])
+
+def summ(xs):
+    return {"p05": pct(xs, 0.05), "p10": pct(xs, 0.10), "p50": pct(xs, 0.50), "p90": pct(xs, 0.90), "p95": pct(xs, 0.95)}
+
+mc = {k: {b: summ(v[b]) for b in v} for k, v in sims.items()}
+for key in ("l1", "l2", "h401", "gdvp"):
+    mc[key]["hist"]["central"] = d[key]["ry"]["total_hist"]
+    mc[key]["repl"]["central"] = d[key]["ry"]["total_repl"]
+for key in ("l1", "l2", "h401", "gdvp"):
+    mc[key]["net_hist"]["central"] = d[key]["net_public_ry"]["hist"]
+    mc[key]["net_repl"]["central"] = d[key]["net_public_ry"]["repl"]
+mc["ratios"] = {k: summ(v) for k, v in ratio_sims.items()}
+mc["ratios"]["l2_h401_net"]["central"] = d["l2"]["net_public_ry"]["hist"] / d["h401"]["ry"]["total_hist"]
+mc["ratios"]["l1_h401_net"]["central"] = d["l1"]["net_public_ry"]["hist"] / d["h401"]["ry"]["total_hist"]
+mc["ratios"]["l2_h401_hist"]["central"] = d["l2"]["ry"]["total_hist"] / d["h401"]["ry"]["total_hist"]
+mc["ratios"]["l2_h401_repl"]["central"] = d["l2"]["ry"]["total_repl"] / d["h401"]["ry"]["total_repl"]
+mc["ratios"]["l1_h401_hist"]["central"] = d["l1"]["ry"]["total_hist"] / d["h401"]["ry"]["total_hist"]
+mc["ratios"]["gdvp_h401_hist"]["central"] = d["gdvp"]["ry"]["total_hist"] / d["h401"]["ry"]["total_hist"]
+mc["p_l2_gt_h401_hist"] = sum(1 for r in ratio_sims["l2_h401_hist"] if r > 1) / N
+mc["p_gdvp_gt_h401_hist"] = sum(1 for r in ratio_sims["gdvp_h401_hist"] if r > 1) / N
+
+# what the tests suggest about specific central values (reported, not applied)
+hints = {
+    "subway_share_bias": T["mode_share"]["bias"],
+    "subway_share_if_corrected": 0.36 / T["mode_share"]["bias"],
+    "fleet_bias": T["fleet"]["bias"],
+    "occupancy_2022": 1.085,
+    "trip_implied": trip_implied, "trip_ratio_us": r_us,
+    "dvp_om_city_2024": 0.4e6 * to24(2015) / M, "dvp_om_rule_M": dvp_om / M,
+}
+
+out = {"tests": TESTS, "pool": POOL, "pool_c_ex_om": POOL_C_EX_OM, "sigma_used": S, "use": USE, "mc": mc, "N": N, "xcheck": xcheck, "hints": hints,
+       "flyvbjerg": FLYV, "line_share_sigma": LINE_SHARE_SIGMA, "board_sigma": BOARD_SIGMA}
+write_output("backtest", out, doc=__doc__, reads=["model", "sources/backtest/"])
+
+# ---------------------------------------------------------------- console summary
+for t in TESTS:
+    print(f"{t['key']:11s} {t['grade']} n={t['n']} sigma={t['sigma']:.2f} (×{math.exp(t['sigma']):.2f}) bias×{t['bias']:.2f}  ",
+          ", ".join(f"{c['ratio']:.2f}" for c in t["cases"]))
+print("pool", {k: round(v, 2) for k, v in POOL.items()})
+print("xcheck", {k: round(v, 1) for k, v in xcheck.items()})
+print("trip implied", {k: round(v, 1) for k, v in trip_implied.items()}, round(r_us, 3))
+for k in ("l1", "l2", "h401", "gdvp"):
+    for b in ("hist", "repl", "net_hist"):
+        s_ = mc[k][b]
+        print(k, b, f"central {s_['central']:.0f}  p10 {s_['p10']:.0f}  p50 {s_['p50']:.0f}  p90 {s_['p90']:.0f}  p05 {s_['p05']:.0f} p95 {s_['p95']:.0f}")
+print({k: {kk: round(vv, 1) for kk, vv in v.items()} for k, v in mc["ratios"].items()})
+print("P(L2>401)", mc["p_l2_gt_h401_hist"], "P(GDVP>401)", mc["p_gdvp_gt_h401_hist"])

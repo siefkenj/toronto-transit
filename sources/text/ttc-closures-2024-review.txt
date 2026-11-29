@@ -1,0 +1,2292 @@
+                                                                              For Action
+
+
+Subway and Streetcar State of Good Repair, Expansion and
+Modernization – 2024 Review and 2025/2026 Forecast
+
+Date: January 27, 2025
+To: TTC Board
+From: Chief Operations and Infrastructure Officer
+
+Summary
+
+This report summarizes the work achieved and the infrastructure enhancements made
+using subway closures and streetcar diversions in 2024, including initiatives
+implemented to improve service during closures and diversions. It also provides
+forecasting for state of good repair, modernization and expansion work on our subway
+and streetcar networks for 2025 and 2026, along with associated closures and
+diversions, and challenges being faced. These challenges include limited non-revenue
+work opportunities in conjunction with an increase in enhanced modernization and
+expansion projects creating a dual demand on resource allocation and track occupancy.
+
+The TTC will review options to remain in a state-of-good-repair, while accommodating
+enhancement, including extending closure boundaries, multi-day subway closures, and
+modifying the nightly early subway closure time from 11 p.m. to 10 p.m. The TTC
+intends to present these options to the Board in late 2025.
+
+Recommendations
+
+It is recommended that the TTC Board:
+
+   Endorse the 2025 Subway Closures and Streetcar Diversions Forecast.
+
+   Direct staff to forward this report to the General Manager, Transportation Services,
+   City of Toronto for information.
+
+Financial Summary
+
+Closures and Diversions
+
+Incremental operating costs associated with the use of bus replacement service for
+streetcar diversions and subway closures are funded from respective capital project
+budgets.
+
+
+Subway and Streetcar SOGR, Expansion and Modernization – 2024 Review and 2025/2026 Forecast
+                                                                                   Page 1 of 39
+Subway closure costs are variable and dependent upon the duration and distance of the
+closure territory, along with the complexity of the work. The cost for each closure is
+attributed to the incremental costs for buses, advertising, and staffing. This includes
+Operators, contracted customer service support staff, TTC staff to supervise the
+closure, paid duty police officers, and parking enforcement officers. The average
+subway early closure cost is approximately $35,000 per evening and the average full,
+two-day weekend closure cost is $500,000 per weekend ($250,000 per day).
+
+The 2025 Subway Closures and Streetcar Diversions Forecast includes requirements
+associated with the delivery of various TTC infrastructure state-of-good-repair (SOGR)
+projects and Engineering, Construction and Expansion (ECE) projects, such as
+Automatic Train Control (ATC) on Line 2, Station Finishes and Pump Replacement
+projects. Bus replacement costs are funded in the TTC’s 2025-2034 Capital Budget and
+Plan, which was approved by the TTC Board at its meeting of January 10, 2025, and to
+be considered by City Council at its Special Meeting on February 11, 2025.
+
+Bus replacement costs for City and Metrolinx projects are recovered by the respective
+organizations. For the Provincial Priority Subway Expansion (PPSE) programs, other
+than Line 5 and Line 6, the TTC is anticipating that all incremental costs to maintain
+service capacity through construction activities will be funded by Metrolinx. Specific
+arrangements under the PPSE programs are subject to the finalization of a service
+disruption policy. The 2025 Operating Budget includes operating costs and recoveries
+of $13.0 million, which was approved by the TTC Board at its meeting of January 10,
+2025, and to be considered by City Council at its Special Meeting on February 11, 2025.
+
+Work Cars
+
+Work planned during subway closures are reliant on work cars to aide in the
+performance of the scheduled activities. As such, the TTC’s 2025 Operating Budget
+includes $0.8M to bolster work car maintenance and the 2025-2034 Capital Budget and
+Plan includes $35.6 million of approved funding for work car overhauls as well as $62.9
+million toward work car procurements. These investments, as approved by the TTC
+Board on January 10, 2025, and before City Council for consideration on February 11,
+2025, are required to increase reliability and respond to increased demand for work cars
+due to higher capital activity.
+
+The Chief Financial Officer has reviewed this report and agrees with the financial impact
+information.
+
+Equity/Accessibility Matters
+
+The TTC is a proud leader in providing accessible transit in the city of Toronto and
+continues to work toward an inclusive and barrier-free transit system for all customers,
+in accordance with the Accessibility for Ontarians with Disabilities Act (AODA), 2005, as
+accessibility is a key priority of the organization. All projects and programs are designed
+to be AODA compliant. Providing reliable and accessible transit service includes
+conducting necessary inspections and infrastructure repairs on the transit system, while
+minimizing the impact on customers.
+Subway and Streetcar SOGR, Expansion and Modernization – 2024 Review and 2025/2026 Forecast
+                                                                                   Page 2 of 39
+Service closures result in route diversions and other temporary changes to transit
+service. These changes affect access to transit service for various TTC customers,
+including families, people with disabilities, and seniors. While the TTC does its best to
+minimize the impact on its customers by replacing regularly scheduled service with
+alternate bus shuttle service between the closure and diversion boundaries, it is
+important to note that shuttle services cannot duplicate the carrying capacity of subway
+trains or streetcars.
+
+Decision History
+
+At its meeting on August 19, 2014, the Board received a report that explained the need
+for, and purpose of, subway closures:
+Explanation of Subway Closures
+
+Each year since 2017, staff have made presentations to the TTC Board on subway
+closures, most recently in January 2024:
+Subway Closures and Streetcar Diversions – 2023 Review and 2024/25 Forecast
+
+Detailed transit network expansion updates have been provided annually since 2021
+and most recently in July 2024:
+July 17, 2024 Transit Network Expansion Update
+
+Issue Background
+
+The TTC is committed to providing safe, reliable, accessible, and efficient service. To do
+so, the TTC performs regular inspections and critical repairs to its subway and streetcar
+infrastructure nightly at the conclusion of service, where possible.
+
+Currently, the subway system opens at 6 a.m., six days a week, and at 8 a.m. on
+Sundays, with a closing time between 2 a.m. and 3 a.m. On weeknights and Saturdays,
+TTC staff have an approximate three-hour timeframe to organize and execute work, and
+from Saturday night into Sunday morning, a five-hour period is available. When taking
+into account the need to set up work zones and move work cars and equipment into
+planned work areas, the actual production time is significantly less. In 2024, the average
+subway production time was one hour and 32 minutes (92 minutes) for work requiring a
+traction power isolation and two hours and five minutes (125 minutes) for work not
+requiring a traction power isolation. For the TTC to continue supporting necessary state-
+of-good-repair programs, capacity improvements, and transit expansion, the current
+closure program requires continuous review. Exploring larger closure boundaries,
+extending closure timing, more aggressive work car procurement to ensure better
+availability/reliability of work cars and consideration toward altering subway service
+hours will ensure better asset reliability.
+
+The streetcar system operates separately from the subway system, with most lines
+operating in revenue service 24 hours a day. Because of this, there is no available non-
+revenue work window, and therefore key capital and operating work requires the
+
+Subway and Streetcar SOGR, Expansion and Modernization – 2024 Review and 2025/2026 Forecast
+                                                                                   Page 3 of 39
+diversion of service, requiring the TTC to provide bus replacement until project
+completion.
+
+With the arrival of new streetcars and the increased demand for streetcar service, the
+network is forecasted to experience an above-average asset deterioration rate and
+increase in required state-of-good-repair work. This coupled with traffic congestion
+throughout the city of Toronto, along with aging City assets requiring replacement and
+Metrolinx transit expansion initiatives, significant scheduling challenges are anticipated.
+
+Subway Closures
+
+The various types of subway closures utilized to schedule work include:
+
+Weeknight Early Closure: A section of the line is closed early, at 11 p.m. on
+weeknights, Monday to Friday. This approach was trialed in the fall of 2018 and was
+fully implemented in 2019 and has been utilized since. The TTC is considering an
+earlier closure time of 10 p.m. during weeknight early subway closures in 2025 and
+beyond to accommodate growing demands.
+
+One Day Weekend Closure (Single Day): A section of the line is closed for one day
+from the end of service the previous night to the start of service the following morning.
+
+Full Weekend Closure: A section of the line is closed for two days from the end of
+service on Friday night to the start of service on Monday morning.
+
+One Day Late Opening: A section of the line is closed, usually on a Sunday, for
+approximately four hours, and regular scheduled service begins at 12 p.m.
+
+Station By-Pass: Whereby trains are operating through the station, but not stopping at
+the station. A variation of this type of closure may result in single platform operations if
+at an end terminal station.
+
+Extended Closures: A section of the line is closed for more than two days, regardless
+of weekday or weekend in an effort to accelerate project work.
+
+A full weekend subway closure offers the equivalent of approximately five weeks of
+regular night work as it provides up to 50 uninterrupted hours of work, allowing for
+multiple work groups to participate. TTC service diversions are co-ordinated internally,
+as well as with the City of Toronto, to keep the level of disruption to TTC customers and
+city commuters to a minimum.
+
+
+
+
+Subway and Streetcar SOGR, Expansion and Modernization – 2024 Review and 2025/2026 Forecast
+                                                                                   Page 4 of 39
+Streetcar Diversions
+
+The TTC typically uses the below strategies to schedule its work on the streetcar
+network. These include:
+
+Nightly Diversion: A section of the line has its service diverted temporarily during off-
+peak service hours, typically from 11 p.m. until 4 a.m.
+
+One Day Diversion: A section of the line has its service diverted for one day, from 11
+p.m. the previous night to the start of service the following morning.
+
+Full Diversion: A section of the line has its service diverted for more than one day.
+Typically, a full diversion is two days from the end of service Friday night to the start of
+service on Monday morning.
+
+Capital Projects: A section of the network is closed for an extended period of time. Co-
+ordination of major capital projects occurs between the TTC and City of Toronto’s
+Engineering and Construction Services Division. These diversions support the TTC’s
+and City’s state-of-good-repair programs requiring streetcar service diversions for
+longer than one board period. A board period is defined as a six-week period where
+Operators select their work based on the service planning schedule.
+During planned subway closures and streetcar diversions, the TTC provides various
+alternate services by:
+
+•   Replacing subway and streetcar service by operating accessible shuttle buses along
+    the affected portion of the subway/streetcar line and adding resources to maintain
+    capacity on other routes affected by the subway closure or streetcar diversion;
+•   Modifying traffic signals to give priority to shuttle buses, minimizing traffic congestion
+    and improving shuttle bus efficiency;
+•   Using scheduled construction buses along routes impacted by subway closures and
+    surface construction projects;
+•   Employing Toronto Police Paid Duty Officers and City Traffic Agents to assist shuttle
+    buses through busy intersections, as well as Toronto Parking Enforcement Officers
+    to enforce parking restrictions along the shuttle route;
+•   Staffing stations and shuttle bus stops with supervisory staff and customer service
+    representatives to provide customer information and respond to the needs of
+    customers. Staff and customer service representatives are trained on the AODA and
+    the Ontario Human Rights Code to respond to the needs of customers;
+•   Communicating to customers in advance of, and during, all closures and diversions
+    through signage, announcements, and social and traditional media outlets;
+
+•   Providing Wheel-Trans buses that are available upon request to assist customers in
+    reaching an accessible subway station;
+
+
+
+Subway and Streetcar SOGR, Expansion and Modernization – 2024 Review and 2025/2026 Forecast
+                                                                                   Page 5 of 39
+•   Using accessible, low-floor buses equipped with ramps and a kneeling feature.
+    These buses have route destination signs as well as automated audible and visual
+    next-stop announcements; and
+
+•   Monitoring compliance of announcements and communications methods through
+    internal auditing processes.
+
+The TTC provides advance notification of subway closures or streetcar diversions and
+temporary and extended service disruptions and delays to customers via:
+
+•   Media releases.
+•   Transit Reporter broadcasting closures and diversions via CityNews 24/7.
+•   Audible and visual displays on video screens on subway platforms and in stations.
+•   Website postings at Service Advisories, on @TTCnotices          (formerly Twitter), on
+    Instagram    and Facebook .
+•   E-mail alerts to customers who registered to My TTC e-Alerts.
+•   Information updates at mywheel-trans.ttc.ca when booking a trip.
+Escalator and elevator disruption information is posted on the TTC website at Elevators
+and escalators planned maintenance. Status is also available by calling 416-539-5438
+(LIFT), Telecommunications Relay Service 1-800-855-0511, or by e-mail at My TTC e-
+Alerts (elevators only).
+
+The TTC works with the City of Toronto and partners (i.e. Metrolinx) to co-ordinate
+diversions for transit expansion and major capital projects. Recently, the TTC has
+partnered with the City’s Strategic Capital Co-ordination Unit to improve and strengthen
+co-ordination in the downtown core to better manage and reduce traffic impacts across
+the city through a five-year outlook lens.
+
+Comments
+
+In 2024, the TTC planned 22 full weekend closures, eight late openings, and 178 nights
+of early closures.
+
+As of December 31, 2024, the actual number of closures executed was 25 full weekend
+closures, two single-day closures, six late openings, 169 nights of early closures, and
+eight days of station by-pass.
+
+Subway closures on Line 1 and Line 2 allowed for key projects to remain on schedule,
+including Easier Access works, Station finishes work, Eglinton Crosstown Light Rail
+Transit (ECLRT), York Mills full turnout replacement, Scarborough Subway Extension
+(SSE), addressing numerous Restricted Speed Zones and the Warden and Chester
+track full turnout replacements.
+
+Major Capital Projects
+Subway and Streetcar SOGR, Expansion and Modernization – 2024 Review and 2025/2026 Forecast
+                                                                                   Page 6 of 39
+Here is a brief outline of the major project work completed in 2024 on a few key projects
+as a result of capitalizing on time offered by the subway closure program:
+
+•   Easier Access Project
+           o This program includes the installation of elevators, accessible doors, and
+             updated signage and wayfinding at all subway stations. In 2024, work was
+             performed concurrently at 15 stations, and the construction of Lawrence
+             Station Easier Access required four early access, one single-day, and two
+             full weekend subway closures.
+
+•   Station Finishes Project
+           o This program includes the replacement of ceiling and wall finishes at
+              Queen’s Park and St Patrick stations to modernize the station
+              aesthetics. In 2024, several closures were utilized to paint tunnel liners
+              and to install bolts and framing to support new, porcelain enamel panels;
+              work best executed with no subway service operating.
+
+Transit Expansion Projects
+
+•   Eglinton Crosstown Light Rail Transit (ECLRT) Project
+           o Due to the execution of available track time during 2024 subway closures,
+              most of the work at Eglinton Station is complete and the work is
+              anticipated to be completed in Q1 2025.
+
+•   Scarborough Subway Extension (SSE) Project
+          o Due to various subway closures, electrical cabling relocations work was
+             completed to accelerate the future tunnel extension work as part of the
+             SSE 2024 planned early works program.
+
+•   Yonge North Subway Extension (YNSE) Project
+         o Similar to the SSE, the required planned duct structure and power cabling
+            work between Finch Traction Power Substation (TPSS) and Station, tail
+            track modifications, electrical, and communications were completed in
+            2024.
+
+Ongoing State of Good Repair Work
+
+As a result of the closures, the following SOGR capital work was completed:
+   o Installation of 7,260 feet of track running rail, six full turnout replacements, and
+       13 turnout major maintenance programs on both Line 1 and Line 2.
+   o Two full turnout replacements and 3,400 feet of complete track renewal within
+       Wilson, Greenwood, and Davisville yards.
+   o Installation of 1,000 feet of rail fastening systems, delivering high vibration and
+       noise attenuation features.
+   o Re-profiling of 85,000 feet of mainline running-rail.
+   o Executing work associated with the removal of 153 Restricted Speed Zones as of
+       November 25, 2024.
+Subway and Streetcar SOGR, Expansion and Modernization – 2024 Review and 2025/2026 Forecast
+                                                                                   Page 7 of 39
+2024 Streetcar Diversion Review
+
+In 2024, the TTC planned 26 full weekend diversions, 46 nightly diversions, and 13
+capital projects.
+
+As of December 31, 2024, the actual number of diversions executed in 2024 was 24 full
+diversions, 42 nightly diversions, and 12 capital projects.
+
+Major Capital Projects
+
+These projects are planned within a streetcar diversion and are co-ordinated to maintain
+infrastructure assets in a state of good repair. In 2024, the following major capital
+projects were completed involving TTC streetcar track and/or overhead assets replaced,
+co-ordinated, and bundled with other municipal works as result of the streetcar diversion
+program.
+
+Ongoing projects as of January 1, 2025
+        o Fleet Loop - carry over from 2024 schedule.
+        o Bloor Loop - carry over from 2024 schedule.
+        o Spadina (Bloor to College) - delayed from 2024 schedule.
+
+Completed projects as of January 1, 2025
+        o St Clair West Station
+        o Bathurst (St Clair to Bloor)
+        o Spadina (King to Queens Quay)
+        o Queens Quay (Spadina to Bay); Lower Spadina and Queens Quay
+        o Queens Quay (Bathurst to Spadina)
+        o King (Dufferin to Shaw)
+        o Adelaide (Spadina to Church)
+        o Queen and York; York (Queen to Adelaide)
+
+Service Reliability Enhancements
+• SOGR – Car Stop Replacements
+         o The Car Stop Replacement program replaced worn streetcar stop rail in
+             advance of failure.
+         o King and John, King and Portland, Gerrard and Bowmore, Queen and
+             Waverley, Gerrard and De Grassi, St. Clair and Dufferin; St. Clair and
+             Russell Hill, as well as Fleet and Fort York were completed.
+
+•   SOGR – Streetcar Track and Overhead Inspections
+        o Preventative maintenance inspections were done to ensure safe and
+            reliable service.
+        o Inspections were performed under service diversions at Spadina/Bloor
+            Tunnel, Harbourfront Tunnel, and at St Clair West Station.
+
+•   SOGR – Streetcar Track and Overhead Overhaul
+
+Subway and Streetcar SOGR, Expansion and Modernization – 2024 Review and 2025/2026 Forecast
+                                                                                   Page 8 of 39
+           o Scheduled corrective maintenance prevented damage to TTC vehicles
+             and directly improved the safety of passengers, cyclists, and pedestrians.
+           o Track overhauls were completed at Upper Gerrard and Coxwell, King and
+             Church, Queen west of Church, Dundas and Mutual, as well as Fleet and
+             Strachan.
+           o Overhead upgrades and overhauls were completed on Bathurst Street
+             from Bathurst Station to St Clair, Queens Quay, Richmond Street,
+             Adelaide Street and York Street for the Ontario Line By-pass. Overhead
+             upgrades continue on Spadina Avenue between King and College.
+
+•   Expansion Joint Replacement
+         o Queen and Don Valley Parkway, Dundas and Don Valley Parkway,
+             Dundas and Sterling.
+
+•   SOGR – Rail Repair
+        o Corrective maintenance mitigated damage to TTC vehicles and improved
+            the safety of passengers, cyclists, and pedestrians. Rail repairs were
+            completed on Sherbourne and Jarvis, Howard Park from High Park Loop
+            to the east of Roncesvalles, College and Gladstone, Queen and
+            Beaconsfield, as well as Fleet and Strachan.
+
+•   SOGR – Surface Traction Power (STP) and Alternate Feeds
+        o Upgrades were completed on St. Clair Avenue, Spadina south of Adelaide
+            Street, Adelaide Street, Richmond Street, Russel Yard, Fleet Street and
+            Bathurst Street.
+
+In addition to planned streetcar diversions, the TTC also replaces infrastructure during
+unplanned emergencies and closures. For example, when a dump truck damaged the
+overhead network at King Street and Spadina Avenue in December 2024, the TTC not
+only replaced infrastructure, but also upgraded critical electrical contact points of the
+overhead network to streetcars, prolonging the lifespan of both the infrastructure and
+equipment.
+
+2025 Subway/Streetcar Diversion Plan
+
+The 2025 planned closures focus on maintaining assets, while also supporting
+expansion and modernization initiatives. These include:
+
+    •   Keeping aging assets in a state of good repair, especially with FIFA 2026 on the
+        horizon.
+    •   Maximizing available work windows by expanding larger closure boundaries and
+        exploring added time to our nightly early closure program by closing pre-
+        identified sections at 10 p.m., rather than the traditional 11 p.m. start time.
+
+    •   Continue strengthening and building co-ordination strategies with City of Toronto
+        planning teams, including Transportation and Workzone Co-ordination, Special
+        Events Advisory Team, the Strategic Capital Co-ordination Office, and RapidTO.
+
+Subway and Streetcar SOGR, Expansion and Modernization – 2024 Review and 2025/2026 Forecast
+                                                                                   Page 9 of 39
+   •   Larger closure boundaries on full weekend closures to allow the TTC to capture
+       added scopes of work within a single closure boundary and to maximize work
+       windows.
+
+By executing the above, the TTC can maintain its assets, increase work scopes for
+various trades, strengthen co-ordination with the City of Toronto on shared projects, and
+implement traffic congestion reduction strategies, while prioritizing transit for the TTC to
+deliver efficient transit solutions before, during and after FIFA 2026.
+
+2025 Subway Closures Forecast
+
+As a result of SOGR requirements, along with transit enhancement and expansion
+projects, a summary of the tentative 2025 subway closures can be found in Attachment
+1. Attachment 4 provides a detailed outline of the planned subway closure activities.
+
+The proposed 2025 Subway Closures Forecast has been scheduled to ensure that
+projects, such as the ECLRT, Rogers 5G, ATC Line 2 enabling work, SSE, and critical
+SOGR programs are scheduled in an efficient manner to minimize customer disruptions.
+Co-ordination of these closures takes place in a larger context of what is happening
+throughout the city and days/weekends where major City events are avoided based on
+impact and proximity to maintain a good customer experience. The TTC co-ordinates
+directly with the City’s Special Events Advisory Team (SEAT), Strategic Capital Co-
+ordination Office (SCCO) and Engineering Construction Services (ECS) to
+communicate, measure, and provide support(s), where required.
+
+2025 Streetcar Diversions Forecast
+
+The TTC 2025 streetcar diversion plan aims to ensure asset availability for FIFA 2026,
+with a particular focus on key King Street track intersection replacements at King and
+Church and King and Dufferin, along with the replacement of the Fleet and Bathurst
+intersection, resulting in streetcar diversions on the 504 King and 509 Harbourfront
+routes. As part of the 2025 strategy, various life extension programs are planned along
+the King Street route on the tangent tracks. Although a life extension program will
+suffice to ensure a reliable FIFA 2026 service, it is anticipated that these assets will
+need to be replaced post-2026 and long before the completion of the Gardiner
+Expressway work. Further co-ordination with the City of Toronto will be required to
+ensure this critical work is scheduled within the asset replacement timeframes.
+
+A summary of the forecasted 2025 Streetcar Diversions can be found in Attachment 2.
+
+Attachment 5 outlines the detailed streetcar diversion activities.
+
+
+
+
+Subway and Streetcar SOGR, Expansion and Modernization – 2024 Review and 2025/2026 Forecast
+                                                                                  Page 10 of 39
+2026 Preliminary Forecasted Full Weekend Subway Closures and Streetcar
+Diversions
+
+The TTC plans to continue to utilize full weekend, single-day, and early weeknight
+closures, as well as late Sunday openings to progress project work, such as Rogers 5G,
+Bloor-Yonge Expansion, Ontario Line, SSE, and other expansion and critical SOGR
+tasks to progress. Streetcar diversions will continue to support upcoming major capital
+projects and SOGR maintenance, repairs, and overhauls.
+
+With the ongoing Gardiner Expressway work scheduled to continue into 2030 and its
+impact on traffic congestion, the TTC is working closely with the City’s capital planning
+teams and traffic mitigation units to develop solutions to ensure all City and TTC work
+can be completed. It is vital that the TTC be permitted to continue to execute planned
+streetcar state-of-good-repair programs along Queen, College, and Dundas routes well
+after FIFA in 2026 in parallel with the ongoing Gardiner Expressway work.
+The streetcar closures and diversions tentatively proposed for 2026 will be finalized at
+the end of 2025 after a thorough review of existing work. Of note is the quantity of
+capital programs scheduled for each streetcar line, including significant, critical work on
+Queen Street at Don Valley Parkway for rail replacement. Deferring these programs
+beyond 2026 could lead to asset failure, leading to service impacts and exceeding asset
+life cycles.
+
+The forecasted 2026 Subway Closures and Streetcar Diversions summary can be found
+in Attachment 3.
+
+Post-2026 Challenges
+
+The TTC is diligently planning asset replacement and various expansion strategies
+beyond 2026, but it is evident that the TTC will be encountering significant challenges
+regarding the availability of suitable time on both the subway and streetcar network to
+perform the necessary work.
+
+On the subway side, a significant increase in production time is required to continue to
+maintain its assets in a state of good repair. Given the current rate of track asset
+deterioration, it is expected that the average production time of approximately 92
+minutes will need to approximately double to more than 180 minutes to continue to
+ensure all assets remain in a safe and reliable state.
+
+As the TTC continues to mature its Enterprise Asset Management (EAM) practices and
+invest in real-time monitoring technologies, the TTC will transition to a proactive
+maintenance model. As such, additional production time will be required to perform the
+necessary maintenance functions in advance of potential asset failure. This will optimize
+asset performance, reduce costs, improve safety and reliability, and improve the
+customer experience.
+
+
+
+
+Subway and Streetcar SOGR, Expansion and Modernization – 2024 Review and 2025/2026 Forecast
+                                                                                  Page 11 of 39
+In 2025, the TTC will explore organizing full weekend and early access closures with
+larger boundaries and longer timeframes. This will be necessary to continue with its
+state-of-good-repair and various expansion projects. These future ideas will need to be
+explored, including:
+
+   1. Organizing full weekend closures with significantly larger closures boundaries
+      (i.e. Kennedy to Broadview closure).
+
+   2. Weekly early access closures commencing at 10 p.m. with larger boundaries.
+
+   3. Nightly suspension of subway service at midnight across some or all subway
+      lines, rather than 2 a.m.
+
+   4. Various multi-day or multi-week closures of various points of the subway system.
+
+With the above exploration of access options, significant investment into these
+programs is required along with the procurement of suitable work cars through a phased
+fleet replacement approach and rolling stock transition plan. To ensure the TTC is able
+to continue delivering on its state-of-good-repair program, while accommodating future
+growth and expansion projects, the availability of work cars for trackside activities and
+the time required to maintain the work cars in a state of good repair is inversely
+proportional, and as such, it is critical that the capacity to provide safe, reliable and
+available work cars is built into future plans.
+
+On the streetcar network, it is anticipated that the streets of Toronto will remain
+congested for the foreseeable future. Although the TTC and the City of Toronto have
+developed a plan to have TTC assets available to support the FIFA 2026 tournament,
+major scheduling challenges exist beyond 2026 that will need to be addressed.
+
+Given the City’s challenges, certain TTC work has been deferred over the past several
+years. As the assets continue to age and are subjected to the daily service demands, a
+long-term execution strategy, post-2026, is required. This situation is further
+compounded by the ongoing Gardiner Expressway construction work and the Ontario
+Line expansion that limits TTC’s ability to replace its deteriorating assets on parallel
+routes (i.e. King, Queen, and Dundas). In the coming years, the prognosis is that TTC
+will need to expand its current state-of-good-repair work to meet the growing service
+demands at the forecasted asset deterioration rate.
+
+The TTC will continue to work closely with its City partners and Metrolinx to find efficient
+strategies to complete the work. It is critical that the TTC performs its required asset
+maintenance and state-of-good-repair work as deferrals will accelerate deterioration
+surpass end-of-life cycles and likely impact service reliability.
+
+
+
+
+Subway and Streetcar SOGR, Expansion and Modernization – 2024 Review and 2025/2026 Forecast
+                                                                                  Page 12 of 39
+Contact
+
+Fortunato Monaco, Chief Operations and Infrastructure Officer
+416-393-4406
+fortunato.monaco@ttc.ca
+
+Signature
+
+
+
+
+Fortunato Monaco
+Chief Operations and Infrastructure Officer
+
+Attachments
+
+Attachment 1 – 2025 Subway Closures Forecast Summary
+
+Attachment 2 – 2025 Streetcar Diversion Forecast Summary
+
+Attachment 3 – 2026 Subway Closures and Streetcar Diversions Forecast
+
+Attachment 4 – 2025 Subway Closures Forecast
+
+Attachment 5 – 2025 Streetcar Diversions Forecast
+
+
+
+
+Subway and Streetcar SOGR, Expansion and Modernization – 2024 Review and 2025/2026 Forecast
+                                                                                  Page 13 of 39
+                                    Attachment 1 – 2025 Subway Closures Forecast Summary
+
+SOGR = State of Good Repair; ECE = Engineering, Construction and Expansion;
+ATC = Automatic Train Control; OL = Ontario Line; SSE = Scarborough Subway Extension; ECLRT = Eglinton Crosstown Light
+Rail Transit
+
+* 38 full weekend closures are being planned to deliver on 28 weekends by executing closures on both lines.
+
+   CLOSURE TYPE              LINE           SOGR        ECE       ATC          OL    SSE      Rogers   ECLRT   TOTAL
+
+
+
+                          YUS Line 1          8          5                                      3               16*
+     Full Weekend
+                           BD Line 2          6          5         1                  6         4               22*
+
+
+     Late Opening          BD Line 2          10                                                                10
+
+
+                                                                                                                114
+                          YUS Line 1          93         5                                     16
+                                                                                                               nights
+   Early Weeknight
+                                                                                                                103
+                           BD Line 2          96         4                            3
+                                                                                                               nights
+
+
+  Single Day Closure      YUS Line 1                                                                     1       1
+
+
+
+
+   NON-CLOSURE               LINE           SOGR         ECE           ECLRT        ATC        OL      SSE     TOTAL
+
+
+
+     Single Line                                                                                                58
+                          YUS Line 1         58
+     Operation                                                                                                  days
+
+
+
+
+Subway and Streetcar SOGR, Expansion and Modernization – 2024 Review and 2025/2026 Forecast                          Page 14 of 39
+                                      Attachment 2 – 2025 Streetcar Diversion Forecast Summary
+  SOGR = State of Good Repair; OL = Ontario Line
+CLOSURE     LINE       SOGR      OL    SOGR        SOGR        SOGR        SOGR         SOGR        Track    Curve     Expansion
+  TYPE                                 Carstop   Inspections    Rail    Intersection   Tangent     Mainte     Rail       Joint
+                                                               Repair     Overhaul      Track      -nance   Replace-   Replace-      TOTAL
+                                                                                       Rehabili-             ment        ment
+                                                                                        tation
+
+            504 King      2                                                                                                             2
+
+Capital       506
+                          1                                                                                                             1
+Project      Carlton
+
+              511
+                          1                                                                                                             1
+            Bathurst
+
+              501
+                                 2                                           1                                                          3
+             Queen
+
+            504 King                                                         1            3                                             4
+
+              505
+                                          1                      1                                                        1             3
+             Dundas
+
+              506
+                                          6                      1                                             1                        8
+Full         Carlton
+Diversion
+               507
+              Long                                                                        1                                             1
+             Branch
+
+              509
+            Harbour-                                 3           1                                                                      4
+             front
+
+              510
+                                                                                                     1                                  1
+            Spadina
+
+
+
+
+  Subway and Streetcar SOGR, Expansion and Modernization – 2024 Review and 2025/2026 Forecast                                      Page 15 of 39
+                           Attachment 3 – 2026 Subway Closures and Streetcar Diversions Forecast
+
+SOGR = State of Good Repair; ECE = Engineering, Construction and Expansion;
+ATC = Automatic Train Control; SSE = Scarborough Subway Extension; OL = Ontario Line
+
+   CLOSURE/DIVERSION                LINE           SOGR         ECE         ATC         SSE   OL   Rogers   TOTAL
+         TYPE
+
+                                 YUS Line 1           4          13                           9              26
+
+       Full Weekend               BD Line 2           6           7          2           2           6       23
+
+                                 SHP Line 4                                                          5        5
+
+                                 501 Queen            3                                                       3
+
+                                503 Kingston          1                                                       1
+
+                                  504 King            4                                                       4
+
+                                 505 Dundas           2                                                       2
+
+                                 506 Carlton          5                                                       5
+      Capital Projects
+                              507 Long Branch         1                                                       1
+
+                               508 Lake Shore         3                                                       3
+
+                              509 Harbourfront        2                                                       2
+
+                                510 Spadina           2                                                       2
+
+                                511 Bathurst          1                                                       1
+
+
+
+
+Subway and Streetcar SOGR, Expansion and Modernization – 2024 Review and 2025/2026 Forecast                  Page 16 of 39
+                              Attachment 4 – 2025 Subway Closures Forecast
+
+  Start    End      Type of   Section   Project Type         Closure        Closure             Downtown       Location
+  Date     Date     Closure                                  Owner?         Description
+                                        Rogers Cell                         Asbestos                           Finch to
+          Jan 17    EA        Rogers                           Yes
+                                        Service                             Abatement                          Eglinton
+ Jan 13
+                                                                                                               Finch to St
+          Jan 18    EA        EC&E      ECLRT                   +           ECLRT Project
+                                                                                                               Clair
+                                                                                                               York Mills to
+ Jan 18   Jan 19    SD        EC&E      ECLRT                  Yes          ECLRT Project
+                                                                                                               St Clair
+                                                                                                               Lawrence
+ Jan 20   Jan 25    EA        Track     SOGR                   Yes          Rail Replacement                   West to St
+                                                                                                               George
+                                                                                                               Lawrence
+                    FW        Track     SOGR                   Yes          Rail Replacement                   West to St
+                                                                                                               George
+ Jan 25   Jan 27
+                                                                                                               Lawrence
+                                                                            Breaker Room
+                    FW        EC&E      Major Projects          +                                              West to St
+                                                                            Steel Beam
+                                                                                                               Clair West
+
+                                                                                                               St George to
+                    EA        EC&E      Station Finish         Yes          Station Finish           Y
+                                                                                                               St Andrew
+ Jan 27   Feb 01
+                                                                            Pump
+                                        Pump                                                                   Lower Bay to
+                    EA        EC&E                              +           Replacement              Y
+                                        Replacement                                                            Museum
+                                                                            Project
+
+                                                                                                               St George to
+                    FW        EC&E      Station Finish         Yes          Station Finish           Y
+                                                                                                               St Andrew
+ Feb 01   Feb 03
+                                                                            Pump
+                                        Pump                                                                   Lower Bay to
+                    FW        EC&E                              +           Replacement              Y
+                                        Replacement                                                            Museum
+                                                                            Project
+                                        Rogers Cell                         Asbestos                           Finch to
+ Feb 03   Feb 07    EA        Rogers                           Yes
+                                        Service                             Abatement                          Eglinton
+                                                                            Re-insulation of
+                                                                                                               Bloor to
+ Feb 10   Feb 15    EA        Track     SOGR                   Yes          C81 / C82 +              Y
+                                                                                                               Osgoode
+                                                                            Defect Repair
+                                                                            Re-insulation of
+                                                                                                               Bloor to
+ Feb 18   Feb 22    EA        Track     SOGR                   Yes          C81 / C82 +              Y
+                                                                                                               Osgoode
+                                                                            Defect Repair
+
+
+
+ EA: Early Weeknight Closure                             ATC: Automatic Train Control
+ FW: Full Weekend Closure                                EC&E: Engineering, Construction & Expansion
+ LO: Late Opening                                        OL: Ontario Line
+ +: Closure Participant                                  SOGR: State-of-Good-Repair
+                                                         SSE: Scarborough Subway Extension
+
+
+
+
+Subway Closures and Streetcar Diversions – 2024 Review and 2025/2026 Forecast                  Page 17 of 39
+                      Attachment 4 – 2025 Subway Closures Forecast (Continued)
+
+ Start     End      Type of   Section       Project Type          Closure   Closure         Downtown   Location
+ Date      Date     Closure                                       Owner?    Description
+                                                                            6628 Union
+                                                                            Mm C8                      College to
+ Feb 22   Feb 24    FW        Track         SOGR                    Yes                         Y
+                                                                            Geometry                   Osgoode
+                                                                            Fast Clips
+                                                                            Re-insulation
+                                                                            of C81 / C82               Bloor to
+ Feb 24   Mar 01    EA        Track         SOGR                    Yes                         Y
+                                                                            + Defect                   Osgoode
+                                                                            Repair
+                                                                            Re-insulation
+                                                                            of C81 / C82               Bloor to
+                    FW        Track         SOGR                    Yes                         Y
+                                                                            + Defect                   Osgoode
+ Mar 01   Mar 03                                                            Repair
+                                                                            "Jumper"
+                                                                                                       Wellesley
+                    FW        EC&E          Major Projects              +   Cables              Y
+                                                                                                       to Queen
+                                                                            Install
+                                                                            Signal
+                                                                            System                     Kipling to
+ Mar 01   Mar 03    FW        SEC Signals   SOGR                    Yes
+                                                                            Testing (1 of              Jane
+                                                                            2)
+                                                                            Re-insulation
+                                                                            of C81 / C82               Bloor to
+ Mar 03   Mar 07    EA        Track         SOGR                    Yes                         Y
+                                                                            + Defect                   Osgoode
+                                                                            Repair
+                                                                            Scarborough                Warden
+ Mar 07   Mar 08    EA        EC&E          Transit Expansion       Yes     Subway                     to
+                                                                            Extension                  Kennedy
+                                                                                                       St
+                                                                            Station                    George to
+ Mar 08   Mar 10    FW        EC&E          Station Finish          Yes                         Y
+                                                                            Finish                     St
+                                                                                                       Andrew
+                                                                            Scarborough                Warden
+                    FW        EC&E          Transit Expansion       Yes     Subway                     to
+                                                                            Extension                  Kennedy
+ Mar 08   Mar 10
+                                                                                                       Woodbine
+                                                                            Splicing
+                    FW        Rogers        Rogers Cell Service         +                              to
+                                                                            Wires
+                                                                                                       Kennedy
+                                                                            Finch Major                Finch to
+                    EA        Track         SOGR                    Yes
+                                                                            Maintenance                York Mills
+ Mar 10   Mar 15
+                                                                            Asbestos                   Finch to
+                    EA        Rogers        Rogers Cell Service         +
+                                                                            Abatement                  Eglinton
+
+
+ EA: Early Weeknight Closure                         ATC: Automatic Train Control
+ FW: Full Weekend Closure                            EC&E: Engineering, Construction & Expansion
+ LO: Late Opening                                    OL: Ontario Line
+ +: Closure Participant                              SOGR: State-of-Good-Repair
+                                                     SSE: Scarborough Subway Extension
+
+
+
+
+Subway Closures and Streetcar Diversions – 2024 Review and 2025/2026 Forecast          Page 18 of 39
+                      Attachment 4 – 2025 Subway Closures Forecast (Continued)
+
+  Start     End       Type of   Section      Project Type          Closure    Closure          Downtown    Location
+  Date      Date      Closure                                      Owner?     Description
+                                                                              Finch Major                  Finch to
+                      EA        Track        SOGR                    Yes
+                                                                              Maintenance                  York Mills
+                                                                              Pump                         York Mills
+ Mar 17    Mar 22     EA        EC&E         Pump Replacement            +    Replacement                  to
+                                                                              Project                      Eglinton
+                                                                              Asbestos                     Finch to
+                      EA        Rogers       Rogers Cell Service         +
+                                                                              Abatement                    Eglinton
+                                                                              Scarborough                  Warden
+ Mar 21    Mar 22     EA        EC&E         Transit Expansion       Yes      Subway                       to
+                                                                              Extension                    Kennedy
+                                                                              Finch Major                  Finch to
+                      FW        Track        SOGR                    Yes
+                                                                              Maintenance                  York Mills
+                                                                              Pump                         York Mills
+ Mar 22    Mar 24     FW        EC&E         Pump Replacement            +    Replacement                  to
+                                                                              Project                      Eglinton
+                                                                                                           Sheppard
+                                                                              Cable Tray
+                      FW        Rogers       Rogers Cell Service         +                                 to St
+                                                                              Installation
+                                                                                                           Clair
+                                                                              Scarborough                  Warden
+ Mar 22    Mar 24     FW        EC&E         Transit Expansion       Yes      Subway                       to
+                                                                              Extension                    Kennedy
+                                                                              Finch Major                  Finch to
+                      EA        Track        SOGR                    Yes
+                                                                              Maintenance                  York Mills
+                                                                              Pump                         York Mills
+ Mar 24    Mar 29     EA        EC&E         Pump Replacement            +    Replacement                  to
+                                                                              Project                      Eglinton
+                                                                              Asbestos                     Finch to
+                      EA        Rogers       Rogers Cell Service         +
+                                                                              Abatement                    Eglinton
+                                                                              Finch Major                  Finch to
+                      EA        Track        SOGR                    Yes
+                                                                              Maintenance                  York Mills
+                                                                              Pump                         York Mills
+                      EA        EC&E         Pump Replacement            +    Replacement                  to
+                                                                              Project                      Eglinton
+ Mar 31     Apr 04
+                                                                              Asbestos                     Finch to
+                      EA        Rogers       Rogers Cell Service         +
+                                                                              Abatement                    Eglinton
+                                                                              Davisville                   Sheppard
+                      EA        Structures   SOGR                        +    Platform                     to
+                                                                              Rehab                        Eglinton
+
+ EA: Early Weeknight Closure                          ATC: Automatic Train Control
+ FW: Full Weekend Closure                             EC&E: Engineering, Construction & Expansion
+ LO: Late Opening                                     OL: Ontario Line
+ +: Closure Participant                               SOGR: State-of-Good-Repair
+                                                      SSE: Scarborough Subway Extension
+
+
+
+
+Subway Closures and Streetcar Diversions – 2024 Review and 2025/2026 Forecast              Page 19 of 39
+                      Attachment 4 – 2025 Subway Closures Forecast (Continued)
+
+ Start     End      Type of   Section      Project Type            Closure   Closure          Downtown     Location
+ Date      Date     Closure                                        Owner?    Description
+                                                                             Beam                          St George
+ Apr 06   Apr 06    LO        Structures   SOGR                      Yes     Replacement           Y       to
+                                                                             (1 of 10)                     Broadview
+                                                                             Leak
+                                                                             Remediation /                 VMC to
+ Apr 07   Apr 12    SLO       Structures   SOGR                      Yes
+                                                                             DAS / L1CEP                   Finch West
+                                                                             (1 of 12)
+                                                                             Tie
+                                                                                                           Jane to
+                    EA        Track        SOGR                      Yes     Replacement
+                                                                                                           Ossington
+                                                                             Eb
+ Apr 07   Apr 12
+                                                                             Pump
+                                                                                                           Ossington
+                    EA        EC&E         Pump Replacement           +      Replacement
+                                                                                                           to Christie
+                                                                             Project
+                                                                             Tie
+                                                                                                           Jane to
+                    FW        Track        SOGR                      Yes     Replacement
+                                                                                                           Ossington
+                                                                             Eb
+ Apr 12   Apr 14                                                             Ground
+                                                                             Screw Install                 Jane to
+                    FW        EC&E         ATC Line 2                 +
+                                                                             (Runnymede                    Ossington
+                                                                             to High Park)
+                                                                             Tie
+                                                                                                           Jane to
+                    EA        Track        SOGR                      Yes     Replacement
+                                                                                                           Ossington
+                                                                             Eb
+ Apr 14   Apr 18
+                                                                             Pump
+                                                                                                           Ossington
+                    EA        EC&E         Pump Replacement           +      Replacement
+                                                                                                           to Christie
+                                                                             Project
+                                                                             Beam                          St George
+ Apr 20   Apr 20    LO        Structures   SOGR                      Yes     Replacement           Y       to
+                                                                             (2 of 10)                     Broadview
+                                                                             Tie
+                                                                                                           Jane to
+                    EA        Track        SOGR                      Yes     Replacement
+                                                                                                           Ossington
+                                                                             Eb
+ Apr 21   Apr 26
+                                                                             Pump
+                                                                                                           Ossington
+                    EA        EC&E         Pump Replacement           +      Replacement
+                                                                                                           to Christie
+                                                                             Project
+
+
+
+ EA: Early Weeknight Closure                            ATC: Automatic Train Control
+ FW: Full Weekend Closure                               EC&E: Engineering, Construction & Expansion
+ LO: Late Opening                                       OL: Ontario Line
+ +: Closure Participant                                 SOGR: State-of-Good-Repair
+                                                        SSE: Scarborough Subway Extension
+
+
+
+
+Subway Closures and Streetcar Diversions – 2024 Review and 2025/2026 Forecast              Page 20 of 39
+                      Attachment 4 – 2025 Subway Closures Forecast (Continued)
+
+  Start      End      Type of   Section      Project Type          Closure   Closure        Downtown   Location
+  Date       Date     Closure                                      Owner?    Description
+                                                                             Tie
+                                                                                                       Jane to
+ Apr 28    May 03     EA        Track        SOGR                    Yes     Replacement
+                                                                                                       Ossington
+                                                                             Eb
+                                                                             Leak
+                                                                             Remediation               VMC to
+ Apr 29    May 03     SLO       Structures   SOGR                    Yes     / DAS /                   Finch
+                                                                             L1CEP (2 of               West
+                                                                             12)
+                                                                             York Mills
+                                                                             Full Turnout
+                                                                                                       Sheppard
+ May 05    May 09     EA        Track        SOGR                    Yes     Replacement       Y
+                                                                                                       to College
+                                                                             + Defects
+                                                                             Repair
+                                                                             Scarborough
+                                                                                                       Warden to
+ May 09    May 10     EA        EC&E         Transit Expansion       Yes     Subway
+                                                                                                       Kennedy
+                                                                             Extension
+                                                                             Scarborough
+                                                                                                       Warden to
+ May 10    May 12     FW        EC&E         Transit Expansion       Yes     Subway
+                                                                                                       Kennedy
+                                                                             Extension
+                                                                             York Mills
+                                                                             Full Turnout
+                                                                                                       Sheppard
+ May 12    May 17     EA        Track        SOGR                    Yes     Replacement       Y
+                                                                                                       to College
+                                                                             + Defects
+                                                                             Repair
+                                                                             Leak
+                                                                             Remediation               VMC to
+ May 12    May 17     SLO       Structures   SOGR                    Yes     / DAS /                   Finch
+                                                                             L1CEP (3 of               West
+                                                                             12)
+                                                                             Broadview to              Broadview
+                      FW        Rogers       Rogers Cell Service     Yes     Woodbine (1       Y       to
+                                                                             of 2)                     Woodbine
+                                                                             Pump
+ May 17    May 19                                                            Replacement
+                                                                                                       Broadview
+                                                                             Project at
+                      FW        EC&E         Pump Replacement            +                     Y       to
+                                                                             Donlands
+                                                                                                       Woodbine
+                                                                             (SEC to
+                                                                             support)
+
+
+ EA: Early Weeknight Closure                          ATC: Automatic Train Control
+ FW: Full Weekend Closure                             EC&E: Engineering, Construction & Expansion
+ LO: Late Opening                                     OL: Ontario Line
+ +: Closure Participant                               SOGR: State-of-Good-Repair
+                                                      SSE: Scarborough Subway Extension
+
+
+
+
+Subway Closures and Streetcar Diversions – 2024 Review and 2025/2026 Forecast          Page 21 of 39
+                      Attachment 4 – 2025 Subway Closures Forecast (Continued)
+
+  Start     End       Type of   Section      Project Type          Closure   Closure           Downtown    Location
+  Date      Date      Closure                                      Owner?    Description
+                                                                             York Mills Full
+                                                                             Turnout
+                                                                                                           Sheppard
+ May 20    May 24     EA        Track        SOGR                   Yes      Replacement           Y
+                                                                                                           to College
+                                                                             + Defects
+                                                                             Repair
+                                                                             York Mills Full
+                                                                             Turnout
+                                                                                                           Sheppard
+                      FW        Track        SOGR                   Yes      Replacement           Y
+                                                                                                           to College
+                                                                             + Defects
+ May 24    May 26                                                            Repair
+                                                                             New Duct
+                                                                                                           Eglinton
+                      FW        EC&E         Major Projects           +      Bank at
+                                                                                                           to St Clair
+                                                                             Davisville
+                                                                             York Mills Full
+                                                                             Turnout
+                                                                                                           Sheppard
+ May 26    May 31     EA        Track        SOGR                   Yes      Replacement           Y
+                                                                                                           to College
+                                                                             + Defects
+                                                                             Repair
+
+                                                                             Leak
+                                                                                                           VMC to
+                                                                             Remediation /
+ May 26    May 31     SLO       Structures   SOGR                   Yes                                    Finch
+                                                                             DAS / L1CEP
+                                                                                                           West
+                                                                             (4 of 12)
+
+                                                                             Beam                          St George
+ Jun 01    Jun 01     LO        Structures   SOGR                   Yes      Replacement           Y       to
+                                                                             (3 of 10)                     Broadview
+                                                                             Pump
+                                                                                                           Ossington
+ Jun 02    Jun 06     EA        EC&E         Pump Replacement       Yes      Replacement
+                                                                                                           to Christie
+                                                                             Project
+                                                                                                           Broadview
+                                                                             Broadview to
+                      FW        Rogers       Rogers Cell Service    Yes                            Y       to
+                                                                             Woodbine
+                                                                                                           Woodbine
+                                                                             Traction
+                                                                                                           St George
+ Jun 07    Jun 09                                                            Feeders at
+                      FW        EC&E         Major Projects           +                            Y       to
+                                                                             Broadview
+                                                                                                           Woodbine
+                                                                             TPSS
+                                                                             Pump                          Broadview
+                      FW        EC&E         Pump Replacement         +      Replacement           Y       to
+                                                                             Project                       Woodbine
+
+ EA: Early Weeknight Closure                           ATC: Automatic Train Control
+ FW: Full Weekend Closure                              EC&E: Engineering, Construction & Expansion
+ LO: Late Opening                                      OL: Ontario Line
+ +: Closure Participant                                SOGR: State-of-Good-Repair
+                                                       SSE: Scarborough Subway Extension
+
+
+
+
+Subway Closures and Streetcar Diversions – 2024 Review and 2025/2026 Forecast              Page 22 of 39
+                      Attachment 4 – 2025 Subway Closures Forecast (Continued)
+
+ Start    End Date        Type of   Section      Project Type      Closure   Closure              Downtown   Location
+ Date                     Closure                                  Owner?    Description
+
+                                                                             Leak
+                                                                                                             VMC to
+                                                                             Remediation /
+ Jun 09     Jun 14        SLO       Structures   SOGR                Yes                                     Finch
+                                                                             DAS / L1CEP (5
+                                                                                                             West
+                                                                             of 12)
+
+                                                                             Islington Mm And
+                                                                                                             Kipling to
+ Jun 09     Jun 14        EA        Track        SOGR                Yes     Open Cut
+                                                                                                             Jane
+                                                                             Maintenance
+                                                                                                             Jane to
+                                                                             Traction Power
+                          FW        EC&E         Major Projects      Yes                             Y       St
+                                                                             Feeder
+                                                                                                             George
+                                                                                                             Jane to
+                                                                             Ground Screw
+                          FW        EC&E         ATC Line 2           +                              Y       St
+                                                                             Installation
+                                                                                                             George
+ Jun 14     Jun 16
+                                                                                                             Jane to
+                                                                                                             St
+                                                                             Track work                      George
+                          FW        Track        SOGR                 +                              Y
+                                                                             (Night Shift Only)              (Night
+                                                                                                             Shift
+                                                                                                             Only)
+                                                                             Islington Mm And
+                                                                                                             Kipling to
+ Jun 16     Jun 21        EA        Track        SOGR                Yes     Open Cut
+                                                                                                             Jane
+                                                                             Maintenance
+                                                                             Islington Major
+                                                                             Maintenance &                   Kipling to
+                          FW        Track        SOGR                Yes
+                                                                             Open Cut                        Jane
+                                                                             Maintenance
+ Jun 21     Jun 23
+                                                                             Ground Screw
+                                                                             Installation                    Islington
+                          FW        EC&E         ATC Line 2           +
+                                                                             (Kipling                        to Keele
+                                                                             Crossover)
+
+                                                                             Leak
+                                                                                                             VMC to
+                                                                             Remediation /
+ Jun 23     Jun 28        SLO       Structures   SOGR                Yes                                     Finch
+                                                                             DAS / L1CEP (6
+                                                                                                             West
+                                                                             of 12)
+
+                                                                             Islington Mm And
+                                                                                                             Kipling to
+ Jun 23     Jun 28        EA        Track        SOGR                Yes     Open Cut
+                                                                                                             Jane
+                                                                             Maintenance
+
+ EA: Early Weeknight Closure                             ATC: Automatic Train Control
+ FW: Full Weekend Closure                                EC&E: Engineering, Construction & Expansion
+ LO: Late Opening                                        OL: Ontario Line
+ +: Closure Participant                                  SOGR: State-of-Good-Repair
+                                                         SSE: Scarborough Subway Extension
+
+
+
+
+Subway Closures and Streetcar Diversions – 2024 Review and 2025/2026 Forecast              Page 23 of 39
+                      Attachment 4 – 2025 Subway Closures Forecast (Continued)
+
+ Start     End      Type of   Section       Project Type          Closure   Closure            Downtown    Location
+ Date      Date     Closure                                       Owner?    Description
+                                                                            Beam                           St George
+ Jun 29   Jun 29    LO        Structures    SOGR                    Yes     Replacement            Y       to
+                                                                            (4 of 10)                      Broadview
+                                                                                                           Sheppard
+                                                                            Open Cut
+ Jul 02   Jul 05    EA        Track         SOGR                    Yes                                    West to
+                                                                            Maintenance
+                                                                                                           Spadina
+                                                                            Signal System
+                                                                                                           Kipling to
+ Jul 05   Jul 07    FW        SEC Signals   SOGR                    Yes     Testing (2 Of
+                                                                                                           Jane
+                                                                            2)
+                                                                                                           Sheppard
+                                                                            Open Cut
+ Jul 07   Jul 12    EA        Track         SOGR                    Yes                                    West to
+                                                                            Maintenance
+                                                                                                           Spadina
+                                                                            Leak
+                                                                                                           VMC to
+                                                                            Remediation /
+ Jul 07   Jul 12    SLO       Structures    SOGR                    Yes                                    Finch
+                                                                            DAS / L1CEP
+                                                                                                           West
+                                                                            (7 of 12)
+                                                                                                           St Clair
+                                                                            Cable Tray
+                    FW        Rogers        Rogers Cell Service     Yes                                    West to St
+                                                                            Installation
+                                                                                                           George
+                                                                                                           Lawrence
+                                                                            Breaker Room
+ Jul 12   Jul 14    FW        EC&E          Major Projects           +                                     West to St
+                                                                            Steel Beam
+                                                                                                           Clair West
+                                                                                                           St George
+                    FW        EC&E          Station Finish           +      Station Finish         Y       to St
+                                                                                                           Andrew
+                                                                            Beam                           St George
+ Jul 13   Jul 13    LO        Structures    SOGR                    Yes     Replacement            Y       to
+                                                                            (5 of 10)                      Broadview
+                                                                                                           Sheppard
+                                                                            Open Cut
+ Jul 14   Jul 19    EA        Track         SOGR                    Yes                                    West to
+                                                                            Maintenance
+                                                                                                           Spadina
+                                                                                                           Sheppard
+                                                                            Open Cut
+ Jul 19   Jul 21    FW        Track         SOGR                    Yes                                    West to
+                                                                            Maintenance
+                                                                                                           Spadina
+                                                                            Scarborough
+                                                                                                           Warden to
+ Jul 19   Jul 21    FW        EC&E          Transit Expansion       Yes     Subway
+                                                                                                           Kennedy
+                                                                            Extension
+
+ EA: Early Weeknight Closure                          ATC: Automatic Train Control
+ FW: Full Weekend Closure                             EC&E: Engineering, Construction & Expansion
+ LO: Late Opening                                     OL: Ontario Line
+ +: Closure Participant                               SOGR: State-of-Good-Repair
+                                                      SSE: Scarborough Subway Extension
+
+
+
+
+Subway Closures and Streetcar Diversions – 2024 Review and 2025/2026 Forecast              Page 24 of 39
+                      Attachment 4 – 2025 Subway Closures Forecast (Continued)
+
+  Start    End Date       Type of   Section      Project Type      Closure     Closure       Downtown    Location
+  Date                    Closure                                  Owner?      Description
+                                                                                                         Sheppard
+                                                                               Open Cut
+ Jul 21     Jul 26        EA        Track        SOGR                Yes                                 West to
+                                                                               Maintenance
+                                                                                                         Spadina
+                                                                               Leak
+                                                                               Remediation               VMC to
+ Jul 21     Jul 26        SLO       Structures   SOGR                Yes       / DAS /                   Finch
+                                                                               L1CEP (8 of               West
+                                                                               12)
+                                                                               Beam                      St George
+ Jul 27     Jul 27        LO        Structures   SOGR                Yes       Replacement       Y       to
+                                                                               (6 of 10)                 Broadview
+                                                                               Open Cut                  Victoria
+ Jul 28     Aug 02        EA        Track        SOGR                Yes       Maintenance               Park to
+                                                                               Tamping                   Kennedy
+                                                                               Leak
+                                                                               Remediation               VMC to
+ Aug 05     Aug 09        SLO       Structures   SOGR                Yes       / DAS /                   Finch
+                                                                               L1CEP (9 of               West
+                                                                               12)
+                                                                               Open Cut                  Victoria
+ Aug 05     Aug 09        EA        Track        SOGR                Yes       Maintenance               Park to
+                                                                               Tamping                   Kennedy
+                                                                               Beam                      St George
+ Aug 10     Aug 10        LO        Structures   SOGR                Yes       Replacement       Y       to
+                                                                               (7 of 10)                 Broadview
+                                                                               Open Cut                  Victoria
+                          EA        Track        SOGR                Yes       Maintenance               Park to
+ Aug 11     Aug 16                                                             Tamping                   Kennedy
+                                                                               Drainage                  Warden
+                          EA        Structures   SOGR                 +
+                                                                               Repair                    Station
+                                                                               Beam
+                                                                               Replacement
+                                                                                                         St George
+                                                                               (8 of 10),
+ Aug 24     Aug 24        LO        Structures   SOGR                Yes                         Y       to
+                                                                               must be
+                                                                                                         Broadview
+                                                                               cleared by
+                                                                               10am
+
+ EA: Early Weeknight Closure                            ATC: Automatic Train Control
+ FW: Full Weekend Closure                               EC&E: Engineering, Construction & Expansion
+ LO: Late Opening                                       OL: Ontario Line
+ +: Closure Participant                                 SOGR: State-of-Good-Repair
+                                                        SSE: Scarborough Subway Extension
+
+
+
+
+Subway Closures and Streetcar Diversions – 2024 Review and 2025/2026 Forecast            Page 25 of 39
+                      Attachment 4 – 2025 Subway Closures Forecast (Continued)
+
+  Start    End Date       Type of   Section      Project Type      Closure     Closure         Downtown   Location
+  Date                    Closure                                  Owner?      Description
+                                                                               Kipling Full
+                                                                                                          Kipling to
+ Aug 25     Aug 30        EA        Track        SOGR                Yes       Turnout
+                                                                                                          Islington
+                                                                               Replacement
+                                                                               Kipling Full
+                                                                                                          Kipling to
+ Sep 02     Sep 06        EA        Track        SOGR                Yes       Turnout
+                                                                                                          Islington
+                                                                               Replacement
+                                                                               Kipling Full
+                                                                                                          Kipling to
+                          FW        Track        SOGR                Yes       Turnout
+                                                                                                          Islington
+                                                                               Replacement
+ Sep 06     Sep 08                                                             Ground
+                                                                               screw install              Kipling to
+                          FW        EC&E         ATC Line 2           +
+                                                                               (Kipling to                Jane
+                                                                               Islington)
+                                                                               Kipling Full
+                                                                                                          Kipling to
+ Sep 08     Sep 13        EA        Track        SOGR                Yes       Turnout
+                                                                                                          Islington
+                                                                               Replacement
+                                                                               Beam                       St George
+ Sep 14     Sep 14        LO        Structures   SOGR                Yes       Replacement        Y       to
+                                                                               (9 of 10)                  Broadview
+                                                                               Leak
+                                                                               Remediation                VMC to
+ Sep 15     Sep 20        SLO       Structures   SOGR                Yes       / DAS /                    Finch
+                                                                               L1CEP (10                  West
+                                                                               of 12)
+                                                                               Kipling Full
+                                                                                                          Kipling to
+ Sep 15     Sep 20        EA        Track        SOGR                Yes       Turnout
+                                                                                                          Islington
+                                                                               Replacement
+                                                                               Kipling Full
+                                                                                                          Kipling to
+                          FW        Track        SOGR                Yes       Turnout
+                                                                                                          Islington
+ Sep 20     Sep 22                                                             Replacement
+                                                                               Ground                     Islington
+                          FW        EC&E         ATC Line 2           +
+                                                                               Screw Install              to Keele
+                                                                               Kipling Full
+                                                                                                          Kipling to
+ Sep 22     Sep 27        EA        Track        SOGR                Yes       Turnout
+                                                                                                          Islington
+                                                                               Replacement
+
+ EA: Early Weeknight Closure                            ATC: Automatic Train Control
+ FW: Full Weekend Closure                               EC&E: Engineering, Construction & Expansion
+ LO: Late Opening                                       OL: Ontario Line
+ +: Closure Participant                                 SOGR: State-of-Good-Repair
+                                                        SSE: Scarborough Subway Extension
+
+
+
+
+Subway Closures and Streetcar Diversions – 2024 Review and 2025/2026 Forecast             Page 26 of 39
+                      Attachment 4 – 2025 Subway Closures Forecast (Continued)
+
+  Start     End       Type of   Section      Project Type          Closure   Closure            Downtown    Location
+  Date      Date      Closure                                      Owner?    Description
+                                                                             Cable Tray                     Lawrence
+ Sep 27    Sep 29     FW        Rogers       Rogers Cell Service    Yes
+                                                                             Installation                   to Bloor
+                                                                             Scarborough
+                                                                                                            Warden to
+                      FW        EC&E         Transit Expansion      Yes      Subway
+                                                                                                            Kennedy
+ Sep 27    Sep 29                                                            Extension
+                                                                             Drainage                       Warden
+                      FW        Structures   SOGR                        +
+                                                                             Repairs                        Station
+                                                                             Leak
+                                                                             Remediation                    VMC to
+ Sep 29     Oct 04    SLO       Structures   SOGR                   Yes      / DAS /                        Finch
+                                                                             L1CEP (11                      West
+                                                                             of 12)
+                                                                             Kipling Full
+                                                                                                            Kipling to
+ Sep 29     Oct 04    EA        Track        SOGR                   Yes      Turnout
+                                                                                                            Islington
+                                                                             Replacement
+                                                                             Asbestos                       Finch to
+ Oct 06     Oct 10    EA        Rogers       Rogers Cell Service    Yes
+                                                                             Abatement                      Eglinton
+                                                                             Beam                           St George
+ Oct 12     Oct 12    LO        Structures   SOGR                   Yes      Replacement            Y       to
+                                                                             (10 of 10)                     Broadview
+                                                                             Kipling Full
+                                                                                                            Kipling to
+ Oct 14     Oct 18    EA        Track        SOGR                   Yes      Turnout
+                                                                                                            Islington
+                                                                             Replacement
+                                                                             Kipling Full
+                                                                                                            Kipling to
+                      FW        Track        SOGR                   Yes      Turnout
+                                                                                                            Islington
+                                                                             Replacement
+ Oct 18     Oct 20                                                           Ground
+                                                                             screw install                  Kipling to
+                      FW        EC&E         ATC Line 2                  +
+                                                                             (west of                       Islington
+                                                                             Islington)
+                                                                             Leak
+                                                                             Remediation                    VMC to
+ Oct 20     Oct 25    SLO       Structures   SOGR                   Yes      / DAS /                        Finch
+                                                                             L1CEP (12                      West
+                                                                             of 12)
+                                                                             Kipling Full
+                                                                                                            Kipling to
+ Oct 20     Oct 25    EA        Track        SOGR                   Yes      Turnout
+                                                                                                            Islington
+                                                                             Replacement
+
+ EA: Early Weeknight Closure                          ATC: Automatic Train Control
+ FW: Full Weekend Closure                             EC&E: Engineering, Construction & Expansion
+ LO: Late Opening                                     OL: Ontario Line
+ +: Closure Participant                               SOGR: State-of-Good-Repair
+                                                      SSE: Scarborough Subway Extension
+
+
+
+
+Subway Closures and Streetcar Diversions – 2024 Review and 2025/2026 Forecast               Page 27 of 39
+                      Attachment 4 – 2025 Subway Closures Forecast (Continued)
+
+  Start      End      Type of   Section   Project Type         Closure     Closure                Downto       Location
+  Date       Date     Closur                                   Owner?      Description            wn
+                      e
+                                                                           Cable at                            St George
+                      FW        EC&E      Major Projects          Yes                                 Y
+                                                                           Broadview TPSS                      to Woodbine
+
+                                                                           St George to
+                                          Rogers Cell                                                          St George
+ Oct 25     Oct 27    FW        Rogers                             +       Woodbine (1 of             Y
+                                          Service                                                              to Woodbine
+                                                                           2)
+
+                                                                           St George to                        St George
+                      FW        Track     SOGR                     +                                  Y
+                                                                           Woodbine                            to Woodbine
+
+                                                                           Kipling Full
+                                                                                                               Kipling to
+ Oct 27    Nov 01     EA        Track     SOGR                    Yes      Turnout
+                                                                                                               Islington
+                                                                           Replacement
+
+                                          Train Entry                      S60-41 Davisville                   Lawrence to
+                      FW        EC&E                              Yes
+                                          Platform                         Yard train entry                    St Clair
+ Nov 01    Nov 03
+                                                                           S75-9 Davisville
+                                                                                                               Lawrence to
+                      FW        EC&E      Major Projects           +       Duct Bank
+                                                                                                               St Clair
+                                                                           Installation
+                                                                           Kipling Full
+                                                                                                               Kipling to
+                      FW        Track     SOGR                    Yes      Turnout
+                                                                                                               Islington
+                                                                           Replacement
+ Nov 01    Nov 03
+                                                                           Ground screw                        Kipling to
+                      FW        EC&E      ATC Line 2               +
+                                                                           install (outdoor)                   Islington
+
+                                                                           Kipling Full
+                                                                                                               Kipling to
+ Nov 03    Nov 08     EA        Track     SOGR                    Yes      Turnout
+                                                                                                               Islington
+                                                                           Replacement
+                                                                           S75-9 Davisville
+                                                                                                               Lawrence to
+                      FW        EC&E      Major Projects          Yes      Duct Bank
+                                                                                                               St Clair
+           Nov 10                                                          Installation
+ Nov 08                                   Train Entry                      S60-41 Davisville                   Lawrence to
+                      FW        EC&E                               +
+                                          Platform                         Yard train entry                    St Clair
+                                          Rogers Cell                      Cable Tray                          Finch to
+           Nov 11     FW        Rogers                             +
+                                          Service                          Installation                        Eglinton
+                                                                           Ground Screw                        Kipling to
+ Nov 08    Nov 11     FW        EC&E      ATC Line 2              Yes
+                                                                           Installation                        Islington
+
+ EA: Early Weeknight Closure                            ATC: Automatic Train Control
+ FW: Full Weekend Closure                               EC&E: Engineering, Construction & Expansion
+ LO: Late Opening                                       OL: Ontario Line
+ +: Closure Participant                                 SOGR: State-of-Good-Repair
+                                                        SSE: Scarborough Subway Extension
+
+
+
+
+Subway Closures and Streetcar Diversions – 2024 Review and 2025/2026 Forecast                  Page 28 of 39
+                      Attachment 4 – 2025 Subway Closures Forecast (Continued)
+
+  Start     End       Type of   Section   Project Type           Closure     Closure            Downtown    Location
+  Date      Date      Closure                                    Owner?      Description
+                                                                             Asbestos                       Finch to
+ Nov 10    Nov 14     EA        Rogers    Rogers Cell Service       Yes
+                                                                             Abatement                      Eglinton
+                                                                             St George to                   St George
+                      FW        Rogers    Rogers Cell Service       Yes      Woodbine (2            Y       to
+                                                                             of 2)                          Woodbine
+
+ Nov 15    Nov 17                                                            Pump
+                                                                                                            Broadview
+                                                                             Replacement
+                      FW        EC&E      Pump Replacement           +                              Y       to
+                                                                             Project at
+                                                                                                            Woodbine
+                                                                             Donlands
+
+                                                                             Asbestos                       Finch to
+ Nov 17    Nov 21     EA        Rogers    Rogers Cell Service        +
+                                                                             Abatement                      Eglinton
+                                                                             S60-41
+                                                                             Davisville                     Lawrence
+                      FW        EC&E      Train Entry Platform      Yes
+                                                                             Yard train                     to St Clair
+                                                                             entry
+ Nov 22    Nov 24
+                                                                             S75-9
+                                                                             Davisville                     Lawrence
+                      FW        EC&E      Major Projects             +
+                                                                             Duct Bank                      to St Clair
+                                                                             Installation
+                                                                             C2 re-                         Osgoode
+ Nov 24    Nov 29     EA        Track     SOGR                      Yes                             Y
+                                                                             insulation NB                  to College
+                                                                             Cable Tray                     Lawrence
+ Nov 29    Dec 01     FW        Rogers    Rogers Cell Service       Yes
+                                                                             Installation                   to Bloor
+                                                                             Replacing
+                                                                             Traction                       Keele to
+                      FW        EC&E      Major Projects            Yes
+                                                                             Power                          Ossington
+ Nov 29    Dec 01                                                            Feeder
+                                                                             New Fence                      Keele to
+                      FW        EC&E      New Fence                  +       at Keele                       Dundas
+                                                                             Yard                           West
+
+
+ EA: Early Weeknight Closure                          ATC: Automatic Train Control
+ FW: Full Weekend Closure                             EC&E: Engineering, Construction & Expansion
+ LO: Late Opening                                     OL: Ontario Line
+ +: Closure Participant                               SOGR: State-of-Good-Repair
+                                                      SSE: Scarborough Subway Extension
+
+
+
+
+Subway Closures and Streetcar Diversions – 2024 Review and 2025/2026 Forecast               Page 29 of 39
+                      Attachment 4 – 2025 Subway Closures Forecast (Continued)
+
+  Start      End      Type of   Section   Project Type          Closure     Closure         Downtown   Location
+  Date       Date     Closure                                   Owner?      Description
+                                                                            C2 re-
+                                                                                                       Osgoode
+ Dec 01    Dec 06     EA        Track     SOGR                    Yes       insulation         Y
+                                                                                                       to College
+                                                                            NB
+                                                                            C2 re-
+                                                                                                       Osgoode
+                      FW        Track     SOGR                    Yes       insulation         Y
+                                                                                                       to College
+ Dec 06    Dec 08                                                           NB
+                                                                            Jumper                     St Patrick
+                      FW        EC&E      Major Projects           +                           Y
+                                                                            Cable Install              to Union
+                                                                            Scarborough                Warden
+ Dec 06    Dec 08     FW        EC&E      Transit Expansion       Yes       Subway                     to
+                                                                            Extension                  Kennedy
+                                                                            C2 re-
+                                                                                                       Osgoode
+ Dec 08    Dec 13     EA        Track     SOGR                    Yes       insulation         Y
+                                                                                                       to College
+                                                                            NB
+                                                                            C2 re-
+                                                                                                       Osgoode
+                      FW        Track     SOGR                    Yes       insulation         Y
+                                                                                                       to College
+                                                                            NB
+ Dec 13    Dec 15
+                                                                                                       St
+                                                                            Jumper
+                      FW        EC&E      Major Projects           +                           Y       Andrew to
+                                                                            Cable Install
+                                                                                                       Queen
+                                                                                                       Ossington
+                                                                            Ossington to
+ Dec 13    Dec 15     FW        Rogers    Rogers Cell Service     Yes                          Y       to St
+                                                                            St George
+                                                                                                       George
+                                                                            Asbestos                   Finch to
+ Dec 15    Dec 19     EA        Rogers    Rogers Cell Service      +
+                                                                            Abatement                  Eglinton
+
+ EA: Early Weeknight Closure                        ATC: Automatic Train Control
+ FW: Full Weekend Closure                           EC&E: Engineering, Construction & Expansion
+ LO: Late Opening                                   OL: Ontario Line
+ +: Closure Participant                             SOGR: State-of-Good-Repair
+                                                    SSE: Scarborough Subway Extension
+
+
+
+
+Subway Closures and Streetcar Diversions – 2024 Review and 2025/2026 Forecast         Page 30 of 39
+                           Attachment 5 – 2025 Streetcar Diversions Forecast
+
+  Start      End      Type of    Section           Project       Closure    Closure            Down    Location
+  Date       Date     Closure                      Type          Owner?     Description        town
+                                                                                                       Bloor/Spadina
+                                                                            Monthly
+                                                                                                       Loop (Spadina -
+ Feb 11     Feb 14    ND         Overhead          SOGR          Yes        Inspection           Y
+                                                                                                       From Bloor to
+                                                                            (Feb)
+                                                                                                       Adelaide)
+                                                                            Overhead
+                                                                                                       Harbourfront
+                      FW         Overhead          SOGR          Yes        Inspection (1        Y
+                                                                                                       Tunnel
+ Feb 14     Feb 17                                                          of 4)
+                                                                            Harbourfront               Harbourfront
+                      FW         Streetcar Way     SOGR          +                               Y
+                                                                            Tunnel                     Tunnel
+                                                                            Bathurst &
+                                                   Capital
+                      CP         Streetcar Way                   Yes        Fleet capital        Y     Bathurst & Fleet
+                                                   Project
+ Feb 16     Jun 21                                                          project
+                                 City Standalone   Capital                  Wolseley &                 Wolseley &
+                      CP                                         +                               Y
+                                 Project           Project                  Bathurst                   Bathurst
+                                                                            Rail Repair;
+                                                                            utilizing the
+                                                                                                       Bathurst (King
+ Feb 21     Feb 24    FW         Streetcar Way     SOGR          Yes        Bathurst &           Y
+                                                                                                       to Front)
+                                                                            Fleet CP
+                                                                            diversion
+                                                                                                       Queen
+                                                   Transit
+ Feb 27     Mar 04    FW         EC&E                            Yes        Ontario Line         Y     (Degrassi to
+                                                   Expansion
+                                                                                                       Broadview)
+                                                                            Bathurst (King
+                                                                            to Queens
+                                                                            Quay) capital              Bathurst (King
+                                                   Capital
+ Mar 01     Jun 21    CP         Overhead                        +          work; utilizing      Y     to Queens
+                                                   Project
+                                                                            the Bathurst &             Quay)
+                                                                            Fleet CP
+                                                                            diversion
+                                                                            Overhead                   St Clair West
+ Mar 04     Mar 07    ND         Overhead          SOGR          Yes
+                                                                            Inspection                 Station
+                                                                                                       Bloor/Spadina
+                                                                            Monthly
+                                                                                                       Loop (Spadina -
+ Mar 11     Mar 14    ND         Overhead          SOGR          Yes        Inspection           Y
+                                                                                                       From Bloor to
+                                                                            (Mar)
+                                                                                                       Adelaide)
+                                                                            Overhead                   Springhurst
+            Mar 19    ND         Overhead          SOGR          Yes                             Y
+                                                                            Inspection                 Loop
+ Mar 18
+                                                                                                       Queen &
+            Mar 20    ND         External Party    Ad-hoc        +          External Party       Y
+                                                                                                       Sudbury
+                                                                                                       Queen &
+                                                                            Overhead
+ Mar 19     Mar 20    ND         Overhead          SOGR          Yes                             Y     Dufferin
+                                                                            Inspection
+                                                                                                       Underpass
+ Mar 21     Mar 24    FW         Streetcar Way     SOGR          Yes        Rail Repair          Y     Exhibition Loop
+
+ CP: Capital Project                                         SOGR: State-of-Good-Repair
+ FW: Full Diversion (greater than 24 hours)                  OL: Ontario Line
+ ND: Nightly Diversion
+ +: Closure Participant
+
+
+
+
+Subway Closures and Streetcar Diversions – 2024 Review and 2025/2026 Forecast               Page 31 of 39
+                     Attachment 5 – 2025 Streetcar Diversions Forecast (Continued)
+
+  Start      End      Type of    Section      Project   Closure   Closure            Down    Location
+  Date       Date     Closure                 Type      Owner?    Description        town
+                                                                  Curve
+                                                                  Replacement,
+                                 Streetcar                                                   Queens Quay &
+ Mar 24     Apr 03    FW                      SOGR      Yes       utilizing the        Y
+                                 Way                                                         Bathurst
+                                                                  Bathurst & Fleet
+                                                                  CP diversion
+                                                                  Overhead
+                                                                  Inspection,
+ Mar 25     Mar 26    ND         Overhead     SOGR      Yes       utilizing the        Y     Queen & Bathurst
+                                                                  SCW's Bathurst
+                                                                  & Fleet CP
+                                                                  Overhead
+                                                                  Inspection,
+ Mar 26     Mar 27    ND         Overhead     SOGR      Yes       utilizing the        Y     King & Bathurst
+                                                                  SCW's Bathurst
+                                                                  & Fleet CP
+                                                                  Overhead
+                                                                  upgrades;
+                                              Capital             utilizing the              Bathurst & Fleet |
+ Mar 31     May 15    CP         Overhead               +                              Y
+                                              Project             SCW's Bathurst             CNE Loop
+                                                                  & Fleet CP
+                                                                  diversion
+                                                                                             Bloor/Spadina
+                                                                  Monthly                    Loop (Spadina -
+ Apr 01     Apr 04    ND         Overhead     SOGR      Yes                            Y
+                                                                  Inspection (Apr)           From Bloor to
+                                                                                             Queens Quay)
+                                 Streetcar                        Intersection
+ Apr 04     Apr 07    FW                      SOGR      Yes                            Y     Queen & Dufferin
+                                 Way                              Overhaul
+                                 Streetcar                                                   Bathurst (College
+ Apr 07     Apr 10    ND                      SOGR      Yes       Margin Repair        Y
+                                 Way                                                         to Dupont)
+                                                                  Rail Repair
+                                 Streetcar                        (utilizing the             Bathurst &
+ Apr 11     Apr 14    FW                      SOGR      Yes                            Y
+                                 Way                              Bathurst & Fleet           Richmond
+                                                                  CP diversion)
+                                              Carstop
+                                 Streetcar                        Carstop
+ Apr 25     Apr 28    FW                      Replace   Yes                            Y     Gerrard & Ashdale
+                                 Way                              Replacement
+                                              ment
+
+ CP: Capital Project                                    SOGR: State-of-Good-Repair
+ FW: Full Diversion (greater than 24 hours)             OL: Ontario Line
+ ND: Nightly Diversion
+ +: Closure Participant
+
+
+
+
+Subway Closures and Streetcar Diversions – 2024 Review and 2025/2026 Forecast        Page 32 of 39
+                    Attachment 5 – 2025 Streetcar Diversions Forecast (Continued)
+
+  Start      End         Type of   Section      Project Type      Closure   Closure           Down       Location
+  Date       Date        Closure                                  Owner?    Description       town
+                                                                            Overhead                     Broadview
+ May 05     May 06       ND        Overhead     SOGR              Yes                            Y
+                                                                            Inspection                   Station
+                                                                                                         Bloor/Spadin
+                                                                            Monthly                      a Loop
+ May 06     May 09       ND        Overhead     SOGR              Yes       Inspection           Y       (Spadina -
+                                                                            (May)                        From Bloor to
+                                                                                                         Adelaide)
+                                                                                                         Gerrard &
+                                   Streetcar    Carstop                     Carstop
+ May 09     May 12       FW                                       Yes                            Y       Norwood
+                                   Way          Replacement                 Replacement
+                                                                                                         (Wb)
+                                   Streetcar                                King & Church                King &
+            Aug 30       CP                     Capital Project   Yes                            Y
+                                   Way                                      capital project              Church
+                                                                            King (Church
+                                                                            to River)
+                                                                            capital work;                King (Church
+            Aug 07       CP        Overhead     Capital Project   +                              Y
+                                                                            utilizing the                to River)
+                                                                            King & Church
+                                                                            CP diversion
+ May 11                            City                                     Berkeley                     Berkeley
+            Aug 30       CP        Standalone   Capital Project   +         (Front to            Y       (Front to
+                                   Project                                  Adelaide)                    Adelaide)
+                                   City                                     Yonge                        Yonge
+            Aug 30       CP        Standalone   Capital Project   +         (Wellington to       Y       (Wellington
+                                   Project                                  King)                        to King)
+                                                                            King (Spadina
+                                                                                                         King
+                                   Streetcar                                - Sumach)
+            Aug 30       FW                     SOGR              Yes                            Y       (Spadina -
+                                   Way                                      tangent track
+                                                                                                         Sumach)
+                                                                            work
+                                                                            Curve
+                                                                            Replacement,
+                                   Streetcar                                utilizing the                Harbourfront
+ May 16      Jun 06      FW                     SOGR              Yes                            Y
+                                   Way                                      Bathurst &                   Tunnel
+                                                                            Fleet CP
+                                                                            diversion
+                                                                            Parliament
+                                                                            (s/o Dundas to
+                                                                            King) capital                Parliament
+ May 18     May 31       CP        Overhead     Capital Project   Yes       work, utilizing      Y       (s/o Dundas
+                                                                            the King &                   to King)
+                                                                            Church
+                                                                            diversion
+
+
+CP: Capital Project                                       SOGR: State-of-Good-Repair
+FW: Full Diversion (greater than 24 hours)                OL: Ontario Line
+ND: Nightly Diversion
++: Closure Participant
+
+
+
+
+Subway Closures and Streetcar Diversions – 2024 Review and 2025/2026 Forecast            Page 33 of 39
+                    Attachment 5 – 2025 Streetcar Diversions Forecast (Continued)
+
+  Start     End         Type of   Section     Project Type     Closure    Closure            Down     Location
+  Date      Date        Closure                                Owner?     Description        town
+                                                                          Margin Repair;
+                                                                          utilizing the
+                                  Streetcar                               Parliament                  Parliament
+ May 23    May 24       ND                    SOGR            +                                 Y
+                                  Way                                     (Queen to                   (Carlton to King)
+                                                                          Dundas) CP
+                                                                          diversion
+                                                                                                      Queen
+                                              Transit
+ May 29    Jun 03       FW        EC&E                        Yes         Ontario Line          Y     (Degrassi to
+                                              Expansion
+                                                                                                      Broadview)
+                                                                          Overhead                    St Clair West
+ Jun 03    Jun 06       ND        Overhead    SOGR            Yes
+                                                                          Inspection                  Station
+                                                                          Overhead
+                                                                          Inspection (2 of
+                                                                          4); part of                 Harbourfront
+ Jun 06    Jun 09       FW        Overhead    SOGR            Yes                               Y
+                                                                          Bathurst &                  Tunnel
+                                                                          Fleet CP
+                                                                          diversion
+                                                                          Margin Repair,
+                                  Streetcar                               utilizing the               King (Parliament
+ Jun 09    Jun 12       FW                    SOGR            Yes                               Y
+                                  Way                                     King & Church               to River)
+                                                                          CP diversion
+                                                                          Overhead
+ Jun 12    Jun 13       ND        Overhead    SOGR            Yes                                     Neville Loop
+                                                                          Inspection
+                                                                          Carstop
+                                                                          Replacement;
+                                  Streetcar   Carstop
+ Jun 13    Jun 16       FW                                    Yes         utilizing the         Y     King & York
+                                  Way         Replacement
+                                                                          King & Church
+                                                                          CP diversion
+                                                                                                      Bloor/Spadina
+                                                                          Monthly
+                                                                                                      Loop (Spadina -
+ Jun 17    Jun 19       ND        Overhead    SOGR            Yes         Inspection            Y
+                                                                                                      From Bloor to
+                                                                          (Jun)
+                                                                                                      Queens Quay)
+                                                                          Overhead
+ Jun 19    Jun 20       ND        Overhead    SOGR            Yes                                     Main Station
+                                                                          Inspection
+                                  Streetcar                               Intersection
+ Jun 20    Jun 23       FW                    SOGR            Yes                               Y     King & York
+                                  Way                                     Overhaul
+                                                                          King (Shaw -
+                                  Streetcar                               Spadina)                    King (Shaw -
+ Jun 22    Jul 08       FW                    SOGR            Yes                               Y
+                                  Way                                     tangent track               Spadina)
+                                                                          work
+
+
+CP: Capital Project                                          SOGR: State-of-Good-Repair
+FW: Full Diversion (greater than 24 hours)                   OL: Ontario Line
+ND: Nightly Diversion
++: Closure Participant
+
+
+
+
+Subway Closures and Streetcar Diversions – 2024 Review and 2025/2026 Forecast              Page 34 of 39
+                     Attachment 5 – 2025 Streetcar Diversions Forecast (Continued)
+
+  Start      End         Type of   Section     Project Type   Closure   Closure               Down     Location
+  Date       Date        Closure                              Owner?    Description           town
+                                                                                                       Lakeshore
+                                   Streetcar
+  Jun 23    Jul 08       FW                    SOGR           Yes       Tangent Rehab                  (Parklawn to
+                                   Way
+                                                                                                       Mimico)
+                                                                        Overhead                       Lakeshore &
+  Jun 24    Jun 25       ND        Overhead    SOGR           +
+                                                                        Inspection                     Kipling
+                                                                        Carstop
+                                                                        Replacement;
+                                   Streetcar   Carstop                  utilizing the King             King &
+  Jun 27    Jun 30       FW                                   Yes                                Y
+                                   Way         Replacement              (Shaw to                       Tecumseth
+                                                                        Spadina)
+                                                                        diversion
+                                                                        Overhead                       Queen &
+  Jul 08    Jul 09       ND        Overhead    SOGR           Yes                                Y
+                                                                        Inspection                     Bathurst
+                                                                        Rail Repair,
+                                                                        utilizing the King
+                                   Streetcar                                                           King (Bathurst
+  Jul 09    Jul 12       ND                    SOGR           Yes       (Shaw to                 Y
+                                   Way                                                                 to Shaw)
+                                                                        Spadina)
+                                                                        diversion
+                                                                                                       Bloor/Spadina
+                                                                        Bloor/Spadina
+                                   Streetcar                                                           Loop (Spadina
+                         FW                    SOGR           Yes       Loop track               Y
+                                   Way                                                                 - From Bloor to
+                                                                        maintenance
+                                                                                                       Adelaide)
+  Jul 11    Jul 14
+                                                                                                       Bloor/Spadina
+                                                                        Monthly                        Loop (Spadina
+                         ND        Overhead    SOGR           +                                  Y
+                                                                        Inspection (Jul)               - From Bloor to
+                                                                                                       Adelaide)
+                                   Streetcar                            Expansion Joint                Dundas &
+  Jul 14    Jul 24       FW                    SOGR           Yes                                Y
+                                   Way                                  Replacement                    Sterling
+                                                                        Sumach/Cherry
+                                                                        (King to Distillery
+                                                                                                       Sumach/Cherry
+                                               Capital                  Loop) capital
+  Jul 20    Aug 30       CP        Overhead                   +                                  Y     (King to
+                                               Project                  work; utilizing the
+                                                                                                       Distillery Loop)
+                                                                        King & Church
+                                                                        CP diversion
+                                                                        Margin Repair,
+                                   Streetcar                            utilizing the King             King (Simcoe
+  Jul 23    Jul 25       ND                    SOGR           +                                  Y
+                                   Way                                  & Church CP                    to John)
+                                                                        diversion
+
+CP: Capital Project                                       SOGR: State-of-Good-Repair
+FW: Full Diversion (greater than 24 hours)                OL: Ontario Line
+ND: Nightly Diversion
++: Closure Participant
+
+
+
+
+Subway Closures and Streetcar Diversions – 2024 Review and 2025/2026 Forecast              Page 35 of 39
+                    Attachment 5 – 2025 Streetcar Diversions Forecast (Continued)
+
+  Start     End         Type of   Section     Project Type     Closure   Closure           Downtown        Location
+  Date      Date        Closure                                Owner?    Description
+                                                                                                           College
+                                  Streetcar
+ Jul 25    Jul 28       FW                    SOGR            Yes        Rail Repair           Y           (Lansdowne
+                                  Way
+                                                                                                           to Brock)
+                                                                         Overhead                          KQQR
+ Jul 30    Jul 31       ND        Overhead    SOGR            Yes                              Y
+                                                                         Inspection                        Intersection
+                                                                         Overhead
+                                                                         capital work
+                                              Capital                    (Nightly                          College &
+ Aug 01    Aug 31       CP        Overhead                    Yes                              Y
+                                              Project                    diversions, no                    Bathurst
+                                                                         impact to
+                                                                         service)
+                                                                         Overhead                          Dundas West
+ Aug 07    Aug 08       ND        Overhead    SOGR            Yes
+                                                                         Inspection                        Station
+                                  Streetcar   Carstop                    Carstop                           Gerrard &
+                        FW                                    Yes                              Y
+                                  Way         Replacement                Replacement                       Carlaw (Eb)
+ Aug 08    Aug 11                                                                                          Gerrard &
+                                                                         Overhead
+                        ND        Overhead    SOGR            +                                Y           Carlaw
+                                                                         Inspection
+                                                                                                           Underpass
+                                                                                                           Bloor/Spadina
+                                                                         Monthly                           Loop (Spadina
+ Aug 12    Aug 15       ND        Overhead    SOGR            Yes        Inspection            Y           - From Bloor
+                                                                         (Aug)                             to Queens
+                                                                                                           Quay)
+                                                                         Overhead
+                                                                         capital work
+                                              Capital                    (Nightly                          College &
+ Sep 01    Oct 10       CP        Overhead                    Yes                              Y
+                                              Project                    diversions, no                    Spadina
+                                                                         impact to
+                                                                         service)
+                                                                         King &
+                                  Streetcar   Capital                                                      King &
+                        CP                                    Yes        Dufferin              Y
+                                  Way         Project                                                      Dufferin
+                                                                         capital project
+ Sep 08    Nov 15                                                        King (Close -
+                                  Streetcar                              Dufferin)                         King (Close -
+                        FW                    SOGR            Yes                              Y
+                                  Way                                    tangent track                     Dufferin)
+                                                                         work
+                                  Streetcar   Carstop                    Carstop                           Gerrard &
+ Sep 12    Sep 15       FW                                    Yes                              Y
+                                  Way         Replacement                Replacement                       Leslie
+
+
+CP: Capital Project                                          SOGR: State-of-Good-Repair
+FW: Full Diversion (greater than 24 hours)                   OL: Ontario Line
+ND: Nightly Diversion
++: Closure Participant
+
+
+
+
+Subway Closures and Streetcar Diversions – 2024 Review and 2025/2026 Forecast              Page 36 of 39
+                    Attachment 5 – 2025 Streetcar Diversions Forecast (Continued)
+
+  Start     End         Type of   Section     Project Type      Closure   Closure            Down     Location
+  Date      Date        Closure                                 Owner?    Description        town
+                                                                                                      Bloor/Spadina
+                                                                          Monthly
+                                                                                                      Loop (Spadina -
+ Sep 16    Sep 19       ND        Overhead    SOGR            Yes         Inspection            Y
+                                                                                                      From Bloor to
+                                                                          (Sep)
+                                                                                                      Adelaide)
+                                                                          Overhead
+                                                                                                      Harbourfront
+ Sep 19    Sep 22       FW        Overhead    SOGR            Yes         Inspection (3         Y
+                                                                                                      Tunnel
+                                                                          of 4)
+                                                                          Overhead
+ Sep 23    Sep 24       ND        Overhead    SOGR            Yes                               Y     Springhurst Loop
+                                                                          Inspection
+                                                                          Overhead                    King & Atlantic
+ Sep 24    Sep 25       ND        Overhead    SOGR            Yes                               Y
+                                                                          Inspection                  Underpass
+                                                                                                      King & Dufferin
+                                                                                                      (Potential
+                                                                          Overhead
+ Sep 25    Sep 26       ND        Overhead    SOGR            Yes                               Y     Piggyback On
+                                                                          Inspection
+                                                                                                      King & Dufferin
+                                                                                                      Cp)
+                                  Streetcar                               Rail Grinding               King (Spadina to
+ Sep 25    Sep 27       ND                    SOGR            Yes                               Y
+                                  Way                                     Program                     Shaw)
+                                  Streetcar   Carstop                     Carstop                     College &
+ Sep 26    Sep 29       FW                                    Yes                               Y
+                                  Way         Replacement                 Replacement                 Montrose
+                                                                          Overhead                    St Clair West
+ Sep 30    Oct 03       ND        Overhead    SOGR            Yes
+                                                                          Inspection                  Station
+                                                                                                      Bloor/Spadina
+                                                                          Monthly
+                                                                                                      Loop (Spadina -
+ Oct 07    Oct 10       ND        Overhead    SOGR            Yes         Inspection            Y
+                                                                                                      From Bloor to
+                                                                          (Oct)
+                                                                                                      Queens Quay)
+                                                                                                      Queens Quay
+                                  Streetcar                               Rail Grinding
+ Oct 07    Oct 09       ND                    SOGR            Yes                               Y     (Bathurst to
+                                  Way                                     Program
+                                                                                                      Spadina)
+                                  Streetcar                               Rail Grinding               Queens Quay
+ Oct 09    Oct 11       ND                    SOGR            Yes                               Y
+                                  Way                                     Program                     (Spadina to Bay)
+                                  Streetcar                                                           Bay (Dundas to
+ Oct 10    Oct 13       FW                    SOGR            Yes         Rail Repair           Y
+                                  Way                                                                 College)
+                                                                          Overhead
+                                                                          capital work at
+                                              Capital                     Hillcrest &                 Hillcrest &
+ Oct 12    Dec 31       CP        Overhead                    Yes                               Y
+                                              Project                     Bathurst -                  Bathurst
+                                                                          Nightly
+                                                                          Diversions
+
+
+CP: Capital Project                                          SOGR: State-of-Good-Repair
+FW: Full Diversion (greater than 24 hours)                   OL: Ontario Line
+ND: Nightly Diversion
++: Closure Participant
+
+
+
+
+Subway Closures and Streetcar Diversions – 2024 Review and 2025/2026 Forecast               Page 37 of 39
+                    Attachment 5 – 2025 Streetcar Diversions Forecast (Continued)
+
+  Start     End         Type of   Section      Project   Closure   Closure                   Down     Location
+  Date      Date        Closure                Type      Owner?    Description               town
+                                                                   Expansion Joint
+                                                                   Replacement,
+                                  Streetcar
+ Oct 14    Oct 26       FW                     SOGR      Yes       utilizing the Queen          Y     Queen & DVP
+                                  Way
+                                                                   (Davies-Broadview)
+                                                                   diversion
+
+ Oct 15    Oct 16       ND        Overhead     SOGR      Yes       Overhead Inspection          Y     King & Bathurst
+
+                                  Streetcar    Capital             College & McCaul                   College &
+           Dec 21       CP                               Yes                                    Y
+                                  Way          Project             capital project                    McCaul
+                                                                                                      College
+                                               Capital             College (Spadina to
+           Nov 15       CP        Overhead               +                                      Y     (Spadina to
+                                               Project             Bay) capital project
+                                                                                                      Bay)
+                                  City
+                                               Capital             Clinton (Bloor to                  Clinton (Bloor to
+           Nov 15       CP        Standalone             +                                      Y
+                                               Project             College)                           College)
+                                  Project
+ Oct 15                           City
+                                               Capital             Ontario (Carlton to                Ontario (Carlton
+           Nov 15       CP        Standalone             +                                      Y
+                                               Project             Wellesley)                         to Wellesley)
+                                  Project
+                                                                   Watermain upsizing
+                                  City                             and replacement;                   Ontario St
+                                               Capital
+           Nov 15       CP        Standalone             +         utilizing the College        Y     (Carlton to
+                                               Project
+                                  Project                          & McCaul CP                        Wellesley)
+                                                                   diversion
+
+ Oct 22    Oct 23       ND        Overhead     SOGR      +         Overhead Inspection          Y     McCaul Loop
+                                               Carstop
+                                  Streetcar                        Carstop                            Gerrard &
+ Oct 24    Oct 27       FW                     Replace   Yes                                    Y
+                                  Way                              Replacement                        Logan
+                                               ment
+                                  Streetcar                                                           Queen (River to
+ Oct 26    Oct 29       ND                     SOGR      Yes       Margin Repair                Y
+                                  Way                                                                 Parliament)
+                                  Streetcar                        Rail Grinding                      King (Queen to
+ Oct 29    Oct 31       ND                     SOGR      Yes                                    Y
+                                  Way                              Program                            Parliament)
+                                                                                                      Queen
+                                  Streetcar                        Rail Grinding
+ Oct 31    Nov 02       ND                     SOGR      Yes                                    Y     (Broadview to
+                                  Way                              Program
+                                                                                                      Greenwood)
+
+CP: Capital Project                                      SOGR: State-of-Good-Repair
+FW: Full Diversion (greater than 24 hours)               OL: Ontario Line
+ND: Nightly Diversion
++: Closure Participant
+
+
+
+
+Subway Closures and Streetcar Diversions – 2024 Review and 2025/2026 Forecast              Page 38 of 39
+                    Attachment 5 – 2025 Streetcar Diversions Forecast (Continued)
+
+  Start      End         Type of   Section     Project Type   Closure   Closure          Down    Location
+  Date       Date        Closure                              Owner     Description      town
+                                                                 ?
+                                   Streetcar                            Rail Grinding            Queen (Fennings
+ Nov 03     Nov 05       ND                    SOGR           Yes                          Y
+                                   Way                                  Program                  to Roncesvalles)
+                                                                        Overhead
+ Nov 06     Nov 07       ND        Overhead    SOGR           Yes                          Y     King & Dufferin
+                                                                        Inspection
+                                   Streetcar   Carstop                  Carstop                  Dundas &
+ Nov 07     Nov 10       FW                                   Yes                          Y
+                                   Way         Replacement              Replacement              Sackville
+                                                                                                 Bloor/Spadina
+                                                                        Monthly
+                                                                                                 Loop (Spadina -
+ Nov 11     Nov 14       ND        Overhead    SOGR           Yes       Inspection         Y
+                                                                                                 From Bloor to
+                                                                        (Nov)
+                                                                                                 Adelaide)
+                                                                        College &
+                                               Capital                  McCaul
+ Nov 15     Dec 21       CP        Overhead                   +                            Y     College & McCaul
+                                               Project                  capital
+                                                                        project
+                                                                        Curve
+                                   Streetcar                            Replacement              Parliament &
+ Nov 17     Nov 30       FW                    SOGR           Yes                          Y
+                                   Way                                  (12 Day Full             Carlton
+                                                                        Closure)
+                                                                        Overhead
+                                                                                                 Harbourfront
+ Nov 21     Nov 24       FW        Overhead    SOGR           Yes       Inspection (4      Y
+                                                                                                 Tunnel
+                                                                        of 4)
+                                                                        Overhead                 St Clair West
+ Dec 09     Dec 12       ND        Overhead    SOGR           Yes
+                                                                        Inspection               Station
+                                                                                                 Bloor/Spadina
+                                                                        Monthly
+                                                                                                 Loop (Spadina -
+ Dec 16     Dec 19       ND        Overhead    SOGR           Yes       Inspection         Y
+                                                                                                 From Bloor to
+                                                                        (Dec)
+                                                                                                 Adelaide)
+
+
+CP: Capital Project                                      SOGR: State-of-Good-Repair
+FW: Full Diversion (greater than 24 hours)               OL: Ontario Line
+ND: Nightly Diversion
++: Closure Participant
+
+
+
+
+Subway Closures and Streetcar Diversions – 2024 Review and 2025/2026 Forecast           Page 39 of 39
+

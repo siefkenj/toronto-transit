@@ -1,7 +1,7 @@
 name: Build and publish the report
 
-# Builds the report (`npm run build`: the model, then the web page and the PDF from
-# line2-vs-401-cost-per-rider.typ with Typst, then main.js and style.css with Vite) on every
+# Builds the report (`npm run build`: the analysis in data-analysis/, then the web page and the PDF from
+# report/toronto-transit-report.typ with Typst, then main.js and style.css with Vite) on every
 # push and pull request, and publishes it to GitHub Pages from main. In the repository's
 # settings, Pages must be set to deploy from GitHub Actions.
 
@@ -27,12 +27,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # The model (model.py, backtest.py) uses only the standard library.
+      # The analysis (data-analysis/*.py) uses only the standard library.
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      # The same Typst as the report was written with. Fonts come from fonts/ and Typst
+      # The same Typst as the report was written with. Fonts come from report/fonts/ and Typst
       # itself (--ignore-system-fonts), so the runner's fonts do not matter.
       - uses: typst-community/setup-typst@v4
         with:
@@ -44,8 +44,8 @@ jobs:
           cache: npm
 
       # Saved web pages in sources/ must not carry scripts or their publishers' API keys
-      # (see sanitize_sources.py; the pre-commit hook in .githooks/ normally cleans them).
-      - run: python3 sanitize_sources.py --check
+      # (see data-analysis/sanitize_sources.py; the pre-commit hook in .githooks/ normally cleans them).
+      - run: python3 data-analysis/sanitize_sources.py --check
 
       - run: npm ci
       - run: npm run build
