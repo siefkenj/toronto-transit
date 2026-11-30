@@ -1,4 +1,6 @@
-"""Cost model: TTC Lines 1 and 2 vs. Highway 401 (Hwy 427 - Kennedy Rd) and the Gardiner-DVP, 2024 CAD.
+"""Cost model: TTC Lines 1 and 2 vs. Highway 401 (Hwy 427 - Kennedy Rd) and the Gardiner-DVP, in 2026 CAD.
+
+Computed in 2024 dollars (the year of the budgets and actuals) and converted to 2026 dollars on output (common.F).
 
 Writes data-analysis/output/model.json, which report/toronto-transit-report.typ reads for every figure and chart.
 Reads the congestion output (run congestion.py first) for road speeds. Source files referenced below live in sources/
@@ -7,7 +9,7 @@ Reads the congestion output (run congestion.py first) for road speeds. Source fi
 import csv
 import json
 
-from common import read_output, write_output
+from common import CPI_MONTHS, DOLLAR_YEAR, F, read_output, to_dollar_year, write_output
 
 M = 1e6
 TRIPS_PER_RIDER_YEAR = 480  # 2 trips x 240 workdays
@@ -57,6 +59,18 @@ op_share = {
 cap_share = {"city": 0.648, "prov": 0.116, "fed": 0.212, "other": 0.024}
 
 subway_car_km = 81.363e6  # ttc-2024-conventional: subway kilometres operated (car-km)
+# Surface land, measured (land.py): City parcel map for the roads, OpenStreetMap for the subways (yards, surface
+# track, bus terminals). Gardiner-DVP = the two roads together.
+_LAND = read_output("land")
+LAND_HA = {k: _LAND["subways"][k]["total_ha"] for k in ("l1", "l2")}
+LAND_HA["h401"] = {b: _LAND["roads"]["h401"][b] for b in ("central", "lo", "hi")}
+LAND_HA["gdvp"] = {b: _LAND["roads"]["gardiner"][b] + _LAND["roads"]["dvp"][b] for b in ("central", "lo", "hi")}
+LAND_DETAIL = {"roads": {k: {b: v[b] for b in ("central", "lo", "hi")} for k, v in _LAND["roads"].items()},
+               "subways": {k: {f: v[f] for f in ("yards", "yards_ha", "surface_route_km", "bridge_route_km", "surface_ha",
+                                                 "terminals_ha", "terminals_imputed_ha", "terminal_points")}
+                           for k, v in _LAND["subways"].items()},
+               "surface_width_m": _LAND["surface_width_m"]}
+
 grid_g_per_kwh = 73  # taf-ontario-emissions-factors-2025: Ontario 2024 annual average 73 gCO2e/kWh
 
 # ---------------------------------------------------------------- subway lines
@@ -80,7 +94,7 @@ LINES = {
         atc_cost=0.8e9, atc_split=None,
         other_sogr=180 * M,  # ASSUMPTION
         repl_cost=30e9,  # ASSUMPTION ~$1.15B/km
-        land_ha=40, land_note="Greenwood Yard 13 ha + ≈27 ha estimated",
+        land_ha=None,  # measured: land.py
         capacity=26000, capacity_future=33000,  # wiki-line2
         # TTC Service Summary Oct 2024, p.5: round trip 52.46 km; avg speed; combined interval (min)
         periods={"am": (30.0, 2 + 38 / 60), "midday": (28.6, 4 + 4 / 60), "pm": (30.0, 3 + 23 / 60), "late": (32.4, 5 + 23 / 60)},
@@ -109,7 +123,7 @@ LINES = {
         atc_cost=562.3e6 * to2024(2018), atc_split={"prov": 424 / 562.3, "city": 1 - 424 / 562.3},
         other_sogr=270 * M,  # ASSUMPTION (Line 1 share of subway state-of-good-repair)
         repl_cost=44e9,  # ASSUMPTION ~$1.15B/km
-        land_ha=65, land_note="Wilson Yard 24 ha (60 acres) + ≈41 ha estimated",
+        land_ha=None,  # measured: land.py
         capacity=28000, capacity_future=None,  # wiki-line1: scheduled capacity 28,000/h
         # TTC Service Summary Oct 2024, p.5: round trip 76.78 km
         periods={"am": (29.2, 2 + 52 / 60), "midday": (29.7, 4 + 34 / 60), "pm": (29.2, 2 + 59 / 60), "late": (29.7, 6.0)},
@@ -197,10 +211,11 @@ def build_line(key, P, scale=None, all_scale=None):
         "pay_detail_ry": {k: per_ry(v, boardings) for k, v in detail.items()},
         "op_share": op_share,
         "fare_per_trip": fares / boardings, "fare_per_pkm": fares / pkm,
-        "land_ha": P["land_ha"], "land_note": P["land_note"],
-        "land_m2_per_ry": P["land_ha"] * 1e4 / ry_count,
+        "land_ha": LAND_HA[key]["central"], "land_lo_ha": LAND_HA[key]["lo"], "land_hi_ha": LAND_HA[key]["hi"],
+        "land_m2_per_ry": LAND_HA[key]["central"] * 1e4 / ry_count,
         "capacity": P["capacity"], "capacity_future": P["capacity_future"],
-        "co2_t": co2, "co2_lo": min(co2_bu, co2_sc), "co2_hi": max(co2_bu, co2_sc), "car_km_M": car_km / M,
+        "co2_t": co2, "co2_lo": min(co2_bu, co2_sc), "co2_hi": max(co2_bu, co2_sc), "co2_bu_t": co2_bu, "co2_sc_t": co2_sc,
+        "car_km_M": car_km / M,
         "co2_kg_per_ry": co2 * 1e3 / ry_count, "co2_g_per_pkm": co2 * 1e6 / pkm,
         "rider_years_k": ry_count / 1e3,
         "grades_M": {"A": (amort_hist + (trains if P["grades"]["trains"] == "A" else 0) + (atc if P["grades"]["atc"] == "A" else 0)) / M,
@@ -288,7 +303,6 @@ ROADS = {
         om_factor=2.0,
         current_payers={"prov": 1.0},  # MTO, Ontario CRF
         lanes_per_dir=6.5, speed_limit=100,
-        land_row_ha=91.4 * 27 * 1000 / 1e4, land_interchange_ha=150,
         # AM peak: MTO GPS 427->404 (globalnews); others: Geotab readings (ASSUMPTION)
         speeds={"am": 47, "midday": 70, "pm": 40, "late": 95},
         end_km=27,
@@ -321,7 +335,6 @@ ROADS = {
         # toronto-288630: Province paid $204.4M in 2024 for operating and capital support (TPA)
         current_payers=None, prov_2024=204.4e6,
         lanes_per_dir=3, speed_limit=90,
-        land_row_ha=18.0 * 1000 * 45 / 1e4 + 15.0 * 1000 * 60 / 1e4, land_interchange_ha=70,  # ASSUMPTION (grade D)
         # Gardiner (16.5 km, 427-Cherry): Geotab Jan-Mar 2024 pre-construction: AM 23 min, PM 25, midday 11.
         # DVP: City 2015 model AM peak-direction 26 km/h (toronto-83671); PM, midday, late ASSUMED.
         seg_speeds={"Gardiner": {"am": 16.5 / 23 * 60, "midday": 16.5 / 11 * 60, "pm": 16.5 / 25 * 60, "late": 90},
@@ -356,7 +369,7 @@ def build_road(key, P):
     ry_pkm = TRIPS_PER_RIDER_YEAR * P["trip_km"]
     ry_vkm_person = ry_pkm / OCCUPANCY
     rider_years = car_trips / TRIPS_PER_RIDER_YEAR
-    land = P["land_row_ha"] + P["land_interchange_ha"]
+    land = LAND_HA[key]["central"]
 
     # who pays (historical basis): construction by its funders; current costs by current payers
     current = renewal + om
@@ -395,7 +408,7 @@ def build_road(key, P):
         "ry_pkm": ry_pkm,
         "capacity": P["lanes_per_dir"] * veh_per_lane_hr(P["speed_limit"], ts) * ((1 - ts) * OCCUPANCY + ts),
         "veh_per_lane_hr": veh_per_lane_hr(P["speed_limit"], ts), "lanes_per_dir": P["lanes_per_dir"],
-        "land_ha": land, "land_row_ha": P["land_row_ha"], "land_interchange_ha": P["land_interchange_ha"],
+        "land_ha": land, "land_lo_ha": LAND_HA[key]["lo"], "land_hi_ha": LAND_HA[key]["hi"],
         "land_m2_per_ry": land * 1e4 * car_share / rider_years,
         "co2_cars_t": gas_L * GAS_KG_PER_L / 1e3, "co2_trucks_t": dsl_L * DSL_KG_PER_L / 1e3,
         "rider_years_k": rider_years / 1e3,
@@ -437,6 +450,7 @@ for key in ROADS:
 for key in ("l1", "l2", "h401", "gdvp"):
     out[key]["land_km2"] = out[key]["land_ha"] / 100
     out[key]["land_km2_per_km"] = out[key]["land_km2"] / out[key]["route_km"]
+    out[key]["land_km2_per_km_range"] = [out[key]["land_lo_ha"] / 100 / out[key]["route_km"], out[key]["land_hi_ha"] / 100 / out[key]["route_km"]]
 
 out["grades_M"] = {
     "l1": out["l1"]["grades_M"], "l2": out["l2"]["grades_M"],
@@ -448,6 +462,7 @@ out["grades_M"] = {
              "C": g["annual_M"]["om"], "D": g["hist_items"][2]["real_M"] / ROADS["gdvp"]["life"]},
 }
 out["grid_g_per_kwh"] = grid_g_per_kwh
+out["land"] = LAND_DETAIL
 
 # ---------------------------------------------------------------- parking at one end
 # Roads: a parking space at the destination (work, school, shops). Annualized cost per space (land at 3%,
@@ -726,6 +741,8 @@ for key in OPT:
     OPT[key]["hours_off"] = tot(tt_["midday"]) * 480 / 60
 out["optimal"] = {"best": BEST, "bench": BENCH, "ridership_gain": RIDERSHIP_GAIN, "usage": USAGE, "opt_speed": OPT_SPEED, **OPT}
 
+out = to_dollar_year(out)
+out["dollars"] = {"year": DOLLAR_YEAR, "from_2024": F, "cpi_months": CPI_MONTHS}
 write_output("model", out, doc=__doc__, reads=["congestion", "sources/"])
 
 # ---------------------------------------------------------------- console summary

@@ -10,12 +10,13 @@ How the estimate is built:
   1. Who rides between which stations. The TTC publishes the number of customers travelling to and from each
      station platform on an average weekday (half boarding, half alighting; the sum over a line is exactly twice
      the line's trips). With no published origin-destination table, trips between platforms i and j on a line are
-     taken as proportional to usage_i * usage_j (a gravity model without distance decay), scaled to the line total.
+     taken as proportional to usage_i * usage_j * exp(-|i - j| / L), with L set so the average trip has the length
+     the cost model assumes (model.py), scaled to the line total.
   2. How many ride each day. Weekday line trips from the station table, moved to each year with the TTC's annual
      subway (or Scarborough RT) passengers; Saturdays and Sundays as fractions of a weekday (TTC CEO's Report).
-  3. Closures. Each year's TTC Board report lists the planned closures by section; each year's review gives how
-     many of each type actually took place. The planned list sets where closures fall, and the actual counts set
-     how many there were.
+  3. Closures. blogTO's announcements (2017-2026) and each year's TTC Board forecast give where closures fell; each
+     year's TTC review gives how many of each type took place. Where blogTO covered a year well, its closures set
+     the sections; the TTC's counts set how many where it published them (see sections 3 and 4).
   4. Slow zones. The TTC's Reduced Speed Zones page, archived by the Wayback Machine (79 snapshots, Jan 2024 -
      Oct 2026), lists each zone by the two stations it lies between and the direction. Each snapshot's zones are
      taken to hold for half the time to the snapshot before and half to the one after.
@@ -219,7 +220,134 @@ def closed_share(line, year, a, b):
     stations stay open, so a trip ending at a, from beyond it, is not affected."""
     return sum(v for (i, j), v in trip_table(line, year).items() if max(min(i, j), a) < min(max(i, j), b))
 
-# ---------------------------------------------------------------- 3. closures
+# ---------------------------------------------------------------- 3. closures as blogTO reported them
+# blogTO announces nearly every planned closure a few days ahead ("TTC to shut down ... between Kipling and Jane stations
+# this weekend"). sources/disruptions/blogto-articles.jsonl holds the text of the 379 blogTO articles (2015-2026) that
+# name a closed section: candidates were every blogto.com/city/ URL in its sitemap whose slug mentions a closure or
+# shutdown, keeping those whose text names two stations on one line. The closures below are read from that text.
+AS_OF = datetime.date(2026, 11, 29)  # the last day counted in 2026
+HORIZON = 10  # days: only closures announced within this time are counted, not season previews (many later cancelled)
+MONTHS = {m: i + 1 for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])}
+NAME = r"([A-Z][A-Za-z.'’]*(?:[ -](?:[A-Z][A-Za-z.'’]*|West|East|Park|Centre|Street))*)"
+SEG = re.compile(r"between " + NAME + r"(?: [Ss]tations?)? and " + NAME)
+FROMTO = re.compile(r"from " + NAME + r"(?: [Ss]tations?)?[^.;]{0,70}? to " + NAME)
+LIST = re.compile(r"(?:spanning|including|covering|covers|affecting|between|encompassing|impacting)\s+"
+                  r"((?:[A-Z][A-Za-z.'’ -]+?,\s*)+(?:and\s+)?[A-Z][A-Za-z.'’ -]+?)\s+stations")
+DATE = re.compile(r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.? (\d{1,2})(?:st|nd|rd|th)?\b")
+PROSPECT = re.compile(r"\bwill\b|plans?\b|planned|scheduled|set to|this (coming )?weekend|upcoming|next weekend|"
+                      r"is shutting|to shut|to close|closing|be closed|be shut|no subway service|shuttle buses will", re.I)
+UNPLANNED = re.compile(r"delay|stall|outage|not yet running|overr[au]n|reopen|chaos|fire|police|smoke|derail|injur|"
+                       r"flood|power|signal problem|security|investigat|emergency|stuck|evacuat|strike", re.I)
+RANGE = re.compile(r"weekend|two-day|two days|and sunday|and \w+ \d|\b\d{1,2}(?:st|nd|rd|th)?\s*(?:and|to|&|-|–)\s*\d{1,2}\b", re.I)
+
+def bt_dates(text, pub):
+    out = []
+    for m in DATE.finditer(text):
+        mo = MONTHS[m.group(1)[:3].lower()]
+        y = pub.year + (1 if mo < pub.month - 6 else 0) - (1 if mo > pub.month + 6 else 0)
+        try:
+            out.append(datetime.date(y, mo, int(m.group(2))))
+        except ValueError:
+            pass
+    return out
+
+def bt_kind(text):
+    t = text.lower()
+    if re.search(r"early (nightly |weeknight )?closure|nightly early|close early|closing early|ends? early|"
+                 r"service ends at|11 p\.?m\.?|10 p\.?m\.?|every night", t):
+        return "EA"
+    if re.search(r"late (sunday )?opening|open(s|ing)? (late|at noon|at 12)|until (noon|12 p\.m\.|11 a\.m\.|10 a\.m\.)|"
+                 r"begin(s)? at (noon|12)|start(s|ing)? (by|at|around) (noon|12)|(won't|not) (start|open|begin) until", t):
+        return "LO"
+    if re.search(r"one-day|single-day|one day|single day|only (on )?(saturday|sunday)|full day on (saturday|sunday)|"
+                 r"entire day on|for the full day", t):
+        return "SD"
+    if re.search(r"weekend|saturday and sunday|saturday, .* and sunday|two days|two-day|all weekend", t):
+        return "FW"
+    if re.search(r"\b(saturday|sunday)\b", t):
+        return "SD"
+    return None
+
+def bt_segments(text):
+    """Stations named in the text as the ends (or the list) of a closed section, with the lines they share."""
+    found = [(m.start(), m.end(), [m.group(1), m.group(2)]) for rx in (SEG, FROMTO) for m in rx.finditer(text)]
+    for m in LIST.finditer(text):
+        found.append((m.start(), m.end(), [x for x in re.split(r",\s*(?:and\s+)?|\s+and\s+", m.group(1)) if x.strip()]))
+    res = []
+    for s0, s1, names in found:
+        ss = [x for x in map(station, names) if x]
+        lines = [k for k, st in LINES.items() if len(ss) > 1 and all(x in st for x in ss)]
+        if lines:
+            res.append((s0, s1, ss, lines))
+    return res
+
+def blogto_closures():
+    """[(kind, line, i, j, date, url)]: full weekends keyed on their Saturday, single days, late openings."""
+    events = []
+    for raw in open("sources/disruptions/blogto-articles.jsonl", encoding="utf-8"):
+        a = json.loads(raw)
+        pub = datetime.date.fromisoformat(a["date"][:10])
+        headline = a["headline"] or ""
+        if UNPLANNED.search(headline + " " + a["url"]) and not re.search(r"weekend|closure", a["url"]):
+            continue
+        lead = headline + " " + " ".join(a["paras"][:3])
+        art_kind, art_dates = bt_kind(headline + " " + " ".join(a["paras"][:2])), bt_dates(lead, pub)
+        for p in a["paras"]:
+            if re.search(r"\b(was|were) (closed|shut)|last weekend|yesterday", p, re.I):
+                continue
+            for s0, s1, ss, lines in bt_segments(p):
+                b0, b1 = p.rfind(". ", 0, s0) + 1, p.find(". ", s1)
+                sent = p[b0: b1 if b1 > 0 else len(p)]
+                if (UNPLANNED.search(sent) and not PROSPECT.search(sent)) or \
+                        re.search(r"next scheduled|next closure|next weekend|following weekend|later this", sent, re.I):
+                    continue
+                kind = bt_kind(sent) or bt_kind(p) or art_kind
+                if kind not in ("FW", "SD", "LO"):
+                    continue  # blogTO covers early closures too unevenly to count them
+                if kind == "FW" and len(set(bt_dates(sent, pub))) == 1 and not RANGE.search(sent):
+                    kind = "SD"
+                hint = re.search(r"Line (\d)", sent) or re.search(r"Line (\d)", p) or re.search(r"Line (\d)", lead)
+                line = int(hint.group(1)) if hint and int(hint.group(1)) in lines else lines[0]
+                idx = sorted(LINES[line].index(x) for x in ss)
+                ds = bt_dates(sent, pub) or bt_dates(p, pub) or art_dates
+                d0 = min(ds) if ds else pub + datetime.timedelta(days=(5 - pub.weekday()) % 7)  # "this weekend"
+                if not pub - datetime.timedelta(days=3) <= d0 <= pub + datetime.timedelta(days=HORIZON):
+                    continue
+                if d0.weekday() < 5:
+                    if kind != "FW":
+                        continue  # a weekday "single day" or late opening is a misreading
+                    d0 += datetime.timedelta(days=5 - d0.weekday())
+                events.append((kind, line, idx[0], idx[-1], d0, a["url"]))
+    # One entry per line and weekend: a full weekend (or single days on both days) wins, with its longest section.
+    weekend = {}
+    for e in events:
+        sat = e[4] - datetime.timedelta(days=1) if e[4].weekday() == 6 else e[4]
+        weekend.setdefault((e[1], sat), []).append(e)
+    out = []
+    for (line, sat), es in weekend.items():
+        sd_days = {e[4].weekday() for e in es if e[0] == "SD"}
+        full = [e for e in es if e[0] == "FW"] or ([e for e in es if e[0] == "SD"] if sd_days >= {5, 6} else [])
+        widest = lambda xs: max(xs, key=lambda e: e[3] - e[2])
+        if full:
+            e = widest(full)
+            out.append(("FW", line, e[2], e[3], sat, e[5]))
+            continue
+        for kind in ("SD", "LO"):
+            if any(e[0] == kind for e in es):
+                e = widest([e for e in es if e[0] == kind])
+                out.append((kind, line, e[2], e[3], e[4], e[5]))
+    return sorted((e for e in out if e[4] <= AS_OF), key=lambda e: (e[4], e[1]))
+
+BLOGTO = blogto_closures()
+# Checked against the TTC's own counts of full weekends: blogTO finds 26 (TTC 23) in 2018, 24 (24) in 2021, 26 (24) in
+# 2022, 17 (15) in 2023 and 29 (25) in 2024, but only 14 of 38 in 2016 and 9 of 27 in 2020. So blogTO sets where the
+# full weekends and single days fell in 2018-2019 and 2021-2026, and the TTC's lists do in 2016, 2017 and 2020; the
+# TTC's counts are kept where it published them. For 2019 the review's wording ("31 full weekend closures ... 11
+# cancelled ... 5 postponed") is ambiguous, and blogTO announced 27, so blogTO's count is used, as it is for 2025 and
+# 2026 (to AS_OF), where the TTC has published no count of what took place.
+BLOGTO_YEARS = {2018, 2019, 2021, 2022, 2023, 2024, 2025, 2026}
+
+# ---------------------------------------------------------------- 4. closures: counts and sections by year
 # Actual counts by year and type, from each year's review (text in sources/text/ttc-closures-YYYY-review.txt):
 #   2016  the presentation lists the year's 38 closures by section; used as is (all full weekends).
 #   2017  "35 subway closures ... 20 on Line 1, 10 on Line 2, four on Line 3 and one on Line 4" (2017 review).
@@ -232,23 +360,27 @@ def closed_share(line, year, a, b):
 #   2022  done: 24 full weekend, 6 single-day, 8 late openings, 116 early nights (2022 review).
 #   2023  done: 15 full weekend, 4 single-day, 10 late openings, 130 early nights (2023 review).
 #   2024  done: 25 full weekend, 2 single-day, 6 late openings, 169 early nights (2024 review).
-#   2025  no review yet: the plan, 38 full weekend, 1 single-day, 10 late openings, 217 early nights (2024 review).
-#   2026  preliminary plan, full weekends only: 26 on Line 1, 23 on Line 2, 5 on Line 4 (2024 review, attachment 3);
-#         early closures, late openings and single days taken as in 2025.
+#   2025  no review yet. Full weekends and single days as blogTO reported them (section 3a); late openings and early
+#         closures as planned: 10 late openings, 217 early nights (2024 review).
+#   2026  to 29 November. Full weekends and single days from blogTO; late openings and early closures as in 2025's
+#         plan, for the part of the year counted. (The preliminary plan had 54 full weekends: 26 on Line 1, 23 on Line
+#         2 and 5 on Line 4; 2024 review, attachment 3.)
 # Station by-passes (trains run through one station without stopping) and single-line operation are not counted.
 ACTUAL = {
     2017: {"FW": {1: 20, 2: 10, 3: 4, 4: 1}},
     2018: {"FW": 23, "SD": 3, "LO": 6},
-    2019: {"FW": 15, "SD": 5, "LO": 8, "EA": 28 * 4},
+    2019: {"SD": 5, "LO": 8, "EA": 28 * 4},
     2020: {"FW": 27, "SD": 13, "LO": 7, "EA": 138},
     2021: {"FW": 24, "SD": 5, "LO": 13, "EA": 135},
     2022: {"FW": 24, "SD": 6, "LO": 8, "EA": 116},
     2023: {"FW": 15, "SD": 4, "LO": 10, "EA": 130},
     2024: {"FW": 25, "SD": 2, "LO": 6, "EA": 169},
-    2025: {"FW": 38, "SD": 1, "LO": 10, "EA": 217},
-    2026: {"FW": {1: 26, 2: 23, 4: 5}, "SD": 1, "LO": 10, "EA": 217},
+    2025: {"LO": 10, "EA": 217},
+    2026: {"LO": 10 * AS_OF.timetuple().tm_yday / 365, "EA": 217 * AS_OF.timetuple().tm_yday / 365},
 }
-BASIS = {y: "actual" for y in range(2016, 2025)} | {2025: "planned", 2026: "preliminary plan"}
+BASIS = {y: "actual" for y in range(2016, 2025)} | {2025: "actual; early closures and late openings as planned",
+                                                     2026: "to 29 Nov; early closures and late openings as 2025's plan"}
+PLANNED_KINDS = {2025: ["EA", "LO"], 2026: ["EA", "LO"]}
 # Multi-day closures between St George and St Andrew (asbestos removal at St Patrick and Queen's Park): the 2020 and
 # 2021 reviews do not give their sections; the 2021 review ties three of the four 2021 ones to this work.
 MULTIDAY = {2020: [("St George", "St Andrew", {"wkd": 1, "sat": 1, "sun": 2}),   # 4 days
@@ -261,6 +393,15 @@ def day_weight(kind, year):
     f = dayfactor(year)
     return {"FW": f["sat"] + f["sun"], "SD": (f["sat"] + f["sun"]) / 2, "LO": f["sun"] * LO_SHARE,
             "EA": LATE_SHARE, "MD3": f["sat"] + 2 * f["sun"]}[kind]
+
+# Hours of service lost, for counting closures without weighting by riders. "The subway system opens at 6 a.m., six days
+# a week, and at 8 a.m. on Sundays, with a closing time between 2 a.m. and 3 a.m." (2019 and 2024 reviews); taken to
+# 2 a.m. An hour lost on one section counts as one hour, however long the section.
+SERVICE_HOURS = {"wkd": 20, "sat": 20, "sun": 18}
+CLOSURE_HOURS = {"FW": SERVICE_HOURS["sat"] + SERVICE_HOURS["sun"],  # full weekend
+                 "SD": (SERVICE_HOURS["sat"] + SERVICE_HOURS["sun"]) / 2,  # one weekend day
+                 "LO": 4,  # late opening: 8 a.m. to noon on a Sunday
+                 "EA": 3}  # early closure: 11 p.m. to 2 a.m.
 
 rows = list(csv.DictReader(open("sources/disruptions/closures.csv")))
 plan = {}  # year -> kind -> list of (line, a, b, count)
@@ -276,8 +417,15 @@ for r in rows:
     if kind == "SLO":
         continue
     plan.setdefault(int(r["year"]), {}).setdefault(kind, []).append((line, i, j, int(r["count"])))
-plan[2026] = {k: v for k, v in plan[2025].items()}
-plan[2026]["FW"] = plan[2025]["FW"] + [(4, 0, len(LINE4) - 1, 1)]
+plan[2026] = {k: v for k, v in plan[2025].items() if k in ("LO", "EA")}
+for year in BLOGTO_YEARS:
+    plan[year].pop("MD3", None)
+    for kind in ("FW", "SD"):
+        found = [(line, i, j, 1) for k, line, i, j, d, url in BLOGTO if k == kind and d.year == year]
+        if found:
+            plan[year][kind] = found
+        else:
+            plan[year].pop(kind, None)
 
 closures = {}
 for year in YEARS:
@@ -312,10 +460,14 @@ for year in YEARS:
         i, j = sorted((LINE1.index(a), LINE1.index(b)))
         f = dayfactor(year)
         per["MD"] += weekday_trips(1, year) * closed_share(1, year, i, j) * (days["wkd"] + f["sat"] * days["sat"] + f["sun"] * days["sun"])
+    n = {k: sum(v for (kk, _), v in counts.items() if kk == k) for k in ("FW", "SD", "LO", "EA")}
+    n["MD"] = len(MULTIDAY.get(year, []))
+    md_hours = sum(sum(SERVICE_HOURS[k] * c for k, c in days.items()) for _, _, days in MULTIDAY.get(year, []))
     closures[year] = {"trips_M": {k: v / M for k, v in per.items()},
-                      "counts": {f"{k}_line{l}" if l else k: round(v, 1) for (k, l), v in sorted(counts.items())}}
+                      "counts": {f"{k}_line{l}" if l else k: round(v, 1) for (k, l), v in sorted(counts.items())},
+                      "n": n, "hours": {k: n[k] * CLOSURE_HOURS[k] for k in CLOSURE_HOURS} | {"MD": md_hours}}
 
-# ---------------------------------------------------------------- 4. reduced speed zones
+# ---------------------------------------------------------------- 5. reduced speed zones
 # The page has had three layouts: "Northbound from Bloor to Rosedale" under a line heading (to Sep 2024); a two-column
 # list of "St Clair and Davisville" / "Both ways" (Oct 2024 - Jul 2025); and a table per line and direction starting
 # "Southbound Eglinton to Davisville" with the defect's length and speeds (from 31 Jul 2025). The page's own count
@@ -415,7 +567,7 @@ def daily_avg(line, year):
 RSZ_MIN = 2
 rsz = {y: {"trips_M": 0.0, "zone_days": 0.0, "delay_hours_M": 0.0, "observed_days": 0} for y in YEARS}
 edges = [datetime.date(2024, 1, 1)] + [snaps[k]["date"] + (snaps[k + 1]["date"] - snaps[k]["date"]) / 2
-                                       for k in range(len(snaps) - 1)] + [datetime.date(2026, 12, 31)]
+                                       for k in range(len(snaps) - 1)] + [AS_OF + datetime.timedelta(days=1)]
 for s, start, end in zip(snaps, edges[:-1], edges[1:]):
     per_year = {}
     day = start
@@ -440,7 +592,7 @@ rsz[2023] = {"trips_M": r24["trips_M"] * k, "zone_days": r24["zone_days"] * 365 
              "delay_hours_M": r24["delay_hours_M"] * k, "observed_days": 0, "estimated": True}
 
 # ---------------------------------------------------------------- output
-out = {"years": YEARS, "basis": BASIS, "late_share": LATE_SHARE, "lo_share": LO_SHARE, "rsz_minutes": RSZ_MIN,
+out = {"service_hours": SERVICE_HOURS, "closure_hours_each": CLOSURE_HOURS, "years": YEARS, "basis": BASIS, "planned_kinds": PLANNED_KINDS, "as_of": AS_OF.isoformat(), "late_share": LATE_SHARE, "lo_share": LO_SHARE, "rsz_minutes": RSZ_MIN,
        "dayfactor_pre": DAYFACTOR_PRE, "dayfactor_now": DAYFACTOR_NOW, "by_year": {}}
 for y in YEARS:
     c = closures[y]["trips_M"]
@@ -451,10 +603,15 @@ for y in YEARS:
         "slow_zone_estimated": bool(rsz[y].get("estimated")), "slow_zone_observed_days": rsz[y]["observed_days"],
         "slow_zone_days": rsz[y]["zone_days"], "slow_zone_delay_hours_M": rsz[y]["delay_hours_M"],
         "line_trips_M": total_trips, "closure_counts": closures[y]["counts"],
+        "closures_n": closures[y]["n"], "closure_hours": closures[y]["hours"],
+        # days in the year that the figures cover (2026 runs to AS_OF); line_trips_M is for the whole year
+        "days_counted": (min(datetime.date(y, 12, 31), AS_OF) - datetime.date(y, 1, 1)).days + 1,
     }
+out["blogto_closures"] = [{"type": k, "line": l, "from": LINES[l][i], "to": LINES[l][j], "date": d.isoformat(), "url": u}
+                          for k, l, i, j, d, u in BLOGTO]
 out["snapshots"] = [{"date": s["date"].isoformat(), "zones": s["zone_count"], "stated": s["stated"]} for s in snaps]
 out["unplaced_closures"] = [f'{r["year"]} {r["type"]} {r["from"]} - {r["to"]}' for r in unplaced]
-write_output("disruptions", out, doc=__doc__, reads=["sources/disruptions/"])
+write_output("disruptions", out, doc=__doc__, reads=["sources/disruptions/", "sources/text/"])
 
 if __name__ == "__main__":
     print(f"{'year':>6}{'weekend':>9}{'1-day':>7}{'late':>6}{'early':>7}{'multi':>7}{'slow':>7}{'all trips':>10}")

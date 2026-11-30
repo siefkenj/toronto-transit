@@ -20,7 +20,7 @@ import csv
 import json
 from collections import defaultdict
 
-from common import read_output, write_output
+from common import DOLLAR_YEAR, F, read_output, to_dollar_year, write_output
 
 M = 1e6
 GTA_UT = {"1", "10", "14", "21", "27"}  # Toronto (single tier); Durham, Halton, Peel, York regions and their lower tiers
@@ -106,11 +106,11 @@ def line_public(key):
     fares_2024 = L["y2024"]["fare_per_trip"] * L["y2024"]["boardings_M"]
     # the TTC's own revenue is a fixed share of the operating subsidy (opex - fares); recompute it at 2024 fares
     anc_2024 = (a["opex"] - fares_2024) * L["pay_detail_M"]["op_ancillary"] / (a["opex"] - a["fares"])
-    return (a["opex"] + a["renewal"] - fares_2024 - anc_2024) * M
+    return (a["opex"] + a["renewal"] - fares_2024 - anc_2024) * M / F  # the model is in report dollars; back to 2024 $
 corr = {
     "l1": line_public("l1"), "l2": line_public("l2"),
-    "h401": (d["h401"]["annual_M"]["rehab"] + d["h401"]["annual_M"]["om"]) * M,
-    "gdvp": (d["gdvp"]["annual_M"]["rehab"] + d["gdvp"]["annual_M"]["om"]) * M,
+    "h401": (d["h401"]["annual_M"]["rehab"] + d["h401"]["annual_M"]["om"]) * M / F,
+    "gdvp": (d["gdvp"]["annual_M"]["rehab"] + d["gdvp"]["annual_M"]["om"]) * M / F,
 }
 
 # ---------------------------------------------------------------- assemble
@@ -156,6 +156,65 @@ out = {
     "pop": {**POP, "rest": POP["ontario"] - POP["gta"], "users": users,
             "other_gta": POP["gta"] - sum(users.values())},
 }
+# ---------------------------------------------------------------- the same streams, scaled
+# Money per person affected, for each node of the money stream: provincial and federal money per Ontarian, the GTA
+# municipalities' own money and everything spent in the GTA (by mode, and on the other roads and transit) per GTA
+# resident, the rest of Ontario's per resident there, and each corridor pair's money per user (full-time equivalent).
+# And the reverse for the population stream: people per $1 M of the public money that reaches them.
+mm, pp, uu = out["M"], out["pop"], out["pop"]["users"]
+hw_m, sb_m = corr["h401"] + corr["gdvp"], corr["l1"] + corr["l2"]
+hw_u, sb_u = uu["h401"] + uu["gdvp"], uu["l1"] + uu["l2"]
+rest_muni_own = rest_m["roads"]["own"] + rest_m["transit"]["own"]
+out["per_person"] = {
+    "ont": mm["ontario"] / pp["ontario"], "can": mm["canada"] / pp["ontario"], "mun": mm["mun_gta"] / pp["gta"],
+    "gta": mm["gta"] / pp["gta"], "rest": mm["rest"] / pp["rest"],
+    "rest_with_municipal": (mm["rest"] + rest_muni_own) / pp["rest"],
+    "roads": mm["gta_roads"] / pp["gta"], "transit": mm["gta_transit"] / pp["gta"],
+    "hwys": hw_m / hw_u, "subs": sb_m / sb_u,
+    "oroads": mm["other_roads"] / pp["gta"], "otransit": mm["other_transit"] / pp["gta"],
+}
+out["people_per_M"] = {
+    "on": pp["ontario"] / (mm["ontario"] + mm["canada"] + mm["mun_gta"]) * M,
+    "gta": pp["gta"] / mm["gta"] * M, "rest": pp["rest"] / mm["rest"] * M,
+    "rest_with_municipal": pp["rest"] / (mm["rest"] + rest_muni_own) * M,
+    "hwys": hw_u / hw_m * M, "subs": sb_u / sb_m * M,
+    "other": pp["other_gta"] / (mm["other_roads"] + mm["other_transit"]) * M,
+}
+out["rest_municipal_own"] = rest_muni_own
+
+# ---------------------------------------------------------------- each stream re-sized by the other quantity
+# Same nodes and links, with the heights of the money stream measured in people and those of the population stream in
+# dollars, so that the bands still add up:
+#   money topology in people: each place's residents (GTA, rest of Ontario), split among the payers by their share of
+#   the money spent there; the GTA's residents split between roads and transit by how GTHA residents commuted in 2016
+#   (City of Toronto 2016 Census backgrounder, Table 4: of 3,213,230 commuters, 716,415 by public transit; walking,
+#   cycling and other modes, which use the streets, go with roads); the corridors' users, and the rest of each mode.
+#   population topology in dollars: the money that reaches each group (as in the money stream).
+GTHA_COMMUTERS, GTHA_TRANSIT = 3_213_230, 716_415
+transit_share = GTHA_TRANSIT / GTHA_COMMUTERS
+gp, rp = pp["gta"], pp["rest"]
+link_pop = {
+    ("ont", "gta"): gp * mm["ont_gta"] / mm["gta"], ("can", "gta"): gp * mm["can_gta"] / mm["gta"],
+    ("mun", "gta"): gp * mm["mun_gta"] / mm["gta"],
+    ("ont", "rest"): rp * mm["ont_rest"] / mm["rest"], ("can", "rest"): rp * mm["can_rest"] / mm["rest"],
+    ("gta", "roads"): gp * (1 - transit_share), ("gta", "transit"): gp * transit_share,
+    ("roads", "hwys"): hw_u, ("roads", "oroads"): gp * (1 - transit_share) - hw_u,
+    ("transit", "subs"): sb_u, ("transit", "otransit"): gp * transit_share - sb_u,
+}
+out["money_topology_in_people"] = {"links": {f"{a}>{b}": x for (a, b), x in link_pop.items()}, "transit_share": transit_share}
+link_money = {
+    ("on", "gta"): mm["gta"], ("on", "rest"): mm["rest"],
+    ("gta", "hwys"): hw_m, ("gta", "subs"): sb_m, ("gta", "other"): mm["other_roads"] + mm["other_transit"],
+}
+out["population_topology_in_money"] = {"links": {f"{a}>{b}": x for (a, b), x in link_money.items()}}
+
+# 2024 spending, expressed in report dollars. People are not money; people per $1 M scale the other way.
+def _money(p):
+    top = p.split(".")[0]
+    return top not in ("pop", "money_topology_in_people", "people_per_M") and not p.endswith("_share")
+out = to_dollar_year(out, money=_money)
+out["people_per_M"] = {k: v / F for k, v in out["people_per_M"].items()}
+out["dollars"] = {"year": DOLLAR_YEAR, "from_2024": F}
 write_output("gta_flows", out, doc=__doc__, reads=["model", "sources/funding/"])
 
 B = 1e9
@@ -167,3 +226,6 @@ for (g, mode), x in muni.items():
     print(f"  {g:10s} {mode:8s} gross {x['gross']/M:7.0f}  fees {x['user_fees']/M:6.0f}  public {x['public']/M:7.0f} = ont {x['ont']/M:6.0f} + can {x['can']/M:6.0f} + own {x['own']/M:7.0f}")
 print("fed via Ontario to Metrolinx", round(fed_via_ontario_to_mx / M), "ccbf", {k: round(x / M) for k, x in ccbf.items()})
 print("pop", POP["gta"], {k: round(x) for k, x in users.items()})
+print("per person", {k: round(v) for k, v in out["per_person"].items()})
+print("people per $1 M", {k: round(v) for k, v in out["people_per_M"].items()})
+print("money topology in people", {k: round(v / 1e3) for k, v in out["money_topology_in_people"]["links"].items()})

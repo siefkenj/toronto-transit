@@ -18,10 +18,18 @@ The City of Toronto and Ontario open datasets in `congestion/`, `hourly/` and `f
 Information Returns) are used under the Open Government Licence – Toronto and the Open Government Licence – Ontario. `congestion/caa-bottlenecks-2017.pdf` is
 recompressed (images at lower resolution) to keep the repository small; the text is unchanged.
 
+`opendata/` holds clipped extracts of City of Toronto open datasets (Property Boundaries, Toronto Centreline,
+Traffic Volumes – Midblock Vehicle Speed, Volume and Classification Counts, TTC Subway Delay Data 2019, and Private
+Transportation Companies trip data 2024, summarized), used under the Open Government Licence –
+Toronto, and of OpenStreetMap data (TTC track, yards, stations and bus terminals; © OpenStreetMap contributors,
+available under the Open Database License, <https://www.openstreetmap.org/copyright>).
+`data-analysis/fetch_open_data.py` makes them from the full downloads.
+
 `disruptions/` holds TTC Board reports on subway closures (2014–2025), TTC station ridership tables and operating
 statistics, a TTC CEO's Report, and copies of the TTC's Reduced Speed Zones page as archived by the Internet Archive's
 Wayback Machine (2024–2026), with scripts removed. `disruptions/closures.csv` is compiled from those reports for this
-repository.
+repository. `disruptions/blogto-articles.jsonl` holds the text (headline, date and paragraphs only) of blogTO articles
+announcing subway closures, 2015–2026, under blogTO's copyright.
 
 The `text/` subfolder holds plain-text extractions of the same documents, made only to search
 them; they carry the same terms as the originals.

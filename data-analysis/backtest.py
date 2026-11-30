@@ -14,7 +14,7 @@ import json
 import math
 import random
 
-from common import read_output, write_output
+from common import DOLLAR_YEAR, F, read_output, to_base, write_output
 
 M = 1e6
 d = read_output("model")
@@ -24,7 +24,7 @@ for row in csv.reader(open("sources/cpi-annual-statcan-via-bc.csv", encoding="ut
         CPI[int(row[0].strip())] = float(row[2])
     except (ValueError, IndexError):
         pass
-to24 = lambda y: CPI[2024] / CPI[y]
+to24 = to_base  # factor from that year's dollars to the report's (2026)
 
 def sigma(ratios):
     return math.sqrt(sum(math.log(r) ** 2 for r in ratios) / len(ratios))
@@ -118,10 +118,50 @@ r_mean = (ratio_ours["l1"] + ratio_ours["l2"]) / 2
 test("trip_len", "D", "Trip length from line length",
      f"Trip ≈ {r_mean:.2f} × line length (the ratio implied by our Line 1 and Line 2 assumptions)",
      [{"label": n, "est": r_mean * L, "act": t, "where": "other", "note": f"{L:.0f} km line, {t:.1f} km trips"} for n, L, t in pts],
-     "Trip length (subways: per passenger-km figures only; roads: everything per rider-year)")
+     "Subway trip length (per passenger-km figures only)")
 # what the US systems imply for Toronto (geometric-mean ratio)
 r_us = math.exp(sum(math.log(t / L) for _, L, t in pts) / len(pts))
 trip_implied = {k: r_us * d[k]["length_km"] for k in ("l1", "l2")}
+
+# ---------------------------------------------------------------- the window model for road trips
+# If trips on a long road average 23.2 km (407 ETR 2024: 2,657.9 M vkm / 114.7 M trips), what is the
+# average distance driven inside a 27-km window of it? Exponential trip lengths, uniform entry points.
+def window_mean(mean_km, window, road=400.0, n=200000, seed=1):
+    rnd = random.Random(seed)
+    tot, cnt = 0.0, 0
+    a0 = (road - window) / 2
+    a1 = a0 + window
+    for _ in range(n):
+        s = rnd.uniform(0, road)
+        e = s + rnd.expovariate(1 / mean_km)
+        ov = min(e, a1) - max(s, a0)
+        if ov > 0:
+            tot += ov
+            cnt += 1
+    return tot / cnt
+trip407 = 2657.871e6 / 114.681e6
+
+# T4r (D): average trip on a stretch of expressway. Our rule (it gives the 401's 12 km): trips on a long road
+# average what the 407 ETR's do (23.2 km: 2,657.9 M vkm / 114.7 M trips, 2024), and a stretch W km long sees the part
+# of each trip inside it (window_mean). Tested on the one urban expressway whose trips can be measured: the DVP, from
+# the City's counts of all its ramps (ramps.py).
+RAMPS = read_output("ramps")
+test("trip_len_road", "D", "Average trip on a stretch of expressway",
+     f"The part inside the stretch of trips as long as the 407's ({trip407:.1f} km on average)",
+     [{"label": "Don Valley Parkway, Gardiner to Hwy 401 (City ramp counts, 2005–2011)",
+       "est": window_mean(trip407, RAMPS["length_km"]), "act": RAMPS["trip_km"], "where": "toronto",
+       "note": f"{RAMPS['length_km']:.0f} km road; {RAMPS['n_counted']} ramps counted, {RAMPS['n_imputed']} imputed"}],
+     "Road trips and everything per rider-year")
+
+# T4t (B): road travel times. Our 2016 speeds (City Bluetooth, inbound in the a.m., outbound in the p.m.) against
+# Geotab's Jan-Mar 2024 times for the Gardiner, Hwy 427 to Cherry St (16.5 km), before the 2024 construction.
+GT = {"am": 23.0, "pm": 25.0, "midday": 11.0}
+gseg = d["time"]["gdvp_seg_speeds"]["Gardiner"]
+test("road_time", "B", "Road travel times",
+     "City Bluetooth medians for 2016, by period (a.m. 6–9 inbound, p.m. 3–7 outbound, midday both ways)",
+     [{"label": f"Gardiner, Hwy 427 → Cherry St, {per}", "est": 16.5 / gseg[per] * 60, "act": t, "where": "toronto",
+       "note": f"Geotab 2024: {t:.0f} min"} for per, t in GT.items()],
+     "Road travel times (time tiles)")
 
 # ====================================================================== roads
 # T5 (C): car occupancy 1.15. GTHA Cordon Count 2001-2022 (dmg-cordon-2022-trends), Table 10, expressways, 6:00-19:00
@@ -163,12 +203,12 @@ test("fuel", "C", "On-road fuel use", "Cars 9 L/100 km; trucks 35 L/100 km",
      "Fuel taxes and CO2 (not the public cost)")
 
 # T9 (C): road O&M = lane-km x MTO provincial average ($15.6k/lane-km) x 2 for urban roads
-mto = 635e6 / 40662
-EUR05 = 2.16  # 2005 EUR -> 2024 CAD (as in model.py)
+mto = 635e6 / 40662 * F  # 2024-25 $ -> report dollars
+EUR05 = 2.16 * F  # 2005 EUR -> 2024 CAD (as in model.py), then to report dollars
 gard_lane_km = 13.5 * 6 + 35 * 18 / 33  # through lanes + its share of ramps
 dvp_lane_km = 15.0 * 6
 test("om_rule", "C", "Road upkeep (O&M) per lane-km",
-     "Lane-km × MTO's provincewide average ($15.6k) × 2 for urban roads (× 1 for inter-urban networks)",
+     f"Lane-km × MTO's provincewide average (${mto / 1e3:.1f}k) × 2 for urban roads (× 1 for inter-urban networks)",
      [{"label": "Gardiner (City of Toronto, 2011: $12 M/yr)", "est": gard_lane_km * mto * 2, "act": 12e6 * to24(2011),
        "where": "toronto", "note": "elevated structure"},
       {"label": "DVP (City of Toronto, 2015: ≈$0.4 M/yr)", "est": dvp_lane_km * mto * 2, "act": 0.4e6 * to24(2015),
@@ -198,12 +238,12 @@ for j, (lab, cost, lk) in enumerate(hist):
     others = [c / l for k, (_, c, l) in enumerate(hist) if k != j]
     pred = math.exp(sum(math.log(x) for x in others) / len(others)) * lk
     cases.append({"label": lab, "est": pred, "act": cost, "where": "toronto",
-                  "note": f"actual ${cost / lk / M:.1f} M per lane-km (2024 $)"})
+                  "note": f"actual ${cost / lk / M:.1f} M per lane-km ({DOLLAR_YEAR} $)"})
 test("hist_road", "D", "Old road cost from other roads",
      "Predict each road's cost from the other two roads' average cost per lane-km (leave-one-out)",
      cases, "401 original construction (its 1960s widening cost is unpublished)")
 
-# T12 (D): road replacement cost per lane-km vs. built or contracted projects (2024 C$)
+# T12 (D): road replacement cost per lane-km vs. built or contracted projects (report dollars)
 PPP = 1.22
 road_ours = d["optimal"]["bench"]["road_per_lane_km"]["h401_repl"]
 road_cmp = [
@@ -218,8 +258,8 @@ test("repl_road", "D", "Road rebuild cost per lane-km", f"${road_ours / M:.1f} M
      [{"label": n, "est": road_ours, "act": v, "where": w, "note": f"${v / M:.1f} M per lane-km. {nt}"} for n, v, w, nt in road_cmp],
      "401 and Gardiner–DVP replacement cost")
 
-# T13 (C): subway replacement cost per km vs. Canadian projects (2024 C$/km)
-sub_ours = 1.15e9
+# T13 (C): subway replacement cost per km vs. Canadian projects (report dollars per km)
+sub_ours = 1.15e9 * F  # model.py's $1.15 B/km (2024 $)
 sub_cmp = [
     ("Toronto–York Spadina extension (built, 2017)", 3.2e9 * to24(2017) / 8.6, "toronto"),
     ("Sheppard subway (built, 2002)", 0.98e9 * to24(2002) / 5.5, "toronto"),
@@ -228,7 +268,7 @@ sub_cmp = [
     ("Scarborough extension (2025 estimate)", 10.2e9 * to24(2025) / 7.8, "toronto"),
     ("Ontario Line (2026 estimate)", 34e9 * to24(2025) / 15.6, "toronto"),
 ]
-test("repl_sub", "C", "Subway rebuild cost per km", "$1.15 B per km (our Line 1 and Line 2 replacement cost)",
+test("repl_sub", "C", "Subway rebuild cost per km", f"${sub_ours / 1e9:.2f} B per km (our Line 1 and Line 2 replacement cost)",
      [{"label": n, "est": sub_ours, "act": v, "where": w, "note": f"${v / 1e9:.2f} B per km"} for n, v, w in sub_cmp],
      "Line 1 and Line 2 replacement cost")
 
@@ -264,23 +304,6 @@ POOL["A"] = max(POOL["A"], 0.10)  # floor: CPI conversion and scope differences
 _c = [t["sigma"] for t in TESTS if t["grade"] == "C" and t["key"] not in ("overrun", "om_rule")]
 POOL_C_EX_OM = math.sqrt(sum(x * x for x in _c) / len(_c))
 
-# ---------------------------------------------------------------- 407 cross-check of road trip length
-# If trips on a long road average 23.2 km (407 ETR 2024: 2,657.9 M vkm / 114.7 M trips), what is the
-# average distance driven inside a 27-km window of it? Exponential trip lengths, uniform entry points.
-def window_mean(mean_km, window, road=400.0, n=200000, seed=1):
-    rnd = random.Random(seed)
-    tot, cnt = 0.0, 0
-    a0 = (road - window) / 2
-    a1 = a0 + window
-    for _ in range(n):
-        s = rnd.uniform(0, road)
-        e = s + rnd.expovariate(1 / mean_km)
-        ov = min(e, a1) - max(s, a0)
-        if ov > 0:
-            tot += ov
-            cnt += 1
-    return tot / cnt
-trip407 = 2657.871e6 / 114.681e6
 xcheck = {"trip_407": trip407, "h401_window": window_mean(trip407, 27), "gdvp_window": window_mean(trip407, 33),
           "h401_window_15": window_mean(15, 27), "gdvp_window_15": window_mean(15, 33)}
 
@@ -293,15 +316,17 @@ S = {
     "repl_sub": math.sqrt(T["repl_sub"]["sigma"] ** 2), "repl_road": T["repl_road"]["sigma"],
     "om_rule": T["om_rule"]["sigma"], "occupancy": T["occupancy"]["sigma"], "trucks": T["trucks"]["sigma"],
     "weekday": T["weekday"]["sigma"], "trip_len": T["trip_len"]["sigma"], "hist_road": T["hist_road"]["sigma"],
+    "trip_len_road": T["trip_len_road"]["sigma"], "road_time": T["road_time"]["sigma"], "kwh": T["kwh"]["sigma"],
+    "fuel": T["fuel"]["sigma"],
 }
 # what each line item uses (key into S)
 USE = {
     "l1": {"amort_hist": "A", "amort_repl": "repl_sub", "trains": "fleet", "atc": "A", "other_sogr": "C", "opex": "mode_share", "boardings": None},
     "l2": {"amort_hist": "B", "amort_repl": "repl_sub", "trains": "A", "atc": "C", "other_sogr": "C", "opex": "mode_share", "boardings": None},
     "h401": {"amort_hist": "hist_road", "amort_repl": "repl_road", "rehab": "C", "om": "om_rule",
-             "trip": "trip_len", "occ": "occupancy", "trucks": "trucks", "vkm": "A"},
+             "trip": "trip_len_road", "occ": "occupancy", "trucks": "trucks", "vkm": "A"},
     "gdvp": {"amort_hist": "B", "amort_repl": "repl_road", "rehab": "A", "om_gardiner": "B", "om_dvp": "om_rule",
-             "trip": "trip_len", "occ": "occupancy", "trucks": "trucks", "vkm": "weekday"},
+             "trip": "trip_len_road", "occ": "occupancy", "trucks": "trucks", "vkm": "weekday"},
 }
 LINE_SHARE_SIGMA = 0.05  # route-km, boardings and car-km keys agree within about 5%
 BOARD_SIGMA = 0.05  # weekday line counts are published; only the weekday-to-annual step is shared
@@ -320,6 +345,7 @@ rnd = random.Random(2024)
 sims = {k: {"hist": [], "repl": [], "net_hist": [], "net_repl": []} for k in USE}
 ratio_sims = {"l2_h401_hist": [], "l2_h401_repl": [], "l1_h401_hist": [], "gdvp_h401_hist": [], "l2_h401_net": [], "l1_h401_net": []}
 dvp_om = 15.0 * 6 * mto * 2
+tripf = {"h401": [], "gdvp": []}
 for _ in range(N):
     res = {}
     for key in ("l1", "l2"):
@@ -347,6 +373,7 @@ for _ in range(N):
         ts = min(0.3, ts0 * ln(rnd, S[u["trucks"]]))
         seg_km = 27 if key == "h401" else 33
         trip = min(seg_km, R["trip_km"] * ln(rnd, S[u["trip"]]))
+        tripf[key].append(trip / R["trip_km"])
         scale = (trip / R["trip_km"]) / (ln(rnd, S[u["occ"]]) * ln(rnd, S[u["vkm"]])) * (1 + 1.5 * ts0) / (1 + 1.5 * ts)
         k = R["k"]  # $/rider-year per $ of annual cost, at central inputs
         cur = a["rehab"] * f["rehab"] + om
@@ -374,6 +401,56 @@ for key in ("l1", "l2", "h401", "gdvp"):
 for key in ("l1", "l2", "h401", "gdvp"):
     mc[key]["net_hist"]["central"] = d[key]["net_public_ry"]["hist"]
     mc[key]["net_repl"]["central"] = d[key]["net_public_ry"]["repl"]
+# Use and footprint (the "at a glance" tiles), from the same input errors. Own random stream, so the cost simulation
+# above is unchanged. Subways: boardings are counted (BOARD_SIGMA); passenger-km add the trip length; CO2 is the
+# average of a bottom-up estimate (kWh per car-km, back-tested) and the TTC's reported emissions split by us (B).
+# Roads: passenger-km are counted vehicle-km x occupancy; trips add the trip length; CO2 is car-km x fuel use
+# (back-tested) x 2.31 kg/L. Per rider-year = per year / (trips / 480).
+urnd = random.Random(2025)
+GLANCE = ("trips_M", "pkm_B", "co2_t", "co2_kg_ry")
+usage_sims = {k: {q: [] for q in GLANCE} for k in USE}
+for _ in range(N):
+    for key in ("l1", "l2"):
+        L = d[key]
+        trips = L["boardings_M"] * ln(urnd, BOARD_SIGMA)
+        co2 = (L["co2_bu_t"] * ln(urnd, S["kwh"]) + L["co2_sc_t"] * ln(urnd, S["B"])) / 2
+        for q, v in zip(GLANCE, (trips, trips * L["trip_km"] * ln(urnd, S["trip_len"]) / 1000, co2, co2 * 1e3 / (trips * M / 480))):
+            usage_sims[key][q].append(v)
+    for key in ("h401", "gdvp"):
+        R = d[key]
+        u = USE[key]
+        ts0 = R["truck_share"]
+        ts = min(0.3, ts0 * ln(urnd, S[u["trucks"]]))
+        vkm = R["vkm_B"] * ln(urnd, S[u["vkm"]])
+        pkm = vkm * (1 - ts) * R["occupancy"] * ln(urnd, S[u["occ"]])
+        trip = min(27 if key == "h401" else 33, R["trip_km"] * ln(urnd, S[u["trip"]]))
+        trips = pkm * 1000 / trip
+        co2 = R["co2_cars_t"] * (vkm / R["vkm_B"]) * (1 - ts) / (1 - ts0) * ln(urnd, S["fuel"])
+        for q, v in zip(GLANCE, (trips, pkm, co2, co2 * 1e3 / (trips * M / 480))):
+            usage_sims[key][q].append(v)
+mc["usage"] = {k: {q: summ(v) for q, v in qs.items()} for k, qs in usage_sims.items()}
+
+# All-in cost per trip: the simulated total, plus the traveller's own vehicle and parking. Drivers' running costs
+# (CAA, $0.20 a km marginal to $0.65 with ownership) are published (B); parking is grade D; TTC commuter lots C.
+# A driver's own costs scale with the trip length drawn in the cost simulation.
+allin = {}
+for key in ("l1", "l2", "h401", "gdvp"):
+    P = d[key]["parking"]["ry"]
+    lo, hi = [], []
+    for i, pub in enumerate(sims[key]["hist"]):
+        if key in tripf:
+            f = tripf[key][i]
+            own = d[key]["private_ry"]
+            park = P * ln(urnd, S["D"])
+            g = ln(urnd, S["B"])
+            lo.append((pub + own["marginal"] * f * g + park) / 480)
+            hi.append((pub + own["full"] * f * g + park) / 480)
+        else:
+            v = (pub + P * ln(urnd, S["C"])) / 480
+            lo.append(v)
+            hi.append(v)
+    allin[key] = {"lo": summ(lo), "hi": summ(hi)}
+mc["allin_trip"] = allin
 mc["ratios"] = {k: summ(v) for k, v in ratio_sims.items()}
 mc["ratios"]["l2_h401_net"]["central"] = d["l2"]["net_public_ry"]["hist"] / d["h401"]["ry"]["total_hist"]
 mc["ratios"]["l1_h401_net"]["central"] = d["l1"]["net_public_ry"]["hist"] / d["h401"]["ry"]["total_hist"]
@@ -394,7 +471,11 @@ hints = {
     "dvp_om_city_2024": 0.4e6 * to24(2015) / M, "dvp_om_rule_M": dvp_om / M,
 }
 
-out = {"tests": TESTS, "pool": POOL, "pool_c_ex_om": POOL_C_EX_OM, "sigma_used": S, "use": USE, "mc": mc, "N": N, "xcheck": xcheck, "hints": hints,
+# 80% factors for the tiles that need no simulation. Road capacity: the HCM lane capacity at the top (with occupancy's
+# error); traffic leaving a queue flows 6-10% below it (Hall & Agyemang-Duah), so the low end takes 10% off.
+z80 = 1.2816
+factors = {"road_time": math.exp(z80 * S["road_time"]), "occupancy": math.exp(z80 * S["occupancy"]), "queue_discharge": 0.90}
+out = {"factors": factors, "tests": TESTS, "pool": POOL, "pool_c_ex_om": POOL_C_EX_OM, "sigma_used": S, "use": USE, "mc": mc, "N": N, "xcheck": xcheck, "hints": hints,
        "flyvbjerg": FLYV, "line_share_sigma": LINE_SHARE_SIGMA, "board_sigma": BOARD_SIGMA}
 write_output("backtest", out, doc=__doc__, reads=["model", "sources/backtest/"])
 

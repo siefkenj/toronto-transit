@@ -4,8 +4,20 @@
   "script": "data-analysis/disruptions.py",
   "description": "Subway trips affected by planned closures and reduced speed zones (slow zones), TTC Lines 1-4, 2016-2026.",
   "reads": [
-   "sources/disruptions/"
+   "sources/disruptions/",
+   "sources/text/"
   ]
+ },
+ "service_hours": {
+  "wkd": 20,
+  "sat": 20,
+  "sun": 18
+ },
+ "closure_hours_each": {
+  "FW": 38,
+  "SD": 19.0,
+  "LO": 4,
+  "EA": 3
  },
  "years": [
   2016,
@@ -30,9 +42,20 @@
   "2022": "actual",
   "2023": "actual",
   "2024": "actual",
-  "2025": "planned",
-  "2026": "preliminary plan"
+  "2025": "actual; early closures and late openings as planned",
+  "2026": "to 29 Nov; early closures and late openings as 2025's plan"
  },
+ "planned_kinds": {
+  "2025": [
+   "EA",
+   "LO"
+  ],
+  "2026": [
+   "EA",
+   "LO"
+  ]
+ },
+ "as_of": "2026-11-29",
  "late_share": 0.03,
  "lo_share": 0.15,
  "rsz_minutes": 2,
@@ -62,7 +85,22 @@
     "FW_line2": 16.0,
     "FW_line3": 4.0,
     "FW_line4": 2.0
-   }
+   },
+   "closures_n": {
+    "FW": 38.0,
+    "SD": 0,
+    "LO": 0,
+    "EA": 0,
+    "MD": 0
+   },
+   "closure_hours": {
+    "FW": 1444.0,
+    "SD": 0.0,
+    "LO": 0,
+    "EA": 0,
+    "MD": 0
+   },
+   "days_counted": 366
   },
   "2017": {
    "full_weekend_M": 5.106314299411607,
@@ -81,11 +119,26 @@
     "FW_line2": 10.0,
     "FW_line3": 4.0,
     "FW_line4": 1.0
-   }
+   },
+   "closures_n": {
+    "FW": 35.0,
+    "SD": 0,
+    "LO": 0,
+    "EA": 0,
+    "MD": 0
+   },
+   "closure_hours": {
+    "FW": 1330.0,
+    "SD": 0.0,
+    "LO": 0,
+    "EA": 0,
+    "MD": 0
+   },
+   "days_counted": 365
   },
   "2018": {
-   "full_weekend_M": 5.646995995461402,
-   "single_day_M": 0.05439370988842466,
+   "full_weekend_M": 4.960315643066088,
+   "single_day_M": 0.22222247294978956,
    "late_opening_M": 0.13352922979499002,
    "early_closure_M": 0.0,
    "multi_day_M": 0.0,
@@ -96,16 +149,31 @@
    "slow_zone_delay_hours_M": 0.0,
    "line_trips_M": 428.12906134445785,
    "closure_counts": {
-    "FW_line1": 21.3,
-    "FW_line2": 1.1,
-    "FW_line3": 0.6,
+    "FW_line1": 19.5,
+    "FW_line2": 1.8,
+    "FW_line3": 1.8,
     "LO_line2": 6.0,
-    "SD_line3": 3.0
-   }
+    "SD_line2": 3.0
+   },
+   "closures_n": {
+    "FW": 23.0,
+    "SD": 3.0,
+    "LO": 6.0,
+    "EA": 0,
+    "MD": 0
+   },
+   "closure_hours": {
+    "FW": 874.0,
+    "SD": 57.0,
+    "LO": 24.0,
+    "EA": 0,
+    "MD": 0
+   },
+   "days_counted": 365
   },
   "2019": {
-   "full_weekend_M": 4.985271217965992,
-   "single_day_M": 0.3147604454094195,
+   "full_weekend_M": 8.66310917260051,
+   "single_day_M": 0.5395958167770317,
    "late_opening_M": 0.18653114464822051,
    "early_closure_M": 1.1357832395175895,
    "multi_day_M": 0.0,
@@ -118,15 +186,30 @@
    "closure_counts": {
     "EA_line1": 84.0,
     "EA_line2": 28.0,
-    "FW_line1": 13.1,
-    "FW_line2": 1.5,
-    "FW_line3": 0.5,
+    "FW_line1": 22.0,
+    "FW_line2": 4.0,
+    "FW_line3": 1.0,
     "LO_line1": 2.0,
     "LO_line2": 6.0,
-    "SD_line1": 1.7,
-    "SD_line2": 1.7,
-    "SD_line3": 1.7
-   }
+    "SD_line1": 2.9,
+    "SD_line2": 1.4,
+    "SD_line3": 0.7
+   },
+   "closures_n": {
+    "FW": 27.0,
+    "SD": 5.0,
+    "LO": 8.0,
+    "EA": 112.0,
+    "MD": 0
+   },
+   "closure_hours": {
+    "FW": 1026.0,
+    "SD": 95.0,
+    "LO": 32.0,
+    "EA": 336.0,
+    "MD": 0
+   },
+   "days_counted": 365
   },
   "2020": {
    "full_weekend_M": 3.1541384036428726,
@@ -150,11 +233,26 @@
     "SD_line1": 10.8,
     "SD_line2": 0.7,
     "SD_line3": 1.4
-   }
+   },
+   "closures_n": {
+    "FW": 27.0,
+    "SD": 13.0,
+    "LO": 7.0,
+    "EA": 138.0,
+    "MD": 2
+   },
+   "closure_hours": {
+    "FW": 1026.0,
+    "SD": 247.0,
+    "LO": 28.0,
+    "EA": 414.0,
+    "MD": 272
+   },
+   "days_counted": 366
   },
   "2021": {
-   "full_weekend_M": 2.256483226096525,
-   "single_day_M": 0.08521563720104874,
+   "full_weekend_M": 2.2164240315165413,
+   "single_day_M": 0.19992004284051587,
    "late_opening_M": 0.10808393642914765,
    "early_closure_M": 0.3450999170417908,
    "multi_day_M": 3.3589979838684627,
@@ -168,16 +266,32 @@
     "EA_line1": 116.8,
     "EA_line2": 15.6,
     "EA_line3": 2.6,
-    "FW_line1": 20.7,
-    "FW_line2": 3.3,
+    "FW_line1": 21.0,
+    "FW_line2": 3.0,
     "LO_line2": 13.0,
     "SD_line1": 2.5,
-    "SD_line3": 2.5
-   }
+    "SD_line2": 1.7,
+    "SD_line3": 0.8
+   },
+   "closures_n": {
+    "FW": 24.0,
+    "SD": 5.0,
+    "LO": 13.0,
+    "EA": 135.0,
+    "MD": 4
+   },
+   "closure_hours": {
+    "FW": 912.0,
+    "SD": 95.0,
+    "LO": 52.0,
+    "EA": 405.0,
+    "MD": 784
+   },
+   "days_counted": 365
   },
   "2022": {
-   "full_weekend_M": 3.7705007810863083,
-   "single_day_M": 0.4713125976357885,
+   "full_weekend_M": 3.888227321586349,
+   "single_day_M": 0.48378821195446203,
    "late_opening_M": 0.11278134074152438,
    "early_closure_M": 0.5359950765120856,
    "multi_day_M": 0.0,
@@ -190,15 +304,31 @@
    "closure_counts": {
     "EA_line1": 63.3,
     "EA_line2": 52.7,
-    "FW_line1": 18.0,
-    "FW_line2": 6.0,
+    "FW_line1": 19.4,
+    "FW_line2": 4.6,
     "LO_line2": 8.0,
-    "SD": 6
-   }
+    "SD_line1": 4.8,
+    "SD_line2": 1.2
+   },
+   "closures_n": {
+    "FW": 24.000000000000004,
+    "SD": 6.0,
+    "LO": 8.0,
+    "EA": 116.0,
+    "MD": 0
+   },
+   "closure_hours": {
+    "FW": 912.0000000000001,
+    "SD": 114.0,
+    "LO": 32.0,
+    "EA": 348.0,
+    "MD": 0
+   },
+   "days_counted": 365
   },
   "2023": {
-   "full_weekend_M": 2.687668582757448,
-   "single_day_M": 0.44078912735504516,
+   "full_weekend_M": 2.880580900436683,
+   "single_day_M": 0.49843960878969457,
    "late_opening_M": 0.183290212607422,
    "early_closure_M": 0.6417196142434825,
    "multi_day_M": 0.0,
@@ -211,15 +341,30 @@
    "closure_counts": {
     "EA_line1": 76.2,
     "EA_line2": 53.8,
-    "FW_line1": 9.4,
-    "FW_line2": 5.6,
+    "FW_line1": 8.8,
+    "FW_line2": 6.2,
     "LO_line2": 10.0,
     "SD_line1": 4.0
-   }
+   },
+   "closures_n": {
+    "FW": 15.0,
+    "SD": 4.0,
+    "LO": 10.0,
+    "EA": 130.0,
+    "MD": 0
+   },
+   "closure_hours": {
+    "FW": 570.0,
+    "SD": 76.0,
+    "LO": 40.0,
+    "EA": 390.0,
+    "MD": 0
+   },
+   "days_counted": 365
   },
   "2024": {
-   "full_weekend_M": 4.4126757312107285,
-   "single_day_M": 0.17650702924842912,
+   "full_weekend_M": 5.4091443821516565,
+   "single_day_M": 0.23362209747453946,
    "late_opening_M": 0.11882157285849348,
    "early_closure_M": 0.8686760736484052,
    "multi_day_M": 0.0,
@@ -232,15 +377,30 @@
    "closure_counts": {
     "EA_line1": 102.9,
     "EA_line2": 66.1,
-    "FW_line1": 9.1,
-    "FW_line2": 15.9,
+    "FW_line1": 13.8,
+    "FW_line2": 11.2,
     "LO_line2": 6.0,
-    "SD": 2
-   }
+    "SD_line1": 2.0
+   },
+   "closures_n": {
+    "FW": 25.0,
+    "SD": 2.0,
+    "LO": 6.0,
+    "EA": 169.0,
+    "MD": 0
+   },
+   "closure_hours": {
+    "FW": 950.0,
+    "SD": 38.0,
+    "LO": 24.0,
+    "EA": 507.0,
+    "MD": 0
+   },
+   "days_counted": 366
   },
   "2025": {
-   "full_weekend_M": 7.851219014108676,
-   "single_day_M": 0.11955679795073045,
+   "full_weekend_M": 6.512450345069912,
+   "single_day_M": 0.15734745864890867,
    "late_opening_M": 0.2026909687624774,
    "early_closure_M": 1.1740773106869136,
    "multi_day_M": 0.0,
@@ -253,35 +413,2492 @@
    "closure_counts": {
     "EA_line1": 110.7,
     "EA_line2": 106.3,
-    "FW_line1": 16.0,
-    "FW_line2": 22.0,
+    "FW_line1": 15.0,
+    "FW_line2": 11.0,
     "LO_line2": 10.0,
     "SD_line1": 1.0
-   }
+   },
+   "closures_n": {
+    "FW": 26.0,
+    "SD": 1.0,
+    "LO": 10.0,
+    "EA": 217.0,
+    "MD": 0
+   },
+   "closure_hours": {
+    "FW": 988.0,
+    "SD": 19.0,
+    "LO": 40.0,
+    "EA": 651.0,
+    "MD": 0
+   },
+   "days_counted": 365
   },
   "2026": {
-   "full_weekend_M": 11.376484615912211,
-   "single_day_M": 0.11955679795073045,
-   "late_opening_M": 0.2026909687624774,
-   "early_closure_M": 1.1740773106869136,
+   "full_weekend_M": 4.390175734297023,
+   "single_day_M": 0.681700551713513,
+   "late_opening_M": 0.18492080163809585,
+   "early_closure_M": 1.0711445053664166,
    "multi_day_M": 0.0,
-   "slow_zone_M": 146.78393936300236,
+   "slow_zone_M": 135.6087662945398,
    "slow_zone_estimated": false,
    "slow_zone_observed_days": 303,
-   "slow_zone_days": 4330.0,
-   "slow_zone_delay_hours_M": 9.252041720766512,
+   "slow_zone_days": 3958.0,
+   "slow_zone_delay_hours_M": 8.375974965171462,
    "line_trips_M": 357.24964241239303,
    "closure_counts": {
-    "EA_line1": 110.7,
-    "EA_line2": 106.3,
-    "FW_line1": 26.0,
-    "FW_line2": 23.0,
-    "FW_line4": 5.0,
-    "LO_line2": 10.0,
-    "SD_line1": 1.0
-   }
+    "EA_line1": 101.0,
+    "EA_line2": 97.0,
+    "FW_line1": 8.0,
+    "FW_line2": 14.0,
+    "LO_line2": 9.1,
+    "SD_line1": 3.0,
+    "SD_line2": 3.0,
+    "SD_line4": 1.0
+   },
+   "closures_n": {
+    "FW": 22.0,
+    "SD": 7.0,
+    "LO": 9.123287671232877,
+    "EA": 197.97534246575339,
+    "MD": 0
+   },
+   "closure_hours": {
+    "FW": 836.0,
+    "SD": 133.0,
+    "LO": 36.49315068493151,
+    "EA": 593.9260273972602,
+    "MD": 0
+   },
+   "days_counted": 333
   }
  },
+ "blogto_closures": [
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Keele",
+   "to": "St George",
+   "date": "2015-11-07",
+   "url": "https://www.blogto.com/city/2015/11/ttc_subway_closures_in_toronto_for_2015/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair West",
+   "to": "St George",
+   "date": "2015-11-14",
+   "url": "https://www.blogto.com/city/2015/11/ttc_subway_closures_in_toronto_for_2015/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "College",
+   "to": "Bloor-Yonge",
+   "date": "2016-07-02",
+   "url": "https://www.blogto.com/city/2016/06/its_a_long_weekend_full_of_road_closures_in_toronto/"
+  },
+  {
+   "type": "SD",
+   "line": 1,
+   "from": "St George",
+   "to": "Union",
+   "date": "2016-08-06",
+   "url": "https://www.blogto.com/city/2016/08/road_and_subway_closures_this_weekend_in_toronto/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "St George",
+   "to": "Pape",
+   "date": "2016-08-13",
+   "url": "https://www.blogto.com/city/2016/08/major_subway_street_closures_in_toronto_this_weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Bloor-Yonge",
+   "to": "Lawrence",
+   "date": "2016-08-27",
+   "url": "https://www.blogto.com/city/2016/08/major_ttc_and_road_closures_this_weekend_in_toronto/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "St George",
+   "to": "Pape",
+   "date": "2016-09-03",
+   "url": "https://www.blogto.com/city/2016/09/labour_day_weekend_brings_road_closures_in_toronto/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Sheppard West",
+   "to": "Wilson",
+   "date": "2016-09-10",
+   "url": "https://www.blogto.com/city/2016/09/major_city_streets_closed_this_weekend_in_toronto/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Sheppard West",
+   "to": "St Clair West",
+   "date": "2016-09-17",
+   "url": "https://www.blogto.com/city/2016/09/major_toronto_road_closures_ramp_up_this_weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Jane",
+   "to": "Runnymede",
+   "date": "2016-09-17",
+   "url": "https://www.blogto.com/city/2016/09/major_toronto_road_closures_ramp_up_this_weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Osgoode",
+   "to": "Bloor-Yonge",
+   "date": "2016-09-24",
+   "url": "https://www.blogto.com/city/2016/09/get_ready_for_loads_of_ttc_subway_closures_this_fall/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Bay",
+   "to": "Bloor-Yonge",
+   "date": "2016-10-08",
+   "url": "https://www.blogto.com/city/2016/10/major_road_ttc_closures_for_this_weekend_in_toronto/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Lawrence West",
+   "to": "St George",
+   "date": "2016-10-29",
+   "url": "https://www.blogto.com/city/2016/10/major_road_and_ttc_closures_hit_toronto_this_weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Lawrence West",
+   "to": "St George",
+   "date": "2016-11-12",
+   "url": "https://www.blogto.com/city/2016/11/theres_a_major_ttc_subway_closure_this_weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Sheppard West",
+   "to": "Wilson",
+   "date": "2016-12-03",
+   "url": "https://www.blogto.com/city/2016/12/major-ttc-subway-closures-toronto-december-3-4-2016/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "St George",
+   "to": "Pape",
+   "date": "2016-12-03",
+   "url": "https://www.blogto.com/city/2016/12/major-ttc-subway-closures-toronto-december-3-4-2016/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "St George",
+   "to": "Pape",
+   "date": "2016-12-10",
+   "url": "https://www.blogto.com/city/2016/12/ttc-shuts-down-subway-toronto/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Sheppard West",
+   "to": "St George",
+   "date": "2017-01-14",
+   "url": "https://www.blogto.com/city/2017/01/ttc-scheduled-subway-closures-toronto-2017/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Sheppard West",
+   "to": "St George",
+   "date": "2017-01-21",
+   "url": "https://www.blogto.com/city/2017/01/ttc-subway-closure-toronto-line-1-january-21-22-2017/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Sheppard West",
+   "to": "St George",
+   "date": "2017-02-25",
+   "url": "https://www.blogto.com/city/2017/02/major-ttc-subway-closure-toronto-february-25-2017/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Andrew",
+   "to": "King",
+   "date": "2017-04-01",
+   "url": "https://www.blogto.com/city/2017/03/ttc-will-close-section-line-1-subway-april-1-2017/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Sheppard West",
+   "to": "St George",
+   "date": "2017-04-08",
+   "url": "https://www.blogto.com/city/2017/04/ttc-subway-closure-line-1-april-8-2017/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Sheppard West",
+   "to": "St George",
+   "date": "2017-04-29",
+   "url": "https://www.blogto.com/city/2017/04/ttc-line-one-subway-closure-april-29-2017/"
+  },
+  {
+   "type": "SD",
+   "line": 2,
+   "from": "St George",
+   "to": "Broadview",
+   "date": "2017-05-13",
+   "url": "https://www.blogto.com/city/2017/05/major-ttc-subway-closure-line-2-may-2017/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Sheppard West",
+   "to": "St George",
+   "date": "2017-05-20",
+   "url": "https://www.blogto.com/city/2017/05/ttc-weekend-subway-closure-line-1-may-20-2017/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Bay",
+   "to": "Bloor-Yonge",
+   "date": "2017-05-20",
+   "url": "https://www.blogto.com/city/2017/05/queen-street-closing-eaton-centre-bridge-removal/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "St George",
+   "to": "Broadview",
+   "date": "2017-05-27",
+   "url": "https://www.blogto.com/city/2017/05/ttc-close-chunk-line-2-subway-may-27-2017/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Sheppard West",
+   "to": "St George",
+   "date": "2017-06-03",
+   "url": "https://www.blogto.com/city/2017/06/ttc-subway-closure-line-1-june-3-2017/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "St George",
+   "to": "Broadview",
+   "date": "2017-06-10",
+   "url": "https://www.blogto.com/city/2017/06/line-2-ttc-subway-closure-june-10-2017/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Sheppard West",
+   "to": "St George",
+   "date": "2017-06-17",
+   "url": "https://www.blogto.com/city/2017/06/major-closure-ttc-line-1-subway-june17-2017/"
+  },
+  {
+   "type": "FW",
+   "line": 3,
+   "from": "Kennedy",
+   "to": "Scarborough Centre",
+   "date": "2017-06-24",
+   "url": "https://www.blogto.com/city/2017/06/major-road-closures-toronto-june-24-2017/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Bloor-Yonge",
+   "to": "Lawrence",
+   "date": "2017-07-08",
+   "url": "https://www.blogto.com/city/2017/07/ttc-subway-closure-yonge-line-july-8-2017/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Jane",
+   "to": "Ossington",
+   "date": "2017-07-15",
+   "url": "https://www.blogto.com/city/2017/07/ttc-closure-line-2-subway-july-15-2017/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "St George",
+   "to": "Broadview",
+   "date": "2017-07-22",
+   "url": "https://www.blogto.com/city/2017/07/weekend-ttc-closures-will-continue-until-least-2019/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Sheppard West",
+   "to": "St George",
+   "date": "2017-07-29",
+   "url": "https://www.blogto.com/city/2017/07/ttc-closure-line-1-subway-july-29-2017/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Sheppard West",
+   "to": "St George",
+   "date": "2017-08-12",
+   "url": "https://www.blogto.com/city/2017/08/ttc-closure-line-1-subway-august-12-2017/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Kipling",
+   "to": "Islington",
+   "date": "2017-08-19",
+   "url": "https://www.blogto.com/city/2017/08/ttc-closure-line-2-subway-august-18-2017/"
+  },
+  {
+   "type": "SD",
+   "line": 2,
+   "from": "St George",
+   "to": "Broadview",
+   "date": "2017-08-26",
+   "url": "https://www.blogto.com/city/2017/08/ttc-closure-line-2-subway-august-26-2017/"
+  },
+  {
+   "type": "FW",
+   "line": 3,
+   "from": "Kennedy",
+   "to": "Scarborough Centre",
+   "date": "2017-08-26",
+   "url": "https://www.blogto.com/city/2017/08/ttc-closure-line-2-subway-august-26-2017/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Sheppard West",
+   "to": "Lawrence West",
+   "date": "2017-09-09",
+   "url": "https://www.blogto.com/city/2017/09/ttc-closure-line-1-subway-september-10-2017/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Sheppard West",
+   "to": "St George",
+   "date": "2017-09-16",
+   "url": "https://www.blogto.com/city/2017/09/ttc-subway-closures-september-16-2017/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Kipling",
+   "to": "Islington",
+   "date": "2017-09-23",
+   "url": "https://www.blogto.com/city/2017/09/ttc-closure-line-2-subway-september-23-2017/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Sheppard West",
+   "to": "St George",
+   "date": "2017-10-21",
+   "url": "https://www.blogto.com/city/2017/10/ttc-subway-closures-october-21-2017/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Lawrence",
+   "date": "2017-10-28",
+   "url": "https://www.blogto.com/city/2017/10/ttc-subway-closure-october-28-2017/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Sheppard West",
+   "to": "Lawrence West",
+   "date": "2017-11-04",
+   "url": "https://www.blogto.com/city/2017/11/ttc-subway-closures-november-4-2017/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Lawrence",
+   "date": "2017-11-11",
+   "url": "https://www.blogto.com/city/2017/11/ttc-subway-closures-november-11-2017/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Lawrence",
+   "date": "2017-11-25",
+   "url": "https://www.blogto.com/city/2017/11/ttc-subway-closures-november-25-2017/"
+  },
+  {
+   "type": "SD",
+   "line": 1,
+   "from": "Sheppard West",
+   "to": "Lawrence West",
+   "date": "2017-12-03",
+   "url": "https://www.blogto.com/city/2017/11/ttc-subway-closure-december-3-2017/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Spadina",
+   "to": "St Clair",
+   "date": "2018-01-27",
+   "url": "https://www.blogto.com/city/2018/01/ttc-weekend-subway-closures-winter-2018/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair West",
+   "to": "Union",
+   "date": "2018-02-03",
+   "url": "https://www.blogto.com/city/2018/01/ttc-subway-closure-february-3-4-2018/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Lawrence",
+   "date": "2018-02-10",
+   "url": "https://www.blogto.com/city/2018/02/ttc-subway-closure-february-10-2018/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Sheppard-Yonge",
+   "date": "2018-02-24",
+   "url": "https://www.blogto.com/city/2018/02/ttc-subway-closure-february-24-25-2018/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair West",
+   "to": "Union",
+   "date": "2018-03-10",
+   "url": "https://www.blogto.com/city/2018/03/ttc-subway-closure-march-10-11-2018/"
+  },
+  {
+   "type": "FW",
+   "line": 3,
+   "from": "Kennedy",
+   "to": "McCowan",
+   "date": "2018-03-17",
+   "url": "https://www.blogto.com/city/2018/03/ttc-subway-closures-march-17-18-2018/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Finch West",
+   "to": "Wilson",
+   "date": "2018-03-31",
+   "url": "https://www.blogto.com/city/2018/03/ttc-subway-closures-march-30-31-april-1-2018/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Kipling",
+   "to": "Jane",
+   "date": "2018-04-14",
+   "url": "https://www.blogto.com/city/2018/04/ttc-subway-closures-april-14-15-2018/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair West",
+   "to": "Union",
+   "date": "2018-04-21",
+   "url": "https://www.blogto.com/city/2018/04/ttc-subway-closures-april-21-22-2018/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Lawrence",
+   "date": "2018-05-19",
+   "url": "https://www.blogto.com/city/2018/05/ttc-no-longer-closing-subway-weekends/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Lawrence",
+   "date": "2018-07-07",
+   "url": "https://www.blogto.com/city/2018/07/ttc-subway-closures-july-7-8-2018/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "St George",
+   "to": "Broadview",
+   "date": "2018-07-07",
+   "url": "https://www.blogto.com/city/2018/07/ttc-subway-closures-july-7-8-2018/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Lawrence",
+   "date": "2018-07-14",
+   "url": "https://www.blogto.com/city/2018/07/ttc-subway-closures-july-14-15-2018/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Lawrence",
+   "date": "2018-07-21",
+   "url": "https://www.blogto.com/city/2018/07/ttc-subway-closures-july-21-2018/"
+  },
+  {
+   "type": "SD",
+   "line": 2,
+   "from": "Lansdowne",
+   "to": "Dufferin",
+   "date": "2018-07-21",
+   "url": "https://www.blogto.com/city/2018/07/road-closures-toronto-july-21-2018/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Finch West",
+   "to": "Lawrence West",
+   "date": "2018-07-28",
+   "url": "https://www.blogto.com/city/2018/07/ttc-subway-closures-july-28-2018/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Lawrence",
+   "date": "2018-08-11",
+   "url": "https://www.blogto.com/city/2018/08/ttc-subway-closures-august-11-2018/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Finch West",
+   "to": "Lawrence West",
+   "date": "2018-08-25",
+   "url": "https://www.blogto.com/city/2018/08/ttc-subway-closures-august-25-2018/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Lawrence",
+   "date": "2018-09-08",
+   "url": "https://www.blogto.com/city/2018/09/ttc-subway-closures-september-8-2018/"
+  },
+  {
+   "type": "LO",
+   "line": 2,
+   "from": "St George",
+   "to": "Broadview",
+   "date": "2018-09-09",
+   "url": "https://www.blogto.com/city/2018/09/ttc-subway-closures-september-8-2018/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Finch West",
+   "to": "Lawrence West",
+   "date": "2018-09-15",
+   "url": "https://www.blogto.com/city/2018/09/ttc-subway-closures-september-15-2018/"
+  },
+  {
+   "type": "LO",
+   "line": 2,
+   "from": "St George",
+   "to": "Broadview",
+   "date": "2018-09-23",
+   "url": "https://www.blogto.com/city/2018/09/road-closures-toronto-september-22-2018/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Finch West",
+   "to": "Lawrence West",
+   "date": "2018-10-06",
+   "url": "https://www.blogto.com/city/2018/10/ttc-subway-closures-october-6-2018/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Lawrence",
+   "date": "2018-10-27",
+   "url": "https://www.blogto.com/city/2018/10/ttc-subway-closures-october-27-2018/"
+  },
+  {
+   "type": "LO",
+   "line": 2,
+   "from": "St George",
+   "to": "Broadview",
+   "date": "2018-10-28",
+   "url": "https://www.blogto.com/city/2018/10/ttc-subway-closures-october-27-2018/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Lawrence",
+   "date": "2018-11-03",
+   "url": "https://www.blogto.com/city/2018/11/ttc-subway-closures-november-3-2018/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Finch West",
+   "to": "Lawrence West",
+   "date": "2018-11-10",
+   "url": "https://www.blogto.com/city/2018/11/ttc-subway-closures-november-10-2018/"
+  },
+  {
+   "type": "FW",
+   "line": 3,
+   "from": "Kennedy",
+   "to": "Scarborough Centre",
+   "date": "2018-11-17",
+   "url": "https://www.blogto.com/city/2018/11/theres-line-3-subway-closure-toronto-weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Lawrence",
+   "date": "2018-11-24",
+   "url": "https://www.blogto.com/city/2018/11/ttc-subway-closures-november-24-2018/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Finch West",
+   "to": "St George",
+   "date": "2018-12-01",
+   "url": "https://www.blogto.com/city/2018/11/ttc-subway-closures-december-1-2018/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair West",
+   "to": "Union",
+   "date": "2019-01-12",
+   "url": "https://www.blogto.com/city/2019/01/first-ttc-subway-closure-year-weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair West",
+   "to": "Union",
+   "date": "2019-02-02",
+   "url": "https://www.blogto.com/city/2019/01/ttc-subway-closures-february-2-2019/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Lawrence",
+   "date": "2019-02-09",
+   "url": "https://www.blogto.com/city/2019/02/ttc-subway-closures-february-9-2019/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair West",
+   "to": "Union",
+   "date": "2019-02-23",
+   "url": "https://www.blogto.com/city/2019/02/ttc-subway-closures-february-23-2019/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St George",
+   "to": "King",
+   "date": "2019-03-16",
+   "url": "https://www.blogto.com/city/2019/03/ttc-subway-closures-march-16-2019/"
+  },
+  {
+   "type": "SD",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Lawrence",
+   "date": "2019-03-23",
+   "url": "https://www.blogto.com/city/2019/03/ttc-subway-closures-march-23-2019/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair West",
+   "to": "Union",
+   "date": "2019-03-30",
+   "url": "https://www.blogto.com/city/2019/03/ttc-subway-closure-march-30-31/"
+  },
+  {
+   "type": "SD",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Lawrence",
+   "date": "2019-04-06",
+   "url": "https://www.blogto.com/city/2019/04/ttc-subway-closures-april-6-2019/"
+  },
+  {
+   "type": "LO",
+   "line": 2,
+   "from": "St George",
+   "to": "Broadview",
+   "date": "2019-04-07",
+   "url": "https://www.blogto.com/city/2019/04/ttc-subway-closures-april-6-2019/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Osgoode",
+   "to": "Bloor-Yonge",
+   "date": "2019-04-13",
+   "url": "https://www.blogto.com/city/2019/04/ttc-subway-closures-april-13-2019/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Victoria Park",
+   "to": "Kennedy",
+   "date": "2019-04-27",
+   "url": "https://www.blogto.com/city/2019/04/ttc-subway-closures-april-27-2019/"
+  },
+  {
+   "type": "SD",
+   "line": 2,
+   "from": "Victoria Park",
+   "to": "Kennedy",
+   "date": "2019-05-04",
+   "url": "https://www.blogto.com/city/2019/05/three-ttc-subway-stations-closed-weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair West",
+   "to": "Union",
+   "date": "2019-05-11",
+   "url": "https://www.blogto.com/city/2019/05/ttc-subway-closures-may-11-2019/"
+  },
+  {
+   "type": "FW",
+   "line": 3,
+   "from": "Kennedy",
+   "to": "McCowan",
+   "date": "2019-05-18",
+   "url": "https://www.blogto.com/city/2019/05/ttc-subway-closures-may-18-2019/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Union",
+   "to": "St Clair",
+   "date": "2019-06-08",
+   "url": "https://www.blogto.com/city/2019/06/ttc-subway-closures-june-8-2019/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Lawrence",
+   "date": "2019-07-06",
+   "url": "https://www.blogto.com/city/2019/07/ttc-subway-closures-july-6-2019/"
+  },
+  {
+   "type": "LO",
+   "line": 2,
+   "from": "St George",
+   "to": "Broadview",
+   "date": "2019-07-07",
+   "url": "https://www.blogto.com/city/2019/07/ttc-subway-closures-july-6-2019/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Lawrence",
+   "date": "2019-07-13",
+   "url": "https://www.blogto.com/city/2019/07/ttc-subway-closure-july-13-2019/"
+  },
+  {
+   "type": "LO",
+   "line": 2,
+   "from": "St George",
+   "to": "Broadview",
+   "date": "2019-07-14",
+   "url": "https://www.blogto.com/city/2019/07/ttc-subway-closure-july-13-2019/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Lawrence",
+   "date": "2019-07-20",
+   "url": "https://www.blogto.com/city/2019/07/ttc-subway-closure-july-20-2019/"
+  },
+  {
+   "type": "SD",
+   "line": 1,
+   "from": "Queen",
+   "to": "Dundas",
+   "date": "2019-07-27",
+   "url": "https://www.blogto.com/city/2019/07/road-closures-toronto-july-27-2019/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Bay",
+   "to": "Bloor-Yonge",
+   "date": "2019-07-27",
+   "url": "https://www.blogto.com/city/2019/07/road-closures-toronto-july-27-2019/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair West",
+   "to": "King",
+   "date": "2019-08-10",
+   "url": "https://www.blogto.com/city/2019/08/ttc-subway-closure-august-11-2019/"
+  },
+  {
+   "type": "LO",
+   "line": 1,
+   "from": "Osgoode",
+   "to": "Bloor-Yonge",
+   "date": "2019-08-17",
+   "url": "https://www.blogto.com/city/2019/08/ttc-subway-closure-august-17-2019/"
+  },
+  {
+   "type": "SD",
+   "line": 3,
+   "from": "Kennedy",
+   "to": "McCowan",
+   "date": "2019-08-17",
+   "url": "https://www.blogto.com/city/2019/08/ttc-subway-closure-august-17-2019/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Sheppard-Yonge",
+   "date": "2019-08-24",
+   "url": "https://www.blogto.com/city/2019/08/ttc-subway-closure-august-24-2019/"
+  },
+  {
+   "type": "LO",
+   "line": 2,
+   "from": "St George",
+   "to": "Broadview",
+   "date": "2019-08-25",
+   "url": "https://www.blogto.com/city/2019/08/ttc-subway-closure-august-24-2019/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Lawrence",
+   "date": "2019-09-14",
+   "url": "https://www.blogto.com/city/2019/09/ttc-subway-closure-september-14-2019/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Sheppard-Yonge",
+   "date": "2019-09-28",
+   "url": "https://www.blogto.com/city/2019/09/ttc-subway-closure-september-28-2019/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "St George",
+   "to": "Woodbine",
+   "date": "2019-10-12",
+   "url": "https://www.blogto.com/city/2019/10/ttc-subway-closure-october-12-2019/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Lawrence",
+   "date": "2019-10-19",
+   "url": "https://www.blogto.com/city/2019/10/ttc-subway-closure-october-19-2019/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Union",
+   "to": "St Clair",
+   "date": "2019-10-26",
+   "url": "https://www.blogto.com/city/2019/10/ttc-subway-closure-october-26-27-2019/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Victoria Park",
+   "to": "Kennedy",
+   "date": "2019-11-02",
+   "url": "https://www.blogto.com/city/2019/10/ttc-subway-closure-november-2-2019/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair West",
+   "to": "King",
+   "date": "2019-11-09",
+   "url": "https://www.blogto.com/city/2019/11/ttc-subway-closure-november-9-10-2019/"
+  },
+  {
+   "type": "SD",
+   "line": 1,
+   "from": "St Clair West",
+   "to": "King",
+   "date": "2019-11-16",
+   "url": "https://www.blogto.com/city/2019/11/ttc-subway-closure-november-16-2019/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "York Mills",
+   "date": "2019-11-23",
+   "url": "https://www.blogto.com/city/2019/11/ttc-subway-closure-november-23-24-2019/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Lawrence",
+   "date": "2019-11-30",
+   "url": "https://www.blogto.com/city/2019/11/ttc-subway-closure-november-30-december-1-2019/"
+  },
+  {
+   "type": "SD",
+   "line": 2,
+   "from": "Warden",
+   "to": "Kennedy",
+   "date": "2019-12-01",
+   "url": "https://www.blogto.com/city/2019/11/ttc-subway-closure-november-30-december-1-2019/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Sheppard-Yonge",
+   "date": "2019-12-07",
+   "url": "https://www.blogto.com/city/2019/12/ttc-subway-closure-november-30-december-7-8-2019/"
+  },
+  {
+   "type": "LO",
+   "line": 2,
+   "from": "Warden",
+   "to": "Kennedy",
+   "date": "2019-12-15",
+   "url": "https://www.blogto.com/city/2019/12/ttc-subway-closure-december-15-2019/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Sheppard-Yonge",
+   "date": "2020-01-11",
+   "url": "https://www.blogto.com/city/2020/01/ttc-subway-closure-january-11-2020/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Sheppard-Yonge",
+   "date": "2020-01-18",
+   "url": "https://www.blogto.com/city/2020/01/ttc-subway-closure-january-18-2020/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Sheppard-Yonge",
+   "date": "2020-01-25",
+   "url": "https://www.blogto.com/city/2020/01/ttc-subway-closure-january-25-2020/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Eglinton",
+   "to": "Finch",
+   "date": "2020-02-01",
+   "url": "https://www.blogto.com/city/2020/01/ttc-subway-closure-february-1-2020/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Sheppard-Yonge",
+   "date": "2020-02-08",
+   "url": "https://www.blogto.com/city/2020/02/ttc-subway-closure-february-8-2020/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Osgoode",
+   "to": "Bloor-Yonge",
+   "date": "2020-02-22",
+   "url": "https://www.blogto.com/city/2020/02/ttc-subway-closure-february-22-2020/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Sheppard-Yonge",
+   "to": "Finch",
+   "date": "2020-02-29",
+   "url": "https://www.blogto.com/city/2020/02/ttc-subway-closure-february-29-march-1-2020/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Eglinton",
+   "to": "Sheppard-Yonge",
+   "date": "2020-03-07",
+   "url": "https://www.blogto.com/city/2020/03/ttc-subway-closure-march-7-8-2020/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair West",
+   "to": "St Andrew",
+   "date": "2020-11-07",
+   "url": "https://www.blogto.com/city/2020/11/ttc-subway-closure-november-7-2020/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Finch",
+   "date": "2021-01-23",
+   "url": "https://www.blogto.com/city/2021/01/ttc-shutting-down-subway-service-part-line-1-weekend/"
+  },
+  {
+   "type": "LO",
+   "line": 1,
+   "from": "Osgoode",
+   "to": "King",
+   "date": "2021-01-31",
+   "url": "https://www.blogto.com/city/2021/01/ttc-subway-service-limited-line-1-weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Finch",
+   "date": "2021-02-27",
+   "url": "https://www.blogto.com/city/2021/02/ttc-shutting-down-subway-service-between-8-stops-weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Finch",
+   "date": "2021-03-06",
+   "url": "https://www.blogto.com/city/2021/03/ttc-shutting-down-subway-service-line-1/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "King",
+   "to": "Eglinton",
+   "date": "2021-03-13",
+   "url": "https://www.blogto.com/city/2021/03/ttc-shutting-down-subway-service-11-stations-weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Finch",
+   "date": "2021-04-24",
+   "url": "https://www.blogto.com/city/2021/04/ttc-subway-closure-april-24-25-2021/"
+  },
+  {
+   "type": "LO",
+   "line": 2,
+   "from": "St George",
+   "to": "Broadview",
+   "date": "2021-04-25",
+   "url": "https://www.blogto.com/city/2021/04/ttc-subway-closure-april-24-25-2021/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Sheppard-Yonge",
+   "date": "2021-05-08",
+   "url": "https://www.blogto.com/city/2021/05/ttc-subway-closure-may-8-9-2021/"
+  },
+  {
+   "type": "SD",
+   "line": 2,
+   "from": "St George",
+   "to": "Broadview",
+   "date": "2021-05-09",
+   "url": "https://www.blogto.com/city/2021/05/ttc-subway-closure-may-8-9-2021/"
+  },
+  {
+   "type": "SD",
+   "line": 2,
+   "from": "Kipling",
+   "to": "Islington",
+   "date": "2021-05-16",
+   "url": "https://www.blogto.com/city/2021/05/ttc-subway-closure-may-8-9-2021/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "King",
+   "to": "Eglinton",
+   "date": "2021-05-29",
+   "url": "https://www.blogto.com/city/2021/05/ttc-subway-closure-may-29-2021/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Vaughan Metropolitan Centre",
+   "to": "Pioneer Village",
+   "date": "2021-06-05",
+   "url": "https://www.blogto.com/city/2021/05/ttc-subway-closure-may-30-2021/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Finch",
+   "date": "2021-06-12",
+   "url": "https://www.blogto.com/city/2021/06/ttc-subway-closure-june-12-13-2021/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Finch",
+   "date": "2021-06-19",
+   "url": "https://www.blogto.com/city/2021/06/ttc-subway-closure-june-19-20-2021/"
+  },
+  {
+   "type": "LO",
+   "line": 2,
+   "from": "St George",
+   "to": "Broadview",
+   "date": "2021-06-20",
+   "url": "https://www.blogto.com/city/2021/06/ttc-subway-closure-june-19-20-2021/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Bloor-Yonge",
+   "to": "Sheppard-Yonge",
+   "date": "2021-06-26",
+   "url": "https://www.blogto.com/city/2021/06/ttc-subway-closure-june-19-20-2021/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Kipling",
+   "to": "Jane",
+   "date": "2021-06-26",
+   "url": "https://www.blogto.com/city/2021/06/ttc-subway-closure-june-26-27-2021/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Vaughan Metropolitan Centre",
+   "to": "Pioneer Village",
+   "date": "2021-07-03",
+   "url": "https://www.blogto.com/city/2021/06/ttc-subway-closure-june-26-27-2021/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Lawrence",
+   "date": "2021-07-17",
+   "url": "https://www.blogto.com/city/2021/07/ttc-subway-closure-july-17-18-2021/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Finch",
+   "date": "2021-08-07",
+   "url": "https://www.blogto.com/city/2021/08/ttc-subway-closure-august-7-8-2021/"
+  },
+  {
+   "type": "SD",
+   "line": 1,
+   "from": "Sheppard West",
+   "to": "St Clair West",
+   "date": "2021-08-14",
+   "url": "https://www.blogto.com/city/2021/08/ttc-closures-august-14-2021/"
+  },
+  {
+   "type": "SD",
+   "line": 3,
+   "from": "Kennedy",
+   "to": "McCowan",
+   "date": "2021-08-21",
+   "url": "https://www.blogto.com/city/2021/08/ttc-subway-closure-august-21-2021/"
+  },
+  {
+   "type": "SD",
+   "line": 1,
+   "from": "Bloor-Yonge",
+   "to": "Sheppard-Yonge",
+   "date": "2021-08-22",
+   "url": "https://www.blogto.com/city/2021/08/ttc-subway-closure-august-21-2021/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Lawrence",
+   "date": "2021-08-28",
+   "url": "https://www.blogto.com/city/2021/08/ttc-subway-closure-august-28-29-2021/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Kipling",
+   "to": "Jane",
+   "date": "2021-09-18",
+   "url": "https://www.blogto.com/city/2021/09/ttc-subway-closure-september-18-19-2021/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Lawrence",
+   "date": "2021-09-25",
+   "url": "https://www.blogto.com/city/2021/09/ttc-subway-closure-september-25-26-2021/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Bloor-Yonge",
+   "to": "Sheppard-Yonge",
+   "date": "2021-10-02",
+   "url": "https://www.blogto.com/city/2021/10/ttc-subway-closure-october-2-3-2021/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Kipling",
+   "to": "Islington",
+   "date": "2021-10-09",
+   "url": "https://www.blogto.com/city/2021/10/ttc-subway-closure-october-9-10-2021/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Lawrence",
+   "date": "2021-10-16",
+   "url": "https://www.blogto.com/city/2021/10/ttc-subway-closure-october-16-17-2021/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Finch",
+   "date": "2021-10-23",
+   "url": "https://www.blogto.com/city/2021/10/ttc-subway-closure-october-23-24-2021/"
+  },
+  {
+   "type": "SD",
+   "line": 1,
+   "from": "College",
+   "to": "St Clair",
+   "date": "2021-10-30",
+   "url": "https://www.blogto.com/city/2021/10/ttc-subway-closure-october-30-2021/"
+  },
+  {
+   "type": "LO",
+   "line": 2,
+   "from": "St George",
+   "to": "Woodbine",
+   "date": "2021-10-31",
+   "url": "https://www.blogto.com/city/2021/10/ttc-subway-closure-october-30-2021/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Finch",
+   "date": "2021-11-06",
+   "url": "https://www.blogto.com/city/2021/11/ttc-subway-closure-november-6-7-2021/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Finch",
+   "date": "2021-11-13",
+   "url": "https://www.blogto.com/city/2021/11/ttc-subway-closure-november-13-14-2021/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Finch",
+   "date": "2022-02-05",
+   "url": "https://www.blogto.com/city/2022/02/ttc-subway-closure-february-5-6-22021/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Lawrence",
+   "date": "2022-02-12",
+   "url": "https://www.blogto.com/city/2022/02/ttc-subway-closure-february-12-13-2022/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Sheppard-Yonge",
+   "date": "2022-02-26",
+   "url": "https://www.blogto.com/city/2022/02/ttc-subway-closure-february-26-27-2022/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Finch",
+   "date": "2022-03-05",
+   "url": "https://www.blogto.com/city/2022/03/ttc-subway-closure-march-5-6-2022/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Lawrence",
+   "date": "2022-03-12",
+   "url": "https://www.blogto.com/city/2022/03/ttc-subway-closure-march-12-13-2022/"
+  },
+  {
+   "type": "SD",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Lawrence",
+   "date": "2022-03-19",
+   "url": "https://www.blogto.com/city/2022/03/ttc-subway-closure-march-19-2022/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Lawrence",
+   "date": "2022-03-26",
+   "url": "https://www.blogto.com/city/2022/03/ttc-subway-closure-march-26-27-2022/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Lawrence",
+   "date": "2022-04-02",
+   "url": "https://www.blogto.com/city/2022/03/ttc-subway-closure-april-2-3-2022/"
+  },
+  {
+   "type": "LO",
+   "line": 2,
+   "from": "St George",
+   "to": "Broadview",
+   "date": "2022-04-03",
+   "url": "https://www.blogto.com/city/2022/03/ttc-subway-closure-april-2-3-2022/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Lawrence",
+   "date": "2022-04-09",
+   "url": "https://www.blogto.com/city/2022/04/ttc-subway-closure-april-9-10-2022/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Lawrence",
+   "date": "2022-04-16",
+   "url": "https://www.blogto.com/city/2022/04/ttc-subway-closure-april-16-2022/"
+  },
+  {
+   "type": "SD",
+   "line": 2,
+   "from": "Warden",
+   "to": "Kennedy",
+   "date": "2022-04-16",
+   "url": "https://www.blogto.com/city/2022/04/ttc-subway-closure-april-16-2022/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Lawrence",
+   "date": "2022-04-23",
+   "url": "https://www.blogto.com/city/2022/04/ttc-subway-closure-april-23-24-2022/"
+  },
+  {
+   "type": "SD",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Lawrence",
+   "date": "2022-04-30",
+   "url": "https://www.blogto.com/city/2022/04/ttc-subway-closure-april-30-2022/"
+  },
+  {
+   "type": "SD",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Lawrence",
+   "date": "2022-05-07",
+   "url": "https://www.blogto.com/city/2022/05/ttc-subway-closure-may-7-2022/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Broadview",
+   "to": "Woodbine",
+   "date": "2022-05-14",
+   "url": "https://www.blogto.com/city/2022/05/ttc-subway-closure-may-14-15-2022/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Finch",
+   "date": "2022-05-28",
+   "url": "https://www.blogto.com/city/2022/05/ttc-subway-closure-may-28-29-2022/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Jane",
+   "to": "Ossington",
+   "date": "2022-06-18",
+   "url": "https://www.blogto.com/city/2022/06/ttc-subway-closure-june-18-19-2022/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Jane",
+   "to": "Ossington",
+   "date": "2022-07-02",
+   "url": "https://www.blogto.com/city/2022/06/ttc-subway-closure-july-2-3-2022/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Lawrence",
+   "date": "2022-07-09",
+   "url": "https://www.blogto.com/city/2022/07/ttc-subway-closure-july-9-10-2022/"
+  },
+  {
+   "type": "LO",
+   "line": 2,
+   "from": "St George",
+   "to": "Broadview",
+   "date": "2022-07-10",
+   "url": "https://www.blogto.com/city/2022/07/ttc-subway-closure-july-9-10-2022/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Sheppard-Yonge",
+   "date": "2022-07-23",
+   "url": "https://www.blogto.com/city/2022/07/ttc-subway-closure-july-23-24-2022/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "St George",
+   "to": "Broadview",
+   "date": "2022-07-23",
+   "url": "https://www.blogto.com/city/2022/07/ttc-subway-closure-july-23-24-2022/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Lawrence",
+   "date": "2022-08-06",
+   "url": "https://www.blogto.com/city/2022/08/ttc-subway-closure-august-6-7-2022/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Lawrence",
+   "date": "2022-08-13",
+   "url": "https://www.blogto.com/city/2022/08/ttc-subway-closure-august-13-14-2022/"
+  },
+  {
+   "type": "LO",
+   "line": 2,
+   "from": "St George",
+   "to": "Broadview",
+   "date": "2022-08-14",
+   "url": "https://www.blogto.com/city/2022/08/ttc-subway-closure-august-13-14-2022/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Sheppard West",
+   "to": "Wilson",
+   "date": "2022-08-20",
+   "url": "https://www.blogto.com/city/2022/08/ttc-subway-closure-august-20-21-2022/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Finch",
+   "date": "2022-08-27",
+   "url": "https://www.blogto.com/city/2022/08/ttc-shutting-down-8-subway-stations-toronto-weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Sheppard-Yonge",
+   "date": "2022-09-10",
+   "url": "https://www.blogto.com/city/2022/09/6-ttc-subway-stations-are-closing-weekend-toronto/"
+  },
+  {
+   "type": "LO",
+   "line": 2,
+   "from": "St George",
+   "to": "Broadview",
+   "date": "2022-09-11",
+   "url": "https://www.blogto.com/city/2022/09/6-ttc-subway-stations-are-closing-weekend-toronto/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Finch",
+   "date": "2022-09-17",
+   "url": "https://www.blogto.com/city/2022/09/ttc-subway-closure-sept-17-18/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Finch",
+   "date": "2022-09-24",
+   "url": "https://www.blogto.com/city/2022/09/ttc-subway-stations-closed-weekend-sept-24-25/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Ossington",
+   "to": "Spadina",
+   "date": "2022-10-15",
+   "url": "https://www.blogto.com/city/2022/10/road-and-ttc-closures-will-grind-city-halt-all-weekend-toronto-waterfront-marathon/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Sheppard-Yonge",
+   "date": "2022-11-05",
+   "url": "https://www.blogto.com/city/2022/11/6-ttc-stations-shut-down-weekend-toronto-shuttle-buses/"
+  },
+  {
+   "type": "SD",
+   "line": 1,
+   "from": "Osgoode",
+   "to": "King",
+   "date": "2022-12-10",
+   "url": "https://www.blogto.com/city/2022/12/4-ttc-subway-stations-shut-down-weekend/"
+  },
+  {
+   "type": "SD",
+   "line": 1,
+   "from": "Bloor-Yonge",
+   "to": "York Mills",
+   "date": "2023-03-04",
+   "url": "https://www.blogto.com/city/2023/03/ttc-subway-closure-march-4-5-2023/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Bloor-Yonge",
+   "to": "York Mills",
+   "date": "2023-03-18",
+   "url": "https://www.blogto.com/city/2023/03/ttc-shuts-down-eight-consecutive-subway-stops-full-day-weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Bloor-Yonge",
+   "to": "York Mills",
+   "date": "2023-04-01",
+   "url": "https://www.blogto.com/city/2023/03/ttc-closing-subway-stations/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair West",
+   "to": "St Andrew",
+   "date": "2023-04-15",
+   "url": "https://www.blogto.com/city/2023/04/ttc-shutting-down-subway-weekend-april-15-16/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Eglinton",
+   "to": "Lawrence",
+   "date": "2023-05-13",
+   "url": "https://www.blogto.com/city/2023/05/road-closures-toronto-harder-navigate-weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Bay",
+   "to": "Bloor-Yonge",
+   "date": "2023-05-13",
+   "url": "https://www.blogto.com/city/2023/05/road-closures-toronto-harder-navigate-weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Victoria Park",
+   "to": "Kennedy",
+   "date": "2023-06-03",
+   "url": "https://www.blogto.com/city/2023/06/2-ttc-stations-shutting-down-entire-weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Broadview",
+   "to": "Woodbine",
+   "date": "2023-06-10",
+   "url": "https://www.blogto.com/city/2023/06/ttc-subway-stations-shut-down-entire-weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Sheppard-Yonge",
+   "date": "2023-07-22",
+   "url": "https://www.blogto.com/city/2023/07/ttc-shutting-down-6-subway-stations-weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Warden",
+   "to": "Kennedy",
+   "date": "2023-08-19",
+   "url": "https://www.blogto.com/city/2023/08/ttc-subway-weekend-closure-august-19-20/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Finch",
+   "date": "2023-10-21",
+   "url": "https://www.blogto.com/city/2023/10/8-ttc-subway-stations-shut-down-weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St George",
+   "to": "St Andrew",
+   "date": "2023-10-28",
+   "url": "https://www.blogto.com/city/2023/10/6-ttc-subway-stations-shut-down-weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Finch",
+   "date": "2023-11-04",
+   "url": "https://www.blogto.com/city/2023/11/8-ttc-stations-shut-down-weekend-nov-4-5/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Kipling",
+   "to": "Islington",
+   "date": "2023-11-11",
+   "url": "https://www.blogto.com/city/2023/11/2-ttc-subway-stations-closed-weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St George",
+   "to": "St Andrew",
+   "date": "2023-11-18",
+   "url": "https://www.blogto.com/city/2023/11/6-ttc-subway-stations-shut-down-this-weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St George",
+   "to": "St Andrew",
+   "date": "2023-12-09",
+   "url": "https://www.blogto.com/city/2023/12/six-ttc-stations-shut-down-entire-weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Warden",
+   "to": "Kennedy",
+   "date": "2023-12-09",
+   "url": "https://www.blogto.com/city/2023/11/ttc-subway-go-stations-shut-down-weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Bay",
+   "to": "Bloor-Yonge",
+   "date": "2023-12-16",
+   "url": "https://www.blogto.com/city/2023/12/one-torontos-busiest-intersections-shut-down-whole-week/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St George",
+   "to": "St Andrew",
+   "date": "2024-01-13",
+   "url": "https://www.blogto.com/city/2024/01/6-ttc-subway-stations-shut-down-entire-weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St George",
+   "to": "St Andrew",
+   "date": "2024-01-20",
+   "url": "https://www.blogto.com/city/2024/01/6-ttc-stations-shut-down-weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Davisville",
+   "to": "Lawrence",
+   "date": "2024-01-27",
+   "url": "https://www.blogto.com/city/2024/01/ttc-subway-closure-january-27-28/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Warden",
+   "to": "Kennedy",
+   "date": "2024-02-03",
+   "url": "https://www.blogto.com/city/2024/02/ttc-closures-weekend-feb-3-4/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St George",
+   "to": "St Andrew",
+   "date": "2024-02-10",
+   "url": "https://www.blogto.com/city/2024/02/ttc-subway-closure-fifth-weekend-row/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St George",
+   "to": "St Andrew",
+   "date": "2024-02-17",
+   "url": "https://www.blogto.com/city/2024/02/ttc-subway-closure-fifth-weekend-row/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Spadina",
+   "to": "Main Street",
+   "date": "2024-03-30",
+   "url": "https://www.blogto.com/city/2024/03/ttc-subway-closure-weekend-march-30-31/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "St George",
+   "to": "Woodbine",
+   "date": "2024-04-13",
+   "url": "https://www.blogto.com/city/2024/04/ttc-subway-closure-april-13-14-2024/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Woodbine",
+   "to": "Kennedy",
+   "date": "2024-04-20",
+   "url": "https://www.blogto.com/city/2024/04/ttc-subway-closure-weekend-april-2024/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Davisville",
+   "to": "York Mills",
+   "date": "2024-04-27",
+   "url": "https://www.blogto.com/city/2024/04/ttc-shut-subway-weekend-april-27/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Kipling",
+   "to": "Jane",
+   "date": "2024-04-27",
+   "url": "https://www.blogto.com/city/2024/04/ttc-subway-disruption-toronto-weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Sheppard-Yonge",
+   "date": "2024-05-25",
+   "url": "https://www.blogto.com/city/2024/05/ttc-subway-closure-weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Sheppard-Yonge",
+   "date": "2024-06-01",
+   "url": "https://www.blogto.com/city/2024/05/ttc-subway-closure-june-1-2-2024/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Woodbine",
+   "to": "Kennedy",
+   "date": "2024-06-01",
+   "url": "https://www.blogto.com/city/2024/05/7-kilometre-stretch-ttc-subway-will-be-closed-entire-weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Kipling",
+   "to": "Islington",
+   "date": "2024-06-15",
+   "url": "https://www.blogto.com/city/2024/06/ttc-shut-down-service-two-subway-stations-weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "College",
+   "to": "St Clair",
+   "date": "2024-06-22",
+   "url": "https://www.blogto.com/city/2024/06/ttc-shut-down-portions-subway-weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Sheppard-Yonge",
+   "date": "2024-07-06",
+   "url": "https://www.blogto.com/city/2024/07/ttc-subway-closure-weekend-july-6-7-2024/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Kipling",
+   "to": "Keele",
+   "date": "2024-07-13",
+   "url": "https://www.blogto.com/city/2024/07/ttc-subway-closure-weekend-july-13-14-2024/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Sheppard West",
+   "to": "St Clair West",
+   "date": "2024-07-27",
+   "url": "https://www.blogto.com/city/2024/07/two-subway-closures-ttc-this-weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Broadview",
+   "to": "Coxwell",
+   "date": "2024-07-27",
+   "url": "https://www.blogto.com/city/2024/07/two-subway-closures-ttc-this-weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Sheppard West",
+   "to": "St Clair West",
+   "date": "2024-09-14",
+   "url": "https://www.blogto.com/city/2024/09/ttc-subway-closure-september-14-15/"
+  },
+  {
+   "type": "SD",
+   "line": 1,
+   "from": "St Clair",
+   "to": "York Mills",
+   "date": "2024-09-21",
+   "url": "https://www.blogto.com/city/2024/09/ttc-subway-closure-weekend-september-21-22/"
+  },
+  {
+   "type": "LO",
+   "line": 2,
+   "from": "St George",
+   "to": "Broadview",
+   "date": "2024-09-22",
+   "url": "https://www.blogto.com/city/2024/09/ttc-subway-closure-weekend-september-21-22/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Victoria Park",
+   "to": "Kennedy",
+   "date": "2024-10-12",
+   "url": "https://www.blogto.com/city/2024/10/ttc-subway-closure-5km-weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Victoria Park",
+   "to": "Kennedy",
+   "date": "2024-10-26",
+   "url": "https://www.blogto.com/city/2024/10/ttc-subway-closure-weekend-october-26-27-2024/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Victoria Park",
+   "to": "Kennedy",
+   "date": "2024-11-02",
+   "url": "https://www.blogto.com/city/2024/10/ttc-subway-closure-full-weekend-nov-2-3-2024/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Kipling",
+   "to": "Keele",
+   "date": "2024-11-09",
+   "url": "https://www.blogto.com/city/2024/11/ttc-subway-closure-weekend-nov-9-10/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Andrew",
+   "to": "Union",
+   "date": "2024-11-16",
+   "url": "https://www.blogto.com/city/2024/11/ttc-subway-service-taylor-swift-concerts-slow/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair West",
+   "to": "King",
+   "date": "2024-11-30",
+   "url": "https://www.blogto.com/city/2024/11/huge-stretch-ttc-subway-spanning-11-stations-closed-next-2-weekends/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair West",
+   "to": "King",
+   "date": "2024-12-07",
+   "url": "https://www.blogto.com/city/2024/12/11-station-stretch-ttc-subway-close-second-weekend-row/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "York Mills",
+   "date": "2024-12-14",
+   "url": "https://www.blogto.com/city/2024/12/ttc-close-subway-third-weekend-row/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Lawrence West",
+   "to": "St George",
+   "date": "2025-01-25",
+   "url": "https://www.blogto.com/city/2025/01/ttc-subway-closure-weekend-jan-25-26/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St George",
+   "to": "St Andrew",
+   "date": "2025-02-01",
+   "url": "https://www.blogto.com/city/2025/01/ttc-close-6-station-stretch-subway-entire-weekend-no-shuttle-buses/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Osgoode",
+   "to": "Bloor-Yonge",
+   "date": "2025-03-01",
+   "url": "https://www.blogto.com/city/2025/02/ttc-subway-closures-march-1-2/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Union",
+   "to": "Finch",
+   "date": "2025-03-08",
+   "url": "https://www.blogto.com/city/2025/03/ttc-will-shut-down-entire-weekend-no-shuttle-buses/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair",
+   "to": "Finch",
+   "date": "2025-03-22",
+   "url": "https://www.blogto.com/city/2025/03/ttc-close-over-10-km-subway-weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Sheppard West",
+   "to": "Lawrence West",
+   "date": "2025-04-05",
+   "url": "https://www.blogto.com/city/2025/04/two-stretches-ttc-subway-shut-down-entire-weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Jane",
+   "to": "Ossington",
+   "date": "2025-04-12",
+   "url": "https://www.blogto.com/city/2025/04/huge-stretch-ttc-subway-5km-close-all-weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Kipling",
+   "to": "High Park",
+   "date": "2025-04-26",
+   "url": "https://www.blogto.com/city/2025/04/ttc-subway-closure-weekend-april-26-27/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Broadview",
+   "to": "Woodbine",
+   "date": "2025-05-17",
+   "url": "https://www.blogto.com/city/2025/05/ttc-subway-closure-weekend-may-17-18-2025/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "College",
+   "to": "Sheppard-Yonge",
+   "date": "2025-05-24",
+   "url": "https://www.blogto.com/city/2025/05/huge-ttc-subway-outage-doors-open-toronto-weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Broadview",
+   "to": "Woodbine",
+   "date": "2025-06-07",
+   "url": "https://www.blogto.com/city/2025/06/ttc-shutting-down-subway-weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair West",
+   "to": "St Andrew",
+   "date": "2025-06-21",
+   "url": "https://www.blogto.com/city/2025/06/ttc-subway-closure-weekend-june-21-22-2025/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Kipling",
+   "to": "Jane",
+   "date": "2025-07-05",
+   "url": "https://www.blogto.com/city/2025/07/ttc-subway-closure-weekend-july-5-6-2025/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair West",
+   "to": "St Andrew",
+   "date": "2025-07-12",
+   "url": "https://www.blogto.com/city/2025/07/ttc-subway-closure-weekend-july-12-13-2025/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair West",
+   "to": "St Andrew",
+   "date": "2025-07-19",
+   "url": "https://www.blogto.com/city/2025/07/ttc-subway-closure-weekend-july-19-20-2025/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St George",
+   "to": "St Andrew",
+   "date": "2025-07-26",
+   "url": "https://www.blogto.com/city/2025/07/ttc-close-almost-10km-subway-weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Kipling",
+   "to": "Keele",
+   "date": "2025-07-26",
+   "url": "https://www.blogto.com/city/2025/07/ttc-close-almost-10km-subway-weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Kipling",
+   "to": "Islington",
+   "date": "2025-09-06",
+   "url": "https://www.blogto.com/city/2025/09/ttc-subway-closure-weekend-sept-6-7-2025/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Eglinton",
+   "to": "Finch",
+   "date": "2025-09-27",
+   "url": "https://www.blogto.com/city/2025/09/over-11km-ttc-subway-shut-down-weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Warden",
+   "to": "Kennedy",
+   "date": "2025-09-27",
+   "url": "https://www.blogto.com/city/2025/09/over-11km-ttc-subway-shut-down-weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St George",
+   "to": "St Andrew",
+   "date": "2025-11-01",
+   "url": "https://www.blogto.com/city/2025/10/ttc-subway-closure-weekend-world-series/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St George",
+   "to": "St Andrew",
+   "date": "2025-11-08",
+   "url": "https://www.blogto.com/city/2025/11/up-express-closure-weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Kipling",
+   "to": "Jane",
+   "date": "2025-11-15",
+   "url": "https://www.blogto.com/city/2025/11/ttc-subway-closures-weekend-nov-15-16/"
+  },
+  {
+   "type": "SD",
+   "line": 1,
+   "from": "St George",
+   "to": "St Andrew",
+   "date": "2025-11-22",
+   "url": "https://www.blogto.com/city/2025/11/ttc-subway-closure-weekend-nov-22/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Osgoode",
+   "to": "College",
+   "date": "2025-12-06",
+   "url": "https://www.blogto.com/city/2025/12/ttc-subway-closures-weekend-dec-6/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Warden",
+   "to": "Kennedy",
+   "date": "2025-12-06",
+   "url": "https://www.blogto.com/city/2025/12/ttc-subway-closures-weekend-dec-6/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Ossington",
+   "to": "St George",
+   "date": "2025-12-13",
+   "url": "https://www.blogto.com/city/2025/12/ttc-subway-closures-weekend-dec-13/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Jane",
+   "to": "Ossington",
+   "date": "2026-01-17",
+   "url": "https://www.blogto.com/city/2026/01/ttc-subway-closure-weekend-jan-17/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St George",
+   "to": "St Andrew",
+   "date": "2026-01-24",
+   "url": "https://www.blogto.com/city/2026/01/ttc-subway-closure-weekend-no-shuttle-buses/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St George",
+   "to": "St Andrew",
+   "date": "2026-01-31",
+   "url": "https://www.blogto.com/city/2026/01/ttc-subway-closure-weekend-january-30-2025/"
+  },
+  {
+   "type": "SD",
+   "line": 1,
+   "from": "St George",
+   "to": "St Andrew",
+   "date": "2026-02-21",
+   "url": "https://www.blogto.com/city/2026/02/ttc-subway-closure-weekend-feb-22-2026/"
+  },
+  {
+   "type": "SD",
+   "line": 4,
+   "from": "Sheppard-Yonge",
+   "to": "Don Mills",
+   "date": "2026-02-22",
+   "url": "https://www.blogto.com/city/2026/02/ttc-subway-closure-weekend-feb-22-2026/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Victoria Park",
+   "to": "Kennedy",
+   "date": "2026-03-07",
+   "url": "https://www.blogto.com/city/2026/03/ttc-subway-closure-weekend-march-7/"
+  },
+  {
+   "type": "SD",
+   "line": 2,
+   "from": "St George",
+   "to": "Broadview",
+   "date": "2026-03-14",
+   "url": "https://www.blogto.com/city/2026/03/ttc-subway-closure-weekend-march-14/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St Clair West",
+   "to": "St George",
+   "date": "2026-03-21",
+   "url": "https://www.blogto.com/city/2026/03/ttc-subway-closure-weekend-march-21/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Jane",
+   "to": "Ossington",
+   "date": "2026-03-28",
+   "url": "https://www.blogto.com/city/2026/03/ttc-subway-closure-weekend-march-28/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "St George",
+   "to": "St Andrew",
+   "date": "2026-04-04",
+   "url": "https://www.blogto.com/city/2026/04/ttc-subway-closure-weekend-april-4/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Keele",
+   "to": "St George",
+   "date": "2026-04-11",
+   "url": "https://www.blogto.com/city/2026/04/ttc-subway-closure-weekend-april-11/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Broadview",
+   "to": "Woodbine",
+   "date": "2026-04-18",
+   "url": "https://www.blogto.com/city/2026/04/ttc-subway-closure-weekend-april-18/"
+  },
+  {
+   "type": "SD",
+   "line": 2,
+   "from": "Kipling",
+   "to": "Jane",
+   "date": "2026-04-25",
+   "url": "https://www.blogto.com/city/2026/04/ttc-subway-closure-weekend-april-25/"
+  },
+  {
+   "type": "SD",
+   "line": 1,
+   "from": "Sheppard-Yonge",
+   "to": "Finch",
+   "date": "2026-05-02",
+   "url": "https://www.blogto.com/city/2026/05/ttc-subway-closure-weekend-may-2/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Woodbine",
+   "to": "Kennedy",
+   "date": "2026-05-09",
+   "url": "https://www.blogto.com/city/2026/05/ttc-shut-down-subway-weekend-may-9/"
+  },
+  {
+   "type": "LO",
+   "line": 2,
+   "from": "St George",
+   "to": "Chester",
+   "date": "2026-05-17",
+   "url": "https://www.blogto.com/city/2026/05/toronto-closures-victoria-day-long-weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Woodbine",
+   "to": "Kennedy",
+   "date": "2026-05-23",
+   "url": "https://www.blogto.com/city/2026/05/ttc-subway-closure-weekend-may-23/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Jane",
+   "to": "Ossington",
+   "date": "2026-05-30",
+   "url": "https://www.blogto.com/city/2026/05/ttc-subway-closure-weekend-may-30/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Lansdowne",
+   "to": "Ossington",
+   "date": "2026-06-06",
+   "url": "https://www.blogto.com/city/2026/06/toronto-transit-road-closures-june-6/"
+  },
+  {
+   "type": "SD",
+   "line": 1,
+   "from": "Sheppard West",
+   "to": "St George",
+   "date": "2026-06-07",
+   "url": "https://www.blogto.com/city/2026/06/ttc-subway-closure-weekend-june-7/"
+  },
+  {
+   "type": "SD",
+   "line": 2,
+   "from": "St George",
+   "to": "Broadview",
+   "date": "2026-07-26",
+   "url": "https://www.blogto.com/city/2026/07/ttc-subway-closure-week/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Sheppard West",
+   "to": "St Clair West",
+   "date": "2026-08-15",
+   "url": "https://www.blogto.com/city/2026/08/ttc-subway-closure-weekend-aug-15/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Sheppard West",
+   "to": "St Clair West",
+   "date": "2026-09-05",
+   "url": "https://www.blogto.com/city/2026/08/ttc-closures-september/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "College",
+   "to": "St Clair",
+   "date": "2026-09-19",
+   "url": "https://www.blogto.com/city/2026/09/ttc-subway-closures-weekend-sept-19/"
+  },
+  {
+   "type": "FW",
+   "line": 1,
+   "from": "Sheppard-Yonge",
+   "to": "Finch",
+   "date": "2026-09-26",
+   "url": "https://www.blogto.com/city/2026/09/ttc-subway-closures-weekend-sept-26/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Kipling",
+   "to": "Jane",
+   "date": "2026-10-10",
+   "url": "https://www.blogto.com/city/2026/10/ttc-subway-closures-weekend-oct-10/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Kipling",
+   "to": "Keele",
+   "date": "2026-10-24",
+   "url": "https://www.blogto.com/city/2026/10/ttc-subway-closure-weekend-oct-24-25/"
+  },
+  {
+   "type": "LO",
+   "line": 2,
+   "from": "Jane",
+   "to": "Ossington",
+   "date": "2026-10-31",
+   "url": "https://www.blogto.com/city/2026/10/ttc-closures-october-30-weekend/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "St George",
+   "to": "Broadview",
+   "date": "2026-11-07",
+   "url": "https://www.blogto.com/city/2026/11/ttc-subway-closures-weekend-nov-7/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "Victoria Park",
+   "to": "Kennedy",
+   "date": "2026-11-14",
+   "url": "https://www.blogto.com/city/2026/11/ttc-subway-closure-weekend-nov-14/"
+  },
+  {
+   "type": "FW",
+   "line": 2,
+   "from": "St George",
+   "to": "Broadview",
+   "date": "2026-11-21",
+   "url": "https://www.blogto.com/city/2026/11/ttc-subway-closure-weekend-nov-20/"
+  }
+ ],
  "snapshots": [
   {
    "date": "2024-02-05",

@@ -1,0 +1,231 @@
+{
+ "_meta": {
+  "name": "land",
+  "script": "data-analysis/land.py",
+  "description": "Land under the 401 and the Gardiner\u2013DVP (City parcel map) and the subways' surface land (OpenStreetMap).",
+  "reads": [
+   "sources/opendata/"
+  ]
+ },
+ "roads": {
+  "h401": {
+   "by_d_ha": {
+    "30": 440.6,
+    "45": 455.14,
+    "60": 458.1225,
+    "75": 459.4,
+    "100": 460.25,
+    "125": 460.39,
+    "150": 460.39,
+    "200": 460.39
+   },
+   "central": 460.25,
+   "lo": 419.61904761904765,
+   "hi": 483.4095
+  },
+  "gardiner": {
+   "by_d_ha": {
+    "30": 116.87,
+    "45": 118.3875,
+    "60": 118.455,
+    "75": 118.51,
+    "100": 118.545,
+    "125": 118.545,
+    "150": 118.545,
+    "200": 118.545
+   },
+   "central": 118.545,
+   "lo": 111.3047619047619,
+   "hi": 124.47225
+  },
+  "dvp": {
+   "by_d_ha": {
+    "30": 121.315,
+    "45": 133.875,
+    "60": 136.975,
+    "75": 137.8375,
+    "100": 138.4675,
+    "125": 138.7525,
+    "150": 138.85,
+    "200": 138.9
+   },
+   "central": 138.4675,
+   "lo": 115.53809523809524,
+   "hi": 145.845
+  }
+ },
+ "subways": {
+  "l1": {
+   "yards": {
+    "Davisville Yard": 4.7824806640625,
+    "Wilson Yard": 33.338158984375
+   },
+   "surface_track_km": 11.0496741809584,
+   "bridge_track_km": 0.7476010224125325,
+   "tunnel_track_km": 63.382944173598446,
+   "terminals": {
+    "Finch": 0.3446447265625,
+    "Sheppard-Yonge": 0.215486328125,
+    "Wilson": 0.1649169921875,
+    "Highway 407": 0.4181099609375,
+    "Finch West": 0.164098828125,
+    "Sheppard West": 0.8551427734375
+   },
+   "terminal_points": [
+    "Eglinton",
+    "Lawrence",
+    "St. Clair"
+   ],
+   "terminals_imputed_ha": {
+    "central": 1.0339341796875,
+    "lo": 0.0,
+    "hi": 2.5654283203125
+   },
+   "surface_route_km": 5.5248370904792,
+   "bridge_route_km": 0.37380051120626623,
+   "surface_ha": {
+    "central": 8.2872556357188,
+    "lo": 5.5248370904792,
+    "hi": 13.812092726198
+   },
+   "yards_ha": 38.120639648437496,
+   "terminals_ha": 2.162399609375,
+   "stations": [
+    "Bloor-Yonge",
+    "Cedarvale",
+    "College",
+    "Davisville",
+    "Downsview Park",
+    "Dupont",
+    "Eglinton",
+    "Finch",
+    "Finch West",
+    "Glencairn",
+    "Highway 407",
+    "King",
+    "Lawrence",
+    "Lawrence West",
+    "Museum",
+    "North York Centre",
+    "Osgoode",
+    "Pioneer Village",
+    "Queen",
+    "Queen's Park",
+    "Rosedale",
+    "Sheppard West",
+    "Sheppard-Yonge",
+    "Spadina",
+    "St. Andrew",
+    "St. Clair",
+    "St. Clair West",
+    "St. Patrick",
+    "Summerhill",
+    "TMU",
+    "Union",
+    "Vaughan Metropolitan Centre",
+    "Wellesley",
+    "Wilson",
+    "York Mills",
+    "York University",
+    "Yorkdale"
+   ],
+   "total_ha": {
+    "central": 49.6042290732188,
+    "lo": 45.8078763482917,
+    "hi": 56.66056030432299
+   }
+  },
+  "l2": {
+   "yards": {
+    "TTC Greenwood Yard": 12.0061818359375,
+    "Keele Yard": 0.6184373046875
+   },
+   "surface_track_km": 8.225245462426347,
+   "bridge_track_km": 2.9030874181102613,
+   "tunnel_track_km": 41.04488559814312,
+   "terminals": {
+    "Kennedy": 1.270476171875,
+    "Islington": 0.2792013671875
+   },
+   "terminal_points": [
+    "Bathurst",
+    "Broadview",
+    "Castle Frank",
+    "Coxwell",
+    "Greenwood",
+    "Main Street",
+    "St. George",
+    "Victoria Park",
+    "Woodbine"
+   ],
+   "terminals_imputed_ha": {
+    "central": 3.1018025390625,
+    "lo": 0.0,
+    "hi": 7.6962849609375
+   },
+   "surface_route_km": 4.112622731213174,
+   "bridge_route_km": 1.4515437090551306,
+   "surface_ha": {
+    "central": 6.1689340968197595,
+    "lo": 4.112622731213174,
+    "hi": 10.281556828032933
+   },
+   "yards_ha": 12.624619140625,
+   "terminals_ha": 1.5496775390625,
+   "stations": [
+    "Bathurst",
+    "Bay",
+    "Broadview",
+    "Castle Frank",
+    "Chester",
+    "Christie",
+    "Coxwell",
+    "Donlands",
+    "Dufferin",
+    "Dundas West",
+    "Greenwood",
+    "High Park",
+    "Islington",
+    "Jane",
+    "Keele",
+    "Kennedy",
+    "Kipling",
+    "Lansdowne",
+    "Main Street",
+    "Old Mill",
+    "Ossington",
+    "Pape",
+    "Royal York",
+    "Runnymede",
+    "Sherbourne",
+    "St. George",
+    "Victoria Park",
+    "Warden",
+    "Woodbine"
+   ],
+   "total_ha": {
+    "central": 23.445033315569763,
+    "lo": 18.286919410900673,
+    "hi": 32.15213846865793
+   }
+  }
+ },
+ "d_central": 100,
+ "d_list": [
+  30,
+  45,
+  60,
+  75,
+  100,
+  125,
+  150,
+  200
+ ],
+ "cell_m": 5.0,
+ "map_error": 0.05,
+ "surface_width_m": [
+  15.0,
+  10.0,
+  25.0
+ ]
+}

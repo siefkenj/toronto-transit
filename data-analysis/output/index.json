@@ -21,10 +21,68 @@
    "point_ffs"
   ]
  },
+ "land": {
+  "name": "land",
+  "script": "data-analysis/land.py",
+  "description": "Land under the 401 and the Gardiner\u2013DVP (City parcel map) and the subways' surface land (OpenStreetMap).",
+  "reads": [
+   "sources/opendata/"
+  ],
+  "file": "data-analysis/output/land.json",
+  "keys": [
+   "roads",
+   "subways",
+   "d_central",
+   "d_list",
+   "cell_m",
+   "map_error",
+   "surface_width_m"
+  ]
+ },
+ "ramps": {
+  "name": "ramps",
+  "script": "data-analysis/ramps.py",
+  "description": "The average trip on the Don Valley Parkway, measured from the City's counts of its ramps.",
+  "reads": [
+   "sources/opendata/"
+  ],
+  "file": "data-analysis/output/ramps.json",
+  "keys": [
+   "trip_km",
+   "p10",
+   "p50",
+   "p90",
+   "vkm_weekday",
+   "entries_weekday",
+   "two_way_avg_volume",
+   "length_km",
+   "mainline",
+   "ramps",
+   "n_counted",
+   "n_imputed",
+   "profile",
+   "count_sigma"
+  ]
+ },
+ "subway_delays": {
+  "name": "subway_delays",
+  "script": "data-analysis/subway_delays.py",
+  "description": "How much unplanned delays add to an average subway trip, from the TTC's 2019 delay log.",
+  "reads": [
+   "sources/opendata/"
+  ],
+  "file": "data-analysis/output/subway_delays.json",
+  "keys": [
+   "l1",
+   "l2",
+   "interval_min",
+   "service_min_per_dir"
+  ]
+ },
  "model": {
   "name": "model",
   "script": "data-analysis/model.py",
-  "description": "Cost model: TTC Lines 1 and 2 vs. Highway 401 (Hwy 427 - Kennedy Rd) and the Gardiner-DVP, 2024 CAD.",
+  "description": "Cost model: TTC Lines 1 and 2 vs. Highway 401 (Hwy 427 - Kennedy Rd) and the Gardiner-DVP, in 2026 CAD.",
   "reads": [
    "congestion",
    "sources/"
@@ -43,10 +101,12 @@
    "gdvp",
    "grades_M",
    "grid_g_per_kwh",
+   "land",
    "parking",
    "time",
    "sens",
-   "optimal"
+   "optimal",
+   "dollars"
   ]
  },
  "backtest": {
@@ -59,6 +119,7 @@
   ],
   "file": "data-analysis/output/backtest.json",
   "keys": [
+   "factors",
    "tests",
    "pool",
    "pool_c_ex_om",
@@ -71,6 +132,25 @@
    "flyvbjerg",
    "line_share_sigma",
    "board_sigma"
+  ]
+ },
+ "ridehail": {
+  "name": "ridehail",
+  "script": "data-analysis/ridehail.py",
+  "description": "What the same trip costs by Uber or Lyft: the average 2024 fare (in 2026 dollars) for a weekday trip of each corridor's average length.",
+  "reads": [
+   "model",
+   "sources/opendata/"
+  ],
+  "file": "data-analysis/output/ridehail.json",
+  "keys": [
+   "periods",
+   "weekday_trips",
+   "half_width_km",
+   "l1",
+   "l2",
+   "h401",
+   "gdvp"
   ]
  },
  "hourly": {
@@ -106,7 +186,13 @@
   "keys": [
    "M",
    "parts",
-   "pop"
+   "pop",
+   "per_person",
+   "people_per_M",
+   "rest_municipal_own",
+   "money_topology_in_people",
+   "population_topology_in_money",
+   "dollars"
   ]
  },
  "disruptions": {
@@ -114,18 +200,24 @@
   "script": "data-analysis/disruptions.py",
   "description": "Subway trips affected by planned closures and reduced speed zones (slow zones), TTC Lines 1-4, 2016-2026.",
   "reads": [
-   "sources/disruptions/"
+   "sources/disruptions/",
+   "sources/text/"
   ],
   "file": "data-analysis/output/disruptions.json",
   "keys": [
+   "service_hours",
+   "closure_hours_each",
    "years",
    "basis",
+   "planned_kinds",
+   "as_of",
    "late_share",
    "lo_share",
    "rsz_minutes",
    "dayfactor_pre",
    "dayfactor_now",
    "by_year",
+   "blogto_closures",
    "snapshots",
    "unplaced_closures"
   ]

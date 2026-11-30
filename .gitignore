@@ -8,3 +8,6 @@ node_modules/
 __pycache__/
 *.pyc
 .DS_Store
+
+# Full open-data downloads (data-analysis/fetch_open_data.py keeps clipped extracts in sources/opendata/)
+/.cache/

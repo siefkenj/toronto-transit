@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parent.parent  # the repository (this file is in
 SOURCES = ROOT / "sources"
 
 HTML_SUFFIXES = {".html", ".htm", ".xhtml"}
-TEXT_SUFFIXES = HTML_SUFFIXES | {".txt", ".json", ".csv", ".md", ".xml", ".svg", ".js", ".prj"}
+TEXT_SUFFIXES = HTML_SUFFIXES | {".txt", ".json", ".jsonl", ".csv", ".md", ".xml", ".svg", ".js", ".prj"}
 
 REDACTED = "REDACTED"
 

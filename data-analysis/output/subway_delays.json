@@ -1,0 +1,22 @@
+{
+ "_meta": {
+  "name": "subway_delays",
+  "script": "data-analysis/subway_delays.py",
+  "description": "How much unplanned delays add to an average subway trip, from the TTC's 2019 delay log.",
+  "reads": [
+   "sources/opendata/"
+  ]
+ },
+ "l1": {
+  "incidents": 7415,
+  "delay_min": 23046.0,
+  "extra_wait_min_per_trip": 0.49711699449714036
+ },
+ "l2": {
+  "incidents": 6479,
+  "delay_min": 17222.0,
+  "extra_wait_min_per_trip": 0.30493911719939754
+ },
+ "interval_min": 3.5,
+ "service_min_per_dir": 427050.0
+}
