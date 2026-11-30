@@ -1,10 +1,10 @@
-# Everything the report needs to build: Python 3.12 (the analysis uses only the standard library), Node.js 22 (the web
+# Everything the report needs to build: Python 3.12 (the analysis uses only the standard library), Node.js 26 (the web
 # page's build) and Typst 0.15.1 (the report). Also poppler-utils, whose pdftotext makes sources/text/ from new PDF
 # sources; typstyle, the formatter tinymist uses; and vim, set as the editor and as git's editor and merge tool (as in
 # the mat246 dev container). CI builds the report in this image too (.github/workflows/pages.yml), so a local build and
 # CI's match.
 
-FROM node:22-bookworm-slim AS node
+FROM node:26-bookworm-slim AS node
 
 FROM mcr.microsoft.com/devcontainers/python:3.12-bookworm
 

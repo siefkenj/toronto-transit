@@ -27,7 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Build in the dev container (.devcontainer/), the same environment as a local build: Python 3.12, Node.js 22
+      # Build in the dev container (.devcontainer/), the same environment as a local build: Python 3.12, Node.js 26
       # and Typst 0.15.1. Fonts come from report/fonts/ and Typst itself (--ignore-system-fonts). The checkout is
       # mounted into the container, so _site/ is left on the runner for the steps below.
       - uses: devcontainers/ci@v0.3
