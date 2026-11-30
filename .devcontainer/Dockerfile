@@ -24,6 +24,16 @@ ENV EDITOR=vim VISUAL=vim
 RUN git config --system core.editor vim \
     && git config --system merge.tool vimdiff
 
+# VS Code's Auto Attach debugger injects NODE_OPTIONS (and VSCODE_INSPECTOR_OPTIONS) into terminals, pointing at a
+# bootloader.js in an extension folder; once that folder is updated the path goes stale and every node/npm command
+# fails ("Cannot find module .../ms-vscode.js-debug/bootloader.js"). Unsetting them at the top of each shell fixes
+# that without turning the debugger off (as the mat246 dev container does).
+RUN for rc in /home/vscode/.bashrc /home/vscode/.zshrc /home/vscode/.profile; do \
+        if [ -f "$rc" ]; then \
+            printf '\n# Drop the stale VS Code Auto Attach debugger injection\nunset NODE_OPTIONS VSCODE_INSPECTOR_OPTIONS\n' >> "$rc"; \
+        fi; \
+    done
+
 # Typst, pinned and checked against the release's published SHA-256 digests. To upgrade, change the version and both
 # digests (https://api.github.com/repos/typst/typst/releases/tags/vX.Y.Z lists them).
 ARG TYPST_VERSION=0.15.1
