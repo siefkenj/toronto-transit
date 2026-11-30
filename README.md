@@ -26,7 +26,7 @@ site/              the web page: build script, Vite config, TypeScript and CSS
 | `report/toronto-transit-report.typ` | The report. |
 | `report/disruptions-chart.typ` | A stand-alone chart of planned subway closures and slow zones, 2016–2026: the trips they affected, then how many there were and the hours of service they took. |
 | `report/fonts/` | Fira Sans (SIL Open Font License); Typst supplies Libertinus Serif. |
-| `.devcontainer/` | The build environment (Python 3.12, Node.js 22, Typst 0.15.1), used locally and by CI. |
+| `.devcontainer/` | The build environment (Python 3.12, Node.js 22, Typst 0.15.1), used locally and by CI; also typstyle and vim, set as git's editor and merge tool. |
 | `data-analysis/run_all.py` | Runs every analysis script below in dependency order and writes `output/index.json`. |
 | `data-analysis/land.py` | Surface land of each corridor, measured: the roads on the City's parcel map, the subways from OpenStreetMap (takes about 30 s). |
 | `data-analysis/ramps.py` | The DVP's average trip, measured from the City's counts of its ramps (a test of the roads' trip lengths). |

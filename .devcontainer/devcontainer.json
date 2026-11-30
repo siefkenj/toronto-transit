@@ -3,6 +3,12 @@
   "name": "toronto-transit",
   "build": { "dockerfile": "Dockerfile" },
   "remoteUser": "vscode",
+  "features": {
+    // Unset the stale NODE_OPTIONS/VSCODE_INSPECTOR_OPTIONS that VS Code's Auto Attach debugger injects into terminals,
+    // which otherwise breaks node/npm with a missing ms-vscode.js-debug/bootloader.js (copied from the mat246 dev
+    // container).
+    "./features/shell-init-rc": {}
+  },
   // Installs the web page's build tools and turns on the pre-commit hook (package.json, "prepare").
   "postCreateCommand": "npm ci",
   "forwardPorts": [5173, 4173],
@@ -12,13 +18,14 @@
   },
   "customizations": {
     "vscode": {
-      "extensions": ["myriad-dreamin.tinymist", "ms-python.python"],
+      "extensions": ["myriad-dreamin.tinymist", "ms-python.python", "streetsidesoftware.code-spell-checker"],
       "settings": {
         // Preview the report as `npm run pdf` builds it: the repository as Typst's root (the report reads
         // data-analysis/output/) and only the vendored fonts.
         "tinymist.rootPath": "${containerWorkspaceFolder}",
         "tinymist.fontPaths": ["${containerWorkspaceFolder}/report/fonts"],
-        "tinymist.systemFonts": false
+        "tinymist.systemFonts": false,
+        "tinymist.formatterMode": "typstyle"
       }
     }
   }
