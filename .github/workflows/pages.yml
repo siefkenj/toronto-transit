@@ -1,7 +1,7 @@
 name: Build and publish the report
 
-# Builds the report (`npm run build`: the analysis in data-analysis/, then the web page and the PDF from
-# report/toronto-transit-report.typ with Typst, then main.js and style.css with Vite) on every
+# Builds the report in the dev container (`npm run build`: the analysis in data-analysis/, then the web page and
+# the PDF from report/toronto-transit-report.typ with Typst, then main.js and style.css with Vite) on every
 # push and pull request, and publishes it to GitHub Pages from main. In the repository's
 # settings, Pages must be set to deploy from GitHub Actions.
 
@@ -27,28 +27,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # The analysis (data-analysis/*.py) uses only the standard library.
-      - uses: actions/setup-python@v5
+      # Build in the dev container (.devcontainer/), the same environment as a local build: Python 3.12, Node.js 22
+      # and Typst 0.15.1. Fonts come from report/fonts/ and Typst itself (--ignore-system-fonts). The checkout is
+      # mounted into the container, so _site/ is left on the runner for the steps below.
+      - uses: devcontainers/ci@v0.3
         with:
-          python-version: "3.12"
-
-      # The same Typst as the report was written with. Fonts come from report/fonts/ and Typst
-      # itself (--ignore-system-fonts), so the runner's fonts do not matter.
-      - uses: typst-community/setup-typst@v4
-        with:
-          typst-version: "0.15.1"
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-
-      # Saved web pages in sources/ must not carry scripts or their publishers' API keys
-      # (see data-analysis/sanitize_sources.py; the pre-commit hook in .githooks/ normally cleans them).
-      - run: python3 data-analysis/sanitize_sources.py --check
-
-      - run: npm ci
-      - run: npm run build
+          push: never
+          runCmd: |
+            set -e
+            # Saved web pages in sources/ must not carry scripts or their publishers' API keys
+            # (see data-analysis/sanitize_sources.py; the pre-commit hook in .githooks/ normally cleans them).
+            python3 data-analysis/sanitize_sources.py --check
+            npm ci
+            npm run build
 
       # The PDF on its own, to download from the run.
       - uses: actions/upload-artifact@v4

@@ -13,7 +13,7 @@ import csv
 import json
 from collections import defaultdict
 
-from common import write_output
+from common import read_output, write_output
 
 HOURS = list(range(24))
 
@@ -154,8 +154,8 @@ def hcm(limit_kmh, lanes, truck_share, occupancy=1.085):
 # ≈8 lanes each way on the 401 at Weston Rd; on the Gardiner-DVP, the lanes at each counted point
 ROAD_CAP = {"h401": hcm(100, 8, 0.08, 1.16), **{k: hcm(90, P["lanes"], 0.05, 1.16) for k, P in GPOINTS.items()}}
 CAP = {
-    "l1": 2 * 28_000,  # two branches, each scheduled for 28,000 an hour (wiki-line1)
-    "l2": 26_000,  # wiki-line2; ≈33,000 with automatic train control
+    "l1": 2 * read_output("model")["l1"]["capacity"],  # two branches, each scheduled for 28,000 an hour (wiki-line1)
+    "l2": read_output("model")["l2"]["capacity"],  # at Line 1's load per car (model.py)
     **{k: ROAD_CAP[k]["people"] for k in ROAD_CAP},
 }
 
@@ -186,6 +186,36 @@ for k in ("h401", *GPOINTS):
 for k in ("l1", "l2"):
     out[k]["peak"] = max(max(x for x in v if x is not None) for v in out[k]["dirs"].values())
     out[k]["sixteen_h_people"] = sum(p["day_total"] for p in out[k]["periods"].values())
+
+# ---------------------------------------------------------------- ranges for the peak hour (the "at a glance" tile)
+# Roads: the peak comes from a counted daily volume and an hourly shape borrowed from the MTO stations at Milton
+# (ON0032 EB, ON0033 WB) and Whitby (ON0034 EB, ON0034W WB). Range: the peak with each station's shape alone, in the
+# same direction pairing (the 401's central shape averages the two; the Gardiner-DVP's uses Milton's).
+STATIONS = {"in": ("ON0032", "ON0034"), "out": ("ON0033", "ON0034W")}
+def peak_people(day, truck_share, site_in, site_out):
+    best = 0.0
+    for site in (site_in, site_out):
+        veh = [day / 2 * x for x in norm(cvs_series(site, "Tot_Veh"))]
+        best = max(best, max(people(veh, [truck_share] * 24)))
+    return best
+for k, day, ts in (("h401", h401_weekday, 0.08), *((k, P["day"], 0.05) for k, P in GPOINTS.items())):
+    alt = [peak_people(day, ts, a, b) for a, b in zip(STATIONS["in"], STATIONS["out"])]
+    out[k]["peak_range"] = [min(alt + [out[k]["peak"]]), max(alt + [out[k]["peak"]])]
+# Subways: only period totals are counted, so the peak is the busiest period's hourly average (6-9 a.m. or 3-6 p.m.).
+# The busiest single hour is higher: at the same MTO stations, the busiest hour of each peak period carries up to
+# PEAK_HOUR_FACTOR x the period's average (inbound in the a.m., outbound in the p.m.). Range: the average to that.
+def hour_factor(site, hrs):
+    v = cvs_series(site, "Tot_Veh")
+    return max(v[h] for h in hrs) / (sum(v[h] for h in hrs) / len(hrs))
+PEAK_HOUR_FACTOR = max([hour_factor(s_, (6, 7, 8)) for s_ in STATIONS["in"]] + [hour_factor(s_, (15, 16, 17)) for s_ in STATIONS["out"]])
+out["peak_hour_factor"] = PEAK_HOUR_FACTOR
+for k in ("l1", "l2"):
+    out[k]["peak_range"] = [out[k]["peak"], out[k]["peak"] * PEAK_HOUR_FACTOR]
+# Capacity ranges: roads from the HCM capacity down to the flow out of a queue (in the report); Line 1's is the TTC's
+# scheduled figure; Line 2's assumes its T1 cars hold as many as Line 1's Toronto Rockets, which have open gangways, so
+# its range runs down 10% (ASSUMPTION).
+out["l1"]["capacity_range"] = [CAP["l1"], CAP["l1"]]
+out["l2"]["capacity_range"] = [CAP["l2"] * 0.9, CAP["l2"]]
 write_output("hourly", out, doc=__doc__, reads=["sources/hourly/"])
 
 for k in ("l1", "l2", "h401", *GPOINTS):

@@ -95,7 +95,8 @@ LINES = {
         other_sogr=180 * M,  # ASSUMPTION
         repl_cost=30e9,  # ASSUMPTION ~$1.15B/km
         land_ha=None,  # measured: land.py
-        capacity=26000, capacity_future=33000,  # wiki-line2
+        capacity=None,  # computed below from Line 1's load per car (the published 26,000 is riders)
+        peak_riders=26000,  # wiki-line2: "almost 26,000 peak-hour riders" (2016)
         # TTC Service Summary Oct 2024, p.5: round trip 52.46 km; avg speed; combined interval (min)
         periods={"am": (30.0, 2 + 38 / 60), "midday": (28.6, 4 + 4 / 60), "pm": (30.0, 3 + 23 / 60), "late": (32.4, 5 + 23 / 60)},
         grades={"trains": "A", "atc": "C"},
@@ -124,7 +125,7 @@ LINES = {
         other_sogr=270 * M,  # ASSUMPTION (Line 1 share of subway state-of-good-repair)
         repl_cost=44e9,  # ASSUMPTION ~$1.15B/km
         land_ha=None,  # measured: land.py
-        capacity=28000, capacity_future=None,  # wiki-line1: scheduled capacity 28,000/h
+        capacity=28000,  # wiki-line1: scheduled capacity 28,000/h
         # TTC Service Summary Oct 2024, p.5: round trip 76.78 km
         periods={"am": (29.2, 2 + 52 / 60), "midday": (29.7, 4 + 34 / 60), "pm": (29.2, 2 + 59 / 60), "late": (29.7, 6.0)},
         grades={"trains": "B", "atc": "A"},
@@ -133,6 +134,15 @@ LINES = {
 
 def per_ry(x, boardings):
     return x / boardings * TRIPS_PER_RIDER_YEAR
+
+# Line 2's capacity. Its published "almost 26,000" counts peak-hour riders, not capacity. Its capacity is its a.m.-peak
+# trains an hour × 6 cars × the people per car of Line 1's scheduled capacity (28,000 ÷ Line 1's a.m.-peak trains an hour
+# ÷ 6). ASSUMPTION: Line 2's T1 cars hold as many as Line 1's Toronto Rocket cars (the Rockets' open gangways add a
+# little room, so this is if anything high).
+def trains_per_hour(P):
+    return 60 / P["periods"]["am"][1]
+LOAD_PER_CAR = LINES["l1"]["capacity"] / (trains_per_hour(LINES["l1"]) * 6)
+LINES["l2"]["capacity"] = trains_per_hour(LINES["l2"]) * 6 * LOAD_PER_CAR
 
 def build_line(key, P, scale=None, all_scale=None):
     """scale, all_scale: subway and all-mode boardings relative to 2024 (fare revenue follows all-mode boardings).
@@ -213,7 +223,7 @@ def build_line(key, P, scale=None, all_scale=None):
         "fare_per_trip": fares / boardings, "fare_per_pkm": fares / pkm,
         "land_ha": LAND_HA[key]["central"], "land_lo_ha": LAND_HA[key]["lo"], "land_hi_ha": LAND_HA[key]["hi"],
         "land_m2_per_ry": LAND_HA[key]["central"] * 1e4 / ry_count,
-        "capacity": P["capacity"], "capacity_future": P["capacity_future"],
+        "capacity": P["capacity"], "peak_riders": P.get("peak_riders"), "load_per_car": LOAD_PER_CAR,
         "co2_t": co2, "co2_lo": min(co2_bu, co2_sc), "co2_hi": max(co2_bu, co2_sc), "co2_bu_t": co2_bu, "co2_sc_t": co2_sc,
         "car_km_M": car_km / M,
         "co2_kg_per_ry": co2 * 1e3 / ry_count, "co2_g_per_pkm": co2 * 1e6 / pkm,

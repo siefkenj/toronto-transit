@@ -1,0 +1,25 @@
+{
+  // The environment the report is built in, locally and in CI (.github/workflows/pages.yml). See Dockerfile.
+  "name": "toronto-transit",
+  "build": { "dockerfile": "Dockerfile" },
+  "remoteUser": "vscode",
+  // Installs the web page's build tools and turns on the pre-commit hook (package.json, "prepare").
+  "postCreateCommand": "npm ci",
+  "forwardPorts": [5173, 4173],
+  "portsAttributes": {
+    "5173": { "label": "npm run dev" },
+    "4173": { "label": "npm run preview" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["myriad-dreamin.tinymist", "ms-python.python"],
+      "settings": {
+        // Preview the report as `npm run pdf` builds it: the repository as Typst's root (the report reads
+        // data-analysis/output/) and only the vendored fonts.
+        "tinymist.rootPath": "${containerWorkspaceFolder}",
+        "tinymist.fontPaths": ["${containerWorkspaceFolder}/report/fonts"],
+        "tinymist.systemFonts": false
+      }
+    }
+  }
+}

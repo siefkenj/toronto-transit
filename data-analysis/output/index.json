@@ -171,7 +171,8 @@
    "l2",
    "subway_scale",
    "road_capacity",
-   "subway_scaled"
+   "subway_scaled",
+   "peak_hour_factor"
   ]
  },
  "gta_flows": {

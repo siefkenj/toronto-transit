@@ -55,6 +55,7 @@ NOT_MONEY_KEYS = {
     "public", "current_split", "split", "op_share", "hist_payers_share", "ridership_2019", "opt_speed",
     "end_km", "fare_share_actual", "fare_share_opt", "hours_off", "hours_rush", "users", "population", "people",
     "people_per_M", "per_person_people", "weekday_trips", "half_width_km", "km", "trips", "periods",
+    "load_per_car", "peak_riders",
 }
 NOT_MONEY_RE = re.compile(r"^(co2|share_of_|hours|pop_|n_)|_ha$|_km2|_m2_|_share$|_k_people$")
 

@@ -151,7 +151,11 @@
   "peak_veh_lane": 2089.280954010701,
   "peak_share_of_capacity": 0.9466815867524252,
   "day_veh_lane": 28923.61111111111,
-  "sixteen_h_people": 400437.33824694064
+  "sixteen_h_people": 400437.33824694064,
+  "peak_range": [
+   19339.635309069494,
+   21158.855368823784
+  ]
  },
  "g427": {
   "label": "Gardiner east of Hwy 427",
@@ -271,7 +275,11 @@
   "peak_veh_lane": 1810.12031345588,
   "peak_share_of_capacity": 0.8187515790169057,
   "day_veh_lane": 22800.0,
-  "sixteen_h_people": 201418.11127099133
+  "sixteen_h_people": 201418.11127099133,
+  "peak_range": [
+   9951.490362210163,
+   10469.283362950446
+  ]
  },
  "gspa": {
   "label": "Gardiner west of Spadina Ave",
@@ -391,7 +399,11 @@
   "peak_veh_lane": 2170.027276365236,
   "peak_share_of_capacity": 0.9815442906343019,
   "day_veh_lane": 27333.333333333332,
-  "sixteen_h_people": 144879.69407211657
+  "sixteen_h_people": 144879.69407211657,
+  "peak_range": [
+   7158.089558782749,
+   7530.537155806461
+  ]
  },
  "dvp": {
   "label": "DVP north of Bloor St",
@@ -511,7 +523,11 @@
   "peak_veh_lane": 1455.506100001073,
   "peak_share_of_capacity": 0.6583528778644708,
   "day_veh_lane": 18333.333333333332,
-  "sixteen_h_people": 97175.40456056599
+  "sixteen_h_people": 97175.40456056599,
+  "peak_range": [
+   4801.157630890868,
+   5050.970043528724
+  ]
  },
  "l1": {
   "label": "Line 1, both branches entering downtown",
@@ -589,7 +605,15 @@
   },
   "capacity": 56000,
   "peak": 18166.666666666668,
-  "sixteen_h_people": 283059.0
+  "sixteen_h_people": 283059.0,
+  "peak_range": [
+   18166.666666666668,
+   20594.181232750696
+  ],
+  "capacity_range": [
+   56000,
+   56000
+  ]
  },
  "l2": {
   "label": "Line 2, crossing the Don River",
@@ -665,9 +689,17 @@
     "day_total": 63575.0
    }
   },
-  "capacity": 26000,
+  "capacity": 30481.012658227857,
   "peak": 11946.666666666666,
-  "sixteen_h_people": 146146.0
+  "sixteen_h_people": 146146.0,
+  "peak_range": [
+   11946.666666666666,
+   13543.035878564859
+  ],
+  "capacity_range": [
+   27432.911392405073,
+   30481.012658227857
+  ]
  },
  "subway_scale": 1.0,
  "road_capacity": {
@@ -720,5 +752,6 @@
    "people": 7640.627467021168
   }
  },
- "subway_scaled": false
+ "subway_scaled": false,
+ "peak_hour_factor": 1.1336246550137996
 }

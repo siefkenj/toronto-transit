@@ -3,6 +3,10 @@
 // All dollar figures are 2026 Canadian dollars (2024 costs, inflated by CPI) unless marked otherwise.
 // Every computed number comes from the analysis outputs in data-analysis/output/ (see data-analysis/run_all.py),
 // read by relative path. The compiler's root must contain the repository (the build uses --root .).
+// 
+// 
+// 
+// TODO: add opportunity cost of land used by the highway?
 
 #let d = json("../data-analysis/output/model.json")
 #let L1 = d.l1
@@ -14,6 +18,7 @@
 #let BT = json("../data-analysis/output/backtest.json")
 #let MC = BT.mc
 #let LD = d.land
+#let HRG = json("../data-analysis/output/hourly.json")
 // An assumption stated in 2024 dollars, in the report's (2026) dollars.
 #let D(x) = x * d.dollars.from_2024
 #let RH = json("../data-analysis/output/ridehail.json")
@@ -269,7 +274,7 @@
 // whisker (lo–hi) with its two ends labelled at the caps. Where either end's label does not fit, the whisker sits on
 // the bar instead and the row gives the range in brackets after the value. Call inside a context (layout); W is the
 // whole row's width, w the bars' scale width.
-#let gbar(v, vmax, w, W, c, lab, f, ext: none, lo: none, hi: none, lo2: none, hi2: none) = {
+#let gbar(v, vmax, w, W, c, lab, f, ext: none, lo: none, hi: none, lo2: none, hi2: none, ext-dash: "dashed") = {
   let x(t) = t / vmax * w
   let bh = 7.5pt
   let wy = 0pt
@@ -316,7 +321,7 @@
         place(dx: x(v), rect(width: x(ext - v), height: bh, fill: c.lighten(75%), stroke: (
           paint: c,
           thickness: 0.5pt,
-          dash: "dashed",
+          dash: ext-dash,
         )))
       }
       place(dx: end + 3pt, box(height: bh, align(horizon, if has-w and not fits {
@@ -330,7 +335,7 @@
           place(dx: x(t), dy: wy - 2.5pt, line(angle: 90deg, length: 5pt, stroke: ink))
         }
       }
-      if has-w2 { under(lo2, hi2, wy2, "dashed") }
+      if has-w2 { under(lo2, hi2, wy2, "dotted") }
     },
   )
 }
@@ -346,16 +351,6 @@
   lo: v * BT.factors.queue_discharge / BT.factors.occupancy,
   hi: v * BT.factors.occupancy,
 )
-// Subway capacity: a line's figure, and the figure it would have at the other line's people per car. The TTC's two
-// figures imply different loads per car (trains an hour at the a.m.-peak interval × 6 cars); that spread is the
-// range of what "capacity" means, the one uncertainty in a scheduled figure.
-#let per-car(x, iv) = x.capacity / (60 / iv * 6)
-#let loads = (l1: per-car(L1, d.time.l1_intervals.am), l2: per-car(L, d.time.l2_intervals.am))
-#let scaprng(key, v) = {
-  let other = if key == "l1" { loads.l2 } else { loads.l1 }
-  let f = other / loads.at(key)
-  (lo: v * calc.min(1, f), hi: v * calc.max(1, f))
-}
 // Subway trip times: the schedule, up to the schedule plus the average unplanned delay per trip (TTC delay log, 2019).
 // Delays only ever lengthen a trip, so the range is one-sided.
 #let SD = json("../data-analysis/output/subway_delays.json")
@@ -422,6 +417,7 @@
             hi: r.at("hi", default: none),
             lo2: r.at("lo2", default: none),
             hi2: r.at("hi2", default: none),
+            ext-dash: r.at("dash", default: "dashed"),
           ),
         ))
         .flatten(),
@@ -626,18 +622,11 @@
     + "–"
     + sci(MC.usage.at(key).co2_t.p90 * 1000, exp: co2e)
 )
-#let gl-caption = [Whiskers show likely ranges, each built from that figure's own inputs:
-  simulations that give every input its back-tested error (@bt-totals) for trips, distance,
-  CO#sub[2] and costs (80%); the measurement's own range for land (@glance-methods); for road
-  capacity, from the flow out of a queue (10% below capacity; Hall and Agyemang-Duah) to the Highway
-  Capacity Manual's capacity; for road times, our one travel-time test (2016 Bluetooth against
-  Geotab's 2024 Gardiner times, applied to both roads; @bt-cases). The subways' figures are the
-  TTC's schedule: their capacity ranges between the loads per car implied by the two lines' figures,
-  and their times run from the schedule to the schedule plus the average unplanned delay per trip
-  (TTC delay log, 2019). Every value is an estimate (≈). Each tile states its own unit; road figures
-  are for car occupants unless noted (2024 costs in 2026 \$; pre-pandemic usage and road speeds,
-  @usage-year). Methods: travel time in @travel-time; ridership, capacity, land and CO#sub[2] in
-  @glance-methods.]
+#let gl-caption = [Whiskers show likely ranges, each built from that figure's own inputs (@whiskers). Peak use (solid)
+  and capacity (dotted) are at Line 1 entering downtown, Line 2 at the Don, the 401 at Weston Rd and the Gardiner east of
+  Hwy 427. Every value is an estimate (≈). Road figures are for car occupants unless noted (2024 costs in 2026 \$;
+  pre-pandemic usage and road speeds, @usage-year). Methods: travel time in @travel-time; ridership, capacity, land and
+  CO#sub[2] in @glance-methods.]
 #figure(
   {
     tilegrid(
@@ -679,27 +668,22 @@
         gr: ("C", "C", "B", "B"),
       ),
       tile(
-        [Peak usage],
-        [people per hour, one direction, typical cross-section],
+        [Peak usage and capacity],
+        [people/hour one way at the busiest counted point · solid = use, dotted = capacity],
         (
-          (..l1r, v: L1.capacity, ..scaprng("l1", L1.capacity), lab: fmt(L1.capacity)),
-          (
-            ..l2r,
-            v: L.capacity,
-            ..scaprng("l2", L.capacity),
-            lab: [#fmt(L.capacity) · #text(weight: "regular")[≈#fmt(L.capacity_future)]],
-            ext: L.capacity_future,
-            lo2: scaprng("l2", L.capacity_future).lo,
-            hi2: scaprng("l2", L.capacity_future).hi,
-          ),
-          (..hr, v: H.capacity, ..caprng(H.capacity), lab: fmt(calc.round(H.capacity / 100) * 100)),
-          (..gr, v: G.capacity, ..caprng(G.capacity), lab: fmt(calc.round(G.capacity / 100) * 100)),
+          (..l1r, v: HRG.l1.peak, ext: HRG.l1.capacity, dash: "dotted", lo: HRG.l1.peak_range.at(0), hi: HRG.l1.peak_range.at(1),
+            lab: fmt(calc.round(HRG.l1.peak / 100) * 100) + " of " + fmt(HRG.l1.capacity)),
+          (..l2r, v: HRG.l2.peak, ext: HRG.l2.capacity, dash: "dotted", lo: HRG.l2.peak_range.at(0), hi: HRG.l2.peak_range.at(1),
+            lo2: HRG.l2.capacity_range.at(0), hi2: HRG.l2.capacity_range.at(1),
+            lab: fmt(calc.round(HRG.l2.peak / 100) * 100) + " of " + fmt(calc.round(HRG.l2.capacity / 100) * 100)),
+          (..hr, v: HRG.h401.peak, ext: HRG.h401.capacity, dash: "dotted", lo: HRG.h401.peak_range.at(0), hi: HRG.h401.peak_range.at(1),
+            lo2: caprng(HRG.h401.capacity).lo, hi2: caprng(HRG.h401.capacity).hi,
+            lab: fmt(calc.round(HRG.h401.peak / 100) * 100) + " of " + fmt(calc.round(HRG.h401.capacity / 100) * 100)),
+          (..gr, v: HRG.g427.peak, ext: HRG.g427.capacity, dash: "dotted", lo: HRG.g427.peak_range.at(0), hi: HRG.g427.peak_range.at(1),
+            lo2: caprng(HRG.g427.capacity).lo, hi2: caprng(HRG.g427.capacity).hi,
+            lab: fmt(calc.round(HRG.g427.peak / 100) * 100) + " of " + fmt(calc.round(HRG.g427.capacity / 100) * 100)),
         ),
-        note: [Roads at their typical #fmt(H.lanes_per_dir, dec: 1) (401) and #G.lanes_per_dir
-          (Gardiner, DVP) lanes each way (busiest points: 8 and 5, @fig-hourly). Dashed: Line 2 with
-          new signals. Subway ranges: #fmt(loads.l1) vs #fmt(loads.l2) people per car.],
         f: x => fmt(calc.round(x / 100) * 100),
-        gr: ("B", "B", "B", "B"),
       ),
       tile(
         [Land per km of route],
@@ -3529,8 +3513,7 @@ edition, chapter 12): the highest flow a freeway lane sustains for 15 minutes, 2
 two cars. With free-flow speeds of 10 km/h over the limit (an assumption), that is ≈#fmt(
   RC.h401.veh_lane,
 ) vehicles per lane on the 401 and ≈#fmt(RC.g427.veh_lane) on the Gardiner and the DVP, times the
-lanes at each point. For the subways the line is the TTC's scheduled capacity, which counts standing
-riders at its loading standard.
+lanes at each point. For the subways the line is the TTC's scheduled capacity, which counts standing riders at its loading standard; for Line 2, whose published figure counts riders, it is Line 1's people per car on Line 2's trains (@glance-methods).
 
 *Capacity is reached only while traffic is still moving fast.* As a road fills, speed hardly drops
 at first. At capacity, HCM speeds are still about #fmt(RC.h401.speed_at_capacity) km/h on the 401
@@ -3712,7 +3695,7 @@ are measured, show when each point is queued. And hourly averages smooth over th
       place(dx: 2pt, dy: y(D.capacity) - 9pt, box(
         fill: white.transparentize(20%),
         inset: (x: 1pt),
-        text(6pt, fill: luma(60))[#if road [capacity when not queued] else [scheduled capacity]:
+        text(6pt, fill: luma(60))[#if road [capacity when not queued] else [capacity]:
           #fmt(calc.round(D.capacity / 100) * 100)/h],
       ))
     })
@@ -3810,8 +3793,8 @@ bottleneck, and the DVP ≈#fmt(calc.round(HR.dvp.sixteen_h_people / 1000)) k. T
 carries more people than either subway line's, and it runs near capacity much longer. A pair of
 subway tracks has room for about #fmt(28000 / HR.h401.capacity, dec: 1)× the people of the 401's
 eight lanes each way at this, its widest and busiest point (Line 1's scheduled 28,000 an hour;
-≈#fmt(L1.capacity / H.capacity, dec: 1)× the 401's typical #fmt(H.lanes_per_dir, dec: 1) lanes,
-@fig-glance), but outside the rush most of that room is empty.
+≈#fmt(L1.capacity / H.capacity, dec: 1)× the 401's typical #fmt(H.lanes_per_dir, dec: 1) lanes),
+but outside the rush most of that room is empty.
 
 == Ridership, capacity, land and emissions <glance-methods>
 
@@ -3836,16 +3819,18 @@ eight lanes each way at this, its widest and busiest point (Line 1's scheduled 2
   [#fmt(G.rider_years_k) k],
   [Trips ÷ 480],
 
-  [Peak capacity (people/hour, one direction)],
-  [#fmt(L1.capacity) #g("B")],
-  [#fmt(L.capacity) (#fmt(L.capacity_future) with new signals) #g("B")],
+  [Peak capacity, per line or typical cross-section (people/hour, one direction)],
+  [#fmt(L1.capacity) #g("A")],
+  [#fmt(calc.round(L.capacity / 100) * 100) #g("C")],
   [#fmt(calc.round(H.capacity / 100) * 100) #g("B")],
   [#fmt(calc.round(G.capacity / 100) * 100) #g("B")],
-  [Line 1: "scheduled capacity of 28,000 passengers per hour". Line 2: "almost 26,000 peak-hour
-    riders" (2016), "almost 33,000" with automatic train control. All four are rounded, the TTC's
-    figures by the TTC and ours to the nearest 100. Roads: lanes per direction (401 ≈6.5; Gardiner
-    and DVP 3) × the Highway Capacity Manual's lane capacity (≈#fmt(H.veh_per_lane_hr)
-    vehicles/lane/hour; @road-capacity) × #fmt(H.occupancy, dec: 2) people per car (trucks 1)],
+  [Line 1: "scheduled capacity of 28,000 passengers per hour". Line 2: its a.m.-peak trains (every
+    #fmt(d.time.l2_intervals.am, dec: 2) min) × 6 cars × Line 1's #fmt(L.load_per_car) people per car;
+    its published "almost #fmt(L.peak_riders)" counts peak-hour riders (2016), not capacity. Roads:
+    lanes per direction (401 ≈6.5; Gardiner and DVP 3) × the Highway Capacity Manual's lane capacity
+    (≈#fmt(H.veh_per_lane_hr) vehicles/lane/hour; @road-capacity) × #fmt(H.occupancy, dec: 2)
+    people per car (trucks 1). Rounded to the nearest 100. @fig-glance shows instead each corridor's
+    busiest counted point, with its peak-hour use (@fig-hourly)],
 
   [Land at the surface, per km of route (total)],
   [#fmt(L1.land_km2_per_km, dec: 4) km² per km (#fmt(L1.land_km2, dec: 2) km² over #L1.route_km km)
@@ -3914,6 +3899,18 @@ eight lanes each way at this, its widest and busiest point (Line 1's scheduled 2
       0.073,
     ) kg/kWh (2024)],
 )
+
+=== How the whiskers in @fig-glance and @fig-glance2 are built <whiskers>
+
+Trips, distance, CO#sub[2] and costs: 80% ranges from simulations that give every input its back-tested error
+(@bt-totals). Land: the measurement's own range (above). Road travel times: our one travel-time test (2016 Bluetooth
+against Geotab's 2024 Gardiner times, applied to both roads; @bt-cases); subway times run from the schedule to the
+schedule plus the average unplanned delay per trip (TTC delay log, 2019). Peak use (solid whiskers): for the roads, the
+peak under each borrowed MTO station's hourly pattern; for the subways, from the counted 6–9 a.m. average to the busiest
+hour at the MTO stations' ratio (×#fmt(HRG.peak_hour_factor, dec: 2)). Capacity (dotted whiskers): for the roads, from
+the flow out of a queue (10% below capacity; Hall and Agyemang-Duah) to the Highway Capacity Manual's capacity; Line 2's
+down to 10% lower, if its older cars hold less than Line 1's; none for Line 1's scheduled figure. The Gardiner's
+three-lane Spadina bottleneck runs #pct(HRG.gspa.peak_share_of_capacity) full at its peak (@road-capacity).
 
 The TTC publishes its electricity emissions only as one combined figure (subways, streetcars and
 facilities) and does not report energy use per line. That is why the subway CO#sub[2] figures are
