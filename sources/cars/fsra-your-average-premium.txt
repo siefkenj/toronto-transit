@@ -1,0 +1,25 @@
+Financial Services Regulatory Authority of Ontario (FSRA), "Your average premium"
+https://www.fsrao.ca/consumers/auto-insurance/understanding-auto-insurance-rates/your-average-premium
+fsrao.ca refuses automated downloads (HTTP 403). This text was copied from the page in a browser by the repository's
+author (December 2026). Only the page's text is kept; links and layout are not.
+
+Average premiums in Ontario
+
+Your car insurance premium is the amount you pay your insurance company in exchange for insurance coverage.
+Typically premium is based on a number of market conditions.
+
+Average premium information gives consumers a convenient provincial average to compare with their premium. FSRA
+updates this information regularly. Keep in mind your premium may differ from these averages based on factors
+specific to you, like the type of vehicle you drive, your driving records, and how often you drive.
+
+Region        As of June 2026   As of October 2025   As of June 2025   As of October 2024
+Ontario       $2,218            $2,164               $2,120            $2,006
+GTA           $2,868            $2,810               $2,765            $2,638
+Other Urban   $2,131            $2,076               $2,031            $1,918
+Rural         $1,791            $1,740               $1,698            $1,592
+
+The average annual premium is for all Ontario private passenger vehicles insured in Ontario over the past 12 months.
+
+A customer's premium can change because of an insurer's approved rate change overall. Premium changes can also be
+a result of changes in the customer's own circumstances, such as moving to a new location, purchasing a new vehicle
+or being issued a speeding ticket.

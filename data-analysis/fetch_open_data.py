@@ -10,12 +10,15 @@ Licence – Toronto; OpenStreetMap, ODbL):
     so a highway's land is a gap between parcels.
   - Toronto Centreline (TCL) v2: every street, expressway, ramp, railway, river and hydro line as a line.
   - Traffic Volumes – Midblock Vehicle Speed, Volume and Classification Counts: summary of every count since 1993.
+  - Neighbourhoods (the 158) and Neighbourhood Profiles (2021 Census): each neighbourhood's outline and population,
+    for the map's optional population density (map.py). Fetched with the map backdrop.
   - Private Transportation Companies (Uber, Lyft) trip data, 2024: completed trips by pick-up and drop-off ward and
     hour, with average fare (City fees and HST included, tips excluded) and distance. Kept as weekday totals by time
     of day and trip distance (0.5 km bins).
   - TTC Subway Delay Data, 2019: every delay incident, with the gap it left between trains (copied whole).
   - OpenStreetMap (via Overpass): TTC subway track (with tunnel and bridge tags), yards, stations, bus terminals
-    and commuter lots.
+    and commuter lots; and, for the report's map (map.py), Lake Ontario's shoreline, the motorways and the City of
+    Toronto's boundary. `python3 data-analysis/fetch_open_data.py map` fetches only the map backdrop.
 Extracts keep only what lies within BUFFER m of the 401, the Gardiner and the DVP (parcels and centrelines), the
 counts taken on expressways and their ramps, and the subway features.
 """
@@ -24,6 +27,7 @@ import gzip
 import io
 import json
 import math
+import re
 import urllib.parse
 import urllib.request
 import zipfile
@@ -43,6 +47,11 @@ URLS = {
     "ptc-trips-2024.zip": "https://opendata.toronto.ca/transportation.services/private-transportation-company-dev/trips/trips_2024.zip",
     "ptc-trips-readme.pdf": CKAN + "/dataset/fbac8e59-4883-4252-b73c-4a5caf19126d/resource/6c7e183b-9df4-4179-b2d0-4929afd8e8d4"
                                    "/download/trips_and_summary_readme.pdf",
+    # the map's population density: the 158 neighbourhoods and their 2021 Census profile
+    "neighbourhoods-158-4326.geojson": CKAN + "/dataset/fc443770-ef0a-4025-9c2c-2cb558bfab00/resource/0719053b-28b7-48ea-b863-068823a93aaa"
+                                              "/download/neighbourhoods-4326.geojson",
+    "neighbourhood-profiles-2021-158.xlsx": CKAN + "/dataset/6e19a90f-971c-46b3-852c-0c48c436d1fc/resource/19d4a806-7385-4889-acf2-256f1e079060"
+                                                   "/download/nbhd_2021_census_profile_full_158model.xlsx",
     "ttc-subway-delay-2019.xlsx": CKAN + "/dataset/996cfe8d-fb35-40ce-b569-698d51fc683b/resource/1df6aace-fa16-40e9-a0d3-416a912bfaf1"
                                          "/download/ttc-subway-delay-data-2019.xlsx",
 }
@@ -57,6 +66,29 @@ OSM_QUERY = """[out:json][timeout:180];
   relation["route"="subway"]["network"~"TTC"](43.58,-79.65,43.80,-79.12);
 );
 out geom;"""
+# The map backdrop. Lake Ontario is one water area in OpenStreetMap (the Great Lakes are not mapped as coastline): its
+# outline is kept over a wider box than the map, so that the shore runs past the map's edges and can be closed into
+# the lake; its inner rings are the islands.
+MAP_QUERY = """[out:json][timeout:180];
+(
+  way["highway"="motorway"](43.55,-79.72,43.86,-79.12);
+  relation["boundary"="administrative"]["admin_level"="6"]["name"="Toronto"];
+);
+out geom;
+relation["natural"="water"]["name"="Lake Ontario"];
+out geom(43.40,-79.90,43.85,-78.95);"""
+# Land where no one lives, for the density layer (map.py spreads each neighbourhood's people over the rest of it):
+# airports, parks and nature reserves, golf courses, cemeteries, industrial and rail land, landfills and quarries,
+# woods, wetlands, beaches and inland water. Lake Ontario is left out (no neighbourhood reaches into it).
+UNINHABITED_QUERY = """[out:json][timeout:300];
+(
+  wr["aeroway"="aerodrome"](43.57,-79.65,43.86,-79.10);
+  wr["leisure"~"^(park|nature_reserve|golf_course)$"](43.57,-79.65,43.86,-79.10);
+  wr["landuse"~"^(cemetery|industrial|railway|landfill|quarry|forest|military|brownfield)$"](43.57,-79.65,43.86,-79.10);
+  wr["natural"~"^(wood|wetland|scrub|beach|water)$"]["name"!="Lake Ontario"](43.57,-79.65,43.86,-79.10);
+);
+out geom;"""
+UNINHABITED_MIN_HA = 1.0  # smaller pieces barely touch a 150 m density cell
 BUFFER = 400.0  # m around the expressway corridors
 GRID = 400.0
 
@@ -71,6 +103,122 @@ def fetch(name, url, data=None):
             while chunk := r.read(1 << 20):
                 f.write(chunk)
     return path
+
+
+def map_backdrop():
+    """OpenStreetMap shoreline, motorways and city boundary for the report's map: geometry and a few tags only."""
+    OUT.mkdir(parents=True, exist_ok=True)
+    body = urllib.parse.urlencode({"data": MAP_QUERY}).encode()
+    osm = json.load(open(fetch("osm-map-backdrop.json", OVERPASS, data=body)))
+    keep = ("natural", "water", "highway", "ref", "name", "boundary", "admin_level")
+
+    def slim(e):
+        out = {"type": e["type"], "id": e["id"], "tags": {k: v for k, v in e.get("tags", {}).items() if k in keep}}
+        if "geometry" in e:
+            out["geometry"] = [[round(p["lon"], 6), round(p["lat"], 6)] for p in e["geometry"]]
+        if "members" in e:
+            # a member clipped to the query's box has null for each point outside it
+            out["members"] = [{"role": m.get("role", ""), "geometry": [[round(p["lon"], 6), round(p["lat"], 6)] if p else None
+                                                                      for p in m.get("geometry", [])]}
+                              for m in e["members"] if m["type"] == "way" and any(m.get("geometry") or [])]
+        return out
+
+    with open(OUT / "osm-map-backdrop.json", "w", encoding="utf-8") as f:
+        json.dump({"elements": [slim(e) for e in osm["elements"]]}, f, separators=(",", ":"))
+    print("OSM map elements:", len(osm["elements"]))
+
+    # Population density: the City's 158 neighbourhoods (boundaries, rounded to ~1 m) and each one's 2021 Census
+    # population (the profile's "Total - Age groups of the population" row; its "Neighbourhood Number" row matches the
+    # boundaries' AREA_SHORT_CODE).
+    nb = json.load(open(fetch("neighbourhoods-158-4326.geojson", URLS["neighbourhoods-158-4326.geojson"]), encoding="utf-8"))
+    def rnd(c):
+        return [rnd(x) for x in c] if isinstance(c[0], list) else [round(c[0], 5), round(c[1], 5)]
+    feats = [{"type": "Feature", "properties": {"AREA_SHORT_CODE": f["properties"]["AREA_SHORT_CODE"],
+                                                "AREA_NAME": f["properties"]["AREA_NAME"]},
+              "geometry": {"type": f["geometry"]["type"], "coordinates": rnd(f["geometry"]["coordinates"])}}
+             for f in nb["features"]]
+    with gzip.open(OUT / "neighbourhoods-158.geojson.gz", "wt", encoding="utf-8") as f:
+        json.dump({"type": "FeatureCollection", "features": feats}, f, separators=(",", ":"))
+    z = zipfile.ZipFile(fetch("neighbourhood-profiles-2021-158.xlsx", URLS["neighbourhood-profiles-2021-158.xlsx"]))
+    strs = [re.sub(r"<[^>]+>", "", si) for si in re.findall(r"<si>(.*?)</si>", z.read("xl/sharedStrings.xml").decode(), re.S)]
+    rows = {}
+    for row in re.findall(r"<row[^>]*>(.*?)</row>", z.read("xl/worksheets/sheet1.xml").decode(), re.S):
+        cells = {}
+        for ref, attrs, body in re.findall(r'<c r="([A-Z]+)\d+"([^>]*)>(.*?)</c>', row, re.S):
+            v = re.search(r"<v>(.*?)</v>", body)
+            if v:
+                cells[ref] = strs[int(v.group(1))] if 't="s"' in attrs else v.group(1)
+        if cells.get("A") in ("Neighbourhood Name", "Neighbourhood Number", "Total - Age groups of the population - 25% sample data"):
+            rows.setdefault(cells["A"], cells)
+    names, nums, pops = (rows[k] for k in ("Neighbourhood Name", "Neighbourhood Number",
+                                            "Total - Age groups of the population - 25% sample data"))
+    with open(OUT / "neighbourhood-population-2021.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["neighbourhood_number", "neighbourhood_name", "population_2021"])
+        for col in sorted((c for c in nums if c != "A"), key=lambda c: int(nums[c])):
+            w.writerow([nums[col], names[col], pops[col]])
+    print("neighbourhoods:", len(feats), "population rows:", len(nums) - 1)
+    uninhabited_land()
+
+
+def uninhabited_land():
+    """OpenStreetMap areas where no one lives (UNINHABITED_QUERY), as closed rings for map.py's density layer: each
+    feature's outer and inner rings together, filled even-odd. Simplified to about 5 m and rounded to about 1 m."""
+    body = urllib.parse.urlencode({"data": UNINHABITED_QUERY}).encode()
+    osm = json.load(open(fetch("osm-uninhabited.json", OVERPASS, data=body)))
+    kx = math.cos(math.radians(43.7))  # degrees of longitude to degrees of latitude, near Toronto
+
+    def simplify(pts, tol=5e-5):  # Douglas-Peucker in degrees of latitude (5e-5 ≈ 5.5 m)
+        if len(pts) < 3:
+            return pts
+        (x1, y1), (x2, y2) = pts[0], pts[-1]
+        dx, dy = (x2 - x1) * kx, y2 - y1
+        L = math.hypot(dx, dy)
+        best, bi = -1.0, 0
+        for i in range(1, len(pts) - 1):
+            x, y = (pts[i][0] - x1) * kx, pts[i][1] - y1
+            d = abs(dy * x - dx * y) / L if L > 0 else math.hypot(x, y)
+            if d > best:
+                best, bi = d, i
+        if best <= tol:
+            return [pts[0], pts[-1]]
+        return simplify(pts[: bi + 1], tol)[:-1] + simplify(pts[bi:], tol)
+
+    def rings_of(ways):  # join a relation's member ways into closed rings (pieces may be reversed)
+        chains, rings = [list(w) for w in ways if len(w) >= 2], []
+        while chains:
+            c = chains.pop()
+            while c[0] != c[-1]:
+                nxt = next((k for k, d in enumerate(chains) if c[-1] in (d[0], d[-1])), None)
+                if nxt is None:
+                    break
+                d = chains.pop(nxt)
+                c += d[1:] if d[0] == c[-1] else d[-2::-1]
+            if c[0] == c[-1] and len(c) >= 4:
+                rings.append(c)
+        return rings
+
+    def area_ha(r):
+        return abs(sum((x1 * y2 - x2 * y1) for (x1, y1), (x2, y2) in zip(r, r[1:]))) / 2 * kx * 111.32e3 * 110.574e3 / 1e4
+
+    kinds = ("aeroway", "leisure", "landuse", "natural")
+    feats = []
+    for e in osm["elements"]:
+        t = e.get("tags", {})
+        if e["type"] == "way":
+            rings = [[(p["lon"], p["lat"]) for p in e["geometry"]]]
+            rings = [r for r in rings if r[0] == r[-1] and len(r) >= 4]
+        else:
+            rings = rings_of([[(p["lon"], p["lat"]) for p in m["geometry"]] for m in e.get("members", [])
+                              if m["type"] == "way" and m.get("geometry") and m.get("role") in ("outer", "inner", "")])
+        if not rings or max(area_ha(r) for r in rings) < UNINHABITED_MIN_HA:
+            continue
+        kind = next(k + "=" + t[k] for k in kinds if k in t)
+        feats.append({"kind": kind, "rings": [[[round(x, 5), round(y, 5)] for x, y in simplify(r)] for r in rings]})
+    with gzip.open(OUT / "osm-uninhabited.json.gz", "wt", encoding="utf-8") as f:
+        json.dump({"source": "OpenStreetMap (ODbL), via Overpass", "query": UNINHABITED_QUERY,
+                   "min_ha": UNINHABITED_MIN_HA, "features": feats}, f, separators=(",", ":"))
+    print("uninhabited areas:", len(feats), "of", len(osm["elements"]), "elements")
 
 
 def main():
@@ -166,7 +314,12 @@ def main():
     with open(OUT / "osm-ttc-subway.json", "w", encoding="utf-8") as f:
         json.dump(osm, f, separators=(",", ":"))
     print("OSM elements:", len(osm["elements"]))
+    map_backdrop()
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if sys.argv[1:] == ["map"]:
+        map_backdrop()
+    else:
+        main()

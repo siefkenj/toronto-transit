@@ -2,7 +2,7 @@
  "_meta": {
   "name": "land",
   "script": "data-analysis/land.py",
-  "description": "Land under the 401 and the Gardiner\u2013DVP (City parcel map) and the subways' surface land (OpenStreetMap).",
+  "description": "Land under the 401 and the Gardiner\u2013DVP (City parcel map) and the subways' above-ground land (OpenStreetMap).",
   "reads": [
    "sources/opendata/"
   ]
@@ -83,10 +83,11 @@
    },
    "surface_route_km": 5.5248370904792,
    "bridge_route_km": 0.37380051120626623,
+   "open_route_km": 5.898637601685466,
    "surface_ha": {
-    "central": 8.2872556357188,
-    "lo": 5.5248370904792,
-    "hi": 13.812092726198
+    "central": 8.8479564025282,
+    "lo": 5.898637601685466,
+    "hi": 14.746594004213664
    },
    "yards_ha": 38.120639648437496,
    "terminals_ha": 2.162399609375,
@@ -130,9 +131,9 @@
     "Yorkdale"
    ],
    "total_ha": {
-    "central": 49.6042290732188,
-    "lo": 45.8078763482917,
-    "hi": 56.66056030432299
+    "central": 50.164929840028194,
+    "lo": 46.18167685949796,
+    "hi": 57.59506158233866
    }
   },
   "l2": {
@@ -165,10 +166,11 @@
    },
    "surface_route_km": 4.112622731213174,
    "bridge_route_km": 1.4515437090551306,
+   "open_route_km": 5.564166440268304,
    "surface_ha": {
-    "central": 6.1689340968197595,
-    "lo": 4.112622731213174,
-    "hi": 10.281556828032933
+    "central": 8.346249660402455,
+    "lo": 5.564166440268303,
+    "hi": 13.910416100670759
    },
    "yards_ha": 12.624619140625,
    "terminals_ha": 1.5496775390625,
@@ -204,9 +206,9 @@
     "Woodbine"
    ],
    "total_ha": {
-    "central": 23.445033315569763,
-    "lo": 18.286919410900673,
-    "hi": 32.15213846865793
+    "central": 25.622348879152458,
+    "lo": 19.738463119955803,
+    "hi": 35.78099774129576
    }
   }
  },

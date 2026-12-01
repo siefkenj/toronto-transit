@@ -1,0 +1,138 @@
+Toyota RAV4 | Ontario | CAA Driving Costs Calculator
+CAA Driving Costs Calculator
+Select site language
+EN
+Current language:
+English
+FR
+Change language to:
+French
+Let’s crunch those numbers!
+Start Again
+Share Results
+Share Results
+Copy this link and share with your friends!
+Results page link
+Results page link
+copied = false, 2000)" x-bind:data-copyable-copied="copied">
+&]:block">
+Copied to clipboard
+&]:hidden">
+Copy results page URL to clipboard
+Back to results
+Best in Class
+Overall costs per year for the 2025 Toyota RAV4
+Here’s your yearly cost breakdown:
+Vehicle year:
+2025
+Vehicle make and model:
+Toyota RAV4
+Vehicle cost per year:
+$3,898.77
+/ year
+This number is an average of the Fuel and Operating cost ranges listed below.
+Engine type:
+Gas
+Percentage breakdown of Costs:
+Due to rounding, the percentages may not equal to exactly 100%.
+Compare to another Vehicle
+Let’s crunch those numbers!
+$3,898.77
+/ year
+Fuel costs per year for the 2025 Toyota RAV4
+Fuel cost / Year
+results.fuel_cost_label_sr
+$1,770.77
+Average Fuel Economy
+View Help Text
+Average Fuel Economy
+The average fuel economy of the 2025 Toyota RAV4 across both city and highway driving in litres per 100 kilometers.
+Back to results
+8.35
+L/100km
+Litres per 100 kilometers
+Average Electricity Economy
+View Help Text
+Average Electricity Economy
+The average electricity economy of the 2025 Toyota RAV4 across both city and highway driving in kilowatt hours per 100 kilometers.
+Back to results
+0
+kWh/100km
+Kilowatts per hour for every 100 kilometers
+Current Average Fuel Cost (Gas)
+View Help Text
+Current Average Fuel Cost (Gas)
+The current average price of gas in Ontario.
+Back to results
+$1.67
+/ L
+results.per_litre_sr
+Current Average Fuel Cost (Electricity)
+View Help Text
+Current Average Fuel Cost (Electricity)
+This is the current cost of charging in the province, averaged between home and public electricity costs.
+Back to results
+$0.20
+/ kWh
+per kilowatts per hour
+Annual Mileage
+Please select an option
+selected
+5,000km to 10,000km
+10,000km to 15,000km
+15,000km to 20,000km
+20,000km to 25,000km
+25,000km to 30,000km
+City vs Highway Driving
+View Help Text
+City vs Highway Driving
+Indicate the split between driving in the city or on the highway.
+Back to results
+City driving 85% of the time.
+Highway driving 15% of the time.
+City driving 75% of the time.
+Highway driving 25% of the time.
+City driving 55% of the time.
+Highway driving 45% of the time.
+City driving 25% of the time.
+Highway driving 75% of the time.
+City driving 15% of the time.
+Highway driving 85% of the time.
+City
+55/45
+Highway
+Operating costs per year for the 2025 Toyota RAV4
+Operating costs / Year
+Depreciation Cost
+View Help Text
+Depreciation Cost
+Depreciation is used to calculate the loss of value over time of your vehicle. It’s a way to show how the value goes down as the vehicle gets older and is used.  Depreciation cost will vary depending on the actual kilometers driven and the wear and tear on the vehicle. We provide a range because the market value of used vehicles varies depending on their condition, trim level and the kilometers they have been driven.
+Back to results
+$1,600.00
+to
+-
+$1,920.00
+Include Depreciation
+Include Depreciation
+Maintenance Cost
+View Help Text
+Maintenance Cost
+Maintenance costs are everything you would spend to keep your vehicle running smoothly and safely, such as oil changes, tire care, brakes, and repairs. We provide a range because costs vary depending on kilometres driven, trim level, the condition of the vehicle and where you go to have the work done.
+Back to results
+$202.00
+to
+-
+$534.00
+Monthly Insurance Costs
+Enter the amount you pay monthly for your vehicle's insurance
+$
+Monthly Car Payment
+If you are making payments on your vehicle, enter the amount you pay per month here.
+$
+Environmental Costs
+The greenhouse gas emissions for a vehicle are based on the fuel or electricity used by this vehicle in a year. The CO2 emissions for electric vehicles will vary between provinces depending on how electricity is generated within the province.
+Select each bar to learn more.
+Find your CAA Club
+•
+Privacy Policy
+© Copyright 2026 Canadian Automobile Association. All Rights Reserved.

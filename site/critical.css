@@ -1,0 +1,629 @@
+/* The page's first-screen styles: inlined into the page's <head> by the report (web-page() in
+   toronto-transit-report.typ), so that the page is laid out right from its first paint. The rest (style.css) loads
+   without blocking it. Keep here what shapes the first screen: colours, the top bar, the layout and contents, the
+   title, text, chart frames and toggle displays. */
+
+
+:root {
+  --text: #1d2228;
+  --muted: #5b6570;
+  --bg: #ffffff;
+  --panel: #f5f6f7;
+  --rule: #dfe2e6;
+  --accent: #00853f; /* Line 2 green */
+  --link: #1f4e8c;
+  --l1: #b58900;
+  --hwy: #1f5aa6;
+  --gdc: #8b4513;
+  --grade-A: #1b7f3b;
+  --grade-B: #6a9a1f;
+  --grade-C: #c27c0e;
+  --grade-D: #b3261e;
+  --fantasy: #fde4ec;
+  --fantasy-edge: #e7a1bb;
+  --sans: "Fira Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --serif: "Libertinus Serif", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --measure: 46rem;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #e6e8ea;
+    --muted: #a3acb5;
+    --bg: #15181b;
+    --panel: #1e2226;
+    --rule: #343a40;
+    --link: #8ab4f8;
+    --fantasy: #3a2430;
+    --fantasy-edge: #8c4d68;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  /* The sticky top bar's height (it holds the year slider); main.ts keeps it measured. */
+  --bar: 4.4rem;
+  scroll-padding-top: calc(var(--bar) + 0.5rem);
+}
+@media (max-width: 40rem) {
+  html {
+    --bar: 4.6rem;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.15em;
+}
+
+/* ---------- top bar ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.55rem 1rem;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--sans);
+}
+.brand {
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.toplinks {
+  margin-left: auto;
+  display: flex;
+  gap: 0.9rem;
+}
+.toplinks a {
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* ---------- the usage-year slider (in the top bar; main.ts makes it work) ---------- */
+/* Track positions are fractions (--p, --a, --b) of the slider's travel, which runs from half a thumb in from each
+   end, so a tick sits under the thumb at its year. The thumb is styled here so that its width is known. */
+.year-control {
+  flex: 1 1 20rem;
+  max-width: 32rem;
+  margin-left: auto;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0.6rem;
+  align-items: center;
+  font-size: 0.8rem;
+}
+.year-label {
+  white-space: nowrap;
+  color: var(--muted);
+}
+.year-label output {
+  display: inline-block;
+  min-width: 2.5em;
+  font-weight: 700;
+  color: var(--text);
+}
+.year-control.is-loading .year-label output {
+  opacity: 0.5;
+}
+.year-track {
+  --thumb: 1rem;
+  position: relative;
+  padding-bottom: 0.95rem;
+}
+.year-track input {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 1.1rem;
+  margin: 0;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+.year-track input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--rule);
+}
+.year-track input::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--rule);
+}
+.year-track input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: calc(2px - var(--thumb) / 2);
+  border: 2px solid var(--bg);
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.year-track input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 2px solid var(--bg);
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.year-track input:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+/* The skipped years: a hatched stretch of the track, with "no data" where their labels would be. */
+.year-gap {
+  position: absolute;
+  z-index: 1;
+  top: 0.25rem;
+  height: 0.6rem;
+  left: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--a));
+  width: calc((100% - var(--thumb)) * (var(--b) - var(--a)));
+  border-radius: 2px;
+  background: repeating-linear-gradient(
+    45deg,
+    color-mix(in srgb, var(--muted) 45%, transparent) 0 2px,
+    var(--bg) 2px 5px
+  );
+  pointer-events: none;
+}
+.year-gap span {
+  position: absolute;
+  top: 0.85rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.62rem;
+  font-style: italic;
+  line-height: 1;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.year-ticks {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0.9rem;
+}
+.year-tick {
+  position: absolute;
+  left: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--p));
+  transform: translateX(-50%);
+  font-size: 0.62rem;
+  line-height: 1;
+  color: var(--muted);
+}
+.year-tick.is-gap {
+  visibility: hidden;
+}
+.year-tick.is-default {
+  font-weight: 700;
+}
+.year-tick .short {
+  display: none;
+}
+.year-note {
+  grid-column: 1 / -1;
+  margin: 0.1rem 0 0;
+  overflow: hidden;
+  font-size: 0.7rem;
+  color: var(--muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.year-note.is-flash {
+  color: var(--grade-D);
+}
+/* On a phone: the slider gets its own row under the title and links, with short year labels. */
+@media (max-width: 40rem) {
+  .topbar {
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+  }
+  /* The title shrinks (to an ellipsis) rather than push the links onto a row of their own. */
+  .brand {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .year-control {
+    order: 3;
+    flex-basis: 100%;
+    max-width: none;
+    margin-left: 0;
+  }
+  .year-tick .long {
+    display: none;
+  }
+  .year-tick .short {
+    display: inline;
+  }
+  .year-note {
+    display: none;
+  }
+  .year-note.is-flash {
+    display: block;
+  }
+}
+@media print {
+  .year-control {
+    display: none;
+  }
+}
+
+/* ---------- layout ---------- */
+.layout {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+main {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding-bottom: 3rem;
+  /* Long numbers and URLs must not widen the page on a phone. */
+  overflow-wrap: anywhere;
+}
+
+/* Contents: a collapsible box above the text on a phone, a sticky sidebar on a wide screen. */
+.toc {
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  margin: 1rem auto 0;
+  max-width: var(--measure);
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 0.4rem 0.9rem;
+}
+.toc summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 0.3rem 0;
+}
+.toc ol {
+  margin: 0.2rem 0;
+  padding-left: 0;
+}
+.toc ol ol {
+  padding-left: 1.1rem;
+  font-size: 0.85rem;
+}
+.toc li {
+  margin: 0.15rem 0;
+}
+.toc a {
+  display: flex;
+  gap: 0.2em;
+  color: var(--text);
+  text-decoration: none;
+}
+.toc a:hover,
+.toc a.current {
+  color: var(--accent);
+}
+.toc .prefix {
+  flex: none;
+  color: var(--muted);
+  min-width: 2.2em;
+}
+
+/* Wide enough for the contents to stay open: they sit at the window's left edge, and the text is centred in the
+   space to their right. */
+@media (min-width: 70rem) {
+  .layout {
+    max-width: none;
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .toc {
+    position: sticky;
+    top: calc(var(--bar) + 0.1rem);
+    max-height: calc(100vh - var(--bar) - 1rem);
+    overflow-y: auto;
+    margin: 1.5rem 0 0;
+    background: none;
+    border: none;
+    padding: 0;
+  }
+  .toc summary {
+    pointer-events: none;
+    list-style: none;
+  }
+  .toc summary::-webkit-details-marker {
+    display: none;
+  }
+  main {
+    margin: 0 auto;
+  }
+}
+
+/* ---------- text ---------- */
+.doc-title {
+  margin: 1.6rem 0 1.2rem;
+  font-family: var(--sans);
+}
+.doc-title h1 {
+  font-size: clamp(1.7rem, 6vw, 2.3rem);
+  line-height: 1.15;
+  margin: 0 0 0.4rem;
+}
+.doc-title .subtitle {
+  font-size: 1.1rem;
+  margin: 0 0 0.6rem;
+}
+.doc-title .blurb {
+  color: var(--muted);
+  margin: 0;
+}
+
+h2,
+h3,
+h4 {
+  font-family: var(--sans);
+  line-height: 1.25;
+}
+h2 {
+  font-size: 1.45rem;
+  margin: 2.6rem 0 0.8rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--rule);
+}
+h3 {
+  font-size: 1.15rem;
+  margin: 1.8rem 0 0.6rem;
+}
+p {
+  margin: 0.7rem 0;
+  hyphens: auto;
+}
+ol,
+ul {
+  padding-left: 1.4rem;
+}
+li {
+  margin: 0.35rem 0;
+}
+sub,
+sup {
+  line-height: 0;
+}
+
+/* A corridor's icon in front of its name, in headings and the subtitle (lib.typ: corridor-icon). Its colour is in
+   the SVG, so dark mode brightens it like the coloured names. */
+.corridor-icon {
+  display: inline-block;
+  margin-right: 0.25em; /* the HTML export drops the source's #h() gap */
+  vertical-align: -0.1em;
+}
+.corridor-icon img {
+  height: 0.9em;
+  width: auto;
+}
+
+/* Coloured spans from the source are tuned for white paper: brighten them a little on a dark page. */
+@media (prefers-color-scheme: dark) {
+  main span[style*="color"],
+  .corridor-icon {
+    filter: brightness(1.45) saturate(0.9);
+  }
+}
+
+/* ---------- charts ---------- */
+figure {
+  margin: 1.6rem 0;
+}
+figcaption {
+  font-family: var(--sans);
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--muted);
+  margin-top: 0.5rem;
+}
+/* Charts are drawn for a 6.7-inch page; on a narrow screen they keep a legible size and scroll sideways,
+   and a tap opens them full screen (main.ts). Always on white, the paper they were drawn for. */
+.chart-frame {
+  position: relative;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #fff;
+  color: #000;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 0.6rem;
+  cursor: zoom-in;
+}
+.chart-frame svg {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  min-width: 34rem;
+  margin: 0 auto;
+}
+.chart-frame:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.chart-hint {
+  display: none;
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin: 0.25rem 0 0;
+}
+@media (max-width: 40rem) {
+  .chart-hint {
+    display: block;
+  }
+}
+
+/* Tiles (the use-and-footprint and hourly tiles, and the panels of lib.typ panels()): one under another, and two
+   side by side only when the text column has room for both at their drawn size (≈21.4rem each with their cards,
+   0.6rem between), so that a tile is never shrunk to fit beside another. Measured on the text column (a container
+   query on main), not the window, which also holds the contents. */
+main {
+  container-type: inline-size;
+  /* A container cannot size to its content, so it needs an explicit width (else, centred in the wide layout's grid
+     with auto margins, it would collapse to nothing); max-width still caps it at the measure. */
+  width: 100%;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
+}
+@container (min-width: 43.5rem) {
+  .tiles {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.tiles > svg {
+  width: 100% !important;
+  height: auto !important;
+  background: #fff;
+  border-radius: 6px;
+}
+
+/* Charts of side-by-side panels (lib.typ panels()): each panel a chart of its own (with its own colour key) in the
+   tiles grid, scaled to fit, so a phone shows them one under another; the title as text above them. Each card is as
+   tall as its own chart, not stretched to its neighbour's. */
+.panel-tiles {
+  align-items: start;
+}
+.chart-title {
+  margin: 0 0 0.5rem;
+  font-family: var(--sans);
+  text-align: center;
+  line-height: 1.35;
+}
+.chart-title strong {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.chart-title span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.chart-frame.fits {
+  overflow: hidden;
+  padding: 0.4rem;
+}
+.chart-frame.fits svg {
+  min-width: 0;
+}
+
+/* ---------- toggle displays (lib.typ toggle()): one view at a time, swapped by a button ---------- */
+/* The button is a checkbox's label: it works without the script, and the checkbox keeps it keyboard-accessible. */
+.toggle {
+  position: relative;
+}
+.toggle-input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+}
+.toggle-button {
+  display: inline-block;
+  margin: 0 0 0.5rem;
+  padding: 0.35rem 0.85rem;
+  font: 600 0.84rem var(--sans);
+  color: var(--accent);
+  background: var(--bg);
+  border: 1.5px solid var(--accent);
+  border-radius: 999px;
+  cursor: pointer;
+  user-select: none;
+}
+.toggle-button:hover {
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg));
+}
+.toggle-input:checked + .toggle-button {
+  color: #fff;
+  background: var(--accent);
+}
+.toggle-input:focus-visible + .toggle-button {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.toggle-hide,
+.toggle-input:checked + .toggle-button .toggle-show {
+  display: none;
+}
+.toggle-input:checked + .toggle-button .toggle-hide {
+  display: inline;
+}
+/* The view not shown is taken out of the layout and made invisible, not display: none. Typst names each SVG's
+   clip paths and gradients after their contents, so two views of one chart share ids, and a browser resolves a
+   shared id to the first element with it, which may be in the hidden view; definitions inside display: none
+   do not render, so the shown view would lose its clipping. Invisible elements are also skipped by the keyboard
+   and by screen readers... */
+.toggle-detail,
+.toggle-input:checked ~ .toggle-main {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+/* ...but its clip paths, masks and patterns stay usable: the shown view may resolve its ids to them, and an invisible
+   clip shape clips everything away. They are never drawn themselves, so this shows nothing. */
+.toggle-view :is(clipPath, mask, pattern),
+.toggle-view :is(clipPath, mask, pattern) * {
+  visibility: visible;
+}
+.toggle-input:checked ~ .toggle-detail {
+  position: static;
+  height: auto;
+  overflow: visible;
+  visibility: visible;
+  pointer-events: auto;
+}
+/* On paper, both views, as in the PDF. */
+@media print {
+  .toggle-button {
+    display: none;
+  }
+  .toggle-main,
+  .toggle-detail {
+    position: static !important;
+    height: auto !important;
+    overflow: visible !important;
+    visibility: visible !important;
+  }
+}

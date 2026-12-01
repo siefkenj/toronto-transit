@@ -11,3 +11,6 @@ __pycache__/
 
 # Full open-data downloads (data-analysis/fetch_open_data.py keeps clipped extracts in sources/opendata/)
 /.cache/
+tmp/
+.vscode/
+

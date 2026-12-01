@@ -1,0 +1,2031 @@
+{
+ "_meta": {
+  "name": "model",
+  "script": "data-analysis/model.py",
+  "description": "Cost model: TTC Lines 1 and 2 vs. Highway 401 (Hwy 427 - Kennedy Rd) and the Gardiner-DVP, in 2026 CAD.",
+  "reads": [
+   "congestion",
+   "sources/"
+  ]
+ },
+ "rider_year_trips": 480,
+ "cpi_2024": {
+  "1954": 11.95035460992908,
+  "1956": 11.783216783216783,
+  "1963": 10.46583850931677,
+  "1966": 9.628571428571428,
+  "1968": 8.962765957446807,
+  "1974": 6.4312977099236655,
+  "1978": 4.603825136612022,
+  "1980": 3.8295454545454546,
+  "1996": 1.8953880764904387,
+  "2010": 1.4463519313304722,
+  "2017": 1.2921779141104295,
+  "2018": 1.2631184407796103
+ },
+ "l2": {
+  "name": "Line 2",
+  "length_km": 26.2,
+  "stations": 31,
+  "boardings_M": 90.11479864717526,
+  "trip_km": 7.5,
+  "pkm_M": 675.8609898538144,
+  "weekday_boardings": 438000.0,
+  "share_of_subway": 0.38153310104529614,
+  "share_of_all_boardings": 0.14833457880019504,
+  "opex_share": 0.37,
+  "segments": [
+   {
+    "label": "Keele\u2013Woodbine (8/10 of the $200 M Bloor\u2013Danforth\u2013University project)",
+    "year": 1966,
+    "nominal_M": 160.0,
+    "factor": 9.628571428571428,
+    "real_M": 1540.5714285714284
+   },
+   {
+    "label": "Islington and Warden extensions",
+    "year": 1968,
+    "nominal_M": 77.0,
+    "factor": 8.962765957446807,
+    "real_M": 690.1329787234042
+   },
+   {
+    "label": "Kipling and Kennedy extensions",
+    "year": 1980,
+    "nominal_M": 110.0,
+    "factor": 3.8295454545454546,
+    "real_M": 421.25
+   }
+  ],
+  "hist_cost_M": 2651.954407294833,
+  "repl_cost_M": 31417.02921068987,
+  "trains_cost_M": 2381.4108141702923,
+  "atc_cost_M": 837.7874456183965,
+  "annual_M": {
+   "amort_hist": 26.519544072948324,
+   "amort_repl": 314.1702921068987,
+   "trains": 59.53527035425731,
+   "atc": 33.51149782473586,
+   "other_sogr": 185.13675167806093,
+   "renewal": 278.1835198570541,
+   "opex": 325.90819689247985,
+   "fares": 120.20898833305118
+  },
+  "total_hist_M": 630.6112608224822,
+  "total_repl_M": 918.2620088564325,
+  "ry": {
+   "amort_hist": 141.2573888652218,
+   "amort_repl": 1673.4403502552618,
+   "renewal": 1481.7554001777876,
+   "opex": 1735.962759245359,
+   "total_hist": 3358.975548288368,
+   "total_repl": 4891.158509678408
+  },
+  "pay_M": {
+   "riders": 120.20898833305118,
+   "city": 335.1460017099843,
+   "prov": 82.52342578337017,
+   "fed": 66.19851901267867,
+   "other": 26.534325983397864
+  },
+  "pay_ry": {
+   "riders": 640.2978785513076,
+   "city": 1785.1682879594948,
+   "prov": 439.5642554904531,
+   "fed": 352.6090009976602,
+   "other": 141.33612528945278
+  },
+  "pay_detail_M": {
+   "op_city": 153.23974143080358,
+   "op_pgt": 14.305707618285371,
+   "op_new_deal": 16.86699151500895,
+   "op_other": 21.286767995330745,
+   "op_ancillary": 18.538073081773728,
+   "op_reserve": 2.7486949135570145,
+   "cap_riders": 0.0,
+   "hist_riders": 0.0,
+   "cap_city": 161.52915579589808,
+   "hist_city": 20.377104483282675,
+   "cap_prov": 45.20828706041019,
+   "hist_prov": 6.142439589665653,
+   "cap_fed": 66.19851901267867,
+   "hist_fed": 0.0,
+   "cap_other": 5.247557988067123,
+   "hist_other": 0.0
+  },
+  "pay_detail_ry": {
+   "op_city": 816.2374769850453,
+   "op_pgt": 76.19991122281914,
+   "op_new_deal": 89.84269008804003,
+   "op_other": 113.38480239814683,
+   "op_ancillary": 98.74377142083661,
+   "op_reserve": 14.641030977310228,
+   "cap_riders": 0.0,
+   "hist_riders": 0.0,
+   "cap_city": 860.3913668563854,
+   "hist_city": 108.53944411806417,
+   "cap_prov": 240.80370943243628,
+   "hist_prov": 32.71794474715761,
+   "cap_fed": 352.6090009976602,
+   "hist_fed": 0.0,
+   "cap_other": 27.951322891305974,
+   "hist_other": 0.0
+  },
+  "op_share": {
+   "city": 0.7449700098701694,
+   "prov_pgt": 0.06954673145547034,
+   "prov_new_deal": 0.08199832966365499,
+   "other": 0.10348492901070533
+  },
+  "fare_per_trip": 1.3339539136485574,
+  "fare_per_pkm": 0.17786052181980766,
+  "land_ha": 25.622348879152458,
+  "land_lo_ha": 19.738463119955803,
+  "land_hi_ha": 35.78099774129576,
+  "land_m2_per_ry": 1.364784435700306,
+  "capacity": 26000,
+  "peak_riders": 26000,
+  "load_per_car": 183.00653594771242,
+  "capacity_trains": 25018.615040953093,
+  "trains_per_hour": 22.78481012658228,
+  "co2_t": 6704.392227168367,
+  "co2_lo": 5167.7295918367345,
+  "co2_hi": 8241.0548625,
+  "co2_bu_t": 8241.0548625,
+  "co2_sc_t": 5167.7295918367345,
+  "car_km_M": 30.10431,
+  "co2_kg_per_ry": 35.7112074526251,
+  "co2_g_per_pkm": 9.919779847951418,
+  "rider_years_k": 187.7391638482818,
+  "grades_M": {
+   "A": 59.53527035425731,
+   "B": 26.519544072948324,
+   "C": 544.5564463952767,
+   "D": 0.0
+  },
+  "per_trip_hist": 6.997865725600769,
+  "per_trip_repl": 10.189913561830018,
+  "per_pkm_hist": 0.9330487634134359,
+  "per_pkm_repl": 1.3586551415773358,
+  "nonpublic_M": 138.7470614148249,
+  "nonpublic_ry": 739.0416499721442,
+  "net_public_ry": {
+   "hist": 2619.933898316224,
+   "repl": 4152.116859706264
+  },
+  "net_public_trip": {
+   "hist": 5.458195621492133,
+   "repl": 8.650243457721384
+  },
+  "hist_payers_share": {
+   "riders": 0.0,
+   "city": 76.8380648899189,
+   "prov": 23.16193511008111,
+   "fed": 0.0,
+   "other": 0.0
+  },
+  "sens": {
+   "subway_share_ry": 192.8847510272621,
+   "line_share_ry": 187.67164964814688,
+   "renewal_lo": -370.4388500444469,
+   "renewal_hi": 325.9861880391133,
+   "repl": 557.8134500850873,
+   "range_hist": [
+    2628.832703084973,
+    4086.3705425193516
+   ],
+   "range_M_hist": [
+    493.5348535741914,
+    767.1717888268328
+   ]
+  },
+  "periods": {
+   "am": {
+    "speed": 30.0,
+    "interval": 2.6333333333333333
+   },
+   "midday": {
+    "speed": 28.6,
+    "interval": 4.066666666666666
+   },
+   "pm": {
+    "speed": 30.0,
+    "interval": 3.3833333333333333
+   },
+   "late": {
+    "speed": 32.4,
+    "interval": 5.383333333333334
+   }
+  },
+  "y2024": {
+   "boardings_M": 126.58810452961673,
+   "per_trip_hist": 4.981599678466973,
+   "per_trip_repl": 7.253936001874447,
+   "net_public_trip": {
+    "hist": 3.5358399046329807,
+    "repl": 5.808176228040456
+   },
+   "net_public_ry": {
+    "hist": 1697.2031542238308,
+    "repl": 2787.9245894594187
+   },
+   "ry": {
+    "amort_hist": 100.55748288763589,
+    "amort_repl": 1191.2789181232238,
+    "renewal": 1054.8233582259347,
+    "opex": 1235.7870045505763,
+    "total_hist": 2391.167845664147,
+    "total_repl": 3481.889280899735
+   },
+   "fare_per_trip": 1.3339539136485576,
+   "rider_years_k": 263.7252177700349,
+   "co2_kg_per_ry": 25.421885263223157
+  },
+  "route_km": 26.2,
+  "land_km2": 0.25622348879152457,
+  "land_km2_per_km": 0.009779522472958954,
+  "land_km2_per_km_range": [
+   0.007533764549601452,
+   0.013656869366906778
+  ],
+  "parking": {
+   "ry": 26.815861222383102,
+   "trip": 0.05586637754663146,
+   "paid_share": 0.6111111111111112,
+   "by_ry": {
+    "driver": 16.387470747011893,
+    "bundled": 0.0,
+    "city": 10.428390475371206
+   },
+   "city_cash_ry": 10.428390475371206,
+   "land_ry": 16.10360716954014,
+   "lots_total_M": 13.195152268489746,
+   "lots_cash_M": 13.195152268489746,
+   "lots_land_M": 7.924024774436895,
+   "lots_revenue_M": 8.063704164077066,
+   "spaces": 12043,
+   "share_parking": 0.02
+  },
+  "capital": {
+   "capital_factor": 3.1646665898489155,
+   "extra_hist": 615.1995376272392,
+   "extra_repl": 3931.86480368403,
+   "extra_parking": 0.0,
+   "total_hist": 3974.1750859156077,
+   "total_repl": 8823.023313362437,
+   "allin_hist": 4000.9909471379906
+  }
+ },
+ "l1": {
+  "name": "Line 1",
+  "length_km": 38.4,
+  "stations": 38,
+  "boardings_M": 137.6410965638362,
+  "trip_km": 9.0,
+  "pkm_M": 1238.7698690745256,
+  "weekday_boardings": 669000.0,
+  "share_of_subway": 0.5827526132404182,
+  "share_of_all_boardings": 0.2265658292633116,
+  "opex_share": 0.56,
+  "segments": [
+   {
+    "label": "Yonge: Union\u2013Eglinton",
+    "year": 1954,
+    "nominal_M": 67.0,
+    "factor": 11.95035460992908,
+    "real_M": 800.6737588652483
+   },
+   {
+    "label": "University: Union\u2013St George (2/10 of the $200 M project)",
+    "year": 1963,
+    "nominal_M": 40.0,
+    "factor": 10.46583850931677,
+    "real_M": 418.63354037267084
+   },
+   {
+    "label": "Yonge: Eglinton\u2013Finch",
+    "year": 1974,
+    "nominal_M": 135.0,
+    "factor": 6.4312977099236655,
+    "real_M": 868.2251908396947
+   },
+   {
+    "label": "Spadina: St George\u2013Wilson",
+    "year": 1978,
+    "nominal_M": 215.0,
+    "factor": 4.603825136612022,
+    "real_M": 989.8224043715848
+   },
+   {
+    "label": "Wilson\u2013Downsview (Sheppard West)",
+    "year": 1996,
+    "nominal_M": 117.0,
+    "factor": 1.8953880764904387,
+    "real_M": 221.7604049493813
+   },
+   {
+    "label": "Toronto\u2013York Spadina extension to Vaughan",
+    "year": 2017,
+    "nominal_M": 3200.0,
+    "factor": 1.2921779141104295,
+    "real_M": 4134.969325153374
+   }
+  ],
+  "hist_cost_M": 7434.084624551954,
+  "repl_cost_M": 46078.30950901181,
+  "trains_cost_M": 1386.7264754096982,
+  "atc_cost_M": 710.2514992503749,
+  "annual_M": {
+   "amort_hist": 74.34084624551954,
+   "amort_repl": 460.7830950901181,
+   "trains": 34.668161885242455,
+   "atc": 28.410059970014995,
+   "other_sogr": 280.2069755127409,
+   "renewal": 343.28519736799836,
+   "opex": 493.2664601615911,
+   "fares": 183.6068794402083
+  },
+  "total_hist_M": 910.8925037751089,
+  "total_repl_M": 1297.3347526197076,
+  "ry": {
+   "amort_hist": 259.2511036941629,
+   "amort_repl": 1606.9029611419735,
+   "renewal": 1197.1489536936213,
+   "opex": 1720.1831922906383,
+   "total_hist": 3176.5832496784224,
+   "total_repl": 4524.235107126234
+  },
+  "pay_M": {
+   "riders": 191.61361702886077,
+   "city": 463.7055435067959,
+   "prov": 134.87423813272346,
+   "fed": 81.92903796598604,
+   "other": 38.77006714074285
+  },
+  "pay_ry": {
+   "riders": 668.2200190928918,
+   "city": 1617.0945047653909,
+   "prov": 470.3510500854071,
+   "fed": 285.7136364460336,
+   "other": 135.20403928869936
+  },
+  "pay_detail_M": {
+   "op_city": 230.68710090640107,
+   "op_pgt": 21.535811703043553,
+   "op_new_deal": 25.39156838350113,
+   "op_other": 32.04509972843708,
+   "op_ancillary": 27.907214510385046,
+   "op_reserve": 4.137885218052037,
+   "cap_riders": 0.0,
+   "hist_riders": 8.006737588652484,
+   "cap_city": 197.45209027539508,
+   "hist_city": 35.56635232499972,
+   "cap_prov": 66.18558177566115,
+   "hist_prov": 21.761276270517644,
+   "cap_fed": 72.92255790463635,
+   "hist_fed": 9.006480061349693,
+   "cap_other": 6.724967412305781,
+   "hist_other": 0.0
+  },
+  "pay_detail_ry": {
+   "op_city": 804.4821728350402,
+   "op_pgt": 75.10249391733556,
+   "op_new_deal": 88.54879195493714,
+   "op_other": 111.75185503201789,
+   "op_ancillary": 97.32168152825037,
+   "op_reserve": 14.430173503767536,
+   "cap_riders": 0.0,
+   "hist_riders": 27.92214054158417,
+   "cap_city": 688.5807051692099,
+   "hist_city": 124.03162676114076,
+   "cap_prov": 230.8110008233134,
+   "hist_prov": 75.888763389821,
+   "cap_fed": 254.30506344441667,
+   "hist_fed": 31.408573001616915,
+   "cap_other": 23.45218425668148,
+   "hist_other": 0.0
+  },
+  "op_share": {
+   "city": 0.7449700098701694,
+   "prov_pgt": 0.06954673145547034,
+   "prov_new_deal": 0.08199832966365499,
+   "other": 0.10348492901070533
+  },
+  "fare_per_trip": 1.3339539136485574,
+  "fare_per_pkm": 0.14821710151650638,
+  "land_ha": 50.164929840028194,
+  "land_lo_ha": 46.18167685949796,
+  "land_hi_ha": 57.59506158233866,
+  "land_m2_per_ry": 1.7494169201162912,
+  "capacity": 28000,
+  "peak_riders": 28000,
+  "load_per_car": 183.00653594771242,
+  "capacity_trains": 22982.21614227086,
+  "trains_per_hour": 20.930232558139533,
+  "co2_t": 10147.188235714286,
+  "co2_lo": 7821.4285714285725,
+  "co2_hi": 12472.947900000001,
+  "co2_bu_t": 12472.947900000001,
+  "co2_sc_t": 7821.4285714285725,
+  "car_km_M": 45.563280000000006,
+  "co2_kg_per_ry": 35.386599458570224,
+  "co2_g_per_pkm": 8.191342467261626,
+  "rider_years_k": 286.75228450799204,
+  "grades_M": {
+   "A": 102.75090621553453,
+   "B": 34.668161885242455,
+   "C": 773.4734356743321,
+   "D": 0.0
+  },
+  "per_trip_hist": 6.61788177016338,
+  "per_trip_repl": 9.425489806512987,
+  "per_pkm_hist": 0.7353201966848202,
+  "per_pkm_repl": 1.0472766451681095,
+  "nonpublic_M": 219.52083153924582,
+  "nonpublic_ry": 765.5417006211422,
+  "net_public_ry": {
+   "hist": 2411.04154905728,
+   "repl": 3758.693406505091
+  },
+  "net_public_trip": {
+   "hist": 5.0230032272026675,
+   "repl": 7.830611263552273
+  },
+  "hist_payers_share": {
+   "riders": 10.77030729810268,
+   "city": 47.842275305203785,
+   "prov": 29.272300988676434,
+   "fed": 12.115116408017087,
+   "other": 0.0
+  },
+  "sens": {
+   "subway_share_ry": 191.13146581007095,
+   "line_share_ry": 122.87022802075987,
+   "renewal_lo": -299.28723842340537,
+   "renewal_hi": 263.3727698125967,
+   "repl": 535.6343203806579,
+   "range_hist": [
+    2576.946564982048,
+    3767.6099608797126
+   ],
+   "range_M_hist": [
+    738.9453145636252,
+    1080.370763417324
+   ]
+  },
+  "periods": {
+   "am": {
+    "speed": 29.2,
+    "interval": 2.8666666666666667
+   },
+   "midday": {
+    "speed": 29.7,
+    "interval": 4.566666666666666
+   },
+   "pm": {
+    "speed": 29.2,
+    "interval": 2.9833333333333334
+   },
+   "late": {
+    "speed": 29.7,
+    "interval": 6.0
+   }
+  },
+  "y2024": {
+   "boardings_M": 193.35032404181186,
+   "per_trip_hist": 4.711098925172368,
+   "per_trip_repl": 6.7097624948337815,
+   "net_public_trip": {
+    "hist": 3.2260376911477318,
+    "repl": 5.224701260809145
+   },
+   "net_public_ry": {
+    "hist": 1548.4980917509113,
+    "repl": 2507.8566051883895
+   },
+   "ry": {
+    "amort_hist": 184.5541577170195,
+    "amort_repl": 1143.9126711544977,
+    "renewal": 852.2193875455122,
+    "opex": 1224.5539388202053,
+    "total_hist": 2261.327484082737,
+    "total_repl": 3220.685997520215
+   },
+   "fare_per_trip": 1.3339539136485574,
+   "rider_years_k": 402.81317508710805,
+   "co2_kg_per_ry": 25.19080522507727
+  },
+  "route_km": 38.4,
+  "land_km2": 0.5016492984002819,
+  "land_km2_per_km": 0.013063783812507343,
+  "land_km2_per_km_range": [
+   0.012026478348827594,
+   0.014998713953734026
+  ],
+  "parking": {
+   "ry": 26.815861222383102,
+   "trip": 0.05586637754663146,
+   "paid_share": 0.6111111111111112,
+   "by_ry": {
+    "driver": 16.387470747011893,
+    "bundled": 0.0,
+    "city": 10.428390475371206
+   },
+   "city_cash_ry": 10.428390475371206,
+   "land_ry": 16.10360716954014,
+   "lots_total_M": 13.195152268489746,
+   "lots_cash_M": 13.195152268489746,
+   "lots_land_M": 7.924024774436895,
+   "lots_revenue_M": 8.063704164077066,
+   "spaces": 12043,
+   "share_parking": 0.02
+  },
+  "capital": {
+   "capital_factor": 3.1646665898489155,
+   "extra_hist": 692.6753554152058,
+   "extra_repl": 3609.8923059803146,
+   "extra_parking": 0.0,
+   "total_hist": 3869.2586050936284,
+   "total_repl": 8134.127413106548,
+   "allin_hist": 3896.0744663160112
+  }
+ },
+ "subway_boardings_base_M": 236.19129873734522,
+ "ridership_2019": {
+  "subway_vs_2024": 1.2782589664250898,
+  "all_vs_2024": 1.2515332738006268,
+  "subway_2019": 231710270,
+  "subway_2024": 181270209,
+  "service_2024": 0.97
+ },
+ "usage_year": {
+  "year": 2022,
+  "default": false,
+  "slider": {
+   "years": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "gaps": [
+    2020,
+    2021
+   ],
+   "default": 2019
+  },
+  "subway_passengers": 129041575,
+  "all_passengers": 318752997,
+  "subway_vs_2024": 0.7118741447470831,
+  "all_vs_2024": 0.7591868099878483,
+  "road_vkm_factor": 0.905,
+  "occupancy": 1.085,
+  "road_basis": "scaled",
+  "series": {
+   "2016": {
+    "subway": 221620993,
+    "all": 538078996,
+    "road_vkm_factor": 1.0,
+    "occupancy": 1.15,
+    "road_basis": "counted"
+   },
+   "2017": {
+    "subway": 213011622,
+    "all": 533215998,
+    "road_vkm_factor": 1.0,
+    "occupancy": 1.15,
+    "road_basis": "counted"
+   },
+   "2018": {
+    "subway": 216736775,
+    "all": 521403354,
+    "road_vkm_factor": 1.0,
+    "occupancy": 1.15,
+    "road_basis": "counted"
+   },
+   "2019": {
+    "subway": 231710270,
+    "all": 525470117,
+    "road_vkm_factor": 1.0,
+    "occupancy": 1.15,
+    "road_basis": "counted"
+   },
+   "2020": {
+    "subway": 84605245,
+    "all": 224998902,
+    "road_vkm_factor": null,
+    "occupancy": null,
+    "road_basis": null
+   },
+   "2021": {
+    "subway": 68648664,
+    "all": 197842140,
+    "road_vkm_factor": null,
+    "occupancy": null,
+    "road_basis": null
+   },
+   "2022": {
+    "subway": 129041575,
+    "all": 318752997,
+    "road_vkm_factor": 0.905,
+    "occupancy": 1.085,
+    "road_basis": "scaled"
+   },
+   "2023": {
+    "subway": 167772843,
+    "all": 396330758,
+    "road_vkm_factor": 0.905,
+    "occupancy": 1.085,
+    "road_basis": "held"
+   },
+   "2024": {
+    "subway": 181270209,
+    "all": 419861084,
+    "road_vkm_factor": 0.905,
+    "occupancy": 1.085,
+    "road_basis": "held"
+   },
+   "2025": {
+    "subway": 185531129,
+    "all": 413068838,
+    "road_vkm_factor": 0.905,
+    "occupancy": 1.085,
+    "road_basis": "held"
+   }
+  }
+ },
+ "conv_net_city": 1123.47296457427,
+ "subway_sogr": {
+  "items_M": {
+   "Subway track": 51.840192666252335,
+   "Traction power": 33.77435363579863,
+   "Power distribution": 7.875201988812927,
+   "Communications": 16.77669359850839,
+   "Signal systems": 19.41153511497825,
+   "Finishes": 18.543377874456187,
+   "Equipment": 82.67495960223742,
+   "Bridges and tunnels": 53.00052827843381,
+   "Fire ventilation and second exits": 23.283160348042262,
+   "Easier Access": 149.16386575512743,
+   "Rail yard accommodation": 9.653405842137975,
+   "Subway car overhaul": 34.372324425108765
+  },
+  "total_M": 500.36959912989437
+ },
+ "city_own_operating": 1027.5463020509635,
+ "car": {
+  "fuel_price_pretax": 1.3418,
+  "fuel_per_km": 0.120762,
+  "maintenance_per_km": 0.02705,
+  "depreciation_year": 2405.375,
+  "insurance_year": 2868.0,
+  "km_year": 12500.0,
+  "cars": {
+   "toyota-corolla": {
+    "depreciation_year": 2755.5,
+    "maintenance_year": 299.0
+   },
+   "honda-civic": {
+    "depreciation_year": 3200.0,
+    "maintenance_year": 311.5
+   },
+   "toyota-rav4": {
+    "depreciation_year": 1760.0,
+    "maintenance_year": 368.0
+   },
+   "honda-cr-v": {
+    "depreciation_year": 1906.0,
+    "maintenance_year": 374.0
+   }
+  },
+  "running_per_km": 0.147812,
+  "ownership_per_km": 0.42186999999999997,
+  "full_per_km": 0.569682
+ },
+ "item_prices": {
+  "nominal": {
+   "fuel_pretax_2024": 1.0205833333333334,
+   "fuel_pretax_2026": 1.3418,
+   "fuel_2026_months": 10,
+   "insurance_gta_2024": 2638.0,
+   "insurance_gta_2026": 2868.0,
+   "fuel_tax_ontario": 0.09,
+   "fuel_excise_federal": 0.1
+  },
+  "rise": {
+   "fuel": 1.3147383032579407,
+   "insurance": 1.0871872630780894,
+   "cpi": 1.0472343070229957
+  }
+ },
+ "h401": {
+  "name": "401",
+  "segments_km": {
+   "401": 27
+  },
+  "vkm_B": 3.56751,
+  "car_vkm_B": 3.2821092,
+  "car_pkm_B": 3.561088482,
+  "car_trips_M": 296.7573735,
+  "car_cost_share": 0.8214285714285714,
+  "trip_km": 12,
+  "truck_share": 0.08,
+  "occupancy": 1.085,
+  "lane_km": 400,
+  "through_lane_km": 346,
+  "ramp_lane_km": 54,
+  "hist_items": [
+   {
+    "label": "Toronto Bypass (pro-rated)",
+    "year": 1956,
+    "nominal_M": 12.405405405405405,
+    "factor": 11.783216783216783,
+    "real_M": 146.17558117558116,
+    "split": {
+     "prov": 1.0
+    }
+   },
+   {
+    "label": "Collector\u2013express widening and later rebuilds (estimate)",
+    "year": null,
+    "nominal_M": 2000.0,
+    "factor": null,
+    "real_M": 2094.468614045991,
+    "split": {
+     "prov": 1.0
+    }
+   }
+  ],
+  "hist_cost_M": 2240.6441952215723,
+  "repl_cost_M": 9425.108763206961,
+  "om_per_lane_km_k": 16.354182897043977,
+  "annual_M": {
+   "amort_hist": 29.875255936287633,
+   "amort_repl": 125.66811684275949,
+   "rehab": 73.3064014916097,
+   "om": 13.083346317635181
+  },
+  "total_hist_M": 116.26500374553252,
+  "total_repl_M": 212.05786465200435,
+  "ry": {
+   "amort_hist": 39.69366114607325,
+   "amort_repl": 166.9685326699659,
+   "rehab": 97.39831072414678,
+   "om": 17.383145319205212,
+   "total_hist": 154.47511718942525,
+   "total_repl": 281.74998871331786
+  },
+  "tax_M": {
+   "car_prov": 26.58508452,
+   "car_fed": 29.538982800000003,
+   "car_carbon": 51.9231154326992,
+   "car_hst": 56.918994576208824,
+   "trk_prov": 8.9901252,
+   "trk_fed": 3.9956112
+  },
+  "tax_ry": {
+   "car_prov": 43.00092165898617,
+   "car_fed": 47.77880184331798,
+   "car_carbon": 83.98475533648573,
+   "car_hst": 92.06550480734806
+  },
+  "gas_L_M": 295.389828,
+  "dsl_L_M": 99.89028,
+  "transit_2c_ry": 9.555760368663595,
+  "private_ry": {
+   "marginal": 784.6978064516129,
+   "full": 3024.3025990783412
+  },
+  "ry_pkm": 5760,
+  "capacity": 15466.98268445611,
+  "veh_per_lane_hr": 2206.952140241729,
+  "lanes_per_dir": 6.5,
+  "land_ha": 460.25,
+  "land_lo_ha": 419.61904761904765,
+  "land_hi_ha": 483.4095,
+  "land_m2_per_ry": 6.115096580742585,
+  "co2_cars_t": 682350.50268,
+  "co2_trucks_t": 267705.95040000003,
+  "rider_years_k": 618.244528125,
+  "pay_M": {
+   "city": 0.0,
+   "prov": 116.26500374553252,
+   "fed": 0.0
+  },
+  "pay_ry": {
+   "city": 0.0,
+   "prov": 154.47511718942522,
+   "fed": 0.0
+  },
+  "hist_pay_ry": {
+   "city": 0.0,
+   "prov": 39.69366114607325,
+   "fed": 0.0
+  },
+  "current_split": {
+   "prov": 1.0
+  },
+  "car_total_hist_M": 95.50339593383029,
+  "car_total_repl_M": 174.19038882128928,
+  "per_trip_hist": 0.3218231608113026,
+  "per_pkm_hist": 0.026818596734275217,
+  "per_pkm_repl": 0.04891492859606212,
+  "tax_per_pkm": 0.01576036866359447,
+  "co2_kg_per_ry": 1103.6903225806454,
+  "co2_g_per_pkm": 191.61290322580646,
+  "k": 1.3286467312857327e-06,
+  "nonpublic_ry": 0.0,
+  "net_public_ry": {
+   "hist": 154.47511718942525,
+   "repl": 281.74998871331786
+  },
+  "net_public_trip": {
+   "hist": 0.3218231608113026,
+   "repl": 0.5869791431527457
+  },
+  "per_trip_repl": 0.5869791431527456,
+  "bypass_M": 146.17558117558116,
+  "route_km": 27,
+  "land_km2": 4.6025,
+  "land_km2_per_km": 0.17046296296296296,
+  "land_km2_per_km_range": [
+   0.15541446208112877,
+   0.17904055555555554
+  ],
+  "parking": {
+   "space_year": 1389.5808628768539,
+   "mix": {
+    "suburban_surface": 0.5,
+    "urban_surface": 0.3,
+    "urban_structure": 0.15,
+    "cbd_underground": 0.05
+   },
+   "paid_share": 0.2679424956617577,
+   "public_share": 0.05,
+   "fees_private_ry": 259.29820648914017,
+   "fees_city_ry": 124.76305070448471,
+   "city_cost_ry": 83.86102330168282,
+   "ry": 1280.719689287423,
+   "trip": 2.668166019348798,
+   "ry_capital": 1545.2671393470669,
+   "by_ry": {
+    "driver": 384.0612571936249,
+    "bundled": 937.5604594966001,
+    "city": -40.90202740280189
+   },
+   "city_cash_ry": -42.7271913722074,
+   "driver_covers_ry": 343.159229790823,
+   "city_surplus_ry": 40.90202740280189,
+   "with_land_ry": 1752.935968978275,
+   "land_ry": 472.2162796908521,
+   "by_trip": {
+    "driver": 0.8001276191533853,
+    "bundled": 1.9532509572845835,
+    "city": -0.08521255708917061
+   }
+  },
+  "capital": {
+   "capital_factor": 2.525097254997703,
+   "extra_hist": 60.53669365468529,
+   "extra_repl": 254.6432508459593,
+   "extra_parking": 264.54745005964395,
+   "total_hist": 215.01181084411053,
+   "total_repl": 536.3932395592773,
+   "allin_hist": 2544.9767566427904
+  }
+ },
+ "gdvp": {
+  "name": "Gardiner\u2013DVP",
+  "segments_km": {
+   "Gardiner": 18.0,
+   "DVP": 15.0
+  },
+  "vkm_B": 1.2174127875,
+  "car_vkm_B": 1.156542148125,
+  "car_pkm_B": 1.254848230715625,
+  "car_trips_M": 125.4848230715625,
+  "car_cost_share": 0.8837209302325582,
+  "trip_km": 10,
+  "truck_share": 0.05,
+  "occupancy": 1.085,
+  "lane_km": 251.0,
+  "through_lane_km": 216.0,
+  "ramp_lane_km": 35.0,
+  "hist_items": [
+   {
+    "label": "Gardiner Expressway (Humber\u2013Don)",
+    "year": 1965,
+    "nominal_M": 103.0,
+    "factor": 10.029761904761905,
+    "real_M": 1033.0654761904761,
+    "split": {
+     "city": 0.5,
+     "prov": 0.5
+    }
+   },
+   {
+    "label": "Don Valley Parkway",
+    "year": 1966,
+    "nominal_M": 40.0,
+    "factor": 9.628571428571428,
+    "real_M": 385.1428571428571,
+    "split": {
+     "city": 0.5,
+     "prov": 0.5
+    }
+   },
+   {
+    "label": "Gardiner west of the Humber, built as the QEW (estimate)",
+    "year": null,
+    "nominal_M": 183.8857142857143,
+    "factor": null,
+    "real_M": 192.57142857142858,
+    "split": {
+     "prov": 1.0
+    }
+   }
+  ],
+  "hist_cost_M": 1610.779761904762,
+  "repl_cost_M": 8377.874456183965,
+  "om_per_lane_km_k": 16.354182897043977,
+  "annual_M": {
+   "amort_hist": 21.47706349206349,
+   "amort_repl": 111.70499274911954,
+   "rehab": 197.7178371659416,
+   "om": 19.80780629928276
+  },
+  "total_hist_M": 239.0027069572878,
+  "total_repl_M": 329.230636214344,
+  "ry": {
+   "amort_hist": 72.60057774621997,
+   "amort_repl": 377.60502098996244,
+   "rehab": 668.3608871522335,
+   "om": 66.95785863577464,
+   "total_hist": 807.9193235342282,
+   "total_repl": 1112.9237667779707
+  },
+  "tax_M": {
+   "car_prov": 9.3679913998125,
+   "car_fed": 10.408879333125002,
+   "car_carbon": 18.29654889601975,
+   "car_hst": 20.0569853849725,
+   "trk_prov": 1.9174251403124996,
+   "trk_fed": 0.85218895125
+  },
+  "tax_ry": {
+   "car_prov": 35.83410138248848,
+   "car_fed": 39.81566820276498,
+   "car_carbon": 69.98729611373811,
+   "car_hst": 76.72125400612339
+  },
+  "gas_L_M": 104.08879333125,
+  "dsl_L_M": 21.30472378125,
+  "transit_2c_ry": 7.963133640552995,
+  "private_ry": {
+   "marginal": 653.9148387096774,
+   "full": 2520.2521658986175
+  },
+  "ry_pkm": 4800,
+  "capacity": 7168.062617172854,
+  "veh_per_lane_hr": 2210.829706892699,
+  "lanes_per_dir": 3,
+  "land_ha": 257.0125,
+  "land_lo_ha": 226.84285714285716,
+  "land_hi_ha": 270.31725,
+  "land_m2_per_ry": 8.68799218985202,
+  "co2_cars_t": 240445.11259518747,
+  "co2_trucks_t": 57096.65973375,
+  "rider_years_k": 261.4267147324219,
+  "pay_M": {
+   "city": 12.925673331946255,
+   "prov": 226.07703362534158,
+   "fed": 0.0
+  },
+  "pay_ry": {
+   "city": 43.693652626439416,
+   "prov": 764.2256709077889,
+   "fed": 0.0
+  },
+  "hist_pay_ry": {
+   "city": 31.960528310446776,
+   "prov": 40.6400494357732,
+   "fed": 0.0
+  },
+  "current_split": {
+   "prov": 0.9840434853820859,
+   "city": 0.01595651461791414
+  },
+  "car_total_hist_M": 211.21169452039388,
+  "car_total_repl_M": 290.94800409639697,
+  "per_trip_hist": 1.683165257362975,
+  "per_pkm_hist": 0.1683165257362975,
+  "per_pkm_repl": 0.23185911807874393,
+  "tax_per_pkm": 0.01576036866359447,
+  "co2_kg_per_ry": 919.7419354838709,
+  "co2_g_per_pkm": 191.61290322580643,
+  "k": 3.3803772928756466e-06,
+  "nonpublic_ry": 0.0,
+  "net_public_ry": {
+   "hist": 807.9193235342282,
+   "repl": 1112.9237667779707
+  },
+  "net_public_trip": {
+   "hist": 1.6831652573629752,
+   "repl": 2.318591180787439
+  },
+  "per_trip_repl": 2.3185911807874393,
+  "toll_break_even_per_km_2024": 0.13309636650868878,
+  "toll_break_even_ry": 588.8134186559504,
+  "route_km": 33.0,
+  "land_km2": 2.570125,
+  "land_km2_per_km": 0.07788257575757576,
+  "land_km2_per_km_range": [
+   0.06874025974025975,
+   0.08191431818181819
+  ],
+  "parking": {
+   "space_year": 2213.8958679956095,
+   "mix": {
+    "suburban_surface": 0.1,
+    "urban_surface": 0.25,
+    "urban_structure": 0.3,
+    "cbd_underground": 0.35
+   },
+   "paid_share": 0.5851568125583825,
+   "public_share": 0.15,
+   "fees_private_ry": 942.404256779269,
+   "fees_city_ry": 374.2891521134541,
+   "city_cost_ry": 251.58306990504843,
+   "ry": 2040.4570211941102,
+   "trip": 4.2509521274877295,
+   "ry_capital": 2673.063694909474,
+   "by_ry": {
+    "driver": 1316.693408892723,
+    "bundled": 846.4696945097928,
+    "city": -122.70608220840566
+   },
+   "city_cash_ry": -128.1815741166222,
+   "driver_covers_ry": 1193.9873266843174,
+   "city_surplus_ry": 122.70608220840566,
+   "with_land_ry": 2547.4902300346475,
+   "land_ry": 507.0332088405373,
+   "by_trip": {
+    "driver": 2.7431112685265067,
+    "bundled": 1.763478530228735,
+    "city": -0.2556376712675118
+   }
+  },
+  "capital": {
+   "capital_factor": 2.525097254997703,
+   "extra_hist": 110.7229418320074,
+   "extra_repl": 575.8843809851418,
+   "extra_parking": 632.6066737153642,
+   "total_hist": 918.6422653662355,
+   "total_repl": 1688.8081477631126,
+   "allin_hist": 4245.620798985387
+  },
+  "sens": {
+   "renewal_lo": -267.3443548608934,
+   "renewal_hi": 133.6721774304467,
+   "om_lo": -26.783143454309858,
+   "om_hi": 40.174715181464784,
+   "repl_lo": -141.60188287123594,
+   "repl_hi": 188.8025104949812,
+   "trip": [
+    484.7515941205369,
+    1211.8789853013423
+   ],
+   "range_hist": [
+    513.7918252190249,
+    981.7662161461398
+   ],
+   "range_M_hist": [
+    151.99244957119808,
+    290.43095817004587
+   ]
+  }
+ },
+ "grades_M": {
+  "l1": {
+   "A": 102.75090621553453,
+   "B": 34.668161885242455,
+   "C": 773.4734356743321,
+   "D": 0.0
+  },
+  "l2": {
+   "A": 59.53527035425731,
+   "B": 26.519544072948324,
+   "C": 544.5564463952767,
+   "D": 0.0
+  },
+  "h401": {
+   "A": 0.0,
+   "B": 0.0,
+   "C": 86.38974780924488,
+   "D": 29.875255936287633
+  },
+  "gdvp": {
+   "A": 197.7178371659416,
+   "B": 18.909444444444443,
+   "C": 19.80780629928276,
+   "D": 2.567619047619048
+  }
+ },
+ "grid_g_per_kwh": 73,
+ "land": {
+  "roads": {
+   "h401": {
+    "central": 460.25,
+    "lo": 419.61904761904765,
+    "hi": 483.4095
+   },
+   "gardiner": {
+    "central": 118.545,
+    "lo": 111.3047619047619,
+    "hi": 124.47225
+   },
+   "dvp": {
+    "central": 138.4675,
+    "lo": 115.53809523809524,
+    "hi": 145.845
+   }
+  },
+  "subways": {
+   "l1": {
+    "yards": {
+     "Davisville Yard": 4.7824806640625,
+     "Wilson Yard": 33.338158984375
+    },
+    "yards_ha": 38.120639648437496,
+    "surface_route_km": 5.5248370904792,
+    "bridge_route_km": 0.37380051120626623,
+    "open_route_km": 5.898637601685466,
+    "surface_ha": {
+     "central": 8.8479564025282,
+     "lo": 5.898637601685466,
+     "hi": 14.746594004213664
+    },
+    "terminals_ha": 2.162399609375,
+    "terminals_imputed_ha": {
+     "central": 1.0339341796875,
+     "lo": 0.0,
+     "hi": 2.5654283203125
+    },
+    "terminal_points": [
+     "Eglinton",
+     "Lawrence",
+     "St. Clair"
+    ]
+   },
+   "l2": {
+    "yards": {
+     "TTC Greenwood Yard": 12.0061818359375,
+     "Keele Yard": 0.6184373046875
+    },
+    "yards_ha": 12.624619140625,
+    "surface_route_km": 4.112622731213174,
+    "bridge_route_km": 1.4515437090551306,
+    "open_route_km": 5.564166440268304,
+    "surface_ha": {
+     "central": 8.346249660402455,
+     "lo": 5.564166440268303,
+     "hi": 13.910416100670759
+    },
+    "terminals_ha": 1.5496775390625,
+    "terminals_imputed_ha": {
+     "central": 3.1018025390625,
+     "lo": 0.0,
+     "hi": 7.6962849609375
+    },
+    "terminal_points": [
+     "Bathurst",
+     "Broadview",
+     "Castle Frank",
+     "Coxwell",
+     "Greenwood",
+     "Main Street",
+     "St. George",
+     "Victoria Park",
+     "Woodbine"
+    ]
+   }
+  },
+  "surface_width_m": [
+   15.0,
+   10.0,
+   25.0
+  ]
+ },
+ "parking": {
+  "space_year": {
+   "suburban_surface": 891.1408589062065,
+   "urban_surface": 1508.1032094221084,
+   "urban_structure": 1953.673638875212,
+   "cbd_underground": 3517.722871348664
+  },
+  "space_build": {
+   "suburban_surface": 6855.676842511951,
+   "urban_surface": 13711.353685023902,
+   "urban_structure": 34278.38421255976,
+   "cbd_underground": 85873.21317588564
+  },
+  "life_years": {
+   "suburban_surface": 20,
+   "urban_surface": 20,
+   "urban_structure": 40,
+   "cbd_underground": 40
+  },
+  "space_om": {
+   "suburban_surface": 548.357016780609,
+   "urban_surface": 822.5355251709136,
+   "urban_structure": 1096.714033561218,
+   "cbd_underground": 1370.8925419515226
+  },
+  "space_year_with_land": {
+   "suburban_surface": 1107.7418805345471,
+   "urban_surface": 2503.371194878914,
+   "urban_structure": 2285.4296340274805,
+   "cbd_underground": 3517.722871348664
+  },
+  "paid": {
+   "suburban_surface": 0.05,
+   "urban_surface": 0.1,
+   "urban_structure": 0.3,
+   "cbd_underground": 0.8
+  },
+  "usd22": 1.3708925419515225,
+  "tpa": {
+   "spaces": 61000,
+   "revenue": 165148850.2175264,
+   "costs": 133208203.85332505,
+   "property_tax": 22201367.308887508,
+   "dividend": 34356615.91050342,
+   "land_per_space": 1570.8514605344935,
+   "fee_per_space": 2707.358200287318,
+   "resource_per_space": 1819.7842056465172,
+   "net_resource_per_space": -887.573994640801,
+   "net_resource_with_land": 683.2774658936926,
+   "net_cash_per_space": -927.1800527769005
+  },
+  "public": {
+   "h401": 0.05,
+   "gdvp": 0.15
+  }
+ },
+ "trip_funding": {
+  "l1": {
+   "ry": {
+    "taxpayers": 2421.469939532652,
+    "fares": 668.2200190928918,
+    "park_fees_pub": 16.387470747011893,
+    "fuel_taxes": 0.0,
+    "ads_rents": 97.32168152825037,
+    "running": 0.0,
+    "park_fees_priv": 0.0,
+    "park_free": 0.0,
+    "corridor": 3176.5832496784224,
+    "park_from_pub": 26.815861222383102,
+    "park_direct": 0.0,
+    "vehicle": 0.0,
+    "pub_funds": 3203.3991109008057,
+    "direct": 0.0,
+    "allin": 3203.3991109008057,
+    "by_payer": {
+     "taxpayers": 2421.469939532652,
+     "travellers_via_pub": 684.6074898399037,
+     "travellers_direct": 0.0,
+     "businesses": 97.32168152825037
+    }
+   },
+   "annual_M": {
+    "taxpayers": 694.3620370284173,
+    "fares": 191.61361702886077,
+    "park_fees_pub": 4.699144674013552,
+    "fuel_taxes": 0.0,
+    "ads_rents": 27.907214510385046,
+    "running": 0.0,
+    "park_fees_priv": 0.0,
+    "park_free": 0.0,
+    "corridor": 910.8925037751089,
+    "park_from_pub": 7.68950946656763,
+    "park_direct": 0.0,
+    "vehicle": 0.0,
+    "pub_funds": 918.5820132416767,
+    "direct": 0.0,
+    "allin": 918.5820132416767,
+    "by_payer": {
+     "taxpayers": 694.3620370284173,
+     "travellers_via_pub": 196.31276170287433,
+     "travellers_direct": 0.0,
+     "businesses": 27.907214510385046
+    }
+   }
+  },
+  "l2": {
+   "ry": {
+    "taxpayers": 2630.3622887915953,
+    "fares": 640.2978785513076,
+    "park_fees_pub": 16.387470747011893,
+    "fuel_taxes": 0.0,
+    "ads_rents": 98.74377142083661,
+    "running": 0.0,
+    "park_fees_priv": 0.0,
+    "park_free": 0.0,
+    "corridor": 3358.975548288368,
+    "park_from_pub": 26.815861222383102,
+    "park_direct": 0.0,
+    "vehicle": 0.0,
+    "pub_funds": 3385.7914095107512,
+    "direct": 0.0,
+    "allin": 3385.7914095107512,
+    "by_payer": {
+     "taxpayers": 2630.3622887915953,
+     "travellers_via_pub": 656.6853492983195,
+     "travellers_direct": 0.0,
+     "businesses": 98.74377142083661
+    }
+   },
+   "annual_M": {
+    "taxpayers": 493.82201671578684,
+    "fares": 120.20898833305118,
+    "park_fees_pub": 3.0765700556321907,
+    "fuel_taxes": 0.0,
+    "ads_rents": 18.538073081773728,
+    "running": 0.0,
+    "park_fees_priv": 0.0,
+    "park_free": 0.0,
+    "corridor": 630.611260822482,
+    "park_from_pub": 5.034387363761767,
+    "park_direct": 0.0,
+    "vehicle": 0.0,
+    "pub_funds": 635.645648186244,
+    "direct": 0.0,
+    "allin": 635.645648186244,
+    "by_payer": {
+     "taxpayers": 493.82201671578684,
+     "travellers_via_pub": 123.28555838868337,
+     "travellers_direct": 0.0,
+     "businesses": 18.538073081773728
+    }
+   }
+  },
+  "h401": {
+   "ry": {
+    "taxpayers": 22.79336628431918,
+    "fares": 0.0,
+    "park_fees_pub": 124.76305070448471,
+    "fuel_taxes": 90.77972350230415,
+    "ads_rents": 0.0,
+    "running": 784.6978064516129,
+    "park_fees_priv": 259.29820648914017,
+    "park_free": 937.5604594966001,
+    "corridor": 154.47511718942525,
+    "park_from_pub": 83.86102330168282,
+    "park_direct": 1196.8586659857401,
+    "vehicle": 784.6978064516129,
+    "pub_funds": 238.33614049110807,
+    "direct": 1981.5564724373532,
+    "allin": 2219.892612928461,
+    "by_payer": {
+     "taxpayers": 22.79336628431918,
+     "travellers_via_pub": 215.5427742067889,
+     "travellers_direct": 1043.996012940753,
+     "businesses": 937.5604594966001
+    }
+   },
+   "annual_M": {
+    "taxpayers": 14.091873982829197,
+    "fares": 0.0,
+    "park_fees_pub": 77.1340734102296,
+    "fuel_taxes": 56.12406732,
+    "ads_rents": 0.0,
+    "running": 485.13512507039997,
+    "park_fees_priv": 160.30969731453726,
+    "park_free": 579.6416238701337,
+    "corridor": 95.50339593383029,
+    "park_from_pub": 51.84661877922852,
+    "park_direct": 739.9513211846709,
+    "vehicle": 485.13512507039997,
+    "pub_funds": 147.3500147130588,
+    "direct": 1225.086446255071,
+    "allin": 1372.4364609681295,
+    "by_payer": {
+     "taxpayers": 14.091873982829197,
+     "travellers_via_pub": 133.2581407302296,
+     "travellers_direct": 645.4448223849373,
+     "businesses": 579.6416238701337
+    }
+   }
+  },
+  "gdvp": {
+   "ry": {
+    "taxpayers": 609.5634717405691,
+    "fares": 0.0,
+    "park_fees_pub": 374.2891521134541,
+    "fuel_taxes": 75.64976958525347,
+    "ads_rents": 0.0,
+    "running": 653.9148387096774,
+    "park_fees_priv": 942.404256779269,
+    "park_free": 846.4696945097928,
+    "corridor": 807.9193235342282,
+    "park_from_pub": 251.58306990504843,
+    "park_direct": 1788.8739512890618,
+    "vehicle": 653.9148387096774,
+    "pub_funds": 1059.5023934392766,
+    "direct": 2442.7887899987395,
+    "allin": 3502.291183438016,
+    "by_payer": {
+     "taxpayers": 609.5634717405691,
+     "travellers_via_pub": 449.9389216987076,
+     "travellers_direct": 1596.3190954889465,
+     "businesses": 846.4696945097928
+    }
+   },
+   "annual_M": {
+    "taxpayers": 159.35617583802645,
+    "fares": 0.0,
+    "park_fees_pub": 97.84918339700401,
+    "fuel_taxes": 19.776870732937503,
+    "ads_rents": 0.0,
+    "running": 170.9508079986525,
+    "park_fees_priv": 246.36964879965402,
+    "park_free": 221.28979135625195,
+    "corridor": 211.21169452039393,
+    "park_from_pub": 65.77053544757405,
+    "park_direct": 467.659440155906,
+    "vehicle": 170.9508079986525,
+    "pub_funds": 276.982229967968,
+    "direct": 638.6102481545586,
+    "allin": 915.5924781225265,
+    "by_payer": {
+     "taxpayers": 159.35617583802645,
+     "travellers_via_pub": 117.62605412994154,
+     "travellers_direct": 417.3204567983065,
+     "businesses": 221.28979135625195
+    }
+   }
+  }
+ },
+ "capital_rate": 0.03,
+ "time": {
+  "periods": [
+   "am",
+   "midday",
+   "pm",
+   "late"
+  ],
+  "h401_speeds": {
+   "am": 65.27771458168553,
+   "midday": 65.01390982484057,
+   "pm": 41.07791639334858,
+   "late": 94.97110709520413
+  },
+  "h401_speeds_both": {
+   "am": 65.41852045353917,
+   "midday": 65.01390982484057,
+   "pm": 46.172955047560336,
+   "late": 94.97110709520413
+  },
+  "h401_commute": "wb_eb",
+  "gdvp_speeds": {
+   "am": 45.75000247464933,
+   "midday": 68.36937287613767,
+   "pm": 38.93227738519073,
+   "late": 97.7435621807804
+  },
+  "gdvp_seg_speeds": {
+   "Gardiner": {
+    "am": 40.46422001184871,
+    "pm": 47.32329246935201,
+    "midday": 67.63333708644134,
+    "late": 98.07745751841549
+   },
+   "DVP": {
+    "am": 54.254650129111454,
+    "pm": 32.101811384241515,
+    "midday": 69.27404225834924,
+    "late": 97.34587649289999
+   }
+  },
+  "gdvp_construction_speeds": {
+   "am": 30.0,
+   "pm": 28.285714285714285,
+   "midday": 50.76923076923077
+  },
+  "end_km": {
+   "l1": 38.4,
+   "l2": 26.2,
+   "h401": 27,
+   "gdvp": 33
+  },
+  "l1": {
+   "am": {
+    "typical": {
+     "ride": 18.493150684931507,
+     "wait": 1.4333333333333333
+    },
+    "end": {
+     "ride": 78.9041095890411,
+     "wait": 1.4333333333333333
+    },
+    "same": {
+     "ride": 24.657534246575345,
+     "wait": 1.4333333333333333
+    }
+   },
+   "midday": {
+    "typical": {
+     "ride": 18.181818181818183,
+     "wait": 2.283333333333333
+    },
+    "end": {
+     "ride": 77.57575757575756,
+     "wait": 2.283333333333333
+    },
+    "same": {
+     "ride": 24.242424242424242,
+     "wait": 2.283333333333333
+    }
+   },
+   "pm": {
+    "typical": {
+     "ride": 18.493150684931507,
+     "wait": 1.4916666666666667
+    },
+    "end": {
+     "ride": 78.9041095890411,
+     "wait": 1.4916666666666667
+    },
+    "same": {
+     "ride": 24.657534246575345,
+     "wait": 1.4916666666666667
+    }
+   },
+   "late": {
+    "typical": {
+     "ride": 18.181818181818183,
+     "wait": 3.0
+    },
+    "end": {
+     "ride": 77.57575757575756,
+     "wait": 3.0
+    },
+    "same": {
+     "ride": 24.242424242424242,
+     "wait": 3.0
+    }
+   }
+  },
+  "l1_speeds": {
+   "am": 29.2,
+   "midday": 29.7,
+   "pm": 29.2,
+   "late": 29.7
+  },
+  "l1_intervals": {
+   "am": 2.8666666666666667,
+   "midday": 4.566666666666666,
+   "pm": 2.9833333333333334,
+   "late": 6.0
+  },
+  "l2": {
+   "am": {
+    "typical": {
+     "ride": 15.0,
+     "wait": 1.3166666666666667
+    },
+    "end": {
+     "ride": 52.4,
+     "wait": 1.3166666666666667
+    },
+    "same": {
+     "ride": 24.0,
+     "wait": 1.3166666666666667
+    }
+   },
+   "midday": {
+    "typical": {
+     "ride": 15.734265734265735,
+     "wait": 2.033333333333333
+    },
+    "end": {
+     "ride": 54.96503496503496,
+     "wait": 2.033333333333333
+    },
+    "same": {
+     "ride": 25.174825174825173,
+     "wait": 2.033333333333333
+    }
+   },
+   "pm": {
+    "typical": {
+     "ride": 15.0,
+     "wait": 1.6916666666666667
+    },
+    "end": {
+     "ride": 52.4,
+     "wait": 1.6916666666666667
+    },
+    "same": {
+     "ride": 24.0,
+     "wait": 1.6916666666666667
+    }
+   },
+   "late": {
+    "typical": {
+     "ride": 13.88888888888889,
+     "wait": 2.691666666666667
+    },
+    "end": {
+     "ride": 48.51851851851852,
+     "wait": 2.691666666666667
+    },
+    "same": {
+     "ride": 22.222222222222225,
+     "wait": 2.691666666666667
+    }
+   }
+  },
+  "l2_speeds": {
+   "am": 30.0,
+   "midday": 28.6,
+   "pm": 30.0,
+   "late": 32.4
+  },
+  "l2_intervals": {
+   "am": 2.6333333333333333,
+   "midday": 4.066666666666666,
+   "pm": 3.3833333333333333,
+   "late": 5.383333333333334
+  },
+  "h401": {
+   "am": {
+    "typical": {
+     "ride": 11.029797912104064,
+     "wait": 0.0
+    },
+    "end": {
+     "ride": 24.817045302234142,
+     "wait": 0.0
+    }
+   },
+   "midday": {
+    "typical": {
+     "ride": 11.074553152391735,
+     "wait": 0.0
+    },
+    "end": {
+     "ride": 24.917744592881398,
+     "wait": 0.0
+    }
+   },
+   "pm": {
+    "typical": {
+     "ride": 17.52766603606467,
+     "wait": 0.0
+    },
+    "end": {
+     "ride": 39.43724858114551,
+     "wait": 0.0
+    }
+   },
+   "late": {
+    "typical": {
+     "ride": 7.581253099200301,
+     "wait": 0.0
+    },
+    "end": {
+     "ride": 17.057819473200677,
+     "wait": 0.0
+    }
+   }
+  },
+  "gdvp": {
+   "am": {
+    "typical": {
+     "ride": 13.11475338897452,
+     "wait": 0.0
+    },
+    "end": {
+     "ride": 43.27868618361592,
+     "wait": 0.0
+    }
+   },
+   "midday": {
+    "typical": {
+     "ride": 8.775859346947621,
+     "wait": 0.0
+    },
+    "end": {
+     "ride": 28.96033584492715,
+     "wait": 0.0
+    }
+   },
+   "pm": {
+    "typical": {
+     "ride": 15.411376890791168,
+     "wait": 0.0
+    },
+    "end": {
+     "ride": 50.857543739610854,
+     "wait": 0.0
+    }
+   },
+   "late": {
+    "typical": {
+     "ride": 6.138511699525308,
+     "wait": 0.0
+    },
+    "end": {
+     "ride": 20.257088608433516,
+     "wait": 0.0
+    }
+   }
+  },
+  "hours_ry": {
+   "l1_rush": 159.64520547945204,
+   "l1_off": 163.72121212121212,
+   "l2_rush": 132.03333333333333,
+   "l2_off": 142.14079254079255,
+   "h401_rush": 114.22985579267493,
+   "h401_off": 88.59642521913388,
+   "gdvp_rush": 114.10452111906275,
+   "gdvp_off": 70.20687477558097,
+   "l1_rush_12km": 208.96027397260275,
+   "l1_off_12km": 212.2060606060606,
+   "l2_rush_12km": 204.03333333333333,
+   "l2_off_12km": 217.66526806526807
+  }
+ },
+ "sens": {
+  "h_orig_lo": -9.082763489912827,
+  "h_orig_hi": 18.745325288414826,
+  "h_repl_lo": -74.20823674220708,
+  "h_repl_hi": 111.3123551133106,
+  "h_rehab_om_lo": -41.03702078078371,
+  "h_rehab_om_hi": 66.10112101577775,
+  "h_trip": [
+   102.98341145961682,
+   231.71267578413787
+  ],
+  "h_range_hist": [
+   104.35533291872869,
+   239.32156349361782
+  ],
+  "h_range_repl": [
+   166.5047311903271,
+   459.16346484240626
+  ],
+  "h_worst": 711.7033705057297,
+  "h_range_M_hist": [
+   78.54257302672468,
+   180.12430080795525
+  ]
+ },
+ "optimal": {
+  "best": {
+   "subway_construction_per_km": 196279439.8472311,
+   "train_per_m": 157645.7055214724,
+   "opex_per_car_km": 8.304568054692355,
+   "road_construction_per_lane_km": 16263724.520362275,
+   "road_renewal_per_lane_km": 63205.53337476694,
+   "road_om_per_lane_km": 29695.124673710383
+  },
+  "bench": {
+   "subway_per_km": {
+    "toronto_repl": 1204319453.076445,
+    "sse": 1341937599.5502672,
+    "canada_avg": 493224905.9042884,
+    "world_avg": 316605907.7688005,
+    "seoul": 194935042.38657552,
+    "milan_m5": 141295198.5083903,
+    "spain_avg": 124287443.13238037
+   },
+   "train_per_m": {
+    "toronto": 314170.29210689873,
+    "canada": 214513.0490133673,
+    "best": 157645.7055214724
+   },
+   "opex_per_car_km": {
+    "nyc": 14.794907395898074,
+    "line2": 10.82596468387682,
+    "line1": 10.82596468387682,
+    "london": 7.92128029832194,
+    "berlin": 8.304568054692355
+   },
+   "road_per_lane_km": {
+    "h401_repl": 23562771.908017404,
+    "gdvp_repl": 33377985.881211016,
+    "fhwa_urban_high": 67820787.33591849,
+    "fhwa_urban_normal": 16263724.520362275,
+    "fhwa_rural_flat_new": 3749105.3277458493
+   },
+   "road_upkeep_per_lane_km": {
+    "h401": 215974.3695231122,
+    "gdvp": 866636.0297419297,
+    "germany_urban": 92900.65804847733,
+    "germany_avg": 61933.77203231822
+   }
+  },
+  "ridership_gain": 1.25,
+  "usage": {
+   "vehicles": 0.9,
+   "occupancy": 1.4
+  },
+  "opt_speed": {
+   "h401": 90,
+   "gdvp": 80
+  },
+  "l1": {
+   "steps": {
+    "actual": 4524.235107126234,
+    "construction": 3180.17679962201,
+    "trains": 3180.17679962201,
+    "operations": 2779.5414540180377,
+    "ridership": 2223.63316321443
+   },
+   "total_ry": 2223.63316321443,
+   "components_ry": {
+    "amort": 210.27572291020005,
+    "renewal": 957.7191629548971,
+    "opex": 1055.6382773493328
+   },
+   "actual_components_ry": {
+    "amort": 1606.9029611419735,
+    "renewal": 1197.1489536936213,
+    "opex": 1720.1831922906383
+   },
+   "fare_ry": 640.2978785513076,
+   "fare_share_actual": 0.14152621678364125,
+   "fare_share_opt": 0.2879512183681001,
+   "construction_M": 7537.130490133673,
+   "trains_M": 1386.7264754096982,
+   "opex_M": 378.38335955500315,
+   "time": {
+    "am": {
+     "ride": 16.81195516811955,
+     "wait": 1.0
+    },
+    "midday": {
+     "ride": 16.528925619834713,
+     "wait": 1.0
+    },
+    "pm": {
+     "ride": 16.81195516811955,
+     "wait": 1.0
+    },
+    "late": {
+     "ride": 16.528925619834713,
+     "wait": 1.0
+    }
+   },
+   "hours_rush": 142.4956413449564,
+   "hours_off": 140.2314049586777
+  },
+  "l2": {
+   "steps": {
+    "actual": 4891.158509678408,
+    "construction": 3491.6365693375155,
+    "trains": 3333.853839701538,
+    "operations": 2929.543390022187,
+    "ridership": 2343.63471201775
+   },
+   "total_ry": 2343.63471201775,
+   "components_ry": {
+    "amort": 219.13472793149523,
+    "renewal": 1059.1781364334483,
+    "opex": 1065.3218476528064
+   },
+   "actual_components_ry": {
+    "amort": 1673.4403502552618,
+    "renewal": 1481.7554001777876,
+    "opex": 1735.962759245359
+   },
+   "fare_ry": 640.2978785513076,
+   "fare_share_actual": 0.1309092472231915,
+   "fare_share_opt": 0.27320720045149177,
+   "construction_M": 5142.521323997454,
+   "trains_M": 1196.5309049079756,
+   "opex_M": 250.00329113455564,
+   "time": {
+    "am": {
+     "ride": 13.636363636363637,
+     "wait": 1.0
+    },
+    "midday": {
+     "ride": 14.303877940241575,
+     "wait": 1.0
+    },
+    "pm": {
+     "ride": 13.636363636363637,
+     "wait": 1.0
+    },
+    "late": {
+     "ride": 12.626262626262626,
+     "wait": 1.0
+    }
+   },
+   "hours_rush": 117.0909090909091,
+   "hours_off": 122.4310235219326
+  },
+  "h401": {
+   "steps": {
+    "actual": 281.74998871331786,
+    "construction": 230.02809296341042,
+    "renewal": 166.22091236628577,
+    "operations": 164.6194991802196,
+    "usage": 141.75567984963357
+   },
+   "total_ry": 141.75567984963357,
+   "components_ry": {
+    "amort": 99.24015957005032,
+    "renewal": 28.925695387157962,
+    "opex": 13.589824892425288
+   },
+   "actual_components_ry": {
+    "amort": 166.9685326699659,
+    "renewal": 97.39831072414678,
+    "opex": 17.383145319205212
+   },
+   "toll_per_vkm": 0.03445450551900816,
+   "toll_ry": 141.75567984963357,
+   "construction_M": 6505.48980814491,
+   "renewal_M": 25.282213349906776,
+   "om_M": 11.878049869484153,
+   "time": {
+    "am": {
+     "ride": 8.0,
+     "wait": 0.0
+    },
+    "midday": {
+     "ride": 8.0,
+     "wait": 0.0
+    },
+    "pm": {
+     "ride": 8.0,
+     "wait": 0.0
+    },
+    "late": {
+     "ride": 8.0,
+     "wait": 0.0
+    }
+   },
+   "hours_rush": 64.0,
+   "hours_off": 64.0
+  },
+  "gdvp": {
+   "steps": {
+    "actual": 1112.9237667779705,
+    "construction": 949.2179699789715,
+    "renewal": 343.20264765959075,
+    "operations": 301.44035103800275,
+    "usage": 259.5736356160579
+   },
+   "total_ry": 259.5736356160579,
+   "components_ry": {
+    "amort": 184.19099860888525,
+    "renewal": 53.68645860606762,
+    "opex": 21.69617840110513
+   },
+   "actual_components_ry": {
+    "amort": 377.60502098996244,
+    "renewal": 668.3608871522335,
+    "opex": 66.95785863577464
+   },
+   "toll_per_vkm": 0.07570897705468356,
+   "toll_ry": 259.5736356160579,
+   "construction_M": 4745.7548150417115,
+   "renewal_M": 18.443374638756993,
+   "om_M": 7.453476293101307,
+   "time": {
+    "am": {
+     "ride": 7.5,
+     "wait": 0.0
+    },
+    "midday": {
+     "ride": 7.5,
+     "wait": 0.0
+    },
+    "pm": {
+     "ride": 7.5,
+     "wait": 0.0
+    },
+    "late": {
+     "ride": 7.5,
+     "wait": 0.0
+    }
+   },
+   "hours_rush": 60.0,
+   "hours_off": 60.0
+  }
+ },
+ "dollars": {
+  "year": 2026,
+  "from_2024": 1.0472343070229957,
+  "cpi_months": 10
+ }
+}

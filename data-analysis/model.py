@@ -9,7 +9,7 @@ Reads the congestion output (run congestion.py first) for road speeds. Source fi
 import csv
 import json
 
-from common import CPI_MONTHS, DOLLAR_YEAR, F, read_output, to_dollar_year, write_output
+from common import CPI_MONTHS, DOLLAR_YEAR, F, USAGE_YEAR, read_output, to_dollar_year, write_output
 
 M = 1e6
 TRIPS_PER_RIDER_YEAR = 480  # 2 trips x 240 workdays
@@ -31,15 +31,43 @@ def to2024(year):
 subway_boardings = 331.788 * M
 all_boardings = 800.212 * M
 wk = {"l1": 669e3, "l2": 438e3, "l4": 41e3}
-# Usage is pre-pandemic for all four corridors, so that they are compared like for like: the road volumes come from
-# 2015-2019 counts and 2016 occupancy, and 2024 subway ridership was still well below 2019's. Base case: 2019 subway
-# ridership on the 2024 cost base. TTC Operating Statistics, "Passengers by Vehicle Mode" (linked trips assigned to the
-# mode): subway trains 231,710,270 in 2019 (ttc-2019-conventional) vs. 181,270,209 in 2024 (ttc-2024-conventional);
-# all modes 525,470,117 vs. 419,861,084. 2024 boardings are scaled by these ratios and the line split kept at 2024's.
-# TTC service was at 97% of pre-pandemic levels in 2024 (ttc-2024-yearend-254429), so the 2024 costs carry 2019's
-# riders without more service. Variant ("y2024"): 2024 ridership as counted.
-SUBWAY_2019_VS_2024 = 231_710_270 / 181_270_209
-ALL_2019_VS_2024 = 525_470_117 / 419_861_084
+# Usage year. Costs are always 2024's; usage is one year's. The default is 2019 (pre-pandemic), so that the four
+# corridors are compared like for like: the road volumes come from 2015-2019 counts and 2016 occupancy, and 2024 subway
+# ridership was still well below 2019's. TTC service was at 97% of pre-pandemic levels in 2024
+# (ttc-2024-yearend-254429), so the 2024 costs carry 2019's riders without more service. Variant ("y2024"): 2024
+# ridership as counted. The web page's year slider shows the other years (USAGE_YEAR; run_all.py runs each).
+#
+# Subways: TTC Operating Statistics, "Passengers by Vehicle Mode" (linked trips assigned to the mode), subway trains
+# and all modes, for every year (ttc-2019-conventional, ttc-2024-conventional; the other years are in
+# sources/disruptions/opstats/). 2024 boardings by line are scaled by the year's passengers ÷ 2024's, with the split
+# between the lines kept at 2024's; fares follow all-mode passengers (the fare per trip is unchanged).
+TTC_PASSENGERS = {  # year: (subway trains, all modes)
+    2016: (221_620_993, 538_078_996), 2017: (213_011_622, 533_215_998), 2018: (216_736_775, 521_403_354),
+    2019: (231_710_270, 525_470_117), 2020: (84_605_245, 224_998_902), 2021: (68_648_664, 197_842_140),
+    2022: (129_041_575, 318_752_997), 2023: (167_772_843, 396_330_758), 2024: (181_270_209, 419_861_084),
+    2025: (185_531_129, 413_068_838),
+}
+# Roads: no year has its own counts for these stretches after 2019. Through 2019 the roads use the pre-pandemic counts
+# (2015-2019) and 2016 occupancy; the 401's own counts barely move (Weston Rd-Hwy 400: 442,900 in 2008, 416,500 in
+# 2016; wiki-401), as a road at capacity cannot grow much. From 2022 they are scaled by the GTHA cordon count
+# (dmg-cordon-2022-trends): expressway auto trips over 13 hours, total of the strategic screenlines, fell 9% in the
+# a.m.-peak direction and 10% in the counter-peak direction from 2016 to 2022 (Figure 6), and expressway occupancy
+# fell from 1.15-1.16 to 1.08-1.09 (Table 10). 2023-2025 have no count; they are held at 2022's (an estimate).
+# 2020 and 2021 are left out: road traffic was not measured in a usable way, and the pandemic distorted both networks.
+ROAD_USAGE = {  # year: (vehicle-km ÷ pre-pandemic, occupancy, basis)
+    **{y: (1.0, 1.15, "counted") for y in (2016, 2017, 2018, 2019)},
+    2022: (0.905, 1.085, "scaled"),
+    **{y: (0.905, 1.085, "held") for y in (2023, 2024, 2025)},
+}
+DEFAULT_YEAR = 2019
+SLIDER = {"years": sorted(ROAD_USAGE), "gaps": [2020, 2021], "default": DEFAULT_YEAR}
+YEAR = int(USAGE_YEAR) if USAGE_YEAR else DEFAULT_YEAR
+assert YEAR in ROAD_USAGE, f"no usage data for {YEAR}"
+SUBWAY_SCALE = TTC_PASSENGERS[YEAR][0] / TTC_PASSENGERS[2024][0]
+ALL_SCALE = TTC_PASSENGERS[YEAR][1] / TTC_PASSENGERS[2024][1]
+ROAD_VKM_FACTOR, OCCUPANCY, ROAD_BASIS = ROAD_USAGE[YEAR]
+SUBWAY_2019_VS_2024 = TTC_PASSENGERS[2019][0] / TTC_PASSENGERS[2024][0]
+ALL_2019_VS_2024 = TTC_PASSENGERS[2019][1] / TTC_PASSENGERS[2024][1]
 
 # ttc-2024-yearend-254429, Table 8 (TTC Conventional, 2024 actual, $M)
 conv = dict(expenses=2336.4, fares=1019.3, ancillary=118.7, prov_new_deal=108.0, reserve=17.6)
@@ -58,16 +86,30 @@ op_share = {
 # ttc-2024-budget-capital-plan Table 6 (2024-2033)
 cap_share = {"city": 0.648, "prov": 0.116, "fed": 0.212, "other": 0.024}
 
+# Subway renewal other than new trains and resignalling. The TTC's capital budget is not reported by line, so this is
+# its 2024 actual capital spending on subway items (ttc-2024-yearend-254429, Appendix 3, $M), split between the
+# lines like operating cost (opex_share). Left out: buying subway cars and ATC resignalling (costed separately
+# below) and the three capacity-enhancement projects (expansion, not renewal). One year's spending stands in for
+# the long-run average, and a few items (power, communications, equipment, Easier Access) also serve surface
+# routes: grade C.
+SUBWAY_SOGR_2024 = {
+    "Subway track": 49.502, "Traction power": 32.251, "Power distribution": 7.520, "Communications": 16.020,
+    "Signal systems": 18.536, "Finishes": 17.707, "Equipment": 78.946, "Bridges and tunnels": 50.610,
+    "Fire ventilation and second exits": 22.233, "Easier Access": 142.436, "Rail yard accommodation": 9.218,
+    "Subway car overhaul": 32.822,
+}
+subway_sogr = sum(SUBWAY_SOGR_2024.values()) * 1e6
+
 subway_car_km = 81.363e6  # ttc-2024-conventional: subway kilometres operated (car-km)
-# Surface land, measured (land.py): City parcel map for the roads, OpenStreetMap for the subways (yards, surface
-# track, bus terminals). Gardiner-DVP = the two roads together.
+# Above-ground land, measured (land.py): City parcel map for the roads, OpenStreetMap for the subways (yards,
+# surface and elevated track, bus terminals). Gardiner-DVP = the two roads together.
 _LAND = read_output("land")
 LAND_HA = {k: _LAND["subways"][k]["total_ha"] for k in ("l1", "l2")}
 LAND_HA["h401"] = {b: _LAND["roads"]["h401"][b] for b in ("central", "lo", "hi")}
 LAND_HA["gdvp"] = {b: _LAND["roads"]["gardiner"][b] + _LAND["roads"]["dvp"][b] for b in ("central", "lo", "hi")}
 LAND_DETAIL = {"roads": {k: {b: v[b] for b in ("central", "lo", "hi")} for k, v in _LAND["roads"].items()},
-               "subways": {k: {f: v[f] for f in ("yards", "yards_ha", "surface_route_km", "bridge_route_km", "surface_ha",
-                                                 "terminals_ha", "terminals_imputed_ha", "terminal_points")}
+               "subways": {k: {f: v[f] for f in ("yards", "yards_ha", "surface_route_km", "bridge_route_km", "open_route_km",
+                                                 "surface_ha", "terminals_ha", "terminals_imputed_ha", "terminal_points")}
                            for k, v in _LAND["subways"].items()},
                "surface_width_m": _LAND["surface_width_m"]}
 
@@ -92,14 +134,15 @@ LINES = {
         trains_cost=2.274e9, trains_split={"city": 1 / 3, "prov": 1 / 3, "fed": 1 / 3},
         # Hitachi contract $407.7M (munro-2026-07-hitachi); whole project ~0.8B ASSUMPTION; funded per TTC plan mix
         atc_cost=0.8e9, atc_split=None,
-        other_sogr=180 * M,  # ASSUMPTION
+        other_sogr=None,  # computed: subway_sogr × opex_share
         repl_cost=30e9,  # ASSUMPTION ~$1.15B/km
         land_ha=None,  # measured: land.py
-        capacity=None,  # computed below from Line 1's load per car (the published 26,000 is riders)
-        peak_riders=26000,  # wiki-line2: "almost 26,000 peak-hour riders" (2016)
+        # wiki-line2: "As of 2016, Line 2 was running at capacity with almost 26,000 peak-hour riders": the same
+        # figure is its peak-hour use and its capacity. Cross-check from its trains: capacity_trains, below.
+        capacity=26000, peak_riders=26000,
         # TTC Service Summary Oct 2024, p.5: round trip 52.46 km; avg speed; combined interval (min)
         periods={"am": (30.0, 2 + 38 / 60), "midday": (28.6, 4 + 4 / 60), "pm": (30.0, 3 + 23 / 60), "late": (32.4, 5 + 23 / 60)},
-        grades={"trains": "A", "atc": "C"},
+        grades={"amort": "B", "trains": "A", "atc": "C"},  # amort B: the 1966 project is split by length
     ),
     "l1": dict(
         name="Line 1", length_km=38.4, stations=38,
@@ -118,44 +161,48 @@ LINES = {
             # wiki-tysse: $3.2B; fed $697M, prov $870M, Toronto + York Region the rest
             ("Toronto–York Spadina extension to Vaughan", 2017, 3.2e9, {"fed": 697 / 3200, "prov": 870 / 3200, "city": 1 - 1567 / 3200}),
         ],
-        # Toronto Rocket: 78 cars cost $236.7M in 2010 (fed 92.3 / prov 83.7 / city 60.7) -> 456 Line 1 cars
-        trains_cost=456 * 236.7e6 / 78 * to2024(2010), trains_split={"fed": 92.3 / 236.7, "prov": 83.7 / 236.7, "city": 60.7 / 236.7},
+        # Toronto Rocket: the Bombardier contracts, $473M for 234 cars (2006) and $378M for 186 more (2010), are
+        # 420 of Line 1's 456 cars; the rest are priced at the same cost per car. Contract values leave out the
+        # TTC's own project costs. Funding split as in the 2010 order (fed 92.3 / prov 83.7 / city 60.7 of $236.7M).
+        trains_cost=456 * (473e6 * to2024(2006) + 378e6 * to2024(2010)) / 420,
+        trains_split={"fed": 92.3 / 236.7, "prov": 83.7 / 236.7, "city": 60.7 / 236.7},
         # wiki-line1: ATC $562.3M, $424M funded by Metrolinx (provincial); ~2018 dollars
         atc_cost=562.3e6 * to2024(2018), atc_split={"prov": 424 / 562.3, "city": 1 - 424 / 562.3},
-        other_sogr=270 * M,  # ASSUMPTION (Line 1 share of subway state-of-good-repair)
+        other_sogr=None,  # computed: subway_sogr × opex_share
         repl_cost=44e9,  # ASSUMPTION ~$1.15B/km
         land_ha=None,  # measured: land.py
-        capacity=28000,  # wiki-line1: scheduled capacity 28,000/h
+        # wiki-line1: Line 1 "often runs above its scheduled capacity of 28,000 passengers per hour", with an
+        # average of 25.5 trains an hour through Bloor-Yonge and St George in the morning peak
+        capacity=28000, peak_riders=28000, capacity_tph=25.5,
         # TTC Service Summary Oct 2024, p.5: round trip 76.78 km
         periods={"am": (29.2, 2 + 52 / 60), "midday": (29.7, 4 + 34 / 60), "pm": (29.2, 2 + 59 / 60), "late": (29.7, 6.0)},
-        grades={"trains": "B", "atc": "A"},
+        grades={"amort": "A", "trains": "B", "atc": "A"},
     ),
 }
 
 def per_ry(x, boardings):
     return x / boardings * TRIPS_PER_RIDER_YEAR
 
-# Line 2's capacity. Its published "almost 26,000" counts peak-hour riders, not capacity. Its capacity is its a.m.-peak
-# trains an hour × 6 cars × the people per car of Line 1's scheduled capacity (28,000 ÷ Line 1's a.m.-peak trains an hour
-# ÷ 6). ASSUMPTION: Line 2's T1 cars hold as many as Line 1's Toronto Rocket cars (the Rockets' open gangways add a
-# little room, so this is if anything high).
+# Cross-check on Line 2's capacity: its a.m.-peak trains an hour × the people per train of Line 1's scheduled
+# capacity (28,000 ÷ the 25.5 trains an hour it is scheduled for ≈ 1,100 a train, the TTC's loading standard).
 def trains_per_hour(P):
     return 60 / P["periods"]["am"][1]
-LOAD_PER_CAR = LINES["l1"]["capacity"] / (trains_per_hour(LINES["l1"]) * 6)
-LINES["l2"]["capacity"] = trains_per_hour(LINES["l2"]) * 6 * LOAD_PER_CAR
+LOAD_PER_CAR = LINES["l1"]["capacity"] / (LINES["l1"]["capacity_tph"] * 6)
+for _P in LINES.values():
+    _P["capacity_trains"] = trains_per_hour(_P) * 6 * LOAD_PER_CAR
 
 def build_line(key, P, scale=None, all_scale=None):
     """scale, all_scale: subway and all-mode boardings relative to 2024 (fare revenue follows all-mode boardings).
-    Default: 2019 (pre-pandemic) ridership."""
-    scale = SUBWAY_2019_VS_2024 if scale is None else scale
-    all_scale = ALL_2019_VS_2024 if all_scale is None else all_scale
+    Default: the usage year's ridership."""
+    scale = SUBWAY_SCALE if scale is None else scale
+    all_scale = ALL_SCALE if all_scale is None else all_scale
     boardings = subway_boardings * scale * wk[key] / sum(wk.values())
     pkm = boardings * P["trip_km"]
     opex = conv["expenses"] * M * subway_share_of_opex * P["opex_share"]
     fares = conv["fares"] * M * all_scale * boardings / (all_boardings * all_scale)
     trains = P["trains_cost"] / 40
     atc = P["atc_cost"] / 25
-    other = P["other_sogr"]
+    other = subway_sogr * P["opex_share"]
     renewal = trains + atc + other
     segs = [(lab, yr, nom, nom * to2024(yr), split) for lab, yr, nom, split in P["segments"]]
     hist_cost = sum(s[3] for s in segs)
@@ -224,12 +271,13 @@ def build_line(key, P, scale=None, all_scale=None):
         "land_ha": LAND_HA[key]["central"], "land_lo_ha": LAND_HA[key]["lo"], "land_hi_ha": LAND_HA[key]["hi"],
         "land_m2_per_ry": LAND_HA[key]["central"] * 1e4 / ry_count,
         "capacity": P["capacity"], "peak_riders": P.get("peak_riders"), "load_per_car": LOAD_PER_CAR,
+        "capacity_trains": P["capacity_trains"], "trains_per_hour": trains_per_hour(P),
         "co2_t": co2, "co2_lo": min(co2_bu, co2_sc), "co2_hi": max(co2_bu, co2_sc), "co2_bu_t": co2_bu, "co2_sc_t": co2_sc,
         "car_km_M": car_km / M,
         "co2_kg_per_ry": co2 * 1e3 / ry_count, "co2_g_per_pkm": co2 * 1e6 / pkm,
         "rider_years_k": ry_count / 1e3,
-        "grades_M": {"A": (amort_hist + (trains if P["grades"]["trains"] == "A" else 0) + (atc if P["grades"]["atc"] == "A" else 0)) / M,
-                     "B": ((trains if P["grades"]["trains"] == "B" else 0) + (atc if P["grades"]["atc"] == "B" else 0)) / M,
+        "grades_M": {"A": sum(v for g_, v in ((P["grades"]["amort"], amort_hist), (P["grades"]["trains"], trains), (P["grades"]["atc"], atc)) if g_ == "A") / M,
+                     "B": sum(v for g_, v in ((P["grades"]["amort"], amort_hist), (P["grades"]["trains"], trains), (P["grades"]["atc"], atc)) if g_ == "B") / M,
                      "C": (other + opex + (atc if P["grades"]["atc"] == "C" else 0)) / M, "D": 0},
     }
     L["ry"]["total_hist"] = L["ry"]["amort_hist"] + L["ry"]["renewal"] + L["ry"]["opex"]
@@ -253,8 +301,8 @@ def build_line(key, P, scale=None, all_scale=None):
     s_lo = E * 0.32 * (P["opex_share"] - 0.04) + renewal * 0.75 + amort_hist
     s_hi = E * 0.40 * (P["opex_share"] + 0.04) + renewal * 1.22 + amort_hist
     L["sens"] = {
-        "subway_share": E * 0.04 * P["opex_share"] * k,
-        "line_share": E * subway_share_of_opex * 0.04 * k,
+        "subway_share_ry": E * 0.04 * P["opex_share"] * k,
+        "line_share_ry": E * subway_share_of_opex * 0.04 * k,
         "renewal_lo": -0.25 * renewal * k, "renewal_hi": 0.22 * renewal * k,
         "repl": P["repl_cost"] / 3 / 100 * k,
         "range_hist": [s_lo * k, s_hi * k],
@@ -272,16 +320,28 @@ for key, P in LINES.items():
     V = build_line(key, P, 1.0, 1.0)
     out[key]["y2024"] = {k: V[k] for k in ("boardings_M", "per_trip_hist", "per_trip_repl", "net_public_trip", "net_public_ry",
                                           "ry", "fare_per_trip", "rider_years_k", "co2_kg_per_ry")}
-out["subway_boardings_base_M"] = subway_boardings * SUBWAY_2019_VS_2024 / M
+out["subway_boardings_base_M"] = subway_boardings * SUBWAY_SCALE / M
 out["ridership_2019"] = {"subway_vs_2024": SUBWAY_2019_VS_2024, "all_vs_2024": ALL_2019_VS_2024,
-                         "subway_2019": 231_710_270, "subway_2024": 181_270_209, "service_2024": 0.97}
+                         "subway_2019": TTC_PASSENGERS[2019][0], "subway_2024": TTC_PASSENGERS[2024][0], "service_2024": 0.97}
+# The usage year this output is for, and the whole series (for the report's table of years and the page's slider).
+out["usage_year"] = {
+    "year": YEAR, "default": YEAR == DEFAULT_YEAR, "slider": SLIDER,
+    "subway_passengers": TTC_PASSENGERS[YEAR][0], "all_passengers": TTC_PASSENGERS[YEAR][1],
+    "subway_vs_2024": SUBWAY_SCALE, "all_vs_2024": ALL_SCALE,
+    "road_vkm_factor": ROAD_VKM_FACTOR, "occupancy": OCCUPANCY, "road_basis": ROAD_BASIS,
+    "series": {str(y): {"subway": TTC_PASSENGERS[y][0], "all": TTC_PASSENGERS[y][1],
+                        "road_vkm_factor": ROAD_USAGE[y][0] if y in ROAD_USAGE else None,
+                        "occupancy": ROAD_USAGE[y][1] if y in ROAD_USAGE else None,
+                        "road_basis": ROAD_USAGE[y][2] if y in ROAD_USAGE else None} for y in TTC_PASSENGERS},
+}
 for key in LINES:
     out[key]["route_km"] = out[key]["length_km"]
 out["conv_net_city"] = conv_net_city
+out["subway_sogr"] = {"items_M": SUBWAY_SOGR_2024, "total_M": subway_sogr / M}
 out["city_own_operating"] = city_own_operating
 
 # ---------------------------------------------------------------- roads
-OCCUPANCY = 1.15  # ASSUMPTION (GTA weekday)
+# OCCUPANCY (people per car) is the usage year's (above): 1.15 (GTA weekday, 2016) to 2019, 1.085 (2022) after.
 PCE = 2.5  # truck = 2.5 passenger-car equivalents for cost allocation
 GAS_L_PER_KM, DSL_L_PER_KM = 0.09, 0.35
 GAS_KG_PER_L, DSL_KG_PER_L = 2.31, 2.68  # combustion CO2e per litre (Environment Canada NIR factors)
@@ -355,8 +415,71 @@ ROADS = {
     ),
 }
 
+# ---------------------------------------------------------------- the driver's own car
+# Running costs (fuel before tax, maintenance and tires) and the rest of ownership (depreciation and insurance), per
+# vehicle-km, in 2024 $. GTA figures where they exist, Ontario otherwise:
+#  - Fuel: the model's own on-road fuel use (GAS_L_PER_KM, back-tested) at Toronto's 2026 average pump price before
+#    tax, over the months published (Ontario fuel-price file, "Base" rows; sources/cars/ontario-canadianpumppricesall.csv).
+#    The taxes are counted separately (fuel taxes), so they are left out here.
+# Prices are each item's own 2026 price where a series exists (fuel, insurance, CAA's current figures), not 2024
+# prices raised by the CPI. Internally the model works in 2024 $ and multiplies every money figure by F on output,
+# so a 2026 price enters here divided by F.
+#  - Maintenance (oil, tires, brakes, repairs) and depreciation: CAA Driving Costs Calculator, Ontario results for four
+#    of Canada's best-selling cars (2025 Corolla, Civic, RAV4, CR-V), at CAA's default 12,500 km a year; the middle of
+#    each range, averaged over the four (sources/cars/caa-ontario-*.html). The calculator works by province, so there
+#    is no GTA figure. Its prices are current (late 2026), converted to 2024 $ with the CPI. CAA does not state the
+#    period its depreciation is spread over; it is the yearly loss of value at that mileage.
+#  - Insurance: FSRA, average annual private passenger premium in the Greater Toronto Area over the 12 months to
+#    October 2024, $2,638 (sources/cars/fsra-your-average-premium.txt; copied from the page in a browser, as
+#    fsrao.ca refuses automated downloads). Later figures exist ($2,868 as of June 2026); October 2024 matches the
+#    2024 cost base.
+#  - Registration: none (Ontario abolished plate-renewal fees in 2022). Financing is left out, as in CAA's figures:
+#    depreciation already spreads the purchase price over the years.
+# Ownership is spread over CAA's 12,500 km a year, and charged per km driven on the corridor.
+def _caa(path):
+    import html as _html
+    import re as _re
+    raw = open(path, encoding="utf-8", errors="replace").read()
+    t = _re.sub(r"\s+", " ", _html.unescape(_re.sub(r"<[^>]+>", " ", _re.sub(r"(?s)<(script|style)[^>]*>.*?</\1>", " ", raw))))
+    rng = lambda lab: [float(x.replace(",", "")) for x in _re.search(lab + r" .*?Back to results \$([\d,.]+) to - \$([\d,.]+)", t).groups()]
+    return {"km": float(_re.search(r"annual_mileage&quot;:(\d+)", raw).group(1)),
+            "depreciation": sum(rng("Depreciation Cost")) / 2, "maintenance": sum(rng("Maintenance Cost")) / 2}
+CAA_CARS = {m: _caa(f"sources/cars/caa-ontario-2025-{m}.html")
+            for m in ("toyota-corolla", "honda-civic", "toyota-rav4", "honda-cr-v")}
+CAR_KM_YEAR = sum(c["km"] for c in CAA_CARS.values()) / len(CAA_CARS)
+_fuel = list(csv.reader(open("sources/cars/ontario-canadianpumppricesall.csv", encoding="utf-8-sig")))
+def toronto_pretax(year):
+    v = [float(r[1]) for r in _fuel[1:] if r[0].startswith(str(year)) and r[13] == "Base" and r[1]]
+    return sum(v) / len(v) / 100, len(v)  # $/L, average of the months published
+FUEL_2024, _ = toronto_pretax(2024)
+FUEL_2026, FUEL_2026_MONTHS = toronto_pretax(DOLLAR_YEAR)
+# FSRA, GTA average premium (sources/cars/fsra-your-average-premium.txt): 12 months to October 2024 and to June 2026
+INSURANCE_2024, INSURANCE_2026 = 2638.0, 2868.0
+CAR = {
+    "fuel_price_pretax": FUEL_2026 / F,
+    "fuel_per_km": GAS_L_PER_KM * FUEL_2026 / F,
+    "maintenance_per_km": sum(c["maintenance"] for c in CAA_CARS.values()) / len(CAA_CARS) / F / CAR_KM_YEAR,
+    "depreciation_year": sum(c["depreciation"] for c in CAA_CARS.values()) / len(CAA_CARS) / F,
+    "insurance_year": INSURANCE_2026 / F,
+    "km_year": CAR_KM_YEAR,
+    # each car's figures in 2024 $ (the output converts every money figure to report dollars)
+    "cars": {m: {"depreciation_year": c["depreciation"] / F, "maintenance_year": c["maintenance"] / F}
+             for m, c in CAA_CARS.items()},
+}
+CAR["running_per_km"] = CAR["fuel_per_km"] + CAR["maintenance_per_km"]
+CAR["ownership_per_km"] = (CAR["depreciation_year"] + CAR["insurance_year"]) / CAR_KM_YEAR
+CAR["full_per_km"] = CAR["running_per_km"] + CAR["ownership_per_km"]
+out["car"] = CAR
+# Item-specific prices against the CPI (as printed, not converted): what each actually cost in 2024 and 2026.
+out["item_prices"] = {
+    "nominal": {"fuel_pretax_2024": FUEL_2024, "fuel_pretax_2026": FUEL_2026, "fuel_2026_months": FUEL_2026_MONTHS,
+                "insurance_gta_2024": INSURANCE_2024, "insurance_gta_2026": INSURANCE_2026,
+                "fuel_tax_ontario": 0.09, "fuel_excise_federal": 0.10},
+    "rise": {"fuel": FUEL_2026 / FUEL_2024, "insurance": INSURANCE_2026 / INSURANCE_2024, "cpi": F},
+}
+
 def build_road(key, P):
-    vkm = P["vkm"]
+    vkm = P["vkm"] * ROAD_VKM_FACTOR  # the pre-pandemic volume, scaled to the usage year
     ts = P["truck_share"]
     car_vkm, trk_vkm = vkm * (1 - ts), vkm * ts
     car_pkm = car_vkm * OCCUPANCY
@@ -372,9 +495,12 @@ def build_road(key, P):
     renewal = P["renewal"]
     om = P["om"] if P["om"] is not None else P["lane_km"] * MTO_OM_PER_LANE_KM * P["om_factor"]
     gas_L, dsl_L = car_vkm * GAS_L_PER_KM, trk_vkm * DSL_L_PER_KM
-    tax = {"car_prov": gas_L * 0.09, "car_fed": gas_L * 0.10,
+    # Fuel-tax rates are set in cents per litre by law and do not rise with inflation, so they are held at their
+    # legal rates in report dollars (÷ F here, because every money figure is × F on output). The federal excise is
+    # counted at its 10¢ rate; its suspension from April 2026 to January 2027 is noted in the report.
+    tax = {"car_prov": gas_L * 0.09 / F, "car_fed": gas_L * 0.10 / F,
            "car_carbon": gas_L * (3 * 14.31 + 9 * 17.61) / 12 / 100, "car_hst": gas_L * 0.184,
-           "trk_prov": dsl_L * 0.09, "trk_fed": dsl_L * 0.04}
+           "trk_prov": dsl_L * 0.09 / F, "trk_fed": dsl_L * 0.04 / F}
     per_ry = lambda x_car: x_car / car_trips * TRIPS_PER_RIDER_YEAR
     ry_pkm = TRIPS_PER_RIDER_YEAR * P["trip_km"]
     ry_vkm_person = ry_pkm / OCCUPANCY
@@ -413,8 +539,8 @@ def build_road(key, P):
         "tax_M": {k: v / M for k, v in tax.items()},
         "tax_ry": {k: per_ry(tax[k]) for k in ("car_prov", "car_fed", "car_carbon", "car_hst")},
         "gas_L_M": gas_L / M, "dsl_L_M": dsl_L / M,
-        "transit_2c_ry": ry_vkm_person * GAS_L_PER_KM * 0.02,
-        "private_ry": {"marginal": ry_vkm_person * 0.20, "full": ry_vkm_person * 0.65},
+        "transit_2c_ry": ry_vkm_person * GAS_L_PER_KM * 0.02 / F,
+        "private_ry": {"marginal": ry_vkm_person * CAR["running_per_km"], "full": ry_vkm_person * CAR["full_per_km"]},
         "ry_pkm": ry_pkm,
         "capacity": P["lanes_per_dir"] * veh_per_lane_hr(P["speed_limit"], ts) * ((1 - ts) * OCCUPANCY + ts),
         "veh_per_lane_hr": veh_per_lane_hr(P["speed_limit"], ts), "lanes_per_dir": P["lanes_per_dir"],
@@ -474,18 +600,42 @@ out["grades_M"] = {
 out["grid_g_per_kwh"] = grid_g_per_kwh
 out["land"] = LAND_DETAIL
 
+# ---------------------------------------------------------------- cost of capital (a variant, not the base case)
+# The base case spreads construction evenly over its life with no interest (the accounting view). Money tied up in
+# a tunnel or a road could have earned a return, so this variant charges CAPITAL_RATE a year in real terms: the
+# level payment that repays the cost with interest over the same life (capital recovery factor).
+CAPITAL_RATE = 0.03
+def crf(r, n):
+    return r / (1 - (1 + r) ** -n)
+
 # ---------------------------------------------------------------- parking at one end
-# Roads: a parking space at the destination (work, school, shops). Annualized cost per space (land at 3%,
-# construction, O&M) from VTPI tca0504 Table 5.4.3-8 (2022 US$), converted at PPP 1.22 and US CPI 2022->2024 (×1.073).
-# Cross-check: Altus Group puts underground spaces in Toronto at ≈$64-100k to build (≈$3,500-4,300/yr at 3% over
-# 40 years, plus O&M), and downtown monthly parking at ≈$316 in 2012 (Colliers) is ≈$4,500/yr today.
-# Land is left out, as it is for the corridors themselves (their land is in no budget and is discussed separately):
-# construction + O&M columns only. With land (VTPI's "Total Annual"): 994, 2,198, 3,222 and 4,487 (no land underground).
+# Roads: a parking space at the destination (work, school, shops), costed like the corridors: construction spread
+# evenly over the facility's life, with no interest, plus operation and maintenance. Land is left out, as it is for
+# the corridors themselves (their land is in no budget and is discussed separately).
+# VTPI tca0504 Table 5.4.3-8 (2022 US$) gives each facility type's annual construction, O&M and total (with land).
+# Its annual construction and land figures are loan payments at 6% over 20 years (0.0872 of the cost: e.g. land of
+# $1,818 a space -> $158 a year), so the construction cost of a space is the annual figure ÷ 0.0872: $5,000 suburban
+# surface, $10,000 urban surface, $25,000 urban structure, $40,000 downtown underground. Converted at PPP 1.22 and
+# US CPI 2022->2024 (×1.073). Downtown underground uses Toronto's own cost instead: ≈$64-100k a space (Altus Group
+# cost guides), midpoint $82k. Lives (ASSUMPTION): 20 years for a surface lot, 40 for a structure or garage.
+# Cross-check: downtown monthly parking at ≈$316 in 2012 (Colliers) is ≈$4,500/yr today, which also pays for land,
+# financing and profit. With a 3% return on the capital (CAPITAL_RATE below) the figures rise to near VTPI's.
 USD22 = 1.22 * 1.073
-SPACE_YEAR = {"suburban_surface": (436 + 400) * USD22, "urban_surface": (872 + 600) * USD22,
-              "urban_structure": (2180 + 800) * USD22, "cbd_underground": (3487 + 1000) * USD22}
-SPACE_YEAR_WITH_LAND = {"suburban_surface": 994 * USD22, "urban_surface": 2198 * USD22,
-                        "urban_structure": 3222 * USD22, "cbd_underground": 4487 * USD22}
+VTPI_CRF = 0.06 / (1 - 1.06 ** -20)  # 0.0872
+PARK_TYPES = {  # annual construction, annual O&M, total with land (VTPI, 2022 US$); life in years
+    "suburban_surface": dict(con=436, om=400, total=994, life=20),
+    "urban_surface": dict(con=872, om=600, total=2198, life=20),
+    "urban_structure": dict(con=2180, om=800, total=3222, life=40),
+    "cbd_underground": dict(con=3487, om=1000, total=4487, life=40),
+}
+SPACE_BUILD = {t: v["con"] / VTPI_CRF * USD22 for t, v in PARK_TYPES.items()}  # construction cost of one space, 2024 C$
+SPACE_BUILD["cbd_underground"] = 82e3  # Altus Group, Toronto
+SPACE_LIFE = {t: v["life"] for t, v in PARK_TYPES.items()}
+SPACE_OM = {t: v["om"] * USD22 for t, v in PARK_TYPES.items()}
+SPACE_YEAR = {t: SPACE_BUILD[t] / SPACE_LIFE[t] + SPACE_OM[t] for t in PARK_TYPES}
+# Land, for reference only: VTPI's annualized land per space (total - construction - O&M; none underground)
+SPACE_LAND = {t: (v["total"] - v["con"] - v["om"]) * USD22 for t, v in PARK_TYPES.items()}
+SPACE_YEAR_WITH_LAND = {t: SPACE_YEAR[t] + SPACE_LAND[t] for t in PARK_TYPES}
 # Where these drivers park (ASSUMPTION, grade D): the 401 serves mostly suburban workplaces; the Gardiner-DVP feeds downtown.
 PARK_MIX = {"h401": {"suburban_surface": 0.50, "urban_surface": 0.30, "urban_structure": 0.15, "cbd_underground": 0.05},
             "gdvp": {"suburban_surface": 0.10, "urban_surface": 0.25, "urban_structure": 0.30, "cbd_underground": 0.35}}
@@ -518,6 +668,9 @@ for key in ("h401", "gdvp"):
     private_paid = sum(SPACE_YEAR[t] * w * PARK_PAID[t] for t, w in mix.items())
     pub = PARK_PUBLIC[key]
     space = (1 - pub) * private_space + pub * TPA["resource_per_space"]
+    # the same space with a return on its construction cost (private spaces; Green P's books are left as they are)
+    space_cap = space + (1 - pub) * sum((SPACE_BUILD[t] * crf(CAPITAL_RATE, SPACE_LIFE[t]) - SPACE_BUILD[t] / SPACE_LIFE[t]) * w
+                                        for t, w in mix.items())
     by = {  # per space-year, by payer (full resource cost)
         "driver": (1 - pub) * private_paid + pub * TPA["fee_per_space"],
         "bundled": (1 - pub) * (private_space - private_paid),
@@ -531,7 +684,10 @@ for key in ("h401", "gdvp"):
     # one space per commuting car, used 240 workdays; shared by its occupants
     per = lambda x: x / OCCUPANCY
     R["parking"] = {"space_year": space, "mix": mix, "paid_share": paid, "public_share": pub,
-                    "ry": per(space), "trip": per(space) / TRIPS_PER_RIDER_YEAR,
+                    # the driver's payments split by who receives them, and the City's spaces' running cost
+                    "fees_private_ry": per((1 - pub) * private_paid), "fees_city_ry": per(pub * TPA["fee_per_space"]),
+                    "city_cost_ry": per(pub * TPA["resource_per_space"]),
+                    "ry": per(space), "trip": per(space) / TRIPS_PER_RIDER_YEAR, "ry_capital": per(space_cap),
                     "by_ry": {k: per(v) for k, v in by.items()}, "city_cash_ry": per(city_cash),
                     "driver_covers_ry": per(covered), "city_surplus_ry": per(max(-by["city"], 0.0)),
                     "with_land_ry": per(land_space), "land_ry": per(land_space - space),
@@ -544,7 +700,7 @@ lots_cash = 12.6e6
 lots_revenue = 7.7e6
 lots_land = (12043 - 2900) * 4e6 / 145 * 0.03
 lots_total = lots_cash
-sub_boardings_base = subway_boardings * SUBWAY_2019_VS_2024
+sub_boardings_base = subway_boardings * SUBWAY_SCALE
 for key in ("l1", "l2"):
     L = out[key]
     per_boarding = lots_total / sub_boardings_base
@@ -554,7 +710,77 @@ for key in ("l1", "l2"):
                     "city_cash_ry": (lots_cash - lots_revenue) * k_ry,
                     "land_ry": lots_land * k_ry, "lots_total_M": lots_total / M, "lots_cash_M": lots_cash / M, "lots_land_M": lots_land / M,
                     "lots_revenue_M": lots_revenue / M, "spaces": 12043, "share_parking": 0.02}
-out["parking"] = {"space_year": SPACE_YEAR, "space_year_with_land": SPACE_YEAR_WITH_LAND, "paid": PARK_PAID, "usd22": USD22, "tpa": TPA, "public": PARK_PUBLIC}
+out["parking"] = {"space_year": SPACE_YEAR, "space_build": SPACE_BUILD, "life_years": SPACE_LIFE, "space_om": SPACE_OM,
+                  "space_year_with_land": SPACE_YEAR_WITH_LAND, "paid": PARK_PAID, "usd22": USD22, "tpa": TPA, "public": PARK_PUBLIC}
+
+# ---------------------------------------------------------------- who funds each trip: public and private money
+# Each corridor's all-in cost per rider-year (historical basis: corridor + parking at one end + the car's running
+# costs), followed from who pays it to what it buys. Travellers' and businesses' payments to public bodies (fares,
+# public parking fees, car-specific fuel taxes, the TTC's advertising and rents) flow back into the public funds
+# that pay for the corridor; what is left of the public spending is paid by taxpayers. Fuel taxes go into general
+# revenue, not to the road, but they are payments by these drivers to the governments that pay for it, like fares.
+# Roads: car occupants only (trucks' share of the road and their diesel taxes are left out).
+FUND = {}
+for key in ("l1", "l2", "h401", "gdvp"):
+    X = out[key]
+    P_ = X["parking"]
+    if key in LINES:
+        fares = X["pay_ry"]["riders"]  # incl. Line 1's 1950s construction, paid from TTC fares
+        ads = X["pay_detail_ry"]["op_ancillary"]
+        fuel, vehicle = 0.0, 0.0
+        park_fees_pub, park_cost_pub = P_["by_ry"]["driver"], P_["ry"]
+        park_fees_priv, park_free = 0.0, 0.0
+    else:
+        fares, ads = 0.0, 0.0
+        fuel = X["tax_ry"]["car_prov"] + X["tax_ry"]["car_fed"]
+        vehicle = X["private_ry"]["marginal"]
+        park_fees_pub, park_cost_pub = P_["fees_city_ry"], P_["city_cost_ry"]
+        park_fees_priv, park_free = P_["fees_private_ry"], P_["by_ry"]["bundled"]
+    corridor = X["ry"]["total_hist"]
+    via_pub = fares + park_fees_pub + fuel + ads
+    taxpayers = corridor + park_cost_pub - via_pub
+    F_ = {
+        # who pays → how
+        "taxpayers": taxpayers, "fares": fares, "park_fees_pub": park_fees_pub, "fuel_taxes": fuel, "ads_rents": ads,
+        "running": vehicle, "park_fees_priv": park_fees_priv, "park_free": park_free,
+        # what it buys, and from which pool
+        "corridor": corridor, "park_from_pub": park_cost_pub, "park_direct": park_fees_priv + park_free, "vehicle": vehicle,
+    }
+    F_["pub_funds"] = corridor + park_cost_pub
+    F_["direct"] = vehicle + park_fees_priv + park_free
+    F_["allin"] = F_["pub_funds"] + F_["direct"]
+    F_["by_payer"] = {"taxpayers": taxpayers, "travellers_via_pub": fares + park_fees_pub + fuel,
+                      "travellers_direct": vehicle + park_fees_priv, "businesses": ads + park_free}
+    assert abs(sum(F_["by_payer"].values()) - F_["allin"]) < 1e-6
+    FUND[key] = {"ry": F_, "annual_M": {k: (v / M * X["rider_years_k"] * 1e3 if not isinstance(v, dict) else
+                                            {kk: vv / M * X["rider_years_k"] * 1e3 for kk, vv in v.items()})
+                                        for k, v in F_.items()}}
+out["trip_funding"] = FUND
+
+# ---------------------------------------------------------------- cost-of-capital variant, per rider-year
+# What each total becomes if construction (and the subways' trains and signalling, the renewal items bought as
+# assets) earned CAPITAL_RATE a year instead of none. Other renewal and operations are paid as they are spent.
+for key in ("l1", "l2"):
+    L = out[key]
+    kk = TRIPS_PER_RIDER_YEAR / (L["boardings_M"] * M)
+    f_con = crf(CAPITAL_RATE, 100) * 100
+    assets = (L["annual_M"]["trains"] * (crf(CAPITAL_RATE, 40) * 40 - 1) + L["annual_M"]["atc"] * (crf(CAPITAL_RATE, 25) * 25 - 1)) * M * kk
+    L["capital"] = {"capital_factor": f_con,
+                    "extra_hist": L["ry"]["amort_hist"] * (f_con - 1) + assets,
+                    "extra_repl": L["ry"]["amort_repl"] * (f_con - 1) + assets, "extra_parking": 0.0}
+for key in ("h401", "gdvp"):
+    R = out[key]
+    f_con = crf(CAPITAL_RATE, ROADS[key]["life"]) * ROADS[key]["life"]
+    R["capital"] = {"capital_factor": f_con, "extra_hist": R["ry"]["amort_hist"] * (f_con - 1),
+                    "extra_repl": R["ry"]["amort_repl"] * (f_con - 1),
+                    "extra_parking": R["parking"]["ry_capital"] - R["parking"]["ry"]}
+for key in ("l1", "l2", "h401", "gdvp"):
+    X = out[key]
+    c = X["capital"]
+    c["total_hist"] = X["ry"]["total_hist"] + c["extra_hist"]
+    c["total_repl"] = X["ry"]["total_repl"] + c["extra_repl"]
+    c["allin_hist"] = c["total_hist"] + X["parking"]["ry"] + c["extra_parking"] + (X["private_ry"]["marginal"] if "private_ry" in X else 0.0)
+out["capital_rate"] = CAPITAL_RATE
 
 # ---------------------------------------------------------------- travel time
 # Times are on the road itself: ramps, interchanges and the roads leading to them are not included.
@@ -567,18 +793,26 @@ def sub_time(L, per, km):
     p = L["periods"][per]
     return {"ride": km / p["speed"] * 60, "wait": p["interval"] / 2}
 
-# Road speeds by period from the 2016 measurements (congestion.json; pre-pandemic, like the usage figures):
-# 401 = MTO car GPS speeds, Hwy 427 - Kennedy Rd, both directions (no single inbound direction); Gardiner-DVP =
-# City Bluetooth medians, inbound in the a.m. (Gardiner eastbound, DVP southbound) and outbound in the p.m., both
-# directions otherwise, combined by length (Gardiner 18 km, DVP 15 km). Period speed = distance / average time over
-# its hours: a.m. 6-9, midday 9-15, p.m. 15-19, late 22-1:30 (hours 22, 23, 0 and 1).
+# Road speeds by period from the 2016 measurements (congestion.json; pre-pandemic, like the usage figures), for the
+# commuter who travels in the peak direction: one way in the a.m. peak and back the other way in the p.m. peak.
+# Gardiner-DVP = City Bluetooth medians, inbound in the a.m. (Gardiner eastbound, DVP southbound) and outbound in
+# the p.m., combined by length (Gardiner 18 km, DVP 15 km). 401 = MTO car GPS speeds, Hwy 427 - Kennedy Rd. It has
+# no single inbound direction, so its peak direction is the slower of its two commutes: eastbound in the a.m. and
+# westbound back, or westbound in the a.m. and eastbound back. Midday and late evening: both directions, both roads.
+# Period speed = distance / average time over its hours: a.m. 6-9, midday 9-15, p.m. 15-19, late 22-1:30 (hours 22,
+# 23, 0 and 1).
 CG = read_output("congestion")
 PER_HOURS = {"am": [6, 7, 8], "midday": [9, 10, 11, 12, 13, 14], "pm": [15, 16, 17, 18], "late": [22, 23, 0, 1]}
 def hmean(vals):
     vals = [v for v in vals if v]
     return len(vals) / sum(1 / v for v in vals)
-h401_speeds = {per: hmean([CG["mto"][d]["speed"][h] for d in ("h401_eb", "h401_wb") for h in hrs_])
-               for per, hrs_ in PER_HOURS.items()}
+def h401_dir(per, dirs):
+    return hmean([CG["mto"][d]["speed"][h] for d in dirs for h in PER_HOURS[per]])
+h401_both = {per: h401_dir(per, ("h401_eb", "h401_wb")) for per in PER_HOURS}
+# the two commutes: (a.m. direction, p.m. direction); the peak direction is the one with the longer round trip
+H401_COMMUTES = {"eb_wb": ("h401_eb", "h401_wb"), "wb_eb": ("h401_wb", "h401_eb")}
+h401_commute = max(H401_COMMUTES, key=lambda c: 1 / h401_dir("am", (H401_COMMUTES[c][0],)) + 1 / h401_dir("pm", (H401_COMMUTES[c][1],)))
+h401_speeds = dict(h401_both, am=h401_dir("am", (H401_COMMUTES[h401_commute][0],)), pm=h401_dir("pm", (H401_COMMUTES[h401_commute][1],)))
 bt = {k: CG["routes"][k]["speed_by_hour"] for k in ("gardiner_eb", "gardiner_wb", "dvp_sb", "dvp_nb")}
 GDIR = {"am": (("gardiner_eb",), ("dvp_sb",)), "pm": (("gardiner_wb",), ("dvp_nb",)),
         "midday": (("gardiner_eb", "gardiner_wb"), ("dvp_sb", "dvp_nb")), "late": (("gardiner_eb", "gardiner_wb"), ("dvp_sb", "dvp_nb"))}
@@ -593,7 +827,8 @@ road_speeds = {"h401": h401_speeds, "gdvp": gdvp_speeds}
 def road_time(key, per, km):
     return {"ride": km / road_speeds[key][per] * 60, "wait": 0.0}
 
-T = {"periods": PERIODS, "h401_speeds": road_speeds["h401"], "gdvp_speeds": gdvp_speeds,
+T = {"periods": PERIODS, "h401_speeds": road_speeds["h401"], "h401_speeds_both": h401_both,
+     "h401_commute": h401_commute, "gdvp_speeds": gdvp_speeds,
      "gdvp_seg_speeds": gseg, "gdvp_construction_speeds": ROADS["gdvp"]["construction_2024"],
      "end_km": {"l1": 38.4, "l2": 26.2, "h401": 27, "gdvp": 33}}
 for key in ("l1", "l2"):
@@ -661,7 +896,7 @@ BEST = {
     "road_om_per_lane_km": 39383 / 4.5 * 2.16 * 1.5,
 }
 BENCH = {  # for the benchmark chart (2024 C$)
-    "subway_per_km": {"toronto_repl": 1.15e9, "sse": 10.2e9 / 7.8, "canada_avg": 377e6 * PPP * 1.024,
+    "subway_per_km": {"toronto_repl": 1.15e9, "sse": 10.2e9 * to2024(2025) / 7.8, "canada_avg": 377e6 * PPP * 1.024,
                       "world_avg": 242e6 * PPP * 1.024, "seoul": 149e6 * PPP * 1.024, "milan_m5": 108e6 * PPP * 1.024,
                       "spain_avg": 95e6 * PPP * 1.024},
     "train_per_m": {"toronto": 300e3, "canada": 200e3 * CPI[2024] / CPI[2023], "best": BEST["train_per_m"]},
@@ -691,7 +926,7 @@ for key in ("l1", "l2"):
     c1 = BEST["subway_construction_per_km"] * L["length_km"] / 100
     t1 = actual - a["amort_repl"] * M + c1
     steps["construction"] = t1 * k0
-    tr = BEST["train_per_m"] * 138 * TRAINS[key] / 40
+    tr = min(BEST["train_per_m"] * 138 * TRAINS[key] / 40, a["trains"] * M)  # never dearer than the actual fleet
     t2 = t1 - a["trains"] * M + tr
     steps["trains"] = t2 * k0
     op = BEST["opex_per_car_km"] * L["car_km_M"] * M

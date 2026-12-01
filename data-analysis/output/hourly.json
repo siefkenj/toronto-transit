@@ -608,11 +608,14 @@
   "sixteen_h_people": 283059.0,
   "peak_range": [
    18166.666666666668,
-   20594.181232750696
+   18166.666666666668
   ],
+  "peak_published": 28000,
+  "capacity_one_track": 28000,
+  "cordon_peak_share": 0.3244047619047619,
   "capacity_range": [
-   56000,
-   56000
+   28000,
+   28000
   ]
  },
  "l2": {
@@ -689,16 +692,19 @@
     "day_total": 63575.0
    }
   },
-  "capacity": 30481.012658227857,
+  "capacity": 26000,
   "peak": 11946.666666666666,
   "sixteen_h_people": 146146.0,
   "peak_range": [
    11946.666666666666,
-   13543.035878564859
+   11946.666666666666
   ],
+  "peak_published": 26000,
+  "capacity_one_track": 26000,
+  "cordon_peak_share": 0.4594871794871795,
   "capacity_range": [
-   27432.911392405073,
-   30481.012658227857
+   25018.615040953093,
+   26000
   ]
  },
  "subway_scale": 1.0,
@@ -752,6 +758,5 @@
    "people": 7640.627467021168
   }
  },
- "subway_scaled": false,
- "peak_hour_factor": 1.1336246550137996
+ "subway_scaled": false
 }

@@ -220,14 +220,15 @@ test("om_rule", "C", "Road upkeep (O&M) per lane-km",
        "note": "includes management and finance"}],
      "401 O&M; the DVP part of Gardiner–DVP O&M")
 
-# T10 (B): pricing a whole train fleet from one funding announcement (Line 1 trains)
+# T10 (B): pricing a whole train fleet from one funding announcement. The model used this rule for Line 1's trains
+# until it was replaced by the contract values themselves (model.py); the test is kept as one of the B-grade rules.
 tr_announce = 236.7e6 / 78  # 2010, all-in announced cost per car (canada.ca H114/10)
 tr_contract = (473e6 * CPI[2010] / CPI[2006] + 378e6) / 420  # 2006 base order 234 cars + 2010 option 186 cars (Bombardier / Metro Magazine)
 test("fleet", "B", "Pricing a fleet from one order",
      "Per-car cost of the 2010 funding announcement (78 cars) × fleet size",
      [{"label": "Toronto Rocket: all 420 contracted cars", "est": tr_announce * 420, "act": tr_contract * 420, "where": "toronto",
        "note": "contract value excludes the TTC's own costs"}],
-     "Line 1 trains")
+     "No figure now: Line 1's trains are priced from these contracts. Kept as a test of B-grade rules")
 
 # T11 (D): 1950s-60s Toronto expressway construction costs, leave-one-out
 hist = [("Gardiner, Humber–Don (1965, mostly elevated)", 103e6 * to24(1965), 13.5 * 6),
@@ -321,7 +322,7 @@ S = {
 }
 # what each line item uses (key into S)
 USE = {
-    "l1": {"amort_hist": "A", "amort_repl": "repl_sub", "trains": "fleet", "atc": "A", "other_sogr": "C", "opex": "mode_share", "boardings": None},
+    "l1": {"amort_hist": "A", "amort_repl": "repl_sub", "trains": "B", "atc": "A", "other_sogr": "C", "opex": "mode_share", "boardings": None},
     "l2": {"amort_hist": "B", "amort_repl": "repl_sub", "trains": "A", "atc": "C", "other_sogr": "C", "opex": "mode_share", "boardings": None},
     "h401": {"amort_hist": "hist_road", "amort_repl": "repl_road", "rehab": "C", "om": "om_rule",
              "trip": "trip_len_road", "occ": "occupancy", "trucks": "trucks", "vkm": "A"},
@@ -430,8 +431,9 @@ for _ in range(N):
             usage_sims[key][q].append(v)
 mc["usage"] = {k: {q: summ(v) for q, v in qs.items()} for k, qs in usage_sims.items()}
 
-# All-in cost per trip: the simulated total, plus the traveller's own vehicle and parking. Drivers' running costs
-# (CAA, $0.20 a km marginal to $0.65 with ownership) are published (B); parking is grade D; TTC commuter lots C.
+# All-in cost per trip: the simulated total, plus the traveller's own vehicle and parking. Drivers' car costs
+# (model.py: CAA's Ontario figures for four cars, Toronto fuel prices and the GTA's average insurance premium) are
+# grade C; parking is grade D; TTC commuter lots C.
 # A driver's own costs scale with the trip length drawn in the cost simulation.
 allin = {}
 for key in ("l1", "l2", "h401", "gdvp"):
@@ -442,7 +444,7 @@ for key in ("l1", "l2", "h401", "gdvp"):
             f = tripf[key][i]
             own = d[key]["private_ry"]
             park = P * ln(urnd, S["D"])
-            g = ln(urnd, S["B"])
+            g = ln(urnd, S["C"])
             lo.append((pub + own["marginal"] * f * g + park) / 480)
             hi.append((pub + own["full"] * f * g + park) / 480)
         else:

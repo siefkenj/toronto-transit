@@ -4,6 +4,10 @@ Every script reads its inputs from sources/ (paths relative to the repository ro
 data-analysis/output/<name>.json, named after the script. Each output is a JSON object whose "_meta" key says what wrote
 it and what it read; the other keys are the script's results, which the report (report/toronto-transit-report.typ) reads
 directly. run_all.py runs the scripts in dependency order and writes output/index.json, a table of contents.
+
+Usage years (the web page's year slider): with USAGE_YEAR set in the environment, the scripts whose results depend on
+how many people use the corridors (YEARLY) read and write data-analysis/output/years/<year>/<name>.json instead, and
+every other output is read from data-analysis/output/ as usual. Without it, they write the report's default year.
 """
 import csv
 import json
@@ -17,6 +21,18 @@ OUTPUT = ROOT / "data-analysis" / "output"
 
 # Scripts name their inputs relative to the repository root ("sources/..."), wherever they are run from.
 os.chdir(ROOT)
+
+# The usage year to compute (a string such as "2022"), or None for the report's default year (see model.py).
+USAGE_YEAR = os.environ.get("USAGE_YEAR") or None
+# The outputs that change with the usage year; run_all.py reruns these for each year on the web page's slider.
+YEARLY = ("model", "backtest", "gta_flows")
+
+
+def output_path(name):
+    """Where output <name> lives for this run's usage year."""
+    if USAGE_YEAR and name in YEARLY:
+        return OUTPUT / "years" / USAGE_YEAR / f"{name}.json"
+    return OUTPUT / f"{name}.json"
 
 
 # ---------------------------------------------------------------- dollars
@@ -55,7 +71,7 @@ NOT_MONEY_KEYS = {
     "public", "current_split", "split", "op_share", "hist_payers_share", "ridership_2019", "opt_speed",
     "end_km", "fare_share_actual", "fare_share_opt", "hours_off", "hours_rush", "users", "population", "people",
     "people_per_M", "per_person_people", "weekday_trips", "half_width_km", "km", "trips", "periods",
-    "load_per_car", "peak_riders",
+    "usage_year", "load_per_car", "peak_riders", "capacity_trains", "trains_per_hour", "capital_factor", "life_years", "capital_rate", "km_year", "fuel_price_pretax_L", "nominal", "rise",
 }
 NOT_MONEY_RE = re.compile(r"^(co2|share_of_|hours|pop_|n_)|_ha$|_km2|_m2_|_share$|_k_people$")
 
@@ -117,13 +133,14 @@ def write_output(name, data, *, doc, reads=()):
         "description": doc.strip().splitlines()[0],
         "reads": list(reads),
     }
-    OUTPUT.mkdir(parents=True, exist_ok=True)
-    with open(OUTPUT / f"{name}.json", "w") as f:
+    path = output_path(name)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w") as f:
         json.dump({"_meta": meta, **data}, f, indent=1)
         f.write("\n")
 
 
 def read_output(name):
     """Another script's results (run that script first; run_all.py does)."""
-    with open(OUTPUT / f"{name}.json") as f:
+    with open(output_path(name)) as f:
         return json.load(f)

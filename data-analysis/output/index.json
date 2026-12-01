@@ -24,7 +24,7 @@
  "land": {
   "name": "land",
   "script": "data-analysis/land.py",
-  "description": "Land under the 401 and the Gardiner\u2013DVP (City parcel map) and the subways' surface land (OpenStreetMap).",
+  "description": "Land under the 401 and the Gardiner\u2013DVP (City parcel map) and the subways' above-ground land (OpenStreetMap).",
   "reads": [
    "sources/opendata/"
   ],
@@ -95,14 +95,20 @@
    "l1",
    "subway_boardings_base_M",
    "ridership_2019",
+   "usage_year",
    "conv_net_city",
+   "subway_sogr",
    "city_own_operating",
+   "car",
+   "item_prices",
    "h401",
    "gdvp",
    "grades_M",
    "grid_g_per_kwh",
    "land",
    "parking",
+   "trip_funding",
+   "capital_rate",
    "time",
    "sens",
    "optimal",
@@ -171,8 +177,7 @@
    "l2",
    "subway_scale",
    "road_capacity",
-   "subway_scaled",
-   "peak_hour_factor"
+   "subway_scaled"
   ]
  },
  "gta_flows": {
@@ -221,6 +226,28 @@
    "blogto_closures",
    "snapshots",
    "unplaced_closures"
+  ]
+ },
+ "map": {
+  "name": "map",
+  "script": "data-analysis/map.py",
+  "description": "Geometry for the report's map of the four corridors (report/graphics/corridor-map.typ), in km on the map.",
+  "reads": [
+   "sources/opendata"
+  ],
+  "file": "data-analysis/output/map.json",
+  "keys": [
+   "frame_km",
+   "projection",
+   "simplify_m",
+   "corridors",
+   "stations",
+   "lake",
+   "islands",
+   "motorways",
+   "boundary",
+   "city",
+   "density"
   ]
  }
 }

@@ -1,4 +1,4 @@
-"""Land under the 401 and the Gardiner–DVP (City parcel map) and the subways' surface land (OpenStreetMap).
+"""Land under the 401 and the Gardiner–DVP (City parcel map) and the subways' above-ground land (OpenStreetMap).
 
 Roads. The City's parcel map covers every property, but no road, so a highway's land is part of the unparcelled
 land between parcels. Within that land, each 5 m cell goes to its nearest line in the Toronto Centreline (distance
@@ -9,10 +9,11 @@ interchange infield or open space (ravines, parks). The central value takes D = 
 D = 30 m to D = 200 m, widened by 5% for the map's accuracy and the corridor ends (MAP_ERROR).
 
 Subways. OpenStreetMap maps each TTC track, with tunnel and bridge tags, and the yards, station grounds, bus
-terminals and bus terminals as areas or points. Surface land is: the yards, surface track outside them (open cuts, at-grade
-and median sections) as a 15 m wide strip (range 10–25 m), and the bus terminals at Line 1 and 2 stations. A
-terminal mapped only as a point gets the median area of the mapped ones (range: none to the upper quartile).
-Bridges (the Prince Edward and Humber viaducts) are left out, like elevated expressway over other land.
+terminals as areas or points. Above-ground land is: the yards, all track outside them that is not in a tunnel
+(open cuts, at-grade and median sections, and bridges and viaducts such as the Prince Edward and Humber viaducts)
+as a 15 m wide strip (range 10–25 m), and the bus terminals at Line 1 and 2 stations. Elevated track counts like
+surface track: the land under it can't be built on. A terminal mapped only as a point gets the median area of the
+mapped ones (range: none to the upper quartile). Tunnels are left out.
 Commuter lots are left out, like the drivers' destination parking: the report counts both under parking.
 
 Sources: sources/opendata/ (see fetch_open_data.py).
@@ -234,9 +235,11 @@ def subways():
                 mx, my = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
                 if t.get("tunnel") in ("yes", "building_passage"):
                     out[key]["tunnel_track_km"] += L
+                elif any(inside(mx, my, r) for r in yard_rings):
+                    continue  # counted in the yard's area
                 elif t.get("bridge"):
                     out[key]["bridge_track_km"] += L
-                elif not any(inside(mx, my, r) for r in yard_rings):
+                else:
                     out[key]["surface_track_km"] += L
     # Line 1 and 2 stations, then the TTC bus terminals mapped as areas next to them
     stations = []
@@ -285,7 +288,8 @@ def subways():
         # OSM maps each track of a double-track line separately: route length = track length / 2
         v["surface_route_km"] = v["surface_track_km"] / 2
         v["bridge_route_km"] = v["bridge_track_km"] / 2
-        v["surface_ha"] = {lab: v["surface_route_km"] * 1000 * w / 1e4 for lab, w in zip(("central", "lo", "hi"), SURFACE_WIDTH)}
+        v["open_route_km"] = v["surface_route_km"] + v["bridge_route_km"]  # all track outside tunnels and yards
+        v["surface_ha"] = {lab: v["open_route_km"] * 1000 * w / 1e4 for lab, w in zip(("central", "lo", "hi"), SURFACE_WIDTH)}
         v["yards_ha"] = sum(v["yards"].values())
         v["terminals_ha"] = sum(v["terminals"].values())
         v["stations"] = sorted(n for n, _, kk in st_line if kk == k)
@@ -302,7 +306,7 @@ def main():
     for lab, v in s.items():
         t = v["total_ha"]
         print(f"{lab}: {t['central']:.1f} ha ({t['lo']:.1f}–{t['hi']:.1f}); yards {v['yards_ha']:.1f}, "
-              f"surface {v['surface_route_km']:.1f} km, terminals {v['terminals_ha']:.1f} + {len(v['terminal_points'])} points")
+              f"surface {v['surface_route_km']:.1f} km + elevated {v['bridge_route_km']:.1f} km, terminals {v['terminals_ha']:.1f} + {len(v['terminal_points'])} points")
     write_output("land", {"roads": r, "subways": s, "d_central": D_CENTRAL, "d_list": list(D_LIST), "cell_m": CELL,
                           "map_error": MAP_ERROR, "surface_width_m": list(SURFACE_WIDTH)},
                  doc=__doc__, reads=["sources/opendata/"])

@@ -155,7 +155,7 @@ def hcm(limit_kmh, lanes, truck_share, occupancy=1.085):
 ROAD_CAP = {"h401": hcm(100, 8, 0.08, 1.16), **{k: hcm(90, P["lanes"], 0.05, 1.16) for k, P in GPOINTS.items()}}
 CAP = {
     "l1": 2 * read_output("model")["l1"]["capacity"],  # two branches, each scheduled for 28,000 an hour (wiki-line1)
-    "l2": read_output("model")["l2"]["capacity"],  # at Line 1's load per car (model.py)
+    "l2": read_output("model")["l2"]["capacity"],  # published: at capacity with almost 26,000 an hour (wiki-line2)
     **{k: ROAD_CAP[k]["people"] for k in ROAD_CAP},
 }
 
@@ -201,21 +201,21 @@ def peak_people(day, truck_share, site_in, site_out):
 for k, day, ts in (("h401", h401_weekday, 0.08), *((k, P["day"], 0.05) for k, P in GPOINTS.items())):
     alt = [peak_people(day, ts, a, b) for a, b in zip(STATIONS["in"], STATIONS["out"])]
     out[k]["peak_range"] = [min(alt + [out[k]["peak"]]), max(alt + [out[k]["peak"]])]
-# Subways: only period totals are counted, so the peak is the busiest period's hourly average (6-9 a.m. or 3-6 p.m.).
-# The busiest single hour is higher: at the same MTO stations, the busiest hour of each peak period carries up to
-# PEAK_HOUR_FACTOR x the period's average (inbound in the a.m., outbound in the p.m.). Range: the average to that.
-def hour_factor(site, hrs):
-    v = cvs_series(site, "Tot_Veh")
-    return max(v[h] for h in hrs) / (sum(v[h] for h in hrs) / len(hrs))
-PEAK_HOUR_FACTOR = max([hour_factor(s_, (6, 7, 8)) for s_ in STATIONS["in"]] + [hour_factor(s_, (15, 16, 17)) for s_ in STATIONS["out"]])
-out["peak_hour_factor"] = PEAK_HOUR_FACTOR
+# Subways: the cordon counts give only period totals, at points that are not the lines' busiest stretches, so the
+# chart's "peak" is the busiest period's hourly average there (6-9 a.m. or 3-6 p.m.). The tile shows instead the
+# published peak-hour riders on each line's busiest stretch (model.py: Line 1 at or above its scheduled 28,000,
+# Line 2 almost 26,000, both 2016-2019), against one track's capacity. No range: single published figures.
+_M = read_output("model")
 for k in ("l1", "l2"):
-    out[k]["peak_range"] = [out[k]["peak"], out[k]["peak"] * PEAK_HOUR_FACTOR]
+    out[k]["peak_range"] = [out[k]["peak"], out[k]["peak"]]
+    out[k]["peak_published"] = _M[k]["peak_riders"]
+    out[k]["capacity_one_track"] = _M[k]["capacity"]
+    out[k]["cordon_peak_share"] = out[k]["peak"] / out[k]["capacity"]
 # Capacity ranges: roads from the HCM capacity down to the flow out of a queue (in the report); Line 1's is the TTC's
-# scheduled figure; Line 2's assumes its T1 cars hold as many as Line 1's Toronto Rockets, which have open gangways, so
-# its range runs down 10% (ASSUMPTION).
-out["l1"]["capacity_range"] = [CAP["l1"], CAP["l1"]]
-out["l2"]["capacity_range"] = [CAP["l2"] * 0.9, CAP["l2"]]
+# scheduled figure; Line 2's runs from its a.m.-peak trains × Line 1's people per train (model.py) to its published
+# figure.
+out["l1"]["capacity_range"] = [_M["l1"]["capacity"], _M["l1"]["capacity"]]
+out["l2"]["capacity_range"] = sorted([_M["l2"]["capacity_trains"], _M["l2"]["capacity"]])
 write_output("hourly", out, doc=__doc__, reads=["sources/hourly/"])
 
 for k in ("l1", "l2", "h401", *GPOINTS):

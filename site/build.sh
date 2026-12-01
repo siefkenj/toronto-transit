@@ -17,14 +17,27 @@ fonts=(--root . --ignore-system-fonts --font-path report/fonts)
 
 rm -rf "$out"
 mkdir -p "$out"
-# The HTML export warns about layout it leaves to the stylesheet (spacing, alignment, page setup);
-# those warnings are expected, so they are filtered out. Anything else is shown.
-typst compile "${fonts[@]}" --features html --format html "$report" "$out/index.html" 2>&1 \
-    | grep -v -e 'html export is under active development' -e 'its behaviour may change at any time' \
-        -e 'do not rely on this feature' -e 'see https://github.com/typst/typst/issues/5512' \
-        -e 'was ignored during HTML export' -e 'set rule was ignored' -e '┌─' -e '│' -e '^$' \
-    || true
-[ -s "$out/index.html" ] || { echo "error: the page did not build" >&2; exit 1; }
+# Typst notes on every build of the page that its HTML export is experimental. That is expected and
+# Typst has no switch for it, so that one block (up to the blank line after it) is filtered out;
+# every other warning is shown in full. (The report keeps PDF-only layout out of the page, so it has none.)
+color=never
+[ -t 2 ] && color=always
+page() { # page <output file> [typst args...]
+    local file="$1"
+    shift
+    typst --color "$color" compile "${fonts[@]}" "$@" --features html --format html "$report" "$file" 2>&1 \
+        | awk '/html export is under active development/ { skip = 1 } !skip { print } skip && /^[[:space:]]*$/ { skip = 0 }' >&2 \
+        || true
+    [ -s "$file" ] || { echo "error: $file did not build" >&2; exit 1; }
+}
+page "$out/index.html"
+# One page per other year on the usage-year slider (the default year is index.html); main.ts swaps their text in.
+# The years come from the model's output (data-analysis/model.py; run_all.py computes each).
+years=$(python3 -c 'import json; s = json.load(open("data-analysis/output/model.json"))["usage_year"]["slider"]
+print(" ".join(str(y) for y in s["years"] if y != s["default"]))')
+for year in $years; do
+    page "$out/year-$year.html" --input "year=$year"
+done
 typst compile "${fonts[@]}" "$report" "$out/$pdf"
 cp site/favicon.svg "$out/"
-echo "Built the page and the PDF in $out/"
+echo "Built the page (and one per usage year: $years) and the PDF in $out/"

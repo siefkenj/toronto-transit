@@ -27,3 +27,9 @@ Statistics Canada annual CPI (2002=100): statcan.gc.ca blocks automated download
   Used the identical StatCan series republished by the BC Data Catalogue: ../cpi-annual-statcan-via-bc.csv
   Key values: 1954 14.1; 1956 14.3; 1963 16.1; 1966 17.5; 1968 18.8; 1974 26.2; 1978 36.6; 1980 44.0;
   1996 88.9; 2010 116.5; 2017 130.4; 2024 160.9.
+
+FSRA (Financial Services Regulatory Authority of Ontario), "Your average premium":
+  https://www.fsrao.ca/consumers/auto-insurance/understanding-auto-insurance-rates/your-average-premium
+  fsrao.ca refuses automated downloads (HTTP 403); the page's text was copied in a browser and is saved as
+  ../cars/fsra-your-average-premium.txt. Average annual private passenger premium, all vehicles insured in Ontario
+  over the past 12 months, as of October 2024: Ontario $2,006; GTA $2,638.
