@@ -52,12 +52,12 @@
     ext-parts: (([Advertising and rents], R.ads_rents), (["Free" parking], R.park_free)),
     // what the budget buys
     parts: if road {
-      (([Construction], X.ry.amort_hist), ([Repairs and replacement], X.ry.rehab), ([Operations and upkeep], X.ry.om))
+      (([Construction], X.ry.amort_hist), ([Renewal], X.ry.rehab), ([Operations], X.ry.om))
     } else {
       (
         ([Construction], X.ry.amort_hist),
-        ([Repairs and replacement], X.ry.renewal),
-        ([Operations and upkeep], X.ry.opex),
+        ([Renewal], X.ry.renewal),
+        ([Operations], X.ry.opex),
         ([Commuter lots], X.parking.ry),
       )
     },
@@ -164,8 +164,7 @@
           col: 2,
           fill: c-bar,
           val: v,
-          // the two longer names wrap onto a second line
-          lines: if n in ([Repairs and replacement], [Operations and upkeep]) { 2 } else { 1 },
+          lines: 1,
           ..jlab(n, v),
         )),
       ..if road {
@@ -303,9 +302,9 @@
       )
     })
   }
-  let sub-labels = (direct-label: [Your direct cost (tickets)], ext-label: [Outside money (advertising)])
+  let sub-labels = (direct-label: [Your direct cost (fares)], ext-label: [Outside money (advertising)])
   let exp-labels = (
-    direct-label: [Your direct cost (parking, fuel fees, maintenance)],
+    direct-label: [Your direct cost (fuel and its taxes, upkeep, parking)],
     ext-label: [Outside money (free parking)],
   )
   let tiles = if by-corridor {

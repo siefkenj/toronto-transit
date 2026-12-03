@@ -2,62 +2,77 @@
 # Where a source has a local copy in sources/, its key is that file's name (without the extension), so
 # @ttc-2024-boardings is sources/ttc-2024-boardings.html and its text is sources/text/ttc-2024-boardings.txt.
 # Organizations are written as {name: ...} so that "City of Toronto" is not read as a person called Toronto.
+# Dates: the publication or last-updated date the source shows (for Wikipedia, the last edit before it was read). A
+# statistics page or data set with no such date takes the year it covers, as its title says ("Operating statistics
+# 2019": 2019); one that is refreshed continuously takes the year of the copy used. A source with none of these has no
+# date, and its citations show none.
 
 # ---------- TTC: ridership, budgets, operations ----------
 ttc-2024-boardings:
   type: report
   title: "Operating statistics 2024: Boardings"
   author: {name: "Toronto Transit Commission"}
+  date: 2024
   url: {value: "https://www.ttc.ca/transparency-and-accountability/Operating-Statistics/Operating-Statistics---2024/2024-Boardings", date: 2026-11-28}
 ttc-2024-conventional:
   type: report
   title: "Operating statistics 2024: Conventional system"
   author: {name: "Toronto Transit Commission"}
+  date: 2024
   url: {value: "https://www.ttc.ca/transparency-and-accountability/Operating-Statistics/Operating-Statistics---2024/Conventional-System", date: 2026-11-28}
 ttc-2019-conventional:
   type: report
   title: "Operating statistics 2019: Conventional system"
   author: {name: "Toronto Transit Commission"}
+  date: 2019
   url: {value: "https://www.ttc.ca/transparency-and-accountability/Operating-Statistics/Operating-Statistics---2019/Conventional-System", date: 2026-11-29}
 ttc-2016-conventional:
   type: report
   title: "Operating statistics 2016: Conventional system"
   author: {name: "Toronto Transit Commission"}
+  date: 2016
   url: {value: "https://www.ttc.ca/transparency-and-accountability/Operating-Statistics/operating-statistics-2016/conventional-system", date: 2026-11-29}
 ttc-2017-conventional:
   type: report
   title: "Operating statistics 2017: Conventional system"
   author: {name: "Toronto Transit Commission"}
+  date: 2017
   url: {value: "https://www.ttc.ca/transparency-and-accountability/Operating-Statistics/operating-statistics---2017/conventional-system", date: 2026-11-29}
 ttc-2018-conventional:
   type: report
   title: "Operating statistics 2018: Conventional system"
   author: {name: "Toronto Transit Commission"}
+  date: 2018
   url: {value: "https://www.ttc.ca/transparency-and-accountability/Operating-Statistics/Operating-Statistics---2018/Conventional-System", date: 2026-11-29}
 ttc-2020-conventional:
   type: report
   title: "Operating statistics 2020: Conventional system"
   author: {name: "Toronto Transit Commission"}
+  date: 2020
   url: {value: "https://www.ttc.ca/transparency-and-accountability/Operating-Statistics/Operating-Statistics---2020/Conventional-System", date: 2026-11-29}
 ttc-2021-conventional:
   type: report
   title: "Operating statistics 2021: Conventional system"
   author: {name: "Toronto Transit Commission"}
+  date: 2021
   url: {value: "https://www.ttc.ca/transparency-and-accountability/Operating-Statistics/Operating-Statistics---2021/Conventional-System", date: 2026-11-29}
 ttc-2022-conventional:
   type: report
   title: "Operating statistics 2022: Conventional system"
   author: {name: "Toronto Transit Commission"}
+  date: 2022
   url: {value: "https://www.ttc.ca/transparency-and-accountability/Operating-Statistics/Operating-Statistics---2022/Conventional-System", date: 2026-11-29}
 ttc-2023-conventional:
   type: report
   title: "Operating statistics 2023: Conventional system"
   author: {name: "Toronto Transit Commission"}
+  date: 2023
   url: {value: "https://www.ttc.ca/transparency-and-accountability/Operating-Statistics/Operating-Statistics---2023/Conventional-System", date: 2026-11-29}
 ttc-2025-conventional:
   type: report
   title: "Operating statistics 2025: Conventional system"
   author: {name: "Toronto Transit Commission"}
+  date: 2025
   url: {value: "https://www.ttc.ca/transparency-and-accountability/Operating-Statistics/Operating-Statistics---2025/Conventional-System", date: 2026-11-29}
 ttc-2024-yearend-254429:
   type: report
@@ -112,6 +127,7 @@ transittoronto-5104:
   type: report
   title: "A history of subways on Bloor and Queen Streets"
   author: {name: "Transit Toronto"}
+  date: 2026-05-09
   url: {value: "https://transittoronto.ca/subway/5104.shtml", date: 2026-11-28}
 canadian-encyclopedia-toronto-subway:
   type: report
@@ -143,41 +159,49 @@ wiki-line1:
   type: report
   title: "Line 1 Yonge–University"
   author: {name: "Wikipedia"}
+  date: 2026-11-24
   url: {value: "https://en.wikipedia.org/wiki/Line_1_Yonge%E2%80%93University", date: 2026-11-28}
 wiki-line2:
   type: report
   title: "Line 2 Bloor–Danforth"
   author: {name: "Wikipedia"}
+  date: 2026-11-22
   url: {value: "https://en.wikipedia.org/wiki/Line_2_Bloor%E2%80%93Danforth", date: 2026-11-28}
 wiki-yonge-ext-1974:
   type: report
   title: "Yonge subway extension (1974)"
   author: {name: "Wikipedia"}
+  date: 2026-11-24
   url: {value: "https://en.wikipedia.org/wiki/Yonge_subway_extension_(1974)", date: 2026-11-28}
 wiki-spadina-line:
   type: report
   title: "Spadina subway line"
   author: {name: "Wikipedia"}
+  date: 2026-11-24
   url: {value: "https://en.wikipedia.org/wiki/Spadina_subway_line", date: 2026-11-28}
 wiki-tysse:
   type: report
   title: "Toronto–York Spadina subway extension"
   author: {name: "Wikipedia"}
+  date: 2026-11-24
   url: {value: "https://en.wikipedia.org/wiki/Toronto%E2%80%93York_Spadina_subway_extension", date: 2026-11-28}
 wiki-401:
   type: report
   title: "Ontario Highway 401"
   author: {name: "Wikipedia"}
+  date: 2026-11-27
   url: {value: "https://en.wikipedia.org/wiki/Ontario_Highway_401", date: 2026-11-28}
 wiki-gardiner:
   type: report
   title: "Gardiner Expressway"
   author: {name: "Wikipedia"}
+  date: 2026-11-24
   url: {value: "https://en.wikipedia.org/wiki/Gardiner_Expressway", date: 2026-11-28}
 wiki-dvp:
   type: report
   title: "Don Valley Parkway"
   author: {name: "Wikipedia"}
+  date: 2026-11-26
   url: {value: "https://en.wikipedia.org/wiki/Don_Valley_Parkway", date: 2026-11-28}
 wiki-line4-sheppard:
   type: report
@@ -193,6 +217,7 @@ wiki-yonge-north:
   type: report
   title: "Yonge North Subway Extension"
   author: {name: "Wikipedia"}
+  date: 2026-11-24
   url: {value: "https://en.wikipedia.org/wiki/Yonge_North_Subway_Extension", date: 2026-11-28}
 wiki-ontario-line:
   type: report
@@ -203,6 +228,7 @@ wiki-scarborough-ext:
   type: report
   title: "Scarborough Subway Extension"
   author: {name: "Wikipedia"}
+  date: 2026-11-24
   url: {value: "https://en.wikipedia.org/wiki/Scarborough_Subway_Extension", date: 2026-11-28}
 
 # ---------- Line 2 trains and signalling ----------
@@ -243,11 +269,13 @@ toronto-ccbf:
   type: report
   title: "Canada Community-Building Fund"
   author: {name: "City of Toronto"}
+  date: 2026-05-25
   url: {value: "https://www.toronto.ca/city-government/accountability-operations-customer-service/city-administration/city-managers-office/intergovernmental-affairs/canada-community-building-fund", date: 2026-11-28}
 toronto-about-gardiner:
   type: report
   title: "About the Gardiner Expressway"
   author: {name: "City of Toronto"}
+  date: 2019-02-08
   url: {value: "https://www.toronto.ca/services-payments/streets-parking-transportation/road-maintenance/bridges-and-expressways/expressways/gardiner-expressway/about-the-gardiner-expressway", date: 2026-11-28}
 toronto-83671-road-pricing-2015:
   type: report
@@ -347,11 +375,13 @@ geotab-407-vs-401:
   type: report
   title: "Travel time vs. toll costs: A traffic case study of Toronto's 407 and 401"
   author: {name: "Geotab"}
+  date: 2025-03-03
   url: {value: "https://altitude.geotab.com/news-and-releases/comparing-torontos-407-and-401/", date: 2026-11-28}
 geotab-gardiner-follow-up:
   type: report
   title: "Following up on the Gardiner Expressway renovation project with commercial vehicle insights"
   author: {name: "Geotab"}
+  date: 2025-06-06
   url: {value: "https://altitude.geotab.com/news-and-releases/gardiner-expressway-follow-up-report/", date: 2026-11-28}
 etr407-2024-results:
   type: web
@@ -365,18 +395,21 @@ cpi-annual-statcan-via-bc:
   type: report
   title: "Consumer Price Index, annual average, Canada (2002 = 100)"
   author: {name: "Statistics Canada"}
+  date: 2026-01
   publisher: BC Data Catalogue
   url: {value: "https://catalogue.data.gov.bc.ca/dataset/2c75c627-3eb6-41ee-bb54-7b089eade484", date: 2026-11-28}
 cpi-monthly-boc:
   type: report
   title: "Total CPI, Canada, monthly (series V41690973)"
   author: {name: "Bank of Canada"}
+  date: 2026
   publisher: Valet API (Statistics Canada data)
   url: {value: "https://www.bankofcanada.ca/valet/observations/V41690973/json", date: 2026-11-30}
 ontario-fuel-prices:
   type: report
   title: "Motor fuel prices"
   author: {name: "Government of Ontario"}
+  date: 2026
   url: {value: "https://www.ontario.ca/page/motor-fuel-prices", date: 2026-12-01}
 ontario-budget-2025-ch1b:
   type: report
@@ -412,11 +445,13 @@ caa-driving-costs-2025:
   type: report
   title: "Driving costs calculator: Ontario results for the 2025 Toyota Corolla, Toyota RAV4, Honda Civic and Honda CR-V"
   author: {name: "Canadian Automobile Association"}
+  date: 2025
   url: {value: "https://carcosts.caa.ca/results/ontario/2025_toyota_corolla", date: 2026-12-01}
 fsra-average-premium:
   type: report
   title: "Your average premium"
   author: {name: "Financial Services Regulatory Authority of Ontario"}
+  date: 2026
   url: {value: "https://www.fsrao.ca/consumers/auto-insurance/understanding-auto-insurance-rates/your-average-premium", date: 2026-12-01}
 
 # ---------- Parking ----------
@@ -469,24 +504,28 @@ mto-cvs-traffic-counts:
   title: "Commercial Vehicle Survey traffic counts"
   genre: "Data set"
   author: {name: "Ontario Ministry of Transportation"}
+  date: 2012
   url: {value: "https://icorridor-mto-on-ca.hub.arcgis.com/datasets/7882c0fdd4c54ca78ace56e0d7c7ea44_0/about", date: 2026-11-29}
 ontario-cordon-2016:
   type: report
   title: "Cordon data: Directional traffic counts"
   genre: "Data set"
   author: {name: "Government of Ontario"}
+  date: 2016
   url: {value: "https://data.ontario.ca/dataset/cordon-data-directional-traffic-counts", date: 2026-11-29}
 mto-car-speeds-2016:
   type: report
   title: "Average car travel speed and performance indices"
   genre: "Data set"
   author: {name: "Ontario Ministry of Transportation"}
+  date: 2016
   url: {value: "https://data.ontario.ca/dataset/average-car-travel-speed", date: 2026-11-29}
 toronto-bluetooth-2016:
   type: report
   title: "Travel times: Bluetooth"
   genre: "Data set"
   author: {name: "City of Toronto"}
+  date: 2016
   url: {value: "https://open.toronto.ca/dataset/travel-times-bluetooth/", date: 2026-11-29}
 caa-bottlenecks-2017:
   type: report
@@ -529,48 +568,56 @@ toronto-property-boundaries:
   title: "Property boundaries"
   genre: "Data set"
   author: {name: "City of Toronto"}
+  date: 2026
   url: {value: "https://open.toronto.ca/dataset/property-boundaries/", date: 2026-11-30}
 toronto-centreline:
   type: report
   title: "Toronto Centreline (TCL)"
   genre: "Data set"
   author: {name: "City of Toronto"}
+  date: 2026
   url: {value: "https://open.toronto.ca/dataset/toronto-centreline-tcl/", date: 2026-11-30}
 toronto-traffic-volumes:
   type: report
   title: "Traffic volumes: Midblock vehicle speed, volume and classification counts"
   genre: "Data set"
   author: {name: "City of Toronto"}
+  date: 2026
   url: {value: "https://open.toronto.ca/dataset/traffic-volumes-midblock-vehicle-speed-volume-and-classification-counts/", date: 2026-11-30}
 toronto-ttc-subway-delay:
   type: report
   title: "TTC subway delay data (2019)"
   genre: "Data set"
   author: {name: "City of Toronto"}
+  date: 2019
   url: {value: "https://open.toronto.ca/dataset/ttc-subway-delay-data/", date: 2026-11-30}
 toronto-ptc-trips:
   type: report
   title: "Private transportation companies: Summary and trip data (2024)"
   genre: "Data set"
   author: {name: "City of Toronto"}
+  date: 2024
   url: {value: "https://open.toronto.ca/dataset/private-transportation-companies-summary-and-trip-data/", date: 2026-11-30}
 toronto-neighbourhoods:
   type: report
   title: "Neighbourhoods"
   genre: "Data set"
   author: {name: "City of Toronto"}
+  date: 2026
   url: {value: "https://open.toronto.ca/dataset/neighbourhoods/", date: 2026-12-01}
 toronto-neighbourhood-profiles:
   type: report
   title: "Neighbourhood profiles (2021 Census)"
   genre: "Data set"
   author: {name: "City of Toronto"}
+  date: 2021
   url: {value: "https://open.toronto.ca/dataset/neighbourhood-profiles/", date: 2026-12-01}
 osm:
   type: report
   title: "OpenStreetMap"
   genre: "Data set"
   author: {name: "OpenStreetMap contributors"}
+  date: 2026
   url: {value: "https://www.openstreetmap.org/copyright", date: 2026-11-30}
 
 # ---------- Funding streams and population ----------
@@ -606,6 +653,7 @@ transitcosts-final-report:
   type: report
   title: "Transit costs study: Final report"
   author: {name: "Transit Costs Project"}
+  date: 2023
   publisher: Marron Institute of Urban Management, New York University
   url: {value: "https://transitcosts.com/transit-costs-study-final-report/", date: 2026-11-28}
 levy-rolling-stock-2024:
@@ -633,6 +681,7 @@ sustainablehighways-cost-per-mile:
   type: report
   title: "Cost to build a mile of interstate"
   author: {name: "Sustainable Highways"}
+  date: 2026-08-11
   url: {value: "https://sustainablehighways.org/highways/cost-to-build-a-mile-of-interstate/", date: 2026-11-28}
 eu-road-infrastructure-costs-2008:
   type: report
@@ -657,6 +706,7 @@ ntd-2024:
   title: "National Transit Database: 2024 annual data (metrics, service and energy)"
   genre: "Data set"
   author: {name: "Federal Transit Administration"}
+  date: 2024
   url: {value: "https://data.transportation.gov/resource/ekg5-frzt.json", date: 2026-11-28}
 dmg-cordon-2022-trends:
   type: report
@@ -668,12 +718,14 @@ tac-sureshan-401:
   type: report
   title: "Impact of intercity trucking on urban environment: Greater Toronto and Hamilton Area case study"
   author: "Sureshan, Selva"
+  date: 2009
   publisher: Transportation Association of Canada
   url: {value: "https://www.tac-atc.ca/wp-content/uploads/Sureshan.pdf", date: 2026-11-28}
 fhwa-vm1-2024:
   type: report
   title: "Highway statistics 2024, table VM-1"
   author: {name: "Federal Highway Administration"}
+  date: 2024
   url: {value: "https://www.fhwa.dot.gov/policyinformation/statistics/2024/pdf/vm1.pdf", date: 2026-11-28}
 flyvbjerg-2013-policy-planning:
   type: report
@@ -698,4 +750,5 @@ nrcan-cvs-2009:
   type: report
   title: "Canadian vehicle survey 2009"
   author: {name: "Natural Resources Canada"}
+  date: 2009
   url: {value: "https://oee.nrcan.gc.ca/publications/statistics/cvs/2009/chapter1.cfm", date: 2026-11-29}

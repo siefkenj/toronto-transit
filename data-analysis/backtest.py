@@ -228,7 +228,7 @@ test("fleet", "B", "Pricing a fleet from one order",
      "Per-car cost of the 2010 funding announcement (78 cars) × fleet size",
      [{"label": "Toronto Rocket: all 420 contracted cars", "est": tr_announce * 420, "act": tr_contract * 420, "where": "toronto",
        "note": "contract value excludes the TTC's own costs"}],
-     "No figure now: Line 1's trains are priced from these contracts. Kept as a test of B-grade rules")
+     "Used for no figure: Line 1's trains are priced from the contracts. Kept as a test of B-grade rules")
 
 # T11 (D): 1950s-60s Toronto expressway construction costs, leave-one-out
 hist = [("Gardiner, Humber–Don (1965, mostly elevated)", 103e6 * to24(1965), 13.5 * 6),
@@ -429,6 +429,15 @@ for _ in range(N):
         co2 = R["co2_cars_t"] * (vkm / R["vkm_B"]) * (1 - ts) / (1 - ts0) * ln(urnd, S["fuel"])
         for q, v in zip(GLANCE, (trips, pkm, co2, co2 * 1e3 / (trips * M / 480))):
             usage_sims[key][q].append(v)
+# The two subways together and the two expressways together (the report's combined glance chart): each draw's sum, so
+# the pair's range is narrower than the sum of its corridors' ranges. Also the average trip (passenger-km / trips).
+for pair, keys in (("subways", ("l1", "l2")), ("expressways", ("h401", "gdvp"))):
+    tot = {q: [sum(xs) for xs in zip(*(usage_sims[k][q] for k in keys))] for q in ("trips_M", "pkm_B", "co2_t")}
+    usage_sims[pair] = {
+        **tot,
+        "co2_kg_ry": [c * 1e3 / (t * M / 480) for c, t in zip(tot["co2_t"], tot["trips_M"])],
+        "trip_km": [p * 1000 / t for p, t in zip(tot["pkm_B"], tot["trips_M"])],
+    }
 mc["usage"] = {k: {q: summ(v) for q, v in qs.items()} for k, qs in usage_sims.items()}
 
 # All-in cost per trip: the simulated total, plus the traveller's own vehicle and parking. Drivers' car costs

@@ -41,6 +41,14 @@
 #let r10(x) = calc.round(x / 10) * 10
 #let usd10(x) = usd(r10(x))
 #let pct(x) = fmt(x * 100) + "%"
+// x rounded to n significant figures, with thousands separators: sig(753978) = "750,000", sig(4.56) = "4.6".
+#let sig(x, n: 2) = {
+  if x == 0 { return "0" }
+  let e = int(calc.floor(calc.log(calc.abs(x), base: 10)))
+  let dec = calc.max(0, n - 1 - e)
+  let p = calc.pow(10.0, e - n + 1)
+  fmt(if dec > 0 { x } else { calc.round(x / p) * p }, dec: dec)
+}
 // Scientific notation as a plain string, e.g. sci(23400000) = "2.3 × 10⁷" (Unicode superscripts work in chart labels too).
 // exp: write x with this power of ten (to compare several values at a glance); the mantissa keeps one decimal below 10.
 #let sci(x, dec: 1, exp: none) = {
@@ -83,8 +91,9 @@
 // major headings. The mode follows the colour: l1c and ttc are subways, hwy and gdc expressways.
 #let corridor-icons = (subway: read("graphics/icons/train-subway.svg"), road: read("graphics/icons/road.svg"))
 #let icon-mode(c) = if c == hwy or c == gdc { "road" } else { "subway" }
-#let corridor-icon(c, size: 0.9em) = {
-  let svg = corridor-icons.at(icon-mode(c)).replace("<svg ", "<svg fill=\"" + c.to-hex() + "\" ")
+// `mode` ("subway" or "road") picks the icon when the colour does not say, e.g. a black one for a whole mode.
+#let corridor-icon(c, size: 0.9em, mode: auto) = {
+  let svg = corridor-icons.at(if mode == auto { icon-mode(c) } else { mode }).replace("<svg ", "<svg fill=\"" + c.to-hex() + "\" ")
   let img = image(bytes(svg), format: "svg", height: size)
   // Charts are drawn as SVG even on the web page (target() is "paged" inside html.frame); outside them, the
   // stylesheet aligns the icon (.corridor-icon in site/style.css).
@@ -98,8 +107,10 @@
 // Indents a table row's label under the row above: 1em in the PDF; on the web page a span of that width (.indent in
 // site/style.css).
 #let indent = context if target() == "html" { html.elem("span", attrs: (class: "indent")) } else { h(1em) }
-// A corridor's name in its colour, with its icon in front: cname(hwy)[401]
-#let cname(c, body, size: 0.9em) = [#corridor-icon(c, size: size)#hspace(0.25em)#text(fill: c, body)]
+// A corridor's name in its colour, with its icon in front: cname(hwy)[401]. `mode` as in corridor-icon.
+#let cname(c, body, size: 0.9em, mode: auto) = [#corridor-icon(c, size: size, mode: mode)#hspace(
+    0.25em,
+  )#text(fill: c, body)]
 #let c-ops = rgb("#2f5d8a")
 #let c-renew = rgb("#6f9fcf")
 #let c-amort = rgb("#14283f")

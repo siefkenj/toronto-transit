@@ -1,6 +1,7 @@
-// Two figures of the report (@fig-glance, in "Usage": use and footprint; @fig-glance2, in "Commuter costs": cost and time), and the
-// tiles they are made of. The report imports glance-use-chart() and glance-cost-chart() and adds the captions;
-// compiling this file on its own shows both, for editing:
+// Three figures of the report, and the tiles they are made of: in "Usage", use and footprint of the subways and the
+// expressways together (@fig-glance-pair) and of the four corridors (@fig-glance); in "Commuter costs", cost and time
+// (@fig-glance2). The report imports glance-pair-chart(), glance-use-chart() and glance-cost-chart() and adds the
+// captions; compiling this file on its own shows all three, for editing:
 //   typst compile --root . --ignore-system-fonts --font-path report/fonts report/graphics/glance-charts.typ
 // (or open it in the Tinymist preview). Reads data-analysis/output/ (run data-analysis/run_all.py).
 #import "../lib.typ": *
@@ -104,13 +105,13 @@
 // Delays only ever lengthen a trip, so the range is one-sided.
 #let SD = output("subway_delays")
 #let drng(key, v) = (lo: v, hi: v + SD.at(key).extra_wait_min_per_trip)
-// rows: array of (name, c, v, lab, ext?, lo?, hi?, wv?). With gr (the four corridors' grades, in row order), each row
+// rows: array of (name, c, v, lab, ext?, lo?, hi?, wv?, mode?); mode picks the icon as in corridor-icon. With gr (the four corridors' grades, in row order), each row
 // without its own lo/hi gets a whisker for its grade around wv (default: ext if given, else v). No badges: the
 // whiskers show the uncertainty.
-// f formats the whisker ends (same unit as lab, which carries the unit).
-#let tile(title, unit, rows, note: none, grades: none, gr: none, f: x => fmt(x)) = block(
+// f formats the whisker ends (same unit as lab, which carries the unit). lw: the width of the names' column.
+#let tile(title, unit, rows, note: none, grades: none, gr: none, f: x => fmt(x), height: 138pt, lw: 40pt) = block(
   width: 100%,
-  height: 138pt,
+  height: height,
   breakable: false,
   inset: (x: 8pt, y: 6pt),
   radius: 4pt,
@@ -125,7 +126,6 @@
   #text(7pt, fill: luma(95), unit)
   #v(3pt)
   #layout(size => {
-    let lw = 40pt
     let vw = 66pt
     let W = size.width - lw - 4pt
     let w = W - vw - 2pt
@@ -152,7 +152,7 @@
       align: (right + top, left + top),
       ..rows
         .map(r => (
-          box(height: 7.5pt, align(horizon, text(weight: "semibold", cname(r.c, r.name)))),
+          box(height: 7.5pt, align(horizon, text(weight: "semibold", cname(r.c, r.name, mode: r.at("mode", default: auto))))),
           gbar(
             r.v,
             vmax,
@@ -185,16 +185,8 @@
 #let gr = (name: "G–DVP", c: gdc)
 #let avg-peak(x) = (tt(x.am.typical) + tt(x.pm.typical)) / 2
 #let avg-peak-ride(x) = (x.am.typical.ride + x.pm.typical.ride) / 2
-// The CO2-per-year tile writes every value with the power of ten of the smallest one.
-#let co2e = int(calc.floor(calc.log(
-  calc.min(L1.co2_t, L.co2_t, H.co2_cars_t, G.co2_cars_t) * 1000,
-  base: 10,
-)))
-#let co2r(key) = (
-  sci(MC.usage.at(key).co2_t.p10 * 1000, exp: co2e)
-    + "–"
-    + sci(MC.usage.at(key).co2_t.p90 * 1000, exp: co2e)
-)
+// a corridor's likely range of CO2 per year, in tonnes
+#let co2r(key) = sig(MC.usage.at(key).co2_t.p10) + "–" + sig(MC.usage.at(key).co2_t.p90)
 
 // Use and environmental footprint of the four corridors (@fig-glance).
 #let glance-use-chart() = {
@@ -293,38 +285,36 @@
       ),
       tile(
         [CO#sub[2] per year],
-        [kg CO#sub[2]e (roads: cars only)],
+        [tonnes of CO#sub[2]e (roads: cars only)],
         (
           (
             ..l1r,
             v: L1.co2_t / 1000,
             ..urng("l1", "co2_t", k: 1e-3),
-            lab: sci(L1.co2_t * 1000, exp: co2e) + " kg",
+            lab: sig(L1.co2_t) + " t",
           ),
           (
             ..l2r,
             v: L.co2_t / 1000,
             ..urng("l2", "co2_t", k: 1e-3),
-            lab: sci(L.co2_t * 1000, exp: co2e) + " kg",
+            lab: sig(L.co2_t) + " t",
           ),
           (
             ..hr,
             v: H.co2_cars_t / 1000,
             ..urng("h401", "co2_t", k: 1e-3),
-            lab: sci(H.co2_cars_t * 1000, exp: co2e) + " kg",
+            lab: sig(H.co2_cars_t) + " t",
           ),
           (
             ..gr,
             v: G.co2_cars_t / 1000,
             ..urng("gdvp", "co2_t", k: 1e-3),
-            lab: sci(G.co2_cars_t * 1000, exp: co2e) + " kg",
+            lab: sig(G.co2_cars_t) + " t",
           ),
         ),
-        note: [Trucks add ≈#sci(H.co2_trucks_t * 1000, exp: co2e) kg on the 401 and ≈#sci(
-            G.co2_trucks_t * 1000,
-            exp: co2e,
-          ) kg on the Gardiner–DVP. Subways run on Ontario's grid.],
-        f: x => sci(x * 1e6, exp: co2e),
+        note: [Trucks add ≈#sig(H.co2_trucks_t) t on the 401 and ≈#sig(G.co2_trucks_t) t on the
+          Gardiner–DVP. Subways run on Ontario's grid.],
+        f: x => sig(x * 1000),
         gr: ("C", "C", "B", "B"),
       ),
       tile(
@@ -351,12 +341,102 @@
             lab: fmt(G.co2_kg_per_ry) + " kg",
           ),
         ),
-        note: [Per passenger-km: #sci(L1.co2_g_per_pkm / 1000) / #sci(L.co2_g_per_pkm / 1000) kg by
-          subway vs ≈#sci(H.co2_g_per_pkm / 1000) kg by car.],
+        note: [Per passenger-km: #sig(L1.co2_g_per_pkm) / #sig(L.co2_g_per_pkm) g by subway vs
+          ≈#sig(H.co2_g_per_pkm) g by car.],
         f: x => fmt(x),
         gr: ("C", "C", "C", "C"),
       ),
     )
+}
+
+// The subways together and the expressways together: use and footprint (@fig-glance-pair). In the colours of the
+// table under it ("Subways and expressways together"). Ranges: each draw's sum of the corridors (backtest.py).
+#let sr = (name: "Subways", c: ttc, mode: "subway")
+#let er = (name: "Expressways", c: hwy, mode: "road")
+#let glance-pair-chart() = {
+  let ptile = tile.with(height: 80pt, lw: 64pt)
+  let U = MC.usage
+  let sw = (
+    trips: L1.boardings_M + L.boardings_M,
+    pkm: (L1.pkm_M + L.pkm_M) / 1000,
+    co2: L1.co2_t + L.co2_t,
+    land: L1.land_km2 + L.land_km2,
+  )
+  let ex = (
+    trips: H.car_trips_M + G.car_trips_M,
+    pkm: H.car_pkm_B + G.car_pkm_B,
+    co2: H.co2_cars_t + G.co2_cars_t,
+    land: H.land_km2 + G.land_km2,
+  )
+  // the land measurement's range for the pair: each corridor's range per km times its length, added
+  let land-rng(xs) = {
+    let r(i) = xs.map(x => x.land_km2_per_km_range.at(i) * x.land_km2 / x.land_km2_per_km).sum()
+    (lo: r(0), hi: r(1))
+  }
+  tilegrid(
+    ptile(
+      [Trips per year],
+      [millions of one-way trips],
+      (
+        (..sr, v: sw.trips, ..urng("subways", "trips_M"), lab: fmt(sw.trips) + " M"),
+        (..er, v: ex.trips, ..urng("expressways", "trips_M"), lab: fmt(ex.trips) + " M"),
+      ),
+    ),
+    ptile(
+      [Distance travelled],
+      [billions of passenger-km per year],
+      (
+        (..sr, v: sw.pkm, ..urng("subways", "pkm_B"), lab: fmt(sw.pkm, dec: 2) + " B"),
+        (..er, v: ex.pkm, ..urng("expressways", "pkm_B"), lab: fmt(ex.pkm, dec: 2) + " B"),
+      ),
+      f: x => fmt(x, dec: 2),
+    ),
+    ptile(
+      [Average trip],
+      [km per one-way trip (passenger-km ÷ trips)],
+      (
+        (..sr, v: sw.pkm * 1000 / sw.trips, ..urng("subways", "trip_km"), lab: fmt(
+          sw.pkm * 1000 / sw.trips,
+          dec: 1,
+        ) + " km"),
+        (..er, v: ex.pkm * 1000 / ex.trips, ..urng("expressways", "trip_km"), lab: fmt(
+          ex.pkm * 1000 / ex.trips,
+          dec: 1,
+        ) + " km"),
+      ),
+      f: x => fmt(x, dec: 1),
+    ),
+    ptile(
+      [Land],
+      [km² of above-ground land (roads: all traffic)],
+      (
+        (..sr, v: sw.land, ..land-rng((L1, L)), lab: fmt(sw.land, dec: 2) + " km²"),
+        (..er, v: ex.land, ..land-rng((H, G)), lab: fmt(ex.land, dec: 1) + " km²"),
+      ),
+      f: x => fmt(x, dec: 1),
+    ),
+    ptile(
+      [CO#sub[2] per year],
+      [tonnes of CO#sub[2]e (roads: cars only)],
+      (
+        (..sr, v: sw.co2 / 1000, ..urng("subways", "co2_t", k: 1e-3), lab: sig(sw.co2) + " t"),
+        (..er, v: ex.co2 / 1000, ..urng("expressways", "co2_t", k: 1e-3), lab: sig(ex.co2) + " t"),
+      ),
+      f: x => sig(x * 1000),
+    ),
+    ptile(
+      [CO#sub[2] per rider-year],
+      [kg CO#sub[2]e per rider-year (#RY one-way trips)],
+      (
+        (..sr, v: sw.co2 * 1000 / (sw.trips * 1e6 / RY), ..urng("subways", "co2_kg_ry"), lab: fmt(
+          sw.co2 * 1000 / (sw.trips * 1e6 / RY),
+        ) + " kg"),
+        (..er, v: ex.co2 * 1000 / (ex.trips * 1e6 / RY), ..urng("expressways", "co2_kg_ry"), lab: fmt(
+          ex.co2 * 1000 / (ex.trips * 1e6 / RY),
+        ) + " kg"),
+      ),
+    ),
+  )
 }
 
 // Cost and travel time of the four corridors (@fig-glance2).
@@ -537,6 +617,8 @@
 #set text(font: "Libertinus Serif", size: 10.5pt, lang: "en")
 // A stand-in for the report section a tile note cites, so the preview compiles.
 #hide(place[#heading(numbering: "1.1", outlined: false)[Ride-hailing] <ridehail>])
+#glance-pair-chart()
+#v(24pt)
 #glance-use-chart()
 #v(24pt)
 #glance-cost-chart()

@@ -39,14 +39,17 @@
 // ---------- shared definitions (used by several sections) ----------
 #let TM = d.time
 #let tt(t) = t.ride + t.wait
-#import "graphics/glance-charts.typ": co2e, co2r, glance-cost-chart, glance-use-chart
-#let gl-caption = [Whiskers show likely ranges, each built from that figure's own inputs
-  (@whiskers). Peak use (solid) and capacity (dotted) are the published peak-hour figures for each
-  subway line's busiest stretch (one track, 2016–2019) and the busiest counted points of the roads:
-  the 401 at Weston Rd and the Gardiner east of Hwy 427. Every value is an estimate (≈). Road
-  figures are for car occupants unless noted (2024 costs in 2026 \$; #usage-adj usage and
-  pre-pandemic road speeds, @usage-year). Methods: travel time in @travel-time; ridership, capacity,
-  land and CO#sub[2] in @glance-methods.]
+#import "graphics/glance-charts.typ": co2r, glance-cost-chart, glance-pair-chart, glance-use-chart
+// the captions of @fig-glance (use) and @fig-glance2 (cost and time), which share their first sentence
+#let gl-whiskers = [Whiskers show likely ranges, each built from that figure's own inputs (@whiskers).
+  Every value is an estimate (≈).]
+#let gl-use-caption = [#gl-whiskers Peak use (solid) and capacity (dotted) are the published peak-hour
+  figures for each subway line's busiest stretch (one track, 2016–2019) and the busiest counted points
+  of the roads: the 401 at Weston Rd and the Gardiner east of Hwy 427. Road figures are for car
+  occupants unless noted (#usage-adj usage, @usage-year). Methods: @glance-methods.]
+#let gl-cost-caption = [#gl-whiskers Road figures are for car occupants (2024 costs in 2026 \$ at
+  #usage-adj usage, and pre-pandemic road speeds; @usage-year). Methods: costs in @totals, travel
+  time in @travel-time.]
 #let rng(x) = usd10(x.p10) + "–" + usd10(x.p90)
 #let rngt(x) = usd(x.p10 / RY, dec: 2) + "–" + usd(x.p90 / RY, dec: 2)
 #let GF = output("gta_flows")
@@ -85,7 +88,7 @@
 )
 // One panel: people per hour (left axis, corridor colour) and average speed (right axis, dark grey).
 // The two scales are tied so that their gridlines coincide: 20k people/h ↔ 40 km/h.
-#let hourpanel(key, title, sub, c, W: 172pt, Hh: 84pt, ymax: 60000, smax: 120) = {
+#let hourpanel(key, title, sub, c, W: 172pt, Hh: 72pt, ymax: 60000, smax: 120) = {
   let D = HR.at(key)
   let x(h) = h / 24 * W
   let y(v) = Hh - calc.min(v, ymax) / ymax * Hh
@@ -228,8 +231,10 @@
 )
 #let doc-full-title = doc-title + ": " + doc-subtitle-text // the PDF's metadata and the browser tab
 #let doc-short-title = "Subways vs. Expressways" // the PDF's page header and the web page's top bar
-#let doc-blurb = [Construction (amortized), renewal and operating costs; who pays them; and how much
-  of each number is actually published. All figures in #d.dollars.year Canadian dollars.]
+#let doc-blurb = [A comparison of the direct monetary costs (fares, etc.) and indirect costs
+  (taxes, government-funded construction) for commuting via the subway or expressway. Costs include
+  construction (amortized), renewal and operating costs, ticketing and parking, etc. (_Figures in
+  #d.dollars.year Canadian dollars._)]
 // The web page's description for search engines and link previews (plain text).
 #let doc-description = (
   "Cost per trip and per rider-year of "
@@ -239,7 +244,7 @@
     + " Canadian dollars: who pays, how transparent each number is, and how good the estimates are."
 )
 #let doc-status = "Draft estimate"
-#let doc-date = datetime(year: 2026, month: 11, day: 1)
+#let doc-date = datetime(year: 2026, month: 12, day: 2)
 #let doc-author = "Prepared with Claude"
 
 #set document(title: doc-full-title, author: doc-author, date: doc-date)
@@ -273,7 +278,29 @@
 #show heading.where(level: 2): set text(11pt)
 #show table: set text(font: "Fira Sans", size: 8.6pt)
 #show table: set par(justify: false)
-#show link: it => context if target() == "html" { it } else { text(fill: rgb("#1f4e8c"), it) }
+// Typed apostrophes become curly ones by themselves; this catches those in text from the data files and the
+// reference list ("the 407's").
+#show "'": "’"
+// Links and citations in the PDF: a clear mid blue (the web page styles its own). Citations are clickable but are
+// not link elements, so they need their own rule.
+#let link-blue = rgb("#1d63c4")
+#show link: it => context if target() == "html" { it } else { text(fill: link-blue, it) }
+#show cite: it => context if target() == "html" { it } else { text(fill: link-blue, it) }
+// One author's works cited together share the author: "(City of Toronto, 2021 [15], 2026 [22])". The citation style
+// (apa-numbered.csl) marks the start of each citation (U+2061), each author (between U+2062 and U+2063) and each
+// locator (U+2064); these rules remove the marks, keep the previous author in a state and drop a repeat of it.
+#let cite-author = state("cite-author", none) // none: the citation's first work; "": after a locator
+#show "\u{2061}": cite-author.update(none)
+#show "\u{2064}": cite-author.update("")
+#show regex("\u{2062}[^\u{2063}]*\u{2063}(, )?"): it => {
+  // the author, and ", " if a year follows
+  let (a, rest) = it.text.trim("\u{2062}", at: start).split("\u{2063}")
+  context {
+    let prev = cite-author.get()
+    if prev == none { a + rest } else if prev != a { "; " + a + rest } else if rest == "" { "," } else { rest }
+  }
+  cite-author.update(a)
+}
 #set table(
   stroke: (x, y) => if y == 0 { (bottom: 0.8pt) } else { (bottom: 0.3pt + luma(205)) },
   inset: (x: 5pt, y: 4pt),
@@ -285,6 +312,7 @@
   it
 }
 #show figure.caption: set text(font: "Fira Sans", size: 8.6pt)
+#show figure.caption: set align(left) // Typst centres a figure's caption with its body
 #set figure(gap: 0.8em)
 
 
@@ -592,7 +620,36 @@
   #pagebreak(weak: true)
 ]
 
-= Introduction <intro>
+= Introduction: The Corridors <intro>
+
+
+
+#import "graphics/corridor-map.typ": MAP, corridor-map, km
+#figure(
+  toggle(
+    "density",
+    [Show population density],
+    [Hide population density],
+    corridor-map(W: 320pt),
+    corridor-map(W: 320pt, density: true),
+  ),
+  caption: [The four corridors#context if target() == "html" [; the button overlays population
+      density] else [, without (top) and with (bottom) population density].
+    #corridor-icon(
+      black,
+      mode: "subway",
+    )#hspace(0.25em)Subways: TTC #text(fill: l1c)[Line 1] (#km(d.l1.length_km)) and #text(fill: ttc)[Line 2]
+    (#km(d.l2.length_km)).
+    #corridor-icon(black, mode: "road")#hspace(0.25em)Expressways: #text(fill: hwy)[Highway 401] (#km(
+      d.h401.route_km,
+    )) from Highway 427 to Kennedy Road; and the #text(fill: gdc)[Gardiner–Don Valley Parkway]
+    (#km(d.gdvp.route_km))
+    from Highway 427 along the lakeshore, then up the Don Valley to Highway 401.
+
+    Sources: Base map and subway lines © #cite(<osm>, form: "prose"), Open Database License. Expressways and
+    population density from the City of Toronto's open data @toronto-centreline @toronto-neighbourhoods
+    @toronto-neighbourhood-profiles, Open Government Licence – Toronto.],
+) <fig-map>
 
 Toronto is Canada's largest city, home to #fmt(GP.toronto / 1e6, dec: 1) million people in 2021, at
 the centre of a Greater Toronto Area (GTA) of #fmt(GP.gta / 1e6, dec: 1) million
@@ -614,31 +671,7 @@ drivers into downtown from the west and the north, as Line 1 does for riders.
 For each corridor, the report asks how many people it serves (@usage), what a year of commuting on
 it costs and who pays (@costs), and where it sits among all public transportation money in the GTA
 (@gta-flows). @method explains how the figures are built, and @data gives every input with its
-source and estimates how far off the results may be.
-
-#import "graphics/corridor-map.typ": MAP, corridor-map
-#figure(
-  toggle(
-    "density",
-    [Show population density],
-    [Hide population density],
-    corridor-map(W: 320pt),
-    corridor-map(W: 320pt, density: true),
-  ),
-  caption: [The four corridors. TTC Line 1 (Yonge–University: Vaughan Metropolitan Centre to Union
-    to Finch) and Line 2 (Bloor–Danforth: Kipling to Kennedy); Highway 401 from Highway 427 to
-    Kennedy Road; and the Gardiner–Don Valley Parkway, one road from Highway 427 along the lake and
-    up the Don Valley to Highway 401. Each corridor's length, as used throughout, is in brackets.
-    Grey: other motorways; dashed: the City of Toronto's boundary on land. North is up.
-    #context if target() == "html" [The button] else [The second map] adds the city's population
-    density: each of its 158 neighbourhoods' 2021 Census population spread over the part of it where
-    people live, leaving out the land OpenStreetMap shows as airports, parks, woods, cemeteries,
-    golf courses, and industrial and rail land (#pct(MAP.density.uninhabited.share_of_city_cells) of
-    the city), then smoothed over about 0.35 km. Map data © OpenStreetMap contributors (ODbL) @osm
-    and the City of Toronto's Toronto Centreline, Neighbourhoods and Neighbourhood Profiles (Open
-    Government Licence – Toronto) @toronto-centreline @toronto-neighbourhoods
-    @toronto-neighbourhood-profiles.],
-) <fig-map>
+source and estimates how far off the results may be. @takeaways sums up the findings in eight points.
 
 = Usage <usage>
 
@@ -657,6 +690,14 @@ on the road. A *rider-year* is #RY such trips, one person commuting both ways on
 #let exp-land = H.land_km2 + G.land_km2
 #let sub-co2 = L1.co2_t + L.co2_t
 #let exp-co2 = H.co2_cars_t + G.co2_cars_t
+
+#figure(
+  glance-pair-chart(),
+  caption: [Use and environmental footprint of the subways (Lines 1 + 2) and the expressways (the 401
+    stretch and the Gardiner–DVP) together. #gl-whiskers Road figures are for car occupants unless
+    noted (#usage-adj usage, @usage-year). Methods: @glance-methods.],
+) <fig-glance-pair>
+
 #table(
   columns: (2fr, 1.2fr, 1.4fr, 0.9fr),
   align: (left, right, right, right),
@@ -686,8 +727,8 @@ on the road. A *rider-year* is #RY such trips, one person commuting both ways on
   [#fmt(sub-land / exp-land, dec: 2)],
 
   [CO#sub[2]e (roads: cars only)],
-  [≈#sci(sub-co2 * 1000, exp: co2e) kg],
-  [≈#sci(exp-co2 * 1000, exp: co2e) kg],
+  [≈#sig(sub-co2) t],
+  [≈#sig(exp-co2) t],
   [#fmt(sub-co2 / exp-co2, dec: 3)],
 )
 
@@ -703,7 +744,7 @@ hour, against its capacity. The whiskers are likely ranges (@whiskers).
 
 #figure(
   glance-use-chart(),
-  caption: [Use and environmental footprint of the four corridors. #gl-caption],
+  caption: [Use and environmental footprint of the four corridors. #gl-use-caption],
 ) <fig-glance>
 
 == Through the day <usage-hourly>
@@ -766,14 +807,20 @@ these hourly flows are built, and why a road's counted flow never exceeds its ca
   },
   caption: [People per hour (coloured, left axis) and average speed (grey, right axis), by
     direction, on an average weekday. At these cordon points the subways' counted period averages
-    sit well under capacity (Line 1's busiest period averages #pct(HR.l1.peak / HR.l1.capacity) of
-    its two branches' capacity, Line 2's #pct(HR.l2.peak / HR.l2.capacity)), at the same speed all
+    sit well under capacity (Line 1’s busiest period averages #pct(HR.l1.peak / HR.l1.capacity) of
+    its two branches' capacity, Line 2’s #pct(HR.l2.peak / HR.l2.capacity)), at the same speed all
     day; on their busiest stretches both lines were full in the peak hour (@hourly), and both have
     room outside it. A road reaches its dotted capacity only while traffic moves at about 80% of
     free-flow speed; in the shaded hours it is slower, so it is queued and passes fewer people. The
     Gardiner's wide section east of Hwy 427 sits upstream of its three-lane bottleneck and never
     fills; at the bottleneck the flow reaches capacity, as on the 401 (@road-capacity). The roads'
-    hourly shapes are borrowed, so their curves are smoother than the real ones.],
+    hourly shapes are borrowed, so their curves are smoother than the real ones.
+
+    Sources: Subway riders, car occupancy and the 401’s hourly pattern and speeds from Ontario
+    @ontario-cordon-2016 @mto-cvs-traffic-counts @mto-car-speeds-2016, Open Government Licence –
+    Ontario. Road volumes from the City of Toronto @toronto-83671-road-pricing-2015 and Wikipedia
+    @wiki-401. Gardiner and DVP speeds from the City of Toronto @toronto-bluetooth-2016, Open
+    Government Licence – Toronto.],
 ) <fig-hourly>
 
 Over the counted 13 hours (6 a.m.–7 p.m.; @fig-hourly), the busiest point of Line 1 passes ≈#fmt(
@@ -782,11 +829,11 @@ Over the counted 13 hours (6 a.m.–7 p.m.; @fig-hourly), the busiest point of L
 ≈#fmt(calc.round(HR.h401.sixteen_h_people / 1000)) k people, the Gardiner ≈#fmt(calc.round(
   HR.g427.sixteen_h_people / 1000,
 )) k east of Hwy 427 and ≈#fmt(calc.round(HR.gspa.sixteen_h_people / 1000)) k at its downtown
-bottleneck, and the DVP ≈#fmt(calc.round(HR.dvp.sixteen_h_people / 1000)) k. The 401's busiest point
+bottleneck, and the DVP ≈#fmt(calc.round(HR.dvp.sixteen_h_people / 1000)) k. The 401’s busiest point
 carries more people over the day than either subway line's counted point, and it runs near capacity
 much longer. A pair of subway tracks has room for about #fmt(28000 / HR.h401.capacity, dec: 1)× the
-people of the 401's eight lanes each way at this, its widest and busiest point (Line 1's scheduled
-28,000 an hour; ≈#fmt(L1.capacity / H.capacity, dec: 1)× the 401's typical #fmt(
+people of the 401’s eight lanes each way at this, its widest and busiest point (Line 1’s scheduled
+28,000 an hour; ≈#fmt(L1.capacity / H.capacity, dec: 1)× the 401’s typical #fmt(
   H.lanes_per_dir,
   dec: 1,
 ) lanes), but outside the rush most of that room is empty.
@@ -795,18 +842,18 @@ people of the 401's eight lanes each way at this, its widest and busiest point (
 
 What does a year of commuting on each corridor cost, per person, and who pays for it? Every cost is
 counted, whoever pays it: construction (spread over the corridor's life), renewal and operations,
-and, for drivers, their own car and a parking space at the destination. Costs are 2024's, in 2026
+and, for drivers, their own car and a parking space at the destination. Costs are 2024’s, in 2026
 dollars, per rider-year of #RY one-way trips; @totals shows how the totals are built.
 
 == Subway and expressway <costs-agg>
 
-Over a year of commuting (#RY one-way trips), what does a trip cost, and who pays for it?
 @fig-trip-funding follows one rider-year by subway and one by expressway from three sources of money
 into what it pays for. Each is the average of its two corridors, weighted by how much each is used
 (its rider-years): the subway is #pct(SUB.weights.l1) Line 1 and the expressway #pct(
   EXP.weights.h401,
-) the 401. @fig-trip-dollars puts the two averages on one dollar scale, and @fig-trip-split (in
-@headline) gives the four corridors separately.
+) the 401. @fig-trip-dollars puts the two averages on one dollar scale. #context if target() == "html" [The button
+  in @fig-trip-funding] else [The second chart of @fig-trip-funding] shows the four corridors one by one,
+and @fig-trip-split (in @headline) compares them side by side.
 
 - *Your direct cost*: what you pay yourself. On the subway that is your fares (and, if you drive to
   the station, the commuter-lot fee). By car it is the car's running costs for the kilometres
@@ -1002,22 +1049,22 @@ totals down by component, add the driver's own costs, and split them by payer.
   [#rng(MC.h401.hist)],
   [#rng(MC.gdvp.hist)],
   [Stress-test range (assumptions pushed together)],
-  [#usd(L1.sens.range_hist.at(0)) – #usd(L1.sens.range_hist.at(1))],
-  [#usd(L.sens.range_hist.at(0)) – #usd(L.sens.range_hist.at(1))],
-  [#usd(S.h_range_hist.at(0)) – #usd(S.h_range_hist.at(1))],
-  [#usd(G.sens.range_hist.at(0)) – #usd(G.sens.range_hist.at(1))],
+  [#usd(L1.sens.range_hist.at(0))–#usd(L1.sens.range_hist.at(1))],
+  [#usd(L.sens.range_hist.at(0))–#usd(L.sens.range_hist.at(1))],
+  [#usd(S.h_range_hist.at(0))–#usd(S.h_range_hist.at(1))],
+  [#usd(G.sens.range_hist.at(0))–#usd(G.sens.range_hist.at(1))],
 )
 
 #text(size: 9pt, fill: luma(80))[Values are shown to the cent or dollar so the arithmetic can be
   followed. The *likely ranges* come from testing our estimating methods against published values
   (@backtest). There is an 80% chance the true value lies in the range if our estimates miss as
-  often and by as much as they did in those tests. The 401's range is the widest, because its 1960s
+  often and by as much as they did in those tests. The 401’s range is the widest, because its 1960s
   widening cost is unpublished and its trip length is assumed (tested on one road, the DVP;
   @bt-findings).]
 
 #figure(
   glance-cost-chart(),
-  caption: [Cost and travel time of the four corridors. #gl-caption],
+  caption: [Cost and travel time of the four corridors. #gl-cost-caption],
 ) <fig-glance2>
 
 #figure(
@@ -1096,7 +1143,7 @@ totals down by component, add the driver's own costs, and split them by payer.
               (
                 v: H.ry.om + H.ry.rehab + H.ry.amort_hist,
                 fill: c-ops,
-                name: [Operations + rehabilitation + construction (breakdown in @fig-401-zoom)],
+                name: [Operations + renewal + construction (breakdown in @fig-401-zoom)],
                 val: none,
               ),
               (v: H.ry.amort_repl - H.ry.amort_hist, fill: c-repl, dashed: true),
@@ -1143,6 +1190,10 @@ totals down by component, add the driver's own costs, and split them by payer.
     let sc = 0.04pt
     charttitle([All-in cost of one rider-year: corridor + own vehicle + parking at one end], [2026
       \$ per rider-year (480 one-way trips), as built · per trip = ÷ 480])
+    align(center, text(font: "Fira Sans", size: 7.5pt)[#swatch(c-ops, [Corridor]) #swatch(
+        c-priv,
+        [Car running],
+      ) #swatch(c-park, [Parking, one end]) #swatch(c-priv2, [Rest of ownership], dashed: true)])
     set align(left)
     v(8pt)
     let row(nm, c, X, car: true) = (
@@ -1357,7 +1408,7 @@ totals down by component, add the driver's own costs, and split them by payer.
         spends \$0 on either road],
     )
   },
-  caption: [Who pays each rider-year (historical basis), as shares of each corridor's cost. Line 1's
+  caption: [Who pays each rider-year (historical basis), as shares of each corridor's cost. Line 1’s
     rider share includes \$#fmt(L1.pay_detail_ry.hist_riders) of 1950s construction paid from TTC
     fares. "TTC revenue" is the TTC's own non-fare income (advertising, parking, rents): like fares,
     it is not public money. "Other public" is TTC reserves and minor capital sources. For the roads,
@@ -1384,8 +1435,14 @@ elsewhere).
   caption: [Top: public money for transportation, by payer, place, mode and corridor. Bottom:
     Ontario's population down to the people who use the corridors. Percentages are shares of the
     GTA's. Corridor users are full-time-commuter equivalents and overlap. The rest of Ontario's
-    money leaves out its municipalities' own, which the diagram does not follow. Sources and
-    estimates: @gta-data.],
+    money leaves out its municipalities' own, which the diagram does not follow. Methods:
+    @gta-data.
+
+    Sources: Municipal spending from Ontario's Financial Information Returns @fir2024, Open
+    Government Licence – Ontario. Provincial and federal spending from the Ontario budget
+    @ontario-budget-2025-ch3, the Ministry of Transportation's estimates @mto-estimates-2024-25 and
+    Metrolinx's financial statements @metrolinx-fs-2024-25. Population from Statistics Canada's 2021
+    Census @statcan-census-2021, Statistics Canada Open Licence.],
 ) <fig-gta-flows>]
 #gta-fig
 
@@ -1520,8 +1577,8 @@ alongside in later tables. It raises the totals to #usd(L1.ry.total_repl) for Li
   [Length],
   [38.4 km, Vaughan–Union–Finch (U-shaped), 38 stations],
   [26.2 km, Kipling to Kennedy, 31 stations],
-  [≈27 km. 8 lanes through the 427 junction, 12 lanes to Hwy 409, then 12–16-lane
-    collector–express],
+  [≈27 km. Lanes in both directions together: 8 through the 427 junction, 12 to Hwy 409, then 12–16
+    on the collector–express section],
   [33 km: Gardiner 18.0 km (Hwy 427 to the Don; 6.8 km elevated; 6 lanes, 10 west of the Humber) +
     DVP 15.0 km (Gardiner to Hwy 401; mostly 6 lanes)],
 
@@ -1551,7 +1608,7 @@ alongside in later tables. It raises the totals to #usd(L1.ry.total_repl) for Li
     @ctv-upload-fall-2027],
 )
 
-The 401 stretch was chosen to match Line 2's length and its east–west extent. Both run from
+The 401 stretch was chosen to match Line 2’s length and its east–west extent. Both run from
 Etobicoke near Highway 427 to Kennedy Road in Scarborough, about 8 km apart. Line 1 runs north–south
 and crosses the 401 at Yonge Street and at Allen Road. No stretch of highway parallels it, so it is
 compared with the same 401 stretch on a per-rider-year basis. The Gardiner–DVP is the closest road
@@ -1568,12 +1625,12 @@ out of downtown. It is treated as one corridor.
     is the economic view: what the corridor is "worth" each year.
   Neither basis charges interest on the money: construction is spread evenly over its life, for the
   corridors and for parking alike. @capital shows what a 3% return on the capital would add.
-- *Renewal*: repaving, bridge rehabilitation, new trains, signals, escalators. This is shown as a
-  steady annual average rather than 2024's actual spending, which goes up and down from year to
-  year.
-- *Operations & maintenance*: for the subway lines, TTC operating costs (staff, power, vehicle
-  maintenance, overhead). For the 401, MTO's snow and ice control, lighting, traffic management,
-  patrol and minor repairs.
+- *Renewal* (repairs and replacement): repaving, bridge rehabilitation, new trains, signals,
+  escalators. This is shown as a steady annual average rather than 2024’s actual spending, which
+  goes up and down from year to year.
+- *Operations* (operations and maintenance): for the subway lines, TTC operating costs (staff, power,
+  vehicle maintenance, overhead). For the 401, MTO's snow and ice control, lighting, traffic
+  management, patrol and minor repairs.
 
 - *Parking at one end.* Every car trip needs a parking space at each end. At home it is a driveway,
   garage or street space. At the destination it is a space at work, at school or at the shops, or a
@@ -1588,9 +1645,9 @@ collisions, emissions, noise and travel time are excluded (@excluded).
 
 == Which year's riders and traffic <usage-year>
 
-Costs are 2024's in every version of this report; usage is one year's. #if UY.default [This version,
-  like the PDF, uses the default.] else [*This version uses #UY.year's usage*: the TTC's subway
-  ridership in #UY.year, and #road-basis. The default, used in the PDF, is 2019.]
+Costs are 2024’s in every version of this report; usage is one year's. #if not UY.default [*This
+  version uses #UY.year’s usage*: the TTC's subway ridership in #UY.year, and #road-basis. The
+  default, used in the PDF, is 2019.]
 
 *The default is pre-pandemic usage for all four corridors*, so that they are compared like for like.
 The roads' traffic volumes come from counts made in 2015–2019 (MTO publishes counts a few years
@@ -1599,35 +1656,35 @@ late, and no 2024 count exists for these stretches) and their occupancy from the
   d.ridership_2019.subway_2024 / 1e6,
   dec: 1,
 ) M subway passengers in 2024 against #fmt(d.ridership_2019.subway_2019 / 1e6, dec: 1) M in 2019
-@ttc-2024-conventional @ttc-2019-conventional. So the default subway figures use 2024's costs with
-2019's ridership, #pct(
+@ttc-2024-conventional @ttc-2019-conventional. So the default subway figures use 2024’s costs with
+2019’s ridership, #pct(
   d.ridership_2019.subway_vs_2024 - 1,
-) more than 2024's. That is a fair pairing: TTC service in 2024 was already at #pct(
+) more than 2024’s. That is a fair pairing: TTC service in 2024 was already at #pct(
   d.ridership_2019.service_2024,
-) of its pre-pandemic level, so carrying 2019's riders would not need more trains.
+) of its pre-pandemic level, so carrying 2019’s riders would not need more trains.
 
 The web page's year slider shows the same costs with other years' usage (table below). Each year's
-figures are what 2024's costs come to at that year's usage, not that year's own costs.
+figures are what 2024’s costs come to at that year's usage, not that year's own costs.
 - *Subways:* the TTC's subway passengers in that year @ttc-2016-conventional @ttc-2017-conventional
   @ttc-2018-conventional @ttc-2019-conventional @ttc-2020-conventional @ttc-2021-conventional
   @ttc-2022-conventional @ttc-2023-conventional @ttc-2024-conventional @ttc-2025-conventional.
-  Boardings are 2024's scaled by the year's passengers ÷ 2024's, with the split between the lines
-  kept at 2024's. Fares rise and fall with all-mode passengers, so the fare per trip is unchanged.
+  Boardings are 2024’s scaled by the year's passengers ÷ 2024’s, with the split between the lines
+  kept at 2024’s. Fares rise and fall with all-mode passengers, so the fare per trip is unchanged.
 - *Roads:* no count of these stretches exists after 2019. Through 2019 the roads use the
-  pre-pandemic counts. The 401's own counts barely move (442,900 vehicles a day at Weston Rd in
+  pre-pandemic counts. The 401’s own counts barely move (442,900 vehicles a day at Weston Rd in
   2008, 416,500 in 2016 @wiki-401), as a road at capacity can hardly grow. For 2022 the pre-pandemic
   volumes are scaled by the cordon count: across the GTHA's strategic screenlines, expressway auto
   trips over 13 hours fell 9% in the morning-peak direction and 10% in the other from 2016 to 2022,
   and expressway occupancy fell from 1.15–1.16 to 1.08–1.09 @dmg-cordon-2022-trends. 2023–2025 have
-  no count and are held at 2022's level #g("D").
+  no count and are held at 2022’s level #g("D").
 - *2020 and 2021 are left out.* Subway ridership fell to a third of normal, and road traffic was not
-  counted in a usable way. The 401's published counts for 2021 are higher than 2016's at every point
+  counted in a usable way. The 401’s published counts for 2021 are higher than 2016’s at every point
   listed @wiki-401, which suggests they were estimated from earlier counts rather than counted.
 
 #let basis-name = (
   counted: [pre-pandemic counts],
   scaled: [scaled to the 2022 cordon count],
-  held: [held at 2022's],
+  held: [held at 2022’s],
 )
 #table(
   columns: (0.55fr, 0.95fr, 0.65fr, 0.95fr, 1.05fr, 0.75fr, 1.6fr),
@@ -1661,17 +1718,14 @@ figures are what 2024's costs come to at that year's usage, not that year's own 
     .flatten(),
 )
 
-- *Assumptions:* subway boardings are 2024's scaled by the TTC's passengers by mode (the year's ÷
-  2024's), with the split between the lines kept at 2024's. Fares rise with ridership, so the fare
-  per trip is unchanged.
 #if UY.year != 2024 [
-  - *With 2024's riders instead,* Line 1's total cost per trip would be #usd(
+  - *With 2024’s riders instead,* Line 1’s total cost per trip would be #usd(
       L1.y2024.per_trip_hist,
       dec: 2,
     ) rather than #usd(L1.per_trip_hist, dec: 2) (net public #usd(
       L1.y2024.net_public_trip.hist,
       dec: 2,
-    ) rather than #usd(L1.net_public_trip.hist, dec: 2)), and Line 2's #usd(
+    ) rather than #usd(L1.net_public_trip.hist, dec: 2)), and Line 2’s #usd(
       L.y2024.per_trip_hist,
       dec: 2,
     ) rather than #usd(L.per_trip_hist, dec: 2) (net public #usd(
@@ -1850,12 +1904,12 @@ original reports, not from the reports themselves @wiki-line1.
       calc.round(L1.capacity / 25.5 / 100) * 100,
     ) a train at the 25.5 trains an hour then scheduled. Line 2: "running at capacity with almost
     #fmt(L.peak_riders) peak-hour riders" in 2016 @wiki-line2, so the one figure is both its peak
-    use and its capacity. Cross-check: Line 2's 2024 a.m.-peak trains (every #fmt(
+    use and its capacity. Cross-check: Line 2’s 2024 a.m.-peak trains (every #fmt(
       d.time.l2_intervals.am,
       dec: 2,
-    ) min) × 6 cars × Line 1's #fmt(L.load_per_car) people per car give #fmt(
+    ) min) × 6 cars × Line 1’s #fmt(L.load_per_car) people per car give #fmt(
       calc.round(L.capacity_trains / 100) * 100,
-    ). (At 2024's reduced schedule the same sum gives Line 1 #fmt(
+    ). (At 2024’s reduced schedule the same sum gives Line 1 #fmt(
       calc.round(L1.capacity_trains / 100) * 100,
     ).) Roads: lanes per direction (401 ≈6.5; Gardiner and DVP 3) × the Highway Capacity Manual's
     lane capacity (≈#fmt(H.veh_per_lane_hr) vehicles/lane/hour; @road-capacity) × #fmt(
@@ -1913,32 +1967,25 @@ original reports, not from the reports themselves @wiki-line1.
   [Roads: car occupants' share of the land],
 
   [CO#sub[2]e per year],
-  [≈#sci(L1.co2_t * 1000, exp: co2e) kg (#co2r("l1")) #g("C")],
-  [≈#sci(L.co2_t * 1000, exp: co2e) kg (#co2r("l2")) #g("C")],
-  [≈#sci(H.co2_cars_t * 1000, exp: co2e) kg cars (#co2r("h401")) + ≈#sci(
-      H.co2_trucks_t * 1000,
-      exp: co2e,
-    ) kg trucks #g("B")],
-  [≈#sci(G.co2_cars_t * 1000, exp: co2e) kg cars (#co2r("gdvp")) + ≈#sci(
-      G.co2_trucks_t * 1000,
-      exp: co2e,
-    ) kg trucks #g("B")],
+  [≈#sig(L1.co2_t) t (#co2r("l1")) #g("C")],
+  [≈#sig(L.co2_t) t (#co2r("l2")) #g("C")],
+  [≈#sig(H.co2_cars_t) t cars (#co2r("h401")) + ≈#sig(H.co2_trucks_t) t trucks #g("B")],
+  [≈#sig(G.co2_cars_t) t cars (#co2r("gdvp")) + ≈#sig(G.co2_trucks_t) t trucks #g("B")],
   [Ranges: 80%, simulated from the inputs' tested errors (@bt-totals), as in @fig-glance. Subways:
     average of two methods. (1) The line's share of the TTC's 81.4 M subway car-km
     @ttc-2024-conventional × ≈3.0 kWh/car-km + 25% for stations, at Ontario's 2024 grid average of
-    #sci(d.grid_g_per_kwh / 1000) kg/kWh @taf-ontario-emissions-factors-2025. (2) The TTC's 2022
-    electricity emissions (#sci(1.25e7) kg) @ttc-ghg-inventory × 75% subway × the line's share,
+    #sig(d.grid_g_per_kwh) g/kWh @taf-ontario-emissions-factors-2025. (2) The TTC's 2022
+    electricity emissions (12,500 t) @ttc-ghg-inventory × 75% subway × the line's share,
     rescaled to the 2024 grid. Roads: estimated fuel × 2.31 kg/L (gasoline) and 2.68 kg/L (diesel),
     tailpipe only],
 
   [CO#sub[2]e per passenger-km],
-  [#sci(L1.co2_g_per_pkm / 1000) kg],
-  [#sci(L.co2_g_per_pkm / 1000) kg],
-  [#sci(H.co2_g_per_pkm / 1000) kg],
-  [#sci(G.co2_g_per_pkm / 1000) kg],
-  [The subway figures move with the grid: Ontario's rose from #sci(0.029) kg/kWh (2019) to #sci(
-      0.073,
-    ) kg/kWh (2024) @taf-ontario-emissions-factors-2025],
+  [#sig(L1.co2_g_per_pkm) g],
+  [#sig(L.co2_g_per_pkm) g],
+  [#sig(H.co2_g_per_pkm) g],
+  [#sig(G.co2_g_per_pkm) g],
+  [The subway figures move with the grid: Ontario's rose from 29 g/kWh (2019) to 73 g/kWh (2024)
+    @taf-ontario-emissions-factors-2025],
 )
 
 == Hourly flows <hourly>
@@ -1964,14 +2011,14 @@ was still recovering and would distort the pattern, so these are typical pre-pan
     HR.gspa.daily_vehicles,
   ) on #HR.gspa.lanes lanes each way, the elevated downtown section and the corridor's bottleneck);
   and the *DVP north of Bloor* (#fmt(HR.dvp.daily_vehicles) on #HR.dvp.lanes lanes each way). No
-  pre-2020 hourly count of either road is published, so all three borrow the 401's pattern at
+  pre-2020 hourly count of either road is published, so all three borrow the 401’s pattern at
   Milton, where eastbound is likewise the inbound commute #g("C").
 - *Line 2 crossing the Don River* (one station east of its busiest stretch) and *Line 1 entering
   downtown* (both branches together): subway riders counted by the TTC for the 2016 cordon count,
   for 6–9 a.m., 3–6 p.m. and 6 a.m.–7 p.m. #g("B") @ontario-cordon-2016. The lines are flat because
   only period totals exist: each step is the average hour of its period, so the busiest single hour
   is higher. There are no counts after 7 p.m. *These points understate the subways' peak.* Neither
-  is a line's busiest stretch (Line 1's, southbound below Bloor–Yonge, also carries the riders who
+  is a line's busiest stretch (Line 1’s, southbound below Bloor–Yonge, also carries the riders who
   transfer there), a three-hour average hides the peak hour, and the cordon count is a single day's
   snapshot. On their busiest stretches both lines were full in the peak hour before the pandemic.
   Line 1 "often runs above its scheduled capacity of 28,000 passengers per hour" @wiki-line1, and
@@ -1987,7 +2034,7 @@ two cars. With free-flow speeds of 10 km/h over the limit (an assumption), that 
   RC.h401.veh_lane,
 ) vehicles per lane on the 401 and ≈#fmt(RC.g427.veh_lane) on the Gardiner and the DVP, times the
 lanes at each point. For the subways the line is the published capacity, which counts standing
-riders at the TTC's loading standard: Line 1's scheduled #fmt(L1.capacity) an hour on each of its
+riders at the TTC's loading standard: Line 1’s scheduled #fmt(L1.capacity) an hour on each of its
 two branches, and the #fmt(L.capacity) an hour at which Line 2 was reported to be at capacity
 (@glance-methods).
 
@@ -2033,7 +2080,7 @@ corridors:
     "C",
   ). These come from MTO's GPS sample, not Bluetooth. On the Gardiner and DVP, that sample agrees
   with the Bluetooth medians within about 10 km/h at the height of the rush hours but reads 10–40
-  km/h lower at midday, so the 401's midday shading is the least certain part of the chart. An
+  km/h lower at midday, so the 401’s midday shading is the least certain part of the chart. An
   independent source agrees on the peaks. CAA's 2017 study of HERE probe data @caa-bottlenecks-2017
   ranks the 401 from Hwy 427 to Yonge St as Canada's worst bottleneck. It finds speeds below 50 km/h
   there in the p.m. peak, and below 50 km/h in both peaks on the DVP and the Gardiner (ranked second
@@ -2067,7 +2114,8 @@ are measured, show when each point is queued. And hourly averages smooth over th
 #let CAR = d.car
 #let IP = d.item_prices
 The TTC's operating budget pays for the vehicles, energy and drivers. A fair comparison therefore
-adds what 401 users pay themselves. *Running costs* (fuel before tax, maintenance and tires) come to
+adds what drivers on the 401 and the Gardiner–DVP pay themselves. *Running costs* (fuel before tax,
+maintenance and tires) come to
 *#usd(CAR.running_per_km, dec: 2) per vehicle-km*, so a 401 rider-year costs the rider #usd(
   H.private_ry.marginal,
 ). *Full ownership* adds depreciation and insurance, for *#usd(CAR.full_per_km, dec: 2) per
@@ -2111,9 +2159,13 @@ otherwise:
 
   [Registration],
   [\$0],
-  [Ontario abolished plate-renewal fees for passenger vehicles in 2022. Financing is left out, as in
-    CAA's figures: depreciation already spreads the purchase price over the years],
+  [Ontario abolished plate-renewal fees for passenger vehicles in 2022],
   [#g("A")],
+
+  [Financing],
+  [left out],
+  [As in CAA's figures: depreciation already spreads the purchase price over the years],
+  [],
 )
 
 These car costs are *pro-rated by distance*: each rider-year is charged only for the kilometres
@@ -2152,7 +2204,7 @@ then costs a year: suburban surface #usd(PK.space_year.suburban_surface), urban 
 ), urban structure #usd(PK.space_year.urban_structure), downtown underground #usd(
   PK.space_year.cbd_underground,
 ). These are lower than market prices, which also pay for land, financing and profit: downtown
-monthly parking was ≈\$316 in 2012 @colliers-parking-2012, about \$4,500 a year today. @capital
+monthly parking was ≈\$316 in 2012 @colliers-parking-2012, about \$5,200 a year in 2026 dollars. @capital
 shows what a return on the capital would add.
 
 #table(
@@ -2323,12 +2375,12 @@ how far off the results may be.
   [2024 subway boardings (331.8 M) scaled to #UY.year ridership (× #fmt(
       UY.subway_vs_2024,
       dec: 2,
-    )\; @usage-year) × Line 1's share of weekday subway boardings (#pct(L1.share_of_subway))],
+    )\; @usage-year) × Line 1’s share of weekday subway boardings (#pct(L1.share_of_subway))],
 
   [Average trip length on Line 1],
   [#L1.trip_km km],
   [#g("D")],
-  [Not published. Longer than Line 2's because of commutes from North York and Vaughan to downtown;
+  [Not published. Longer than Line 2’s because of commutes from North York and Vaughan to downtown;
     plausible range 7–11 km],
 
   [Passenger-km], [≈#fmt(L1.pkm_M) M], [#g("C")], [Boardings × trip length],
@@ -2370,7 +2422,7 @@ how far off the results may be.
   [The TTC's capital budget is not reported by line. This is its 2024 actual capital spending on
     subway items (#usd(d.subway_sogr.total_M) M in 2026 \$: track, power, signals and
     communications, station finishes and equipment, bridges and tunnels, fire ventilation, Easier
-    Access, yards and car overhauls) × Line 1's #pct(L1.opex_share) share. New trains, resignalling
+    Access, yards and car overhauls) × Line 1’s #pct(L1.opex_share) share. New trains, resignalling
     and the capacity-enhancement projects are left out. One year stands in for the long-run average,
     and some items also serve surface routes @ttc-2024-yearend-254429],
 
@@ -2379,8 +2431,8 @@ how far off the results may be.
   [#fmt(L1.annual_M.opex)],
   [#usd(L1.ry.opex)],
   [#g("C")],
-  [2024 actual TTC conventional spending \$2,336 M × subway share 36% × Line 1's share 56% (route-km
-    54.8%, boardings 58.3%) @ttc-2024-yearend-254429],
+  [2024 actual TTC conventional spending \$2,336 M × subway share 36% × Line 1’s share 56% (route-km
+    54.8%, boardings 58.3%) @ttc-2024-yearend-254429 × #fmt(d.dollars.from_2024, dec: 3) to 2026 \$],
 
   [#tot[Total, historical basis]],
   [#tot[#fmt(L1.total_hist_M)]],
@@ -2411,7 +2463,7 @@ Per unit (historical / replacement basis): *#usd(L1.per_trip_hist, dec: 2) / #us
 
 - *Fares* are allocated to Line 1 by its share of all TTC boardings (#pct(
     L1.share_of_all_boardings,
-  )): #usd(L1.annual_M.fares) M at #UY.year ridership (2024's fares, which rise with ridership;
+  )): #usd(L1.annual_M.fares) M at #UY.year ridership (2024’s fares, which rise with ridership;
   @usage-year), or #usd(L1.fare_per_trip, dec: 2) per boarding. An adult paying full fare pays more
   than this per trip. The allocation uses the systemwide average fare, which is spread across every
   bus, streetcar and subway leg of a trip.
@@ -2441,7 +2493,7 @@ Per unit (historical / replacement basis): *#usd(L1.per_trip_hist, dec: 2) / #us
   [#fmt(L1.annual_M.fares)],
   [#usd(L1.annual_M.fares / L1.boardings_M * RY)],
   [#g("B")],
-  [Allocated by Line 1's #pct(L1.share_of_all_boardings) share of all TTC boardings],
+  [Allocated by Line 1’s #pct(L1.share_of_all_boardings) share of all TTC boardings],
   [Original construction (1954 Yonge line)],
   [#fmt(L1.pay_detail_M.hist_riders, dec: 1)],
   [#usd(L1.pay_detail_ry.hist_riders)],
@@ -2533,7 +2585,7 @@ Per unit (historical / replacement basis): *#usd(L1.per_trip_hist, dec: 2) / #us
   [2024 subway boardings (331.8 M) scaled to #UY.year ridership (× #fmt(
       UY.subway_vs_2024,
       dec: 2,
-    )\; @usage-year) × Line 2's share of weekday subway boardings (#pct(L.share_of_subway))],
+    )\; @usage-year) × Line 2’s share of weekday subway boardings (#pct(L.share_of_subway))],
 
   [Average trip length on Line 2],
   [#L.trip_km km],
@@ -2576,15 +2628,16 @@ Per unit (historical / replacement basis): *#usd(L1.per_trip_hist, dec: 2) / #us
   [#g("C")],
   [Not reported by line. The TTC's 2024 capital spending on subway items (#usd(
       d.subway_sogr.total_M,
-    ) M, as for Line 1, @l1-cost) × Line 2's #pct(L.opex_share) share],
+    ) M, as for Line 1, @l1-cost) × Line 2’s #pct(L.opex_share) share],
 
   [#indent renewal subtotal], [#fmt(L.annual_M.renewal)], [#usd(L.ry.renewal)], [], [],
   [Operations],
   [#fmt(L.annual_M.opex)],
   [#usd(L.ry.opex)],
   [#g("C")],
-  [2024 actual TTC conventional spending \$2,336 M × subway share 36% (our estimate) × Line 2's
-    share 37% (route-km and boardings) @ttc-2024-yearend-254429],
+  [2024 actual TTC conventional spending \$2,336 M × subway share 36% (our estimate) × Line 2’s
+    share 37% (route-km and boardings) @ttc-2024-yearend-254429 × #fmt(d.dollars.from_2024, dec: 3)
+    to 2026 \$],
 
   [#tot[Total, historical basis]],
   [#tot[#fmt(L.total_hist_M)]],
@@ -2616,7 +2669,7 @@ Per unit (historical / replacement basis): *#usd(L.per_trip_hist, dec: 2) / #usd
 
 === Who pays, and from which pool of money <l2-pay>
 
-Fares, the operating subsidy and renewal are split as for Line 1 (@l1-pay). Line 2's fares, by its
+Fares, the operating subsidy and renewal are split as for Line 1 (@l1-pay). Line 2’s fares, by its
 #pct(L.share_of_all_boardings) share of all TTC boardings, come to #usd(L.annual_M.fares) M, or
 #usd(L.fare_per_trip, dec: 2) per boarding, and its operating subsidy to #usd(
   L.annual_M.opex - L.annual_M.fares,
@@ -2627,7 +2680,7 @@ Fares, the operating subsidy and renewal are split as for Line 1 (@l1-pay). Line
   columns: (2.1fr, 0.7fr, 0.75fr, 0.5fr, 2.4fr),
   align: (left, right, right, center, left),
   table.header[Payer and pool][\$M / yr][\$ / rider-yr][Grade][Where the money comes from],
-  table.cell(colspan: 5, fill: c-rider.lighten(85%))[*Riders*],
+  table.cell(colspan: 5, fill: c-rider.lighten(85%))[*Riders: #usd(L.pay_ry.riders) per rider-year*],
   [Fares],
   [#fmt(L.annual_M.fares)],
   [#usd(L.pay_ry.riders)],
@@ -2745,7 +2798,7 @@ unallocated.
   [Average distance travelled on the segment],
   [#H.trip_km km],
   [#g("D")],
-  [Not published. What the 407's trips would drive in a 27 km stretch (#fmt(
+  [Not published. What the 407’s trips would drive in a 27 km stretch (#fmt(
       BT.xcheck.h401_window,
       dec: 1,
     ) km) @etr407-2024-results. On the DVP, measured from ramp counts, that rule is #fmt(
@@ -2755,7 +2808,7 @@ unallocated.
   [Car-occupant passenger-km per year],
   [#fmt(H.car_pkm_B, dec: 2) B],
   [#g("C")],
-  [≈#fmt(H.car_pkm_B * 1000 / L.pkm_M, dec: 1)× Line 2's passenger-km],
+  [≈#fmt(H.car_pkm_B * 1000 / L.pkm_M, dec: 1)× Line 2’s passenger-km],
 
   [Car occupants' share of road costs],
   [#pct(H.car_cost_share)],
@@ -2778,7 +2831,7 @@ unallocated.
     rebuilds, estimated at #usd(D(2.0), dec: 1) B (range #usd(D(1.5), dec: 1)–#usd(D(3.0), dec: 1)
     B), over 75 years. *No published cost for the 1963–72 Toronto widening was found*],
 
-  [Rehabilitation (pavement, bridges, barriers, lighting)],
+  [Renewal (pavement, bridges, barriers, lighting)],
   [#fmt(H.annual_M.rehab)],
   [#usd(H.ry.rehab)],
   [#g("C")],
@@ -2787,7 +2840,7 @@ unallocated.
     express lanes Avenue–Warden. That is ≈\$35 M per km per direction on a 25–30-year cycle
     @constructconnect-401-eb-rehab @mto-central-region-2023],
 
-  [Operations & maintenance],
+  [Operations],
   [#fmt(H.annual_M.om)],
   [#usd(H.ry.om)],
   [#g("C")],
@@ -2838,7 +2891,7 @@ Rider-year amounts cover car occupants only: #pct(H.car_cost_share) of each cost
     City's parcel map (#fmt(H.land_km2, dec: 1) km² in all; @glance-methods).
   - *Not included:* the City-owned arterial roads that feed the ramps; the time spent on ramps and
     in interchange queues (the travel times in @travel-time are on the highway itself); and the fuel
-    burned there. All three would raise the 401's cost or time per trip somewhat.
+    burned there. All three would raise the 401’s cost or time per trip somewhat.
   - *Transparency:* the ramp share is our estimate (#g("D")). MTO publishes no lane-km or cost
     breakdown by interchange.
 ]
@@ -2860,8 +2913,8 @@ Rider-year amounts cover car occupants only: #pct(H.car_cost_share) of each cost
         #barrow(
           bar(
             (
-              (v: H.ry.om, fill: c-ops, name: "Operations & maintenance", val: usd(H.ry.om)),
-              (v: H.ry.rehab, fill: c-renew, name: "Rehabilitation", val: usd(H.ry.rehab)),
+              (v: H.ry.om, fill: c-ops, name: "Operations", val: usd(H.ry.om)),
+              (v: H.ry.rehab, fill: c-renew, name: "Renewal", val: usd(H.ry.rehab)),
               (
                 v: H.ry.amort_hist,
                 fill: c-amort,
@@ -2910,7 +2963,7 @@ Rider-year amounts cover car occupants only: #pct(H.car_cost_share) of each cost
       ],
     )
   },
-  caption: [The 401's total cost per rider-year (all of it public, as there are no tolls), zoomed in
+  caption: [The 401’s total cost per rider-year (all of it public, as there are no tolls), zoomed in
     (about #fmt(1.25 / 0.112)× the scale of @fig-components), against the car-specific taxes a rider
     pays. Rehabilitation, not original construction, is the largest part.],
 ) <fig-401-zoom>
@@ -3003,8 +3056,8 @@ are divided by car occupancy to get a per-person figure; a solo driver pays abou
   [#usd(H.ry.total_hist)],
   [#g("B")],
   [*100%* of construction, rehabilitation and maintenance, from the Ontario CRF (income taxes, HST,
-    fuel taxes, federal transfers). MTO's highway capital for 2024–25 is ≈\$3.1 B provincewide
-    @mto-estimates-2024-25],
+    fuel taxes, federal transfers). Ontario's highway infrastructure spending for 2024–25 is ≈\$3.4 B
+    provincewide @ontario-budget-2025-ch3],
   [Government of Canada],
   [0],
   [\$0],
@@ -3067,7 +3120,7 @@ are divided by car occupancy to get a per-person figure; a solo driver pays abou
   [Truck share],
   [#pct(G.truck_share)],
   [#g("C")],
-  [Our estimate: lower than the 401's; plausible range 3–8%],
+  [Our estimate: lower than the 401’s; plausible range 3–8%],
 
   [Average distance travelled on the corridor],
   [#G.trip_km km],
@@ -3102,7 +3155,7 @@ are divided by car occupancy to get a per-person figure; a solo driver pays abou
     cost per lane-km) = #usd(G.hist_cost_M) M in 2026 \$, over 75 years (@norm) @wiki-gardiner
     @wiki-dvp],
 
-  [Renewal (rehabilitation)],
+  [Renewal],
   [#fmt(G.annual_M.rehab)],
   [#usd(G.ry.rehab)],
   [#g("A")],
@@ -3112,7 +3165,7 @@ are divided by car occupancy to get a per-person figure; a solo driver pays abou
     should fall once that rebuild is done @toronto-243004-gas-tax
     @toronto-news-gardiner-acceleration],
 
-  [Operations & maintenance],
+  [Operations],
   [#fmt(G.annual_M.om, dec: 1)],
   [#usd(G.ry.om)],
   [#g("C")],
@@ -3141,7 +3194,7 @@ are divided by car occupancy to get a per-person figure; a solo driver pays abou
 )
 
 Per car occupant: *#usd(G.per_trip_hist, dec: 2) per trip* and *#usd(G.per_pkm_hist, dec: 3) per
-passenger-km* (historical basis), about #fmt(G.per_pkm_hist / H.per_pkm_hist)× the 401's per km.
+passenger-km* (historical basis), about #fmt(G.per_pkm_hist / H.per_pkm_hist)× the 401’s per km.
 Ramps (≈#fmt(G.ramp_lane_km) of the ≈#fmt(G.lane_km) lane-km, our estimate) are included in
 maintenance and construction; the City roads leading to them are not.
 
@@ -3183,7 +3236,7 @@ maintenance and construction; the City roads leading to them are not.
     roads' operating and capital costs, from the Ontario CRF. Up to \$353 M more is promised for
     2026–27 @toronto-288630-gardiner-dvp-transfer-2026],
   [Original construction],
-  [],
+  [#fmt(G.hist_pay_ry.prov * G.rider_years_k / 1000, dec: 1)],
   [#usd(G.hist_pay_ry.prov)],
   [#g("D")],
   [Metro Toronto built both roads with provincial highway funds (the Gardiner was also Highway 2
@@ -3192,12 +3245,12 @@ maintenance and construction; the City roads leading to them are not.
   table.cell(colspan: 5, fill: c-city.lighten(85%))[*City of Toronto: #usd(G.pay_ry.city) per
   rider-year*],
   [Current costs (2024)],
-  [],
+  [#fmt((G.pay_ry.city - G.hist_pay_ry.city) * G.rider_years_k / 1000, dec: 1)],
   [#usd(G.pay_ry.city - G.hist_pay_ry.city)],
   [#g("B")],
   [Property tax: whatever the provincial transfer did not cover],
   [Original construction],
-  [],
+  [#fmt(G.hist_pay_ry.city * G.rider_years_k / 1000, dec: 1)],
   [#usd(G.hist_pay_ry.city)],
   [#g("D")],
   [Metro Toronto property tax and debentures (50%, our estimate)],
@@ -3218,7 +3271,7 @@ maintenance and construction; the City roads leading to them are not.
     the 401. The City has reallocated the ≈\$1.9 B it no longer has to spend, including \$500 M for
     TTC base-system improvements @toronto-247388-upload-reallocation @ctv-upload-fall-2027.
   - *Transparency:* the City published the capital plan, the rehabilitation contracts and the
-    tolling study, so this corridor's costs are better documented than the 401's. Whether MTO will
+    tolling study, so this corridor's costs are better documented than the 401’s. Whether MTO will
     keep reporting them at that level after the upload is not yet known.
 ]
 
@@ -3471,13 +3524,13 @@ traffic factor (#miss(tk("weekday").sigma)) and fuel use (#miss(tk("fuel").sigma
 measured values in Toronto and the US. Splitting an agency's operating cost between subway and bus
 by vehicle-km, the rule behind our 36% subway share, misses by #miss(tk("mode_share").sigma) across
 eight US agencies. That is wider than the ±4 points used in the stress test, so the subway lines'
-error bars now carry it. Splitting fares by boardings misses by #miss(tk("fare_split").sigma). That
+error bars carry it. Splitting fares by boardings misses by #miss(tk("fare_split").sigma). That
 rule fails mainly where rail fares are higher than bus fares, which is not the case with the TTC's
 flat fare.
 
 *Road travel times* are tested only on the Gardiner, and against Geotab's 2024 times
 @geotab-gardiner-follow-up, so the miss mixes measurement error with eight years of change (the
-Gardiner was slower in 2024 at midday and faster at the p.m. peak). The 401's times come from MTO's
+Gardiner was slower in 2024 at midday and faster at the p.m. peak). The 401’s times come from MTO's
 GPS sample, a different source, so the test borrowed for them is a weaker check.
 
 *Rules that test badly.* Pricing road operations and maintenance per lane-km from MTO's provincewide
@@ -3516,19 +3569,18 @@ These are *not* applied to the figures in this document; they show which way the
   )% on average in US agencies, which would put the TTC's share near #pct(
     BT.hints.subway_share_if_corrected,
   ) rather than 36%. This is a small effect.
-- *Line 1's trains:* an earlier version priced the fleet from the 2010 funding announcement, which
-  gives #fmt(BT.hints.fleet_bias, dec: 2)× the Toronto Rocket contract values. The trains are now
-  priced from the contracts themselves (@l1-cost). Contracts exclude the TTC's own project costs, so
-  the figure is, if anything, somewhat low.
+- *Line 1’s trains* are priced from the Toronto Rocket contracts themselves (@l1-cost), not the 2010
+  funding announcement, which gives #fmt(BT.hints.fleet_bias, dec: 2)× the contract values.
+  Contracts exclude the TTC's own project costs, so the figure is, if anything, somewhat low.
 - *Car occupancy* fell to 1.08–1.09 on GTHA expressways in 2022 (1.15–1.16 in 2016)
   @dmg-cordon-2022-trends. #if UY.road_basis == "counted" [Our usage figures are pre-pandemic
-    (@usage-year), so we keep 1.15; at 2022's rate every road figure per rider-year would be about
-    6% higher.] else [This version, for #UY.year, uses 2022's rate, 1.085 (@usage-year).]
+    (@usage-year), so we keep 1.15; at 2022’s rate every road figure per rider-year would be about
+    6% higher.] else [This version, for #UY.year, uses 2022’s rate, 1.085 (@usage-year).]
 - *Trip lengths:* on single-line US subways @ntd-2024 the average trip is #fmt(
     BT.hints.trip_ratio_us,
     dec: 2,
-  )× the line's length. On that basis Line 1's trips would average ≈#fmt(BT.hints.trip_implied.l1)
-  km and Line 2's ≈#fmt(BT.hints.trip_implied.l2) km, longer than our #L1.trip_km and #L.trip_km km.
+  )× the line's length. On that basis Line 1’s trips would average ≈#fmt(BT.hints.trip_implied.l1)
+  km and Line 2’s ≈#fmt(BT.hints.trip_implied.l2) km, longer than our #L1.trip_km and #L.trip_km km.
   This changes only the per-passenger-km and CO#sub[2]-per-km figures, not the cost per trip. For
   the roads, the 407 gives our rule @etr407-2024-results. Its trips average #fmt(
     BT.xcheck.trip_407,
@@ -3548,7 +3600,7 @@ These are *not* applied to the figures in this document; they show which way the
   ) km. If the rule is as far off on the 401, its trips average ≈#fmt(h401cal, dec: 1) km, and it
   carries #fmt((H.trip_km / h401cal - 1) * 100)% more trips than we count, each #fmt(
     (1 - h401cal / H.trip_km) * 100,
-  )% cheaper. This one test now sets the roads' trip-length error. One case cannot pin down a
+  )% cheaper. This one test sets the roads' trip-length error. One case cannot pin down a
   spread: the error could be larger on a road unlike the DVP. The measured range lies mostly above
   6.9 km because the only other count of the DVP's own traffic (1997, ≈69,000–70,000 a weekday each
   way) is higher than the City's 2015 figure used here.
@@ -3637,7 +3689,7 @@ our estimate, inputs independent.
   },
   caption: [Likely ranges of each corridor's cost. The roads' net public cost equals their total.
     The ranges are lopsided upward because errors multiply: a rule that can miss by ×/÷ 3 adds more
-    when it is too low than it removes when it is too high. That is also why the 401's median (#usd(
+    when it is too low than it removes when it is too high. That is also why the 401’s median (#usd(
       MC.h401.hist.p50,
     )) is above our estimate (#usd(MC.h401.hist.central)).],
 ) <fig-mc>
@@ -3649,11 +3701,11 @@ a trip length. The roads are the other way around. Traffic counts × occupancy g
 passenger-km directly (401: #fmt(MC.usage.h401.pkm_B.p10, dec: 2)–#fmt(
   MC.usage.h401.pkm_B.p90,
   dec: 2,
-) B), and their car CO#sub[2] needs only fuel use on top (#sci(MC.usage.h401.co2_t.p10 * 1000)–#sci(
-  MC.usage.h401.co2_t.p90 * 1000,
-) kg). Their trips are passenger-km ÷ the average trip, which no count or speed reading gives: a
+) B), and their car CO#sub[2] needs only fuel use on top (#sig(MC.usage.h401.co2_t.p10)–#sig(
+  MC.usage.h401.co2_t.p90,
+) t). Their trips are passenger-km ÷ the average trip, which no count or speed reading gives: a
 count or a speed at a point says how many vehicles pass, not how far each one goes. The DVP's ramp
-counts do (@bt-findings), and with that test the 401's #fmt(H.car_trips_M) M trips range over #fmt(
+counts do (@bt-findings), and with that test the 401’s #fmt(H.car_trips_M) M trips range over #fmt(
   MC.usage.h401.trips_M.p10,
 )–#fmt(MC.usage.h401.trips_M.p90) M. Anything per rider-year inherits that range.
 
@@ -3672,7 +3724,7 @@ read as "roughly #fmt(MC.ratios.l2_h401_hist.p10) to #fmt(
 
 *Limits of this check.* The tests compare our rules with similar cases, not with the very item
 estimated, and most tests have only a handful of cases. Errors are assumed independent; in reality
-the 401's replacement cost and its historical widening cost would likely err together, which would
+the 401’s replacement cost and its historical widening cost would likely err together, which would
 widen its range further. The simulation does not move our central estimates to correct the biases
 listed above. And it cannot test the costs left out of every corridor (@excluded).
 
@@ -3686,8 +3738,8 @@ the schedule plus the average unplanned delay per trip in the TTC's 2019 delay l
 @toronto-ttc-subway-delay. Peak use (solid whiskers): for the roads, the peak under each borrowed
 MTO station's hourly pattern; none for the subways, whose peak-hour riders are single published
 figures. Capacity (dotted whiskers): for the roads, from the flow out of a queue (10% below capacity
-@hall-agyemang-duah-1991) to the Highway Capacity Manual's capacity; Line 2's from what its 2024
-trains carry at Line 1's load per train to its published figure; none for Line 1's scheduled figure.
+@hall-agyemang-duah-1991) to the Highway Capacity Manual's capacity; Line 2’s from what its 2024
+trains carry at Line 1’s load per train to its published figure; none for Line 1’s scheduled figure.
 The Gardiner's three-lane Spadina bottleneck runs #pct(HRG.gspa.peak_share_of_capacity) full at its
 peak (@road-capacity).
 
@@ -3733,7 +3785,7 @@ attributed to these segments.
 
   [401 average trip on the segment],
   [12 km (8–18); the DVP test points to the lower half (@bt-findings)],
-  [Rider-year scales with distance: #usd(S.h_trip.at(0)) – #usd(S.h_trip.at(1))],
+  [Rider-year scales with distance: #usd(S.h_trip.at(0))–#usd(S.h_trip.at(1))],
 
   [Car occupancy; traffic volume],
   [#H.occupancy; #fmt(calc.round(400 * UY.road_vkm_factor))k/day],
@@ -3754,7 +3806,7 @@ attributed to these segments.
 
   [Gardiner–DVP average trip],
   [10 km (6–15)],
-  [Rider-year scales with distance: #usd(G.sens.trip.at(0)) – #usd(G.sens.trip.at(1))],
+  [Rider-year scales with distance: #usd(G.sens.trip.at(0))–#usd(G.sens.trip.at(1))],
 )
 
 These ranges move one assumption at a time and then push them all one way together. The back-tested
@@ -3762,11 +3814,11 @@ likely ranges (@fig-mc) are wider, most of all for the roads, because they also 
 of error our estimating rules showed on published cases.
 
 Even with every assumption pushed against them, the subway lines' total cost per rider-year stays
-above ≈#usd10(calc.min(L1.sens.range_hist.at(0), L.sens.range_hist.at(0))). The 401's stays below
+above ≈#usd10(calc.min(L1.sens.range_hist.at(0), L.sens.range_hist.at(0))). The 401’s stays below
 ≈#usd10(S.h_worst), and that requires the replacement basis, 18 km trips and low occupancy together.
 The Gardiner–DVP's range is #usd(G.sens.range_hist.at(0))–#usd(G.sens.range_hist.at(1)) per
 rider-year on the historical basis (#usd(G.sens.trip.at(0))–#usd(G.sens.trip.at(1)) if its trip
-length varies): always well below the subways, and above the 401's central #usd(H.ry.total_hist).
+length varies): always well below the subways, and above the 401’s central #usd(H.ry.total_hist).
 
 === All test cases <bt-cases>
 
@@ -3836,7 +3888,7 @@ length varies): always well below the subways, and above the 401's central #usd(
     share(L1, "fed") * 100,
     share(L, "fed") * 100,
   )% (@fig-payers).
-+ *Ontario pays all of the 401's cost, and Ottawa pays none of it.* Drivers' car-specific taxes
++ *Ontario pays all of the 401’s cost, and Ottawa pays none of it.* Drivers' car-specific taxes
   (#usd(H.tax_ry.car_prov + H.tax_ry.car_fed) per rider-year) equal about #pct(
     (H.tax_ry.car_prov + H.tax_ry.car_fed) / H.ry.total_hist,
   ) of the road's historical-basis cost, but only the Ontario part (#usd(H.tax_ry.car_prov)) goes to
@@ -3866,7 +3918,7 @@ length varies): always well below the subways, and above the 401's central #usd(
   ) against #rngt(MC.l2.hist) for Line 2. In #fmt(MC.p_l2_gt_h401_hist * 100, dec: 1)% of
   simulations Line 2 costs more per trip than the 401, by a factor of #fmt(
     MC.ratios.l2_h401_hist.p10,
-  )–#fmt(MC.ratios.l2_h401_hist.p90). The weakest inputs are the 401's 1960s widening cost,
+  )–#fmt(MC.ratios.l2_h401_hist.p90). The weakest inputs are the 401’s 1960s widening cost,
   replacement costs, road maintenance and trip length.
 
 = For comparison: the same trip by Uber or Lyft <ridehail>
@@ -3950,10 +4002,10 @@ door-to-door trip of the same length by road, not the same route.
   [*All-in cost, historical basis*],
   [*#usd((L1.per_pkm_hist + L1.parking.trip / L1.trip_km) * 1000)*],
   [*#usd((L.per_pkm_hist + L.parking.trip / L.trip_km) * 1000)*],
-  [*#usd((H.ry.total_hist + H.private_ry.marginal + H.parking.ry) / H.ry_pkm * 1000) – #usd(
+  [*#usd((H.ry.total_hist + H.private_ry.marginal + H.parking.ry) / H.ry_pkm * 1000)–#usd(
     (H.ry.total_hist + H.private_ry.full + H.parking.ry) / H.ry_pkm * 1000,
   )*],
-  [*#usd((G.ry.total_hist + G.private_ry.marginal + G.parking.ry) / G.ry_pkm * 1000) – #usd(
+  [*#usd((G.ry.total_hist + G.private_ry.marginal + G.parking.ry) / G.ry_pkm * 1000)–#usd(
     (G.ry.total_hist + G.private_ry.full + G.parking.ry) / G.ry_pkm * 1000,
   )*],
 )
@@ -3966,7 +4018,7 @@ kilometre with running costs only (#usd(
   (L.per_pkm_hist + L.parking.trip / L.trip_km) * 1000,
 )) and more than either with full car ownership; the Gardiner–DVP costs more than either line. The
 parking figure is the least certain of these (#g("D")). The bigger difference is who pays. Transit
-costs are pooled through taxes, while driving costs are mostly paid privately. Line 1's longer
+costs are pooled through taxes, while driving costs are mostly paid privately. Line 1’s longer
 average trip makes it cheaper per passenger-km than Line 2 (#usd(L1.per_pkm_hist * 1000) vs #usd(
   L.per_pkm_hist * 1000,
 ) per 1,000 km), although the two cost about the same per rider-year. Both lines have spare off-peak
@@ -4130,7 +4182,7 @@ much of the day.
   #fmt(tt(TM.l2.am.typical), dec: 1)–#fmt(tt(TM.l2.pm.typical), dec: 1) min on Line 2, whose trips
   are shorter. The p.m. peak is the slowest period on both roads: #fmt(TM.h401_speeds.pm) km/h on
   the 401 and #fmt(TM.gdvp_speeds.pm) km/h on the Gardiner–DVP. (With both directions averaged, the
-  401's p.m. peak is #fmt(TM.h401_speeds_both.pm) km/h.)
+  401’s p.m. peak is #fmt(TM.h401_speeds_both.pm) km/h.)
 - *Off-peak, the highways are much faster.* At midday, trains run every 4–4½ minutes, while the 401
   moves at ≈#fmt(TM.h401_speeds.midday) km/h and the Gardiner–DVP at ≈#fmt(TM.gdvp_speeds.midday)
   km/h.
@@ -4147,7 +4199,7 @@ much of the day.
   below even the slowest road period. For a 12 km trip, Line 2 takes ≈#fmt(ratio12("pm"), dec: 1)×
   as long as the 401 in the p.m. peak and ≈#fmt(ratio12("am"), dec: 1)× in the a.m. peak, rising to
   ≈#fmt(ratio12("midday"), dec: 1)× at midday and ≈#fmt(ratio12("late"), dec: 1)× late in the
-  evening. Line 1's ratios are similar, a little higher late in the evening, when its trains run
+  evening. Line 1’s ratios are similar, a little higher late in the evening, when its trains run
   only every 6 minutes.
 - *Time is not money here.* Neither travel time nor its value is included in the cost figures
   elsewhere in this document.
@@ -4167,7 +4219,7 @@ much of the day.
   like the Gardiner–DVP's inbound-then-outbound commuter. Midday and late evening are both
   directions. Periods: a.m. 6–9, midday 9–3, p.m. 3–7, late 10 p.m.–1:30 a.m.; each period's speed
   is its distance over its average time. On the Gardiner and DVP, this sample reads lower than the
-  City's Bluetooth medians at midday, so the 401's midday speed may be low. For comparison, MTO's
+  City's Bluetooth medians at midday, so the 401’s midday speed may be low. For comparison, MTO's
   GPS data obtained by Global News @globalnews-401-bottleneck-2025 put the eastbound a.m.-peak trip
   from Hwy 427 to Hwy 404, the most congested part, at 56 km/h in 2016 and 47 km/h in 2024; MTO
   modelling projects 26 km/h by 2051.
@@ -4368,18 +4420,14 @@ construction costs only matter for something built today.
       ],
     )
   },
-  caption: [Construction and operating costs per unit. Sources: subway construction, #cite(
-      <uoft-transit-costs-canada-2025>,
-      form: "prose",
-    ) (2023 international dollars); trains and operations, #cite(
-      <levy-rolling-stock-2024>,
-      form: "prose",
-    ) and #cite(
-      <levy-subway-operating-costs-2026>,
-      form: "prose",
-    )\; freeway construction, FHWA's Conditions & Performance report (2014 US\$) as summarized by
-    #cite(<sustainablehighways-cost-per-mile>, form: "prose")\; upkeep, German federal motorways in
-    #cite(<eu-road-infrastructure-costs-2008>, form: "prose").],
+  caption: [Construction and operating costs per unit.
+
+    Sources: Subway construction from the University of Toronto's School of Cities
+    @uoft-transit-costs-canada-2025 (2023 international dollars). Trains and operations from Alon Levy
+    @levy-rolling-stock-2024 @levy-subway-operating-costs-2026. Freeway construction from the
+    FHWA's Conditions & Performance report (2014 US\$), as summarized by Sustainable Highways
+    @sustainablehighways-cost-per-mile. Upkeep of German federal motorways from CE Delft's study for
+    the European Commission @eu-road-infrastructure-costs-2008.],
 ) <fig-bench>
 
 == What a rider-year could cost
@@ -4442,7 +4490,7 @@ construction costs only matter for something built today.
   caption: [Total cost per rider-year as it is (white) and under optimal conditions (pink), split
     into operations, renewal and construction (dark). Segments too narrow to label are listed in the
     waterfall below. Road figures are per car occupant. The subways' total cost per rider would
-    still be roughly #fmt(calc.round(O.l2.total_ry / O.h401.total_ry))× the 401's, but less than
+    still be roughly #fmt(calc.round(O.l2.total_ry / O.h401.total_ry))× the 401’s, but less than
     half of what it is now.],
 ) <fig-opt-cost>
 
@@ -4682,8 +4730,8 @@ construction costs only matter for something built today.
     [#usd(O.best.train_per_m / 1e3) k per metre],
     [≈US\$100,000 per metre (2017 PPP) for European and Chinese metro trains
       @levy-rolling-stock-2024. Toronto's Line 2 order is ≈#usd(B.train_per_m.toronto / 1e3) k per
-      metre. Line 2's 55 trains would cost #usd(O.l2.trains_M) M, not #usd(L.trains_cost_M) M. Line
-      1's trains were bought for less than the benchmark (≈#usd(L1.trains_cost_M * 1e3 / (76 * 138))
+      metre. Line 2’s 55 trains would cost #usd(O.l2.trains_M) M, not #usd(L.trains_cost_M) M. Line
+      1’s trains were bought for less than the benchmark (≈#usd(L1.trains_cost_M * 1e3 / (76 * 138))
       k per metre at their contract values), so their cost is left as it is],
     [#g("C")],
 
@@ -4695,7 +4743,7 @@ construction costs only matter for something built today.
 
     [Subway ridership],
     [+#fmt((O.ridership_gain - 1) * 100)%],
-    [*Pure assumption,* on top of #UY.year's ridership (@usage-year). Both lines have spare off-peak
+    [*Pure assumption,* on top of #UY.year’s ridership (@usage-year). Both lines have spare off-peak
       capacity (@fig-hourly)],
     [#g("D")],
 
@@ -4801,8 +4849,8 @@ about #fmt(calc.round(O.l2.steps.actual / O.h401.steps.actual))× to #fmt(calc.r
       #grade-names.B #h(6pt) #g("C") #grade-names.C #h(6pt) #g("D") #grade-names.D])
   },
   caption: [Share of each corridor's historical-basis annual cost, by the grade of its
-    least-transparent input. For the subway lines, only original construction, Line 2's new trains
-    and Line 1's signalling are line-specific published costs; Line 1's trains are priced from the
+    least-transparent input. For the subway lines, only original construction, Line 2’s new trains
+    and Line 1’s signalling are line-specific published costs; Line 1’s trains are priced from the
     contracts for 420 of its 456 cars. For the 401, no cost component is published for the segment.
     For the Gardiner–DVP, the City's published capital plan covers the largest cost.],
 ) <fig-grades>
@@ -4836,7 +4884,7 @@ about #fmt(calc.round(O.l2.steps.actual / O.h401.steps.actual))× to #fmt(calc.r
   [#g("D")],
   [#g("B")],
   [Subway sections and both City expressways are on record (the 1966 subway project is split by
-    length). The 401's 1960s widening cost is in no public source we found],
+    length). The 401’s 1960s widening cost is in no public source we found],
 
   [Replacement cost],
   [#g("C")],
@@ -4853,9 +4901,9 @@ about #fmt(calc.round(O.l2.steps.actual / O.h401.steps.actual))× to #fmt(calc.r
   [#g("C")],
   [#g("A")],
   [The City's capital plan lists the Gardiner–DVP total (\$1,888 M over 10 years). The TTC's plan is
-    by portfolio, not line (Line 1's signalling is itemized). MTO has only individual tenders],
+    by portfolio, not line (Line 1’s signalling is itemized). MTO has only individual tenders],
 
-  [Operations / maintenance],
+  [Operations],
   [#g("C")],
   [#g("C")],
   [#g("C")],
@@ -4877,7 +4925,7 @@ about #fmt(calc.round(O.l2.steps.actual / O.h401.steps.actual))× to #fmt(calc.r
   [#g("B")],
   [#g("A")],
   [TTC tables list every capital funding source by year; the City and Province published the
-    Gardiner–DVP transfer amounts; the 401's funder is clear but its revenue sources are
+    Gardiner–DVP transfer amounts; the 401’s funder is clear but its revenue sources are
     untraceable],
 )
 
@@ -4886,7 +4934,7 @@ agency-wide money; MTO is the least open. The TTC publishes more financial detai
 for the agency as a whole. Anyone who wants a cost for one subway line has to allocate it, as this
 document does. MTO's spending is visible as provincewide program totals and individual tender
 notices, and nothing more. No segment-level 401 cost can be checked against an official figure. The
-401's low cost per rider is real, but it is the least verifiable result here.
+401’s low cost per rider is real, but it is the least verifiable result here.
 
 = Costs excluded from all four <excluded>
 
@@ -4898,7 +4946,7 @@ notices, and nothing more. No segment-level 401 cost can be checked against an o
   [Land (opportunity cost)],
   [Mostly under city streets: #fmt(L1.land_km2, dec: 2) km² (Line 1) and #fmt(L.land_km2, dec: 2)
     km² (Line 2) above ground (@glance-methods). The main holdings are the yards (Wilson,
-    Davisville, Greenwood, Keele), Line 1's open sections in the Allen Road median and Line 2's
+    Davisville, Greenwood, Keele), Line 1’s open sections in the Allen Road median and Line 2’s
     viaducts over the Don and Humber valleys. The City land under the TTC's commuter lots (≈#usd(
       L.parking.lots_land_M,
       dec: 1,
@@ -4919,7 +4967,7 @@ notices, and nothing more. No segment-level 401 cost can be checked against an o
 
   [Parking at the home end],
   [Only for riders who own a car anyway; not caused by the subway trip],
-  [The driveway, garage or street space where the car sleeps: roughly \$1,000–3,500 a year per car
+  [The driveway, garage or street space where the car sleeps: roughly \$1,000–\$3,500 a year per car
     at the rates in @parking. Excluded because most households keep it whether or not they commute
     by car],
 
@@ -4930,12 +4978,11 @@ notices, and nothing more. No segment-level 401 cost can be checked against an o
 
   [Collisions], [Very low], [Material: injuries, property damage, insurance],
   [Emissions, noise, air quality],
-  [≈#sci(L1.co2_t * 1000, exp: co2e) kg (Line 1) and ≈#sci(L.co2_t * 1000, exp: co2e) kg (Line 2)
+  [≈#sig(L1.co2_t) t (Line 1) and ≈#sig(L.co2_t) t (Line 2)
     CO#sub[2]e/yr (@fig-glance); not given a dollar value],
-  [≈#sci((H.co2_cars_t + H.co2_trucks_t) * 1000, exp: co2e) kg (401) and ≈#sci(
-      (G.co2_cars_t + G.co2_trucks_t) * 1000,
-      exp: co2e,
-    ) kg (Gardiner–DVP) CO#sub[2]e/yr including trucks; not given a dollar value. The federal fuel
+  [≈#sig(H.co2_cars_t + H.co2_trucks_t) t (401) and ≈#sig(
+      G.co2_cars_t + G.co2_trucks_t,
+    ) t (Gardiner–DVP) CO#sub[2]e/yr including trucks; not given a dollar value. The federal fuel
     charge priced part of this until April 2025],
 
   [Travel time], [Not costed], [Not costed (congestion is severe)],

@@ -618,8 +618,9 @@ def crf(r, n):
 # surface, $10,000 urban surface, $25,000 urban structure, $40,000 downtown underground. Converted at PPP 1.22 and
 # US CPI 2022->2024 (×1.073). Downtown underground uses Toronto's own cost instead: ≈$64-100k a space (Altus Group
 # cost guides), midpoint $82k. Lives (ASSUMPTION): 20 years for a surface lot, 40 for a structure or garage.
-# Cross-check: downtown monthly parking at ≈$316 in 2012 (Colliers) is ≈$4,500/yr today, which also pays for land,
-# financing and profit. With a 3% return on the capital (CAPITAL_RATE below) the figures rise to near VTPI's.
+# Cross-check: downtown monthly parking at ≈$316 in 2012 (Colliers) is ≈$5,200/yr in 2026 $ (x 12 x CPI 2012->2024
+# 1.32 x 1.047), which also pays for land, financing and profit. With a 3% return on the capital (CAPITAL_RATE
+# below) the figures rise to near VTPI's.
 USD22 = 1.22 * 1.073
 VTPI_CRF = 0.06 / (1 - 1.06 ** -20)  # 0.0872
 PARK_TYPES = {  # annual construction, annual O&M, total with land (VTPI, 2022 US$); life in years
