@@ -10,10 +10,9 @@ All inputs are from before 2020, so that pandemic-era travel (2020-2024) does no
 describe a typical pre-pandemic weekday (2012-2016 data), not 2024.
 """
 import csv
-import json
 from collections import defaultdict
 
-from common import read_output, write_output
+from common import cvs_series, read_output, write_output
 
 HOURS = list(range(24))
 
@@ -48,11 +47,7 @@ def people(veh, truck_share):
 # descriptions in mto-cvs-field-descriptions.txt) at the two 401 stations nearest Toronto that have data: east of James Snow
 # Parkway, Milton (ON0032 EB, ON0033 WB) and east of Thickson Road, Whitby (ON0034 EB, ON0034W WB). The Toronto
 # stations (ON0115/0116 at Hwy 400, ON0139/0140 at Kennedy) carry no counts.
-cvs = {f["attributes"]["Site_ID"]: f["attributes"] for f in json.load(open("sources/hourly/mto-cvs-hourly-401.json"))["features"]}
-
-def cvs_series(site, prefix):
-    a = cvs[site]
-    return [a[k] for k in a if k.startswith(prefix)][:24]  # first 24 fields: weekday hours 00-01 ... 23-24
+# (cvs_series in common.py reads them.)
 
 h401_weekday = 416_500 / 0.90
 H401 = {}
@@ -204,11 +199,13 @@ for k, day, ts in (("h401", h401_weekday, 0.08), *((k, P["day"], 0.05) for k, P 
 # Subways: the cordon counts give only period totals, at points that are not the lines' busiest stretches, so the
 # chart's "peak" is the busiest period's hourly average there (6-9 a.m. or 3-6 p.m.). The tile shows instead the
 # published peak-hour riders on each line's busiest stretch (model.py: Line 1 at or above its scheduled 28,000,
-# Line 2 almost 26,000, both 2016-2019), against one track's capacity. No range: single published figures.
+# Line 2 almost 26,000, both 2016-2019), with their likely ranges (model.py: Line 1 up to what its gap trains carry,
+# Line 2 down to what its trains carry).
 _M = read_output("model")
 for k in ("l1", "l2"):
     out[k]["peak_range"] = [out[k]["peak"], out[k]["peak"]]
     out[k]["peak_published"] = _M[k]["peak_riders"]
+    out[k]["peak_published_range"] = _M[k]["peak_riders_range"]
     out[k]["capacity_one_track"] = _M[k]["capacity"]
     out[k]["cordon_peak_share"] = out[k]["peak"] / out[k]["capacity"]
 # Capacity ranges: roads from the HCM capacity down to the flow out of a queue (in the report); Line 1's is the TTC's

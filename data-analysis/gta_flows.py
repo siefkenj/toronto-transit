@@ -133,7 +133,7 @@ assert abs(gta_total - gta_roads - gta_transit) < 1e3, (gta_total, gta_roads + g
 # ---------------------------------------------------------------- population (2021 Census of Population)
 POP = {"ontario": 14_223_942, "toronto": 2_794_356, "durham": 696_992, "york": 1_173_334, "peel": 1_451_022, "halton": 596_637}
 POP["gta"] = sum(POP[k] for k in ("toronto", "durham", "york", "peel", "halton"))
-# Corridor users as full-time-commuter equivalents (rider-years: 480 one-way trips) from the model at its usage year
+# Corridor users as full-time-commuter equivalents (rider-years, as in model.py) from the model at its usage year
 # (the default: pre-pandemic). They overlap (a rider who changes trains counts on both lines) and some 401 users live outside
 # the GTA, so they are equivalents, not distinct residents.
 users = {k: d[k]["rider_years_k"] * 1e3 for k in ("l1", "l2", "h401", "gdvp")}

@@ -540,6 +540,12 @@ hcm-7:
   author: {name: "Transportation Research Board"}
   date: 2022
   publisher: National Academies Press
+tag-data-book-2026:
+  type: report
+  title: "TAG data book, May 2026 v2.03"
+  author: {name: "UK Department for Transport"}
+  date: 2026-05
+  url: {value: "https://www.gov.uk/government/publications/tag-data-book", date: 2026-12-04}
 hcm-freeway-summary:
   type: report
   title: "Basic freeway segments"

@@ -132,6 +132,21 @@ function trackTopBar(): void {
   set();
 }
 
+/** A link to something in a toggle's hidden view (a figure in the section's other version) switches that view in
+ * first, so the jump lands on it. Also for the address's own #target when the page opens. */
+function revealLinkTargets(): void {
+  const reveal = (id: string) => {
+    const view = id ? document.getElementById(id)?.closest<HTMLElement>(".toggle-view") : null;
+    const input = view?.parentElement?.querySelector<HTMLInputElement>(":scope > .toggle-input");
+    if (view && input) input.checked = view.classList.contains("toggle-detail");
+  };
+  document.addEventListener("click", (event) => {
+    const a = (event.target as HTMLElement).closest<HTMLAnchorElement>("a[href^='#']");
+    if (a) reveal(decodeURIComponent(a.hash.slice(1)));
+  });
+  reveal(decodeURIComponent(location.hash.slice(1)));
+}
+
 // ---------- the usage-year slider ----------
 
 /** The elements the reader's place is measured against when the text is swapped. */
@@ -334,4 +349,5 @@ const refresh = (root: HTMLElement) => {
 };
 refresh(document.querySelector<HTMLElement>("main") ?? document.body);
 trackTopBar();
+revealLinkTargets();
 setUpYearSlider(refresh);

@@ -9,10 +9,10 @@ Reads the congestion output (run congestion.py first) for road speeds. Source fi
 import csv
 import json
 
-from common import CPI_MONTHS, DOLLAR_YEAR, F, USAGE_YEAR, read_output, to_dollar_year, write_output
+from common import (CPI_MONTHS, DOLLAR_YEAR, F, TRIPS_PER_DAY, TRIPS_PER_RIDER_YEAR, USAGE_YEAR, WORKDAYS, hour_shape,
+                    read_output, to_dollar_year, write_output)
 
 M = 1e6
-TRIPS_PER_RIDER_YEAR = 480  # 2 trips x 240 workdays
 
 # ---------------------------------------------------------------- CPI (Statistics Canada, 2002=100)
 # sources/cpi-annual-statcan-via-bc.csv: StatCan annual all-items CPI, Canada column
@@ -174,6 +174,8 @@ LINES = {
         # wiki-line1: Line 1 "often runs above its scheduled capacity of 28,000 passengers per hour", with an
         # average of 25.5 trains an hour through Bloor-Yonge and St George in the morning peak
         capacity=28000, peak_riders=28000, capacity_tph=25.5,
+        # wiki-line1: "With three gap trains, it can run up to 28 trains per hour"
+        gap_tph=28,
         # TTC Service Summary Oct 2024, p.5: round trip 76.78 km
         periods={"am": (29.2, 2 + 52 / 60), "midday": (29.7, 4 + 34 / 60), "pm": (29.2, 2 + 59 / 60), "late": (29.7, 6.0)},
         grades={"amort": "A", "trains": "B", "atc": "A"},
@@ -190,6 +192,11 @@ def trains_per_hour(P):
 LOAD_PER_CAR = LINES["l1"]["capacity"] / (LINES["l1"]["capacity_tph"] * 6)
 for _P in LINES.values():
     _P["capacity_trains"] = trains_per_hour(_P) * 6 * LOAD_PER_CAR
+# The published peak-hour riders' likely range. Line 1 "often runs above" its scheduled 28,000: from 28,000 up to what
+# its 28 trains an hour with gap trains carry at the same load per train (≈30,700). Line 2's "almost 26,000": from
+# what its 2024 a.m.-peak trains carry at Line 1's load per train (the cross-check above, ≈25,000) up to 26,000.
+LINES["l1"]["peak_riders_range"] = (LINES["l1"]["peak_riders"], LINES["l1"]["gap_tph"] * 6 * LOAD_PER_CAR)
+LINES["l2"]["peak_riders_range"] = tuple(sorted((LINES["l2"]["capacity_trains"], LINES["l2"]["peak_riders"])))
 
 def build_line(key, P, scale=None, all_scale=None):
     """scale, all_scale: subway and all-mode boardings relative to 2024 (fare revenue follows all-mode boardings).
@@ -270,7 +277,8 @@ def build_line(key, P, scale=None, all_scale=None):
         "fare_per_trip": fares / boardings, "fare_per_pkm": fares / pkm,
         "land_ha": LAND_HA[key]["central"], "land_lo_ha": LAND_HA[key]["lo"], "land_hi_ha": LAND_HA[key]["hi"],
         "land_m2_per_ry": LAND_HA[key]["central"] * 1e4 / ry_count,
-        "capacity": P["capacity"], "peak_riders": P.get("peak_riders"), "load_per_car": LOAD_PER_CAR,
+        "capacity": P["capacity"], "peak_riders": P.get("peak_riders"), "peak_riders_range": P["peak_riders_range"],
+        "load_per_car": LOAD_PER_CAR,
         "capacity_trains": P["capacity_trains"], "trains_per_hour": trains_per_hour(P),
         "co2_t": co2, "co2_lo": min(co2_bu, co2_sc), "co2_hi": max(co2_bu, co2_sc), "co2_bu_t": co2_bu, "co2_sc_t": co2_sc,
         "car_km_M": car_km / M,
@@ -313,7 +321,7 @@ def build_line(key, P, scale=None, all_scale=None):
     L["periods"] = {per: {"speed": sp, "interval": iv} for per, (sp, iv) in P["periods"].items()}
     return L
 
-out = {"rider_year_trips": TRIPS_PER_RIDER_YEAR, "cpi_2024": {str(y): to2024(y) for y in (1954, 1956, 1963, 1966, 1968, 1974, 1978, 1980, 1996, 2010, 2017, 2018)}}
+out = {"rider_year_trips": TRIPS_PER_RIDER_YEAR, "workdays": WORKDAYS, "trips_per_day": TRIPS_PER_DAY, "cpi_2024": {str(y): to2024(y) for y in (1954, 1956, 1963, 1966, 1968, 1974, 1978, 1980, 1996, 2010, 2017, 2018)}}
 for key, P in LINES.items():
     out[key] = build_line(key, P)
     # the same line with 2024 ridership as counted (still below pre-pandemic)
@@ -321,6 +329,27 @@ for key, P in LINES.items():
     out[key]["y2024"] = {k: V[k] for k in ("boardings_M", "per_trip_hist", "per_trip_repl", "net_public_trip", "net_public_ry",
                                           "ry", "fare_per_trip", "rider_years_k", "co2_kg_per_ry")}
 out["subway_boardings_base_M"] = subway_boardings * SUBWAY_SCALE / M
+# Fares per trip, and the alternative of counting them per journey (the report's "Fares per trip"). A journey (the
+# TTC's linked trip) is one paid fare with its free transfers: 2024's 420 M journeys took 800 M boardings. The model
+# gives each boarding of any mode the same share of fare revenue (build_line). Counted per journey instead, the subway
+# gets the revenue of the journeys the TTC assigns to it ("Passengers by Vehicle Mode"), spread over its boardings
+# ("by_journey"); the bound "full_journey" credits every subway boarding with a whole journey's average fare.
+_journeys_2024 = TTC_PASSENGERS[2024][1]
+_sub_journey_share = TTC_PASSENGERS[YEAR][0] / TTC_PASSENGERS[YEAR][1]
+_sub_boardings = subway_boardings * SUBWAY_SCALE
+out["fares"] = {
+    "revenue_M": conv["fares"],
+    "n_boardings_M": all_boardings / M,
+    "n_journeys_M": _journeys_2024 / M,
+    "n_boardings_per_journey": all_boardings / _journeys_2024,
+    "per_boarding": conv["fares"] * M / all_boardings,
+    "per_journey": conv["fares"] * M / _journeys_2024,
+    "subway_boarding_share": _sub_boardings / (all_boardings * ALL_SCALE),
+    "subway_journey_share": _sub_journey_share,
+    "by_journey": conv["fares"] * M * ALL_SCALE * _sub_journey_share / _sub_boardings,
+    "full_journey": conv["fares"] * M / _journeys_2024,
+    "n_full_journey_revenue_share": _sub_boardings * (conv["fares"] * M / _journeys_2024) / (conv["fares"] * M * ALL_SCALE),
+}
 out["ridership_2019"] = {"subway_vs_2024": SUBWAY_2019_VS_2024, "all_vs_2024": ALL_2019_VS_2024,
                          "subway_2019": TTC_PASSENGERS[2019][0], "subway_2024": TTC_PASSENGERS[2024][0], "service_2024": 0.97}
 # The usage year this output is for, and the whole series (for the report's table of years and the page's slider).
@@ -343,8 +372,81 @@ out["city_own_operating"] = city_own_operating
 # ---------------------------------------------------------------- roads
 # OCCUPANCY (people per car) is the usage year's (above): 1.15 (GTA weekday, 2016) to 2019, 1.085 (2022) after.
 PCE = 2.5  # truck = 2.5 passenger-car equivalents for cost allocation
-GAS_L_PER_KM, DSL_L_PER_KM = 0.09, 0.35
+GAS_L_PER_KM, DSL_L_PER_KM = 0.09, 0.35  # on-road fleet averages over all driving (back-tested: backtest.py T8)
 GAS_KG_PER_L, DSL_KG_PER_L = 2.31, 2.68  # combustion CO2e per litre (Environment Canada NIR factors)
+
+# Cars' fuel use by average speed. A car burns more per km in stop-and-go traffic and more again at high speed. The
+# shape is the UK Department for Transport's petrol-car curve (TAG Data Book, May 2026 v2.03, table A1.3.8; sources/
+# fuel-speed/tag-data-book-v2-03-a1-3-8.csv, row 27): L/km = a/v + b + c·v + d·v², v the average speed in km/h,
+# valid 10-130 km/h. It is fitted to real driving at each average speed, so a low average includes its stops and starts.
+# Only its shape is used (lowest at 80 km/h; ×1.40 at 30 km/h, ×1.05 at 100), because its level is the UK fleet's
+# (smaller cars); TAG's own later years scale all four parameters together, keeping the shape.
+TAG_PETROL_CAR = (0.451946800001013, 9.6046025987773495E-2, -1.0940781356088101E-3, 7.2459914611266602E-6)
+
+def tag_fuel(v):
+    """The TAG curve at average speed v (km/h), clipped to its valid 10-130 km/h: litres per km, UK fleet level."""
+    a, b, c, d = TAG_PETROL_CAR
+    v = min(130.0, max(10.0, v))
+    return a / v + b + c * v + d * v * v
+
+# The level: the fleet average (GAS_L_PER_KM, over all driving) is put at the curve's value for all driving, taken as
+# the US EPA's combined rating: 55% of km on its city cycle (FTP-75, average 34.1 km/h) and 45% on its highway cycle
+# (HWFET, 77.7 km/h). ASSUMPTION (grade C): that this mix stands for the fleet average's driving.
+ALL_DRIVING = 0.55 * tag_fuel(34.1) + 0.45 * tag_fuel(77.7)
+
+# Each road's car fuel use: the curve at each hour's speed, weighted by the hour's traffic (common.hour_shape: the MTO
+# stations' weekday pattern, as hourly.py gives each road), both directions. Speeds (congestion.py, 2016 weekdays):
+# the 401, MTO's car GPS speeds by hour, Hwy 427 - Kennedy Rd, each direction (hours without data interpolated); the
+# Gardiner and the DVP, the City's Bluetooth travel times by 15 minutes (median), each a quarter of its hour's traffic,
+# combined by vehicle-km (the weekday volumes in ROADS below: Gardiner 140,000 × 18 km, DVP 105,000 × 15 km).
+_CG = read_output("congestion")
+
+def _filled(xs):
+    """Hours with no data: interpolated between the nearest hours that have it (around midnight too)."""
+    known = [i for i, x in enumerate(xs) if x is not None]
+    out_ = list(xs)
+    for i, x in enumerate(xs):
+        if x is None:
+            lo = max((k for k in known if k < i), default=known[-1] - 24)
+            hi = min((k for k in known if k > i), default=known[0] + 24)
+            t = (i - lo) / (hi - lo)
+            out_[i] = xs[lo % 24] * (1 - t) + xs[hi % 24] * t
+    return out_
+
+def _road_fuel(series):
+    """series: (traffic shares by hour, speeds by hour or by 15 minutes) per direction. Traffic-weighted L/km (curve)."""
+    num = den = 0.0
+    for shape, speeds in series:
+        per = len(speeds) // 24
+        for i, v in enumerate(speeds):
+            w = shape[i // per] / per
+            num += w * tag_fuel(v)
+            den += w
+    return num / den
+
+def _bt_speeds(route):
+    r = _CG["routes"][route]
+    return [r["km"] / (b["p50"] / 60) for b in r["by_bin"]]
+
+INBOUND, OUTBOUND = hour_shape("ON0032"), hour_shape("ON0033")  # as hourly.py borrows for the Gardiner-DVP
+ROAD_FUEL_CURVE = {
+    "h401": _road_fuel([(hour_shape("ON0032", "ON0034"), _filled(_CG["mto"]["h401_eb"]["speed"])),
+                        (hour_shape("ON0033", "ON0034W"), _filled(_CG["mto"]["h401_wb"]["speed"]))]),
+    "Gardiner": _road_fuel([(INBOUND, _bt_speeds("gardiner_eb")), (OUTBOUND, _bt_speeds("gardiner_wb"))]),
+    "DVP": _road_fuel([(INBOUND, _bt_speeds("dvp_sb")), (OUTBOUND, _bt_speeds("dvp_nb"))]),
+}
+ROAD_FUEL_CURVE["gdvp"] = (140e3 * 18.0 * ROAD_FUEL_CURVE["Gardiner"] + 105e3 * 15.0 * ROAD_FUEL_CURVE["DVP"]) / (
+    140e3 * 18.0 + 105e3 * 15.0)
+# litres per car-km on each road: the fleet average × the road's curve value ÷ all driving's
+CAR_L_PER_KM = {k: GAS_L_PER_KM * ROAD_FUEL_CURVE[k] / ALL_DRIVING for k in ("h401", "gdvp")}
+out["fuel_speed"] = {
+    "tag_petrol_car": TAG_PETROL_CAR, "all_driving_curve": ALL_DRIVING,
+    "curve_L_per_100km": {str(v): tag_fuel(v) * 100 for v in (20, 30, 40, 50, 60, 70, 80, 90, 100, 110)},
+    "road_curve": ROAD_FUEL_CURVE, "car_L_per_100km": {k: v * 100 for k, v in CAR_L_PER_KM.items()},
+    "fleet_L_per_100km": GAS_L_PER_KM * 100,
+    # the same roads with no traffic at all (every hour at free flow: the curve at 100 km/h), for comparison
+    "free_flow_L_per_100km": GAS_L_PER_KM * tag_fuel(100) / ALL_DRIVING * 100,
+}
 MTO_OM_PER_LANE_KM = 635e6 / 40662  # mto-estimates-2024-25 O&M / auditor-general-2022 lane-km
 # Lane capacity: Highway Capacity Manual (7th ed., ch. 12), basic freeway segment: c = 2,200 + 10 x (FFS - 50)
 # passenger cars/h/lane (FFS in mi/h, at most 2,400); trucks count as 2 cars. FFS = posted limit + 10 km/h (ASSUMPTION).
@@ -494,7 +596,10 @@ def build_road(key, P):
     amort_repl = P["repl_cost"] / P["life"]
     renewal = P["renewal"]
     om = P["om"] if P["om"] is not None else P["lane_km"] * MTO_OM_PER_LANE_KM * P["om_factor"]
-    gas_L, dsl_L = car_vkm * GAS_L_PER_KM, trk_vkm * DSL_L_PER_KM
+    car_l_km = CAR_L_PER_KM[key]  # this road's, by its speeds through the day (above)
+    gas_L, dsl_L = car_vkm * car_l_km, trk_vkm * DSL_L_PER_KM
+    fuel_per_km = car_l_km * CAR["fuel_price_pretax"]
+    running_per_km = fuel_per_km + CAR["maintenance_per_km"]
     # Fuel-tax rates are set in cents per litre by law and do not rise with inflation, so they are held at their
     # legal rates in report dollars (÷ F here, because every money figure is × F on output). The federal excise is
     # counted at its 10¢ rate; its suspension from April 2026 to January 2027 is noted in the report.
@@ -539,8 +644,10 @@ def build_road(key, P):
         "tax_M": {k: v / M for k, v in tax.items()},
         "tax_ry": {k: per_ry(tax[k]) for k in ("car_prov", "car_fed", "car_carbon", "car_hst")},
         "gas_L_M": gas_L / M, "dsl_L_M": dsl_L / M,
-        "transit_2c_ry": ry_vkm_person * GAS_L_PER_KM * 0.02 / F,
-        "private_ry": {"marginal": ry_vkm_person * CAR["running_per_km"], "full": ry_vkm_person * CAR["full_per_km"]},
+        "transit_2c_ry": ry_vkm_person * car_l_km * 0.02 / F,
+        "car_L_per_100km": car_l_km * 100, "fuel_per_km": fuel_per_km, "running_per_km": running_per_km,
+        "private_ry": {"marginal": ry_vkm_person * running_per_km,
+                       "full": ry_vkm_person * (running_per_km + CAR["ownership_per_km"])},
         "ry_pkm": ry_pkm,
         "capacity": P["lanes_per_dir"] * veh_per_lane_hr(P["speed_limit"], ts) * ((1 - ts) * OCCUPANCY + ts),
         "veh_per_lane_hr": veh_per_lane_hr(P["speed_limit"], ts), "lanes_per_dir": P["lanes_per_dir"],
@@ -682,7 +789,7 @@ for key in ("h401", "gdvp"):
     covered = by["driver"] + min(by["city"], 0.0)
     paid = covered / space
     land_space = (1 - pub) * sum(SPACE_YEAR_WITH_LAND[t] * w for t, w in mix.items()) + pub * (TPA["resource_per_space"] + TPA["land_per_space"])
-    # one space per commuting car, used 240 workdays; shared by its occupants
+    # one space per commuting car, used every workday; shared by its occupants
     per = lambda x: x / OCCUPANCY
     R["parking"] = {"space_year": space, "mix": mix, "paid_share": paid, "public_share": pub,
                     # the driver's payments split by who receives them, and the City's spaces' running cost
@@ -842,11 +949,11 @@ for key in ("h401", "gdvp"):
     T[key] = {per: {"typical": road_time(key, per, out[key]["trip_km"]), "end": road_time(key, per, T["end_km"][key])} for per in PERIODS}
 hrs = {}
 for key in ("l1", "l2", "h401", "gdvp"):
-    hrs[key + "_rush"] = (tot(T[key]["am"]["typical"]) + tot(T[key]["pm"]["typical"])) * 240 / 60
-    hrs[key + "_off"] = tot(T[key]["midday"]["typical"]) * 480 / 60
+    hrs[key + "_rush"] = (tot(T[key]["am"]["typical"]) + tot(T[key]["pm"]["typical"])) * WORKDAYS / 60
+    hrs[key + "_off"] = tot(T[key]["midday"]["typical"]) * TRIPS_PER_RIDER_YEAR / 60
 for key in ("l1", "l2"):
-    hrs[key + "_rush_12km"] = (tot(T[key]["am"]["same"]) + tot(T[key]["pm"]["same"])) * 240 / 60
-    hrs[key + "_off_12km"] = tot(T[key]["midday"]["same"]) * 480 / 60
+    hrs[key + "_rush_12km"] = (tot(T[key]["am"]["same"]) + tot(T[key]["pm"]["same"])) * WORKDAYS / 60
+    hrs[key + "_off_12km"] = tot(T[key]["midday"]["same"]) * TRIPS_PER_RIDER_YEAR / 60
 T["hours_ry"] = hrs
 out["time"] = T
 
@@ -983,8 +1090,8 @@ for key in ("h401", "gdvp"):
     OPT[key]["time"] = {per: {"ride": out[key]["trip_km"] / OPT_SPEED[key] * 60, "wait": 0.0} for per in PERIODS}
 for key in OPT:
     tt_ = OPT[key]["time"]
-    OPT[key]["hours_rush"] = (tot(tt_["am"]) + tot(tt_["pm"])) * 240 / 60
-    OPT[key]["hours_off"] = tot(tt_["midday"]) * 480 / 60
+    OPT[key]["hours_rush"] = (tot(tt_["am"]) + tot(tt_["pm"])) * WORKDAYS / 60
+    OPT[key]["hours_off"] = tot(tt_["midday"]) * TRIPS_PER_RIDER_YEAR / 60
 out["optimal"] = {"best": BEST, "bench": BENCH, "ridership_gain": RIDERSHIP_GAIN, "usage": USAGE, "opt_speed": OPT_SPEED, **OPT}
 
 out = to_dollar_year(out)

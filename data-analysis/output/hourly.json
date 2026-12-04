@@ -611,6 +611,10 @@
    18166.666666666668
   ],
   "peak_published": 28000,
+  "peak_published_range": [
+   28000,
+   30745.098039215685
+  ],
   "capacity_one_track": 28000,
   "cordon_peak_share": 0.3244047619047619,
   "capacity_range": [
@@ -700,6 +704,10 @@
    11946.666666666666
   ],
   "peak_published": 26000,
+  "peak_published_range": [
+   25018.615040953093,
+   26000
+  ],
   "capacity_one_track": 26000,
   "cordon_peak_share": 0.4594871794871795,
   "capacity_range": [

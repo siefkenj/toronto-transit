@@ -9,8 +9,8 @@ Reads the clipped open-data extracts in sources/opendata/ (made by fetch_open_da
     boundary;
   - population density (an optional layer): each of the City's 158 neighbourhoods' 2021 Census population, on a
     DENSITY_CELL km grid inside the city, spread over the neighbourhood's lived-on land only: cells on land where no
-    one lives (OpenStreetMap's airports, parks, woods, industrial and rail land, ...; osm-uninhabited.json.gz) get
-    none (dasymetric mapping). Then smoothed (Gaussian, DENSITY_SIGMA km) so that it reads as a surface rather than as
+    one lives (OpenStreetMap's airports, parks, woods, industrial and rail land, ...; osm-uninhabited.json.gz), in
+    the lake, or on its islands outside their homes (OSM's residential land) get none (dasymetric mapping). Then smoothed (Gaussian, DENSITY_SIGMA km) so that it reads as a surface rather than as
     neighbourhood outlines.
 Lines are simplified (Douglas-Peucker, SIMPLIFY m) to keep the drawing light. The map's frame is the corridors'
 extent plus a margin.
@@ -110,10 +110,9 @@ def point_in(x, y, ring):
     return c
 
 
-def uninhabited_cells(x0, y0, nx, ny, h):
-    """The grid cells (j, i) whose centre lies on land where no one lives (osm-uninhabited.json.gz: airports, parks,
-    woods, industrial and rail land, ...). Each feature's rings are filled together, even-odd, row by row."""
-    feats = json.load(gzip.open(SRC / "osm-uninhabited.json.gz", "rt", encoding="utf-8"))["features"]
+def area_cells(feats, x0, y0, nx, ny, h):
+    """The grid cells (j, i) whose centre lies in one of the areas feats (osm-uninhabited.json.gz). Each feature's rings
+    are filled together, even-odd, row by row."""
     cells = set()
     for f in feats:
         rings = [[(x - x0, y - y0) for x, y in (project(*q) for q in r)] for r in f["rings"]]
@@ -125,12 +124,16 @@ def uninhabited_cells(x0, y0, nx, ny, h):
             for xa, xb in zip(xs[::2], xs[1::2]):
                 for i in range(max(0, math.ceil(xa / DENSITY_CELL - 0.5)), min(nx, math.floor(xb / DENSITY_CELL - 0.5) + 1)):
                     cells.add((j, i))
-    return cells, len(feats)
+    return cells
 
 
-def density_grid(x0, y0, w, h):
+def density_grid(x0, y0, w, h, lake, islands):
     """People per km² on a grid over the map's frame (rows from the top); -1 away from the city. Each neighbourhood's
-    people are spread over its cells that are not on uninhabited land (dasymetric mapping); those cells get none."""
+    people are spread over its cells that are lived on (dasymetric mapping); the others get none. Not lived on: OSM's
+    uninhabited land (osm-uninhabited.json.gz), the lake (lake, less its islands; in unshifted km), as some lakeshore
+    neighbourhoods take it in (St Lawrence-East Bayfront-The Islands takes in the whole Inner Harbour), and the lake's
+    islands except their residential land (the Ward's and Algonquin Island homes): the Toronto Islands are otherwise
+    park and airport, and OSM's outline of the park leaves gaps."""
     pop = {int(r["neighbourhood_number"]): int(r["population_2021"])
            for r in csv.DictReader(open(SRC / "neighbourhood-population-2021.csv", encoding="utf-8"))}
     nb = json.load(gzip.open(SRC / "neighbourhoods-158.geojson.gz", "rt", encoding="utf-8"))["features"]
@@ -156,7 +159,19 @@ def density_grid(x0, y0, w, h):
                     break
     # A neighbourhood's density over its lived-on land: its density over its whole area, scaled up by the share of its
     # cells (on this grid) that are lived on. A neighbourhood with no lived-on cell keeps its whole-area density.
-    empty, n_feats = uninhabited_cells(x0, y0, nx, ny, h)
+    osm = json.load(gzip.open(SRC / "osm-uninhabited.json.gz", "rt", encoding="utf-8"))
+    empty = area_cells(osm["features"], x0, y0, nx, ny, h)
+    homes = area_cells(osm["island_homes"], x0, y0, nx, ny, h)
+    water, offshore = set(), set()
+    for j in range(ny):
+        for i in range(nx):
+            x, y = x0 + (i + 0.5) * DENSITY_CELL, y0 + h - (j + 0.5) * DENSITY_CELL
+            if hood[j][i] is not None and point_in(x, y, lake):
+                if not any(point_in(x, y, r) for r in islands):
+                    water.add((j, i))
+                elif (j, i) not in homes:
+                    offshore.add((j, i))  # on an island, but not in its homes
+    empty |= water | offshore
     cells, lived = [0] * len(hoods), [0] * len(hoods)
     for j in range(ny):
         for i in range(nx):
@@ -178,11 +193,15 @@ def density_grid(x0, y0, w, h):
     # Cells just outside the city take the smoothed value of the city next to them, so that the map can cut the surface
     # cleanly at the city's boundary (corridor-map.typ masks everything outside it); -1 further out.
     out = [[round(val[j][i] / wt[j][i]) if wt[j][i] > 0.05 else -1 for i in range(nx)] for j in range(ny)]
+    # The islands' uninhabited land stays empty: the smoothing would carry the mainland's density across the water. So
+    # does the water next to it, which the map's smooth scaling would otherwise blend into the islands' edges.
+    for j, i in offshore | {(j + dj, i + di) for j, i in offshore for dj in (-1, 0, 1) for di in (-1, 0, 1)} & water:
+        out[j][i] = 0
     dens = sorted(h_[0] for h_ in hoods)
-    in_city = sum(cells)
+    on_land = sum(cells) - len(water)
     return {"cell_km": DENSITY_CELL, "sigma_km": DENSITY_SIGMA, "nx": nx, "ny": ny,
             "people": sum(pop.values()), "neighbourhoods": len(hoods),
-            "uninhabited": {"osm_areas": n_feats, "share_of_city_cells": round((in_city - sum(lived)) / in_city, 3)},
+            "uninhabited": {"osm_areas": len(osm["features"]), "share_of_city_land": round((on_land - sum(lived)) / on_land, 3)},
             "neighbourhood_density": {"min": round(dens[0]), "median": round(dens[len(dens) // 2]), "max": round(dens[-1])},
             "values": [v for row in out for v in row]}
 
@@ -287,7 +306,7 @@ def main():
         # the city's whole outline (closed rings, lake side included): the density layer's mask
         "city": [rnd(shift(simplify(c))) for c in stitch([[project(*q) for q in m["geometry"] if q] for m in city["members"]])
                  if c[0] == c[-1]],
-        "density": density_grid(x0, y0, x1 - x0, y1 - y0),
+        "density": density_grid(x0, y0, x1 - x0, y1 - y0, lake_poly, islands),
     }, doc=__doc__, reads=["sources/opendata"])
     print("frame %.1f x %.1f km; %d motorway lines, %d islands, %d shore points" % (
         x1 - x0, y1 - y0, len(motorways), len(islands), len(lake_poly)))

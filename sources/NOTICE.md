@@ -27,6 +27,10 @@ shore, the motorways and the City of Toronto's boundary; © OpenStreetMap contri
 available under the Open Database License, <https://www.openstreetmap.org/copyright>).
 `data-analysis/fetch_open_data.py` makes them from the full downloads.
 
+`fuel-speed/` holds table A1.3.8 (fuel consumption parameters) of the UK Department for Transport's TAG Data Book (May
+2026 v2.03, tag-data-book-v2-03.xlsm from gov.uk), used under the Open Government Licence v3.0: that one sheet, saved as
+CSV with its spreadsheet row numbers in the first column and its columns lettered as in the workbook.
+
 `disruptions/` holds TTC Board reports on subway closures (2014–2025), TTC station ridership tables and operating
 statistics, a TTC CEO's Report, and copies of the TTC's Reduced Speed Zones page as archived by the Internet Archive's
 Wayback Machine (2024–2026), with scripts removed. `disruptions/closures.csv` is compiled from those reports for this

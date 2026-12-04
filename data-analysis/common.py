@@ -41,6 +41,11 @@ def output_path(name):
 # (sources/cpi-annual-statcan-via-bc.csv, to 2025); 2026 is the average of the months published so far (Bank of
 # Canada Valet, series V41690973, sources/cpi-monthly-boc.json).
 DOLLAR_YEAR = 2026
+# A rider-year: one person commuting on a corridor for a year, out and back on each workday. Costs and times per
+# trip are multiplied by TRIPS_PER_RIDER_YEAR to give them per rider-year.
+WORKDAYS = 240
+TRIPS_PER_DAY = 2
+TRIPS_PER_RIDER_YEAR = TRIPS_PER_DAY * WORKDAYS
 CPI = {}
 for _row in csv.reader(open(ROOT / "sources" / "cpi-annual-statcan-via-bc.csv", encoding="utf-8-sig")):
     try:
@@ -66,12 +71,13 @@ NOT_MONEY_KEYS = {
     "subway_boardings_base_M", "weekday_boardings", "nominal_M", "year", "stations", "capacity", "capacity_future",
     "lanes_per_dir", "lane_km", "through_lane_km", "ramp_lane_km", "length_km", "route_km", "trip_km", "ry_pkm",
     "spaces", "truck_share", "occupancy", "car_cost_share", "opex_share", "paid_share", "public_share", "share_parking",
-    "rider_years_k", "rider_year_trips", "k", "veh_per_lane_hr", "grid_g_per_kwh", "interval", "speed", "ride", "wait",
+    "rider_years_k", "rider_year_trips", "workdays", "trips_per_day", "k", "veh_per_lane_hr", "grid_g_per_kwh", "interval", "speed", "ride", "wait",
     "ridership_gain", "vehicles", "line_share", "subway_share", "time", "land", "segments_km", "periods", "mix", "paid",
     "public", "current_split", "split", "op_share", "hist_payers_share", "ridership_2019", "opt_speed",
     "end_km", "fare_share_actual", "fare_share_opt", "hours_off", "hours_rush", "users", "population", "people",
     "people_per_M", "per_person_people", "weekday_trips", "half_width_km", "km", "trips", "periods",
     "usage_year", "load_per_car", "peak_riders", "capacity_trains", "trains_per_hour", "capital_factor", "life_years", "capital_rate", "km_year", "fuel_price_pretax_L", "nominal", "rise",
+    "fuel_speed", "car_L_per_100km", "peak_riders_range",
 }
 NOT_MONEY_RE = re.compile(r"^(co2|share_of_|hours|pop_|n_)|_ha$|_km2|_m2_|_share$|_k_people$")
 
@@ -144,3 +150,27 @@ def read_output(name):
     """Another script's results (run that script first; run_all.py does)."""
     with open(output_path(name)) as f:
         return json.load(f)
+
+
+# ---------------------------------------------------------------- road traffic by hour of an average weekday
+# MTO Commercial Vehicle Survey, modelled 2012 weekday hourly counts (sources/hourly/mto-cvs-hourly-401.json; field
+# descriptions in mto-cvs-field-descriptions.txt) at the two 401 stations nearest Toronto that have data: east of James
+# Snow Parkway, Milton (ON0032 EB, ON0033 WB) and east of Thickson Road, Whitby (ON0034 EB, ON0034W WB). hourly.py builds
+# each road's hourly flows from them; model.py weights its road speeds by them.
+_CVS = None
+
+def cvs_series(site, prefix="Tot_Veh"):
+    """A station's 24 weekday hourly values (00-01 ... 23-24) of one field: Tot_Veh (all vehicles), Tot_Tru (trucks)."""
+    global _CVS
+    if _CVS is None:
+        with open(ROOT / "sources" / "hourly" / "mto-cvs-hourly-401.json") as f:
+            _CVS = {x["attributes"]["Site_ID"]: x["attributes"] for x in json.load(f)["features"]}
+    a = _CVS[site]
+    return [a[k] for k in a if k.startswith(prefix)][:24]
+
+
+def hour_shape(*sites):
+    """The stations' weekday traffic by hour, each as a share of its day, averaged: 24 shares that add up to 1."""
+    shares = [[v / sum(xs) for v in xs] for xs in (cvs_series(s) for s in sites)]
+    return [sum(v) / len(v) for v in zip(*shares)]
+

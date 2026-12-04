@@ -14,7 +14,7 @@ import json
 import math
 import random
 
-from common import DOLLAR_YEAR, F, read_output, to_base, write_output
+from common import DOLLAR_YEAR, F, TRIPS_PER_RIDER_YEAR, read_output, to_base, write_output
 
 M = 1e6
 d = read_output("model")
@@ -352,7 +352,7 @@ for _ in range(N):
     for key in ("l1", "l2"):
         L = d[key]
         u = USE[key]
-        k = 480 / (L["boardings_M"] * M)
+        k = TRIPS_PER_RIDER_YEAR / (L["boardings_M"] * M)
         a = {x: L["annual_M"][x] * M for x in ("amort_hist", "amort_repl", "trains", "atc", "other_sogr", "opex")}
         f = {x: ln(rnd, S[u[x]]) for x in a}
         f["opex"] *= ln(rnd, LINE_SHARE_SIGMA)
@@ -406,7 +406,7 @@ for key in ("l1", "l2", "h401", "gdvp"):
 # above is unchanged. Subways: boardings are counted (BOARD_SIGMA); passenger-km add the trip length; CO2 is the
 # average of a bottom-up estimate (kWh per car-km, back-tested) and the TTC's reported emissions split by us (B).
 # Roads: passenger-km are counted vehicle-km x occupancy; trips add the trip length; CO2 is car-km x fuel use
-# (back-tested) x 2.31 kg/L. Per rider-year = per year / (trips / 480).
+# (back-tested) x 2.31 kg/L. Per rider-year = per year / (trips / TRIPS_PER_RIDER_YEAR).
 urnd = random.Random(2025)
 GLANCE = ("trips_M", "pkm_B", "co2_t", "co2_kg_ry")
 usage_sims = {k: {q: [] for q in GLANCE} for k in USE}
@@ -415,7 +415,7 @@ for _ in range(N):
         L = d[key]
         trips = L["boardings_M"] * ln(urnd, BOARD_SIGMA)
         co2 = (L["co2_bu_t"] * ln(urnd, S["kwh"]) + L["co2_sc_t"] * ln(urnd, S["B"])) / 2
-        for q, v in zip(GLANCE, (trips, trips * L["trip_km"] * ln(urnd, S["trip_len"]) / 1000, co2, co2 * 1e3 / (trips * M / 480))):
+        for q, v in zip(GLANCE, (trips, trips * L["trip_km"] * ln(urnd, S["trip_len"]) / 1000, co2, co2 * 1e3 / (trips * M / TRIPS_PER_RIDER_YEAR))):
             usage_sims[key][q].append(v)
     for key in ("h401", "gdvp"):
         R = d[key]
@@ -427,15 +427,18 @@ for _ in range(N):
         trip = min(27 if key == "h401" else 33, R["trip_km"] * ln(urnd, S[u["trip"]]))
         trips = pkm * 1000 / trip
         co2 = R["co2_cars_t"] * (vkm / R["vkm_B"]) * (1 - ts) / (1 - ts0) * ln(urnd, S["fuel"])
-        for q, v in zip(GLANCE, (trips, pkm, co2, co2 * 1e3 / (trips * M / 480))):
+        for q, v in zip(GLANCE, (trips, pkm, co2, co2 * 1e3 / (trips * M / TRIPS_PER_RIDER_YEAR))):
             usage_sims[key][q].append(v)
+# Each corridor's average trip (passenger-km / trips), draw by draw.
+for key in ("l1", "l2", "h401", "gdvp"):
+    usage_sims[key]["trip_km"] = [p * 1000 / t for p, t in zip(usage_sims[key]["pkm_B"], usage_sims[key]["trips_M"])]
 # The two subways together and the two expressways together (the report's combined glance chart): each draw's sum, so
 # the pair's range is narrower than the sum of its corridors' ranges. Also the average trip (passenger-km / trips).
 for pair, keys in (("subways", ("l1", "l2")), ("expressways", ("h401", "gdvp"))):
     tot = {q: [sum(xs) for xs in zip(*(usage_sims[k][q] for k in keys))] for q in ("trips_M", "pkm_B", "co2_t")}
     usage_sims[pair] = {
         **tot,
-        "co2_kg_ry": [c * 1e3 / (t * M / 480) for c, t in zip(tot["co2_t"], tot["trips_M"])],
+        "co2_kg_ry": [c * 1e3 / (t * M / TRIPS_PER_RIDER_YEAR) for c, t in zip(tot["co2_t"], tot["trips_M"])],
         "trip_km": [p * 1000 / t for p, t in zip(tot["pkm_B"], tot["trips_M"])],
     }
 mc["usage"] = {k: {q: summ(v) for q, v in qs.items()} for k, qs in usage_sims.items()}
@@ -454,10 +457,10 @@ for key in ("l1", "l2", "h401", "gdvp"):
             own = d[key]["private_ry"]
             park = P * ln(urnd, S["D"])
             g = ln(urnd, S["C"])
-            lo.append((pub + own["marginal"] * f * g + park) / 480)
-            hi.append((pub + own["full"] * f * g + park) / 480)
+            lo.append((pub + own["marginal"] * f * g + park) / TRIPS_PER_RIDER_YEAR)
+            hi.append((pub + own["full"] * f * g + park) / TRIPS_PER_RIDER_YEAR)
         else:
-            v = (pub + P * ln(urnd, S["C"])) / 480
+            v = (pub + P * ln(urnd, S["C"])) / TRIPS_PER_RIDER_YEAR
             lo.append(v)
             hi.append(v)
     allin[key] = {"lo": summ(lo), "hi": summ(hi)}

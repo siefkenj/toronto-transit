@@ -501,17 +501,34 @@ main {
   display: grid;
   grid-template-columns: 1fr;
   gap: 0.6rem;
+  /* each tile as tall as its content, centred in its cell */
+  align-items: center;
 }
 @container (min-width: 43.5rem) {
   .tiles {
     grid-template-columns: 1fr 1fr;
   }
 }
-.tiles > svg {
+.tiles > svg,
+.tile-tall > svg,
+.tile-col > svg {
   width: 100% !important;
   height: auto !important;
   background: #fff;
   border-radius: 6px;
+}
+
+/* A tile with two sections (lib.typ tilegrid, glance-charts.typ stacked): it spans two rows. */
+.tiles > .tile-tall {
+  grid-row: span 2;
+}
+
+/* A column of tiles (lib.typ tilecolumns): its tiles one under another, at their own heights. On a phone the columns
+   follow each other, so the tiles read column by column. */
+.tile-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
 }
 
 /* Charts of side-by-side panels (lib.typ panels()): each panel a chart of its own (with its own colour key) in the
@@ -519,6 +536,15 @@ main {
    tall as its own chart, not stretched to its neighbour's. */
 .panel-tiles {
   align-items: start;
+}
+/* Panels drawn to be one under another (lib.typ panels(columns: 1), the vertical stream charts): so on a wide screen
+   too, each centred and no wider than it is drawn (its max-width is set on the card). */
+.tiles.panel-single {
+  grid-template-columns: 1fr;
+  justify-items: center;
+}
+.panel-single > .chart-frame {
+  width: 100%;
 }
 .chart-title {
   margin: 0 0 0.5rem;

@@ -14,9 +14,9 @@
 #let c-lake-ink = rgb("#5b7d99") // the lake's name
 #let c-road = luma(205) // other motorways
 #let c-city = luma(165) // the city boundary
-// population density: one hue, light to dark (people per km², capped at DMAX)
+// population density: one hue, from white (no one) to dark (people per km², capped at DMAX)
 #let DMAX = 16000
-#let density-ramp = gradient.linear(rgb("#f6f2fa"), rgb("#cdbde3"), rgb("#8f70bf"), space: oklab)
+#let density-ramp = gradient.linear(white, rgb("#cdbde3"), rgb("#8f70bf"), space: oklab)
 // a length in km: one decimal unless it is whole
 #let km(x) = (if calc.fract(x) == 0 { fmt(x) } else { fmt(x, dec: 1) }) + " km"
 

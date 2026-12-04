@@ -83,10 +83,16 @@ out geom(43.40,-79.90,43.85,-78.95);"""
 UNINHABITED_QUERY = """[out:json][timeout:300];
 (
   wr["aeroway"="aerodrome"](43.57,-79.65,43.86,-79.10);
-  wr["leisure"~"^(park|nature_reserve|golf_course)$"](43.57,-79.65,43.86,-79.10);
-  wr["landuse"~"^(cemetery|industrial|railway|landfill|quarry|forest|military|brownfield)$"](43.57,-79.65,43.86,-79.10);
-  wr["natural"~"^(wood|wetland|scrub|beach|water)$"]["name"!="Lake Ontario"](43.57,-79.65,43.86,-79.10);
+  wr["leisure"~"^(park|nature_reserve|golf_course|marina|stadium)$"](43.57,-79.65,43.86,-79.10);
+  wr["landuse"~"^(cemetery|industrial|railway|landfill|quarry|forest|military|brownfield|grass|meadow|recreation_ground|farmyard)$"](43.57,-79.65,43.86,-79.10);
+  wr["natural"~"^(wood|wetland|scrub|beach|water|sand|grassland)$"]["name"!="Lake Ontario"](43.57,-79.65,43.86,-79.10);
+  wr["tourism"~"^(zoo|theme_park)$"](43.57,-79.65,43.86,-79.10);
 );
+out geom;"""
+# Homes on the lake's islands (the Ward's and Algonquin Island communities): map.py counts only these as lived on there,
+# as the Toronto Islands are otherwise park and airport, and OSM's park outline leaves gaps.
+ISLAND_HOMES_QUERY = """[out:json][timeout:120];
+wr["landuse"="residential"](43.60,-79.41,43.635,-79.34);
 out geom;"""
 UNINHABITED_MIN_HA = 1.0  # smaller pieces barely touch a 150 m density cell
 BUFFER = 400.0  # m around the expressway corridors
@@ -162,10 +168,9 @@ def map_backdrop():
 
 
 def uninhabited_land():
-    """OpenStreetMap areas where no one lives (UNINHABITED_QUERY), as closed rings for map.py's density layer: each
-    feature's outer and inner rings together, filled even-odd. Simplified to about 5 m and rounded to about 1 m."""
-    body = urllib.parse.urlencode({"data": UNINHABITED_QUERY}).encode()
-    osm = json.load(open(fetch("osm-uninhabited.json", OVERPASS, data=body)))
+    """OpenStreetMap areas where no one lives (UNINHABITED_QUERY), and residential land near the lake's islands
+    (ISLAND_HOMES_QUERY), as closed rings for map.py's density layer: each feature's outer and inner rings together,
+    filled even-odd. Simplified to about 5 m and rounded to about 1 m."""
     kx = math.cos(math.radians(43.7))  # degrees of longitude to degrees of latitude, near Toronto
 
     def simplify(pts, tol=5e-5):  # Douglas-Peucker in degrees of latitude (5e-5 ≈ 5.5 m)
@@ -201,9 +206,13 @@ def uninhabited_land():
     def area_ha(r):
         return abs(sum((x1 * y2 - x2 * y1) for (x1, y1), (x2, y2) in zip(r, r[1:]))) / 2 * kx * 111.32e3 * 110.574e3 / 1e4
 
-    kinds = ("aeroway", "leisure", "landuse", "natural")
-    feats = []
-    for e in osm["elements"]:
+    kinds = ("aeroway", "leisure", "landuse", "natural", "tourism")
+
+    def areas(name, query, min_ha):
+        osm = json.load(open(fetch(name, OVERPASS, data=urllib.parse.urlencode({"data": query}).encode())))
+        return [f for f in map(area, osm["elements"]) if f and max(area_ha(r) for r in f["rings"]) >= min_ha], len(osm["elements"])
+
+    def area(e):
         t = e.get("tags", {})
         if e["type"] == "way":
             rings = [[(p["lon"], p["lat"]) for p in e["geometry"]]]
@@ -211,14 +220,18 @@ def uninhabited_land():
         else:
             rings = rings_of([[(p["lon"], p["lat"]) for p in m["geometry"]] for m in e.get("members", [])
                               if m["type"] == "way" and m.get("geometry") and m.get("role") in ("outer", "inner", "")])
-        if not rings or max(area_ha(r) for r in rings) < UNINHABITED_MIN_HA:
-            continue
+        if not rings:
+            return None
         kind = next(k + "=" + t[k] for k in kinds if k in t)
-        feats.append({"kind": kind, "rings": [[[round(x, 5), round(y, 5)] for x, y in simplify(r)] for r in rings]})
+        return {"kind": kind, "rings": [[[round(x, 5), round(y, 5)] for x, y in simplify(r)] for r in rings]}
+
+    feats, n = areas("osm-uninhabited.json", UNINHABITED_QUERY, UNINHABITED_MIN_HA)
+    homes, _ = areas("osm-island-homes.json", ISLAND_HOMES_QUERY, 0.0)
     with gzip.open(OUT / "osm-uninhabited.json.gz", "wt", encoding="utf-8") as f:
         json.dump({"source": "OpenStreetMap (ODbL), via Overpass", "query": UNINHABITED_QUERY,
-                   "min_ha": UNINHABITED_MIN_HA, "features": feats}, f, separators=(",", ":"))
-    print("uninhabited areas:", len(feats), "of", len(osm["elements"]), "elements")
+                   "min_ha": UNINHABITED_MIN_HA, "features": feats,
+                   "island_homes_query": ISLAND_HOMES_QUERY, "island_homes": homes}, f, separators=(",", ":"))
+    print("uninhabited areas:", len(feats), "of", n, "elements; residential areas near the islands:", len(homes))
 
 
 def main():
