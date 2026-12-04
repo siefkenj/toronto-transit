@@ -179,9 +179,14 @@
    "dvp",
    "l1",
    "l2",
+   "subway_closed",
    "subway_scale",
    "road_capacity",
-   "subway_scaled"
+   "subway_scaled",
+   "expressways_peak_both",
+   "expressways_peak_both_range",
+   "expressways_capacity_usable",
+   "expressways_capacity_usable_range"
   ]
  },
  "gta_flows": {

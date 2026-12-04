@@ -151,12 +151,8 @@
   )
 }
 #let lpk-unit = [cm² of land per passenger-km travelled in a year]
-// Road travel times: the travel-time back-test. Road capacity: queue discharge (10% below) to the HCM value.
+// Road travel times: the travel-time back-test.
 #let trng(v) = (lo: v / BT.factors.road_time, hi: v * BT.factors.road_time)
-#let caprng(v) = (
-  lo: v * BT.factors.queue_discharge / BT.factors.occupancy,
-  hi: v * BT.factors.occupancy,
-)
 // Subway trip times: the schedule, up to the schedule plus the average unplanned delay per trip (TTC delay log, 2019).
 // Delays only ever lengthen a trip, so the range is one-sided.
 #let SD = output("subway_delays")
@@ -311,7 +307,7 @@
       ..rows.map(r => {
         let (lo, hi) = (r.at("lo", default: none), r.at("hi", default: none))
         let lab = if tu == none { r.lab } else { f(r.v) }
-        if lo == none or hi == none { [#lab] } else {
+        if lo == none or hi == none or lo == hi { [#lab] } else {
           let p = calc.round(calc.max(r.v - lo, hi - r.v) / r.v * 100)
           [#lab #text(fill: luma(120))[±#p%]]
         }
@@ -325,7 +321,11 @@
     align: (left,) + (right,) * (n - 1),
     std.table.header(..header),
     ..secs.map(row).flatten(),
-    ..foots.map(ft => std.table.cell(colspan: n, stroke: none, text(size: 7.5pt, fill: luma(110), ft))),
+    ..foots.map(ft => std.table.cell(colspan: n, stroke: none, text(
+      size: 7.5pt,
+      fill: luma(110),
+      ft,
+    ))),
   ))
 }
 
@@ -348,40 +348,49 @@
       f: x => fmt(x),
       u: " M",
     ),
-    // each corridor's busiest point in the peak hour (@fig-glance-pair adds them up): the subways' published
-    // peak loads, the roads' counted peaks with their ranges. No capacity: each is full at its busiest hour.
+    // each corridor's busiest point in the peak hour, both directions added (@fig-glance-pair adds the corridors up;
+    // hourly.py): the subways' counted peak loads (TTC) with the other direction estimated from the cordon counts,
+    // the roads' busiest hour, each with its range; dashed, the usable spare capacity (hourly.py: room a traveller can
+    // count on in either direction, so in the busier one), where it has any
     peak: section(
-      [Peak-hour use],
-      [People per hour one way at the corridor's busiest point],
+      [Peak throughput],
+      [People per hour in both directions at each corridor's busiest point; dashed area indicates
+        usable spare capacity.],
       table-unit: [people/hour],
-      (
-        ..(("l1", l1r), ("l2", l2r)).map(((k, r)) => {
-          let x = HRG.at(k)
-          (
-            ..r,
-            v: x.peak_published,
-            lo: x.peak_published_range.at(0),
-            hi: x.peak_published_range.at(1),
-            lab: r100(x.peak_published) + " people/hour",
-          )
-        }),
+      (("l1", l1r), ("l2", l2r), ("h401", hr), ("g427", gr)).map(((k, r)) => {
+        let x = HRG.at(k)
         (
-          ..hr,
-          v: HRG.h401.peak,
-          lo: HRG.h401.peak_range.at(0),
-          hi: HRG.h401.peak_range.at(1),
-          lab: r100(HRG.h401.peak) + " people/hour",
-        ),
+          ..r,
+          v: x.peak_both,
+          lo: x.peak_both_range.at(0),
+          hi: x.peak_both_range.at(1),
+          ..if x.capacity_usable > x.peak_both { (ext: x.capacity_usable) },
+          lab: r100(x.peak_both) + " people/hour",
+        )
+      }),
+      note: [At their peak, both expressways and Line 1 are full in the direction of the rush. Only
+        Line 2 has room a traveller can count on in either direction, for about #r100(
+          HRG.l2.capacity_usable - HRG.l2.peak_both,
+        ) more people an hour.],
+      f: x => r100(x),
+    ),
+    // table only (the chart's dashed area is the usable spare capacity instead): each corridor's maximum capacity at
+    // that point, both directions (hourly.py): the subways' two tracks, each at the line's scheduled capacity (Line 2's down to what its
+    // 2024 trains carry); a road's, twice what its busier direction passes when queued at its peak (@road-capacity)
+    cap: section(
+      [Maximum capacity],
+      [],
+      table-unit: [people/hour],
+      (("l1", l1r), ("l2", l2r), ("h401", hr), ("g427", gr)).map(((k, r)) => {
+        let x = HRG.at(k)
         (
-          ..gr,
-          v: HRG.g427.peak,
-          lo: HRG.g427.peak_range.at(0),
-          hi: HRG.g427.peak_range.at(1),
-          lab: r100(HRG.g427.peak) + " people/hour",
-        ),
-      ),
-      note: [All four are full at their busiest hour: subways in the morning rush, expressways in the
-        evening.],
+          ..r,
+          v: x.capacity_both,
+          lo: x.capacity_both_range.at(0),
+          hi: x.capacity_both_range.at(1),
+          lab: "",
+        )
+      }),
       f: x => r100(x),
     ),
     dist: section(
@@ -425,8 +434,18 @@
       [Millions of kg of CO#sub[2]#super[\*]],
       foot: co2-foot,
       (
-        (..l1r, v: L1.co2_t / 1000, ..urng("l1", "co2_t", k: 1e-3), lab: sig(L1.co2_t / 1000) + " M kg"),
-        (..l2r, v: L.co2_t / 1000, ..urng("l2", "co2_t", k: 1e-3), lab: sig(L.co2_t / 1000) + " M kg"),
+        (
+          ..l1r,
+          v: L1.co2_t / 1000,
+          ..urng("l1", "co2_t", k: 1e-3),
+          lab: sig(L1.co2_t / 1000) + " M kg",
+        ),
+        (
+          ..l2r,
+          v: L.co2_t / 1000,
+          ..urng("l2", "co2_t", k: 1e-3),
+          lab: sig(L.co2_t / 1000) + " M kg",
+        ),
         (
           ..hr,
           v: H.co2_cars_t / 1000,
@@ -544,21 +563,34 @@
     let p = (r - 1) * 100
     say(big, small, (if p < 100 { fmt(p) } else { sig(p) }) + "%")
   }
-  // Peak-hour use at the busiest points, the two corridors added: the subways' published peak loads; the roads'
-  // counted peaks, with their ranges (as in @fig-glance). No capacity: both are full at their busiest time, the subways
-  // at their scheduled capacity and the roads queued (@road-capacity).
+  // Peak throughput (the busiest hour's flow) at the busiest points, both directions, the two corridors added (as in
+  // @fig-glance), with their ranges and capacities. Dashed: the usable spare capacity (hourly.py), each corridor's
+  // added (one running above its capacity has none to lend the other).
   let r100(x) = fmt(calc.round(x / 100) * 100)
+  let both(ks) = (
+    use: ks.map(k => HRG.at(k).peak_both).sum(),
+    spare: ks.map(k => calc.max(0, HRG.at(k).capacity_usable - HRG.at(k).peak_both)).sum(),
+    lo: ks.map(k => HRG.at(k).peak_both_range.at(0)).sum(),
+    hi: ks.map(k => HRG.at(k).peak_both_range.at(1)).sum(),
+    cap: ks.map(k => HRG.at(k).capacity_both).sum(),
+    cap-lo: ks.map(k => HRG.at(k).capacity_both_range.at(0)).sum(),
+    cap-hi: ks.map(k => HRG.at(k).capacity_both_range.at(1)).sum(),
+  )
+  // (the subways: both lines' published peaks are the a.m. rush, so they add; the expressways: added hour by hour,
+  // the busiest such hour (hourly.py), as the two roads' own peaks may fall in different hours)
   let pk = (
-    sw: (
-      use: HRG.l1.peak_published + HRG.l2.peak_published,
-      lo: HRG.l1.peak_published_range.at(0) + HRG.l2.peak_published_range.at(0),
-      hi: HRG.l1.peak_published_range.at(1) + HRG.l2.peak_published_range.at(1),
-    ),
-    ex: (
-      use: HRG.h401.peak + HRG.g427.peak,
-      lo: HRG.h401.peak_range.at(0) + HRG.g427.peak_range.at(0),
-      hi: HRG.h401.peak_range.at(1) + HRG.g427.peak_range.at(1),
-    ),
+    sw: both(("l1", "l2")),
+    ex: {
+      let x = both(("h401", "g427"))
+      let use = HRG.expressways_peak_both
+      (
+        ..x,
+        use: use,
+        spare: calc.max(0, HRG.expressways_capacity_usable - use),
+        lo: HRG.expressways_peak_both_range.at(0),
+        hi: HRG.expressways_peak_both_range.at(1),
+      )
+    },
   )
   let users(m) = if m == "subway" [subway riders] else [expressway users]
   let Users(m) = if m == "subway" [Subway riders] else [Expressway users]
@@ -579,16 +611,23 @@
         ).]),
       u: " M",
     ),
-    // each corridor's busiest point in the peak hour, the two added (as @fig-glance shows them one by one)
+    // each corridor's busiest point in the peak hour, both directions, the two added (as @fig-glance shows them one
+    // by one)
     peak: psection(
-      [Peak-hour use],
-      [People per hour one way at each corridor's busiest point, added],
+      [Peak throughput],
+      [People per hour (both directions combined) at each corridor's busiest point; dashed area
+        indicates usable spare capacity.],
       table-unit: [people/hour],
-      (
-        (..sr, v: pk.sw.use, lo: pk.sw.lo, hi: pk.sw.hi, lab: r100(pk.sw.use) + " people/hour"),
-        (..er, v: pk.ex.use, lo: pk.ex.lo, hi: pk.ex.hi, lab: r100(pk.ex.use) + " people/hour"),
-      ),
-      // the busier of the two as a percentage more than the other, as compare() writes the other notes
+      ((sr, pk.sw), (er, pk.ex)).map(((r, x)) => (
+        ..r,
+        v: x.use,
+        lo: x.lo,
+        hi: x.hi,
+        ..if x.spare > 0 { (ext: x.use + x.spare) },
+        lab: r100(x.use) + " people/hour",
+      )),
+      // how full each is, and the busier of the two as a percentage more than the other, as compare() writes the
+      // other notes
       note: {
         let (b, o, r) = if pk.sw.use >= pk.ex.use {
           ("subway", "expressway", pk.sw.use / pk.ex.use)
@@ -596,10 +635,25 @@
           ("expressway", "subway", pk.ex.use / pk.sw.use)
         }
         let p = (r - 1) * 100
-        [Both are full at their busiest hour. At its busiest, the #b carries #(
+        [At their peak the expressways are full in the peak directions; the subways have room for
+          about #r100(pk.sw.spare) more people an hour. At its busiest, the #b carries #(
             if p < 100 { fmt(p) } else { sig(p) }
           )% more people than the #o at its busiest.]
       },
+      f: x => r100(x),
+    ),
+    // table only, as in @fig-glance's: the two corridors' capacities at their busiest points, both directions, added
+    cap: psection(
+      [Maximum capacity],
+      [],
+      table-unit: [people/hour],
+      ((sr, pk.sw), (er, pk.ex)).map(((r, x)) => (
+        ..r,
+        v: x.cap,
+        lo: x.cap-lo,
+        hi: x.cap-hi,
+        lab: "",
+      )),
       f: x => r100(x),
     ),
     dist: psection(
@@ -622,7 +676,8 @@
         (..sr, v: sw.trip, ..urng("subways", "trip_km"), lab: fmt(sw.trip, dec: 1) + " km"),
         (..er, v: ex.trip, ..urng("expressways", "trip_km"), lab: fmt(ex.trip, dec: 1) + " km"),
       ),
-      note: compare("trip", (b, s, p) => [#An(b) #b trip is #p longer than #an(s) #s trip, though trip length is estimated and has a lot of uncertainty.]),
+      note: compare("trip", (b, s, p) => [#An(b) #b trip is #p longer than #an(s) #s trip, though
+        trip length is estimated and has a lot of uncertainty.]),
       f: x => fmt(x, dec: 1),
       u: " km",
     ),
@@ -679,8 +734,9 @@
         (..sr, ..sw-lpk, lab: sig(sw-lpk.v) + " cm²"),
         (..er, ..ex-lpk, lab: sig(ex-lpk.v) + " cm²"),
       ),
-      note: compare("lpk", (b, s, p) => [#Users(b) use #p more land per km travelled than
-        #users(s).]),
+      note: compare("lpk", (b, s, p) => [#Users(b) use #p more land per km travelled than #users(
+          s,
+        ).]),
       f: x => sig(x),
       u: " cm²",
     ),

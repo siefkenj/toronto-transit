@@ -386,6 +386,10 @@ main {
   color: var(--muted);
   margin: 0;
 }
+.doc-title .abstract {
+  font-family: var(--serif);
+  margin: 1rem 0 0;
+}
 
 h2,
 h3,

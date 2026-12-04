@@ -120,6 +120,22 @@ def steps(p):
         v[h] = p["am"] if h < 9 else p["pm"] if 15 <= h < 18 else p["midday"]
     return v
 
+# Outside the counted hours (ESTIMATE): from 7 p.m. until the subway closes at about 1:30 a.m., each direction's
+# counted midday rate (its hourly average over 9-15 h and 18-19 h), scaled hour by hour by how the 401's traffic at
+# Milton falls from its own midday average (MTO CVS 2012: ON0032 eastbound, the inbound commute, for the inbound
+# direction; ON0033 westbound for the outbound). A borrowed shape: no evening count of the subway is published.
+# Hour 1 is the rate while open (until 1:30). Closed 1:30-6 h: none.
+SUBWAY_CLOSED = [1.5, 6]
+MIDDAY_HOURS = [9, 10, 11, 12, 13, 14, 18]
+EVENING_HOURS = [19, 20, 21, 22, 23, 0, 1]
+def evening(p, site):
+    shape = norm(cvs_series(site, "Tot_Veh"))
+    ref = sum(shape[h] for h in MIDDAY_HOURS) / len(MIDDAY_HOURS)
+    v = [None] * 24
+    for h in EVENING_HOURS:
+        v[h] = p["midday"] * shape[h] / ref
+    return v
+
 c2, c1 = cordon("1035"), cordon("1058")
 SUB = {
     "l2": {"westbound (inbound)": periods(c2, "I"), "eastbound (outbound)": periods(c2, "O")},
@@ -149,8 +165,8 @@ def hcm(limit_kmh, lanes, truck_share, occupancy=1.085):
 # ≈8 lanes each way on the 401 at Weston Rd; on the Gardiner-DVP, the lanes at each counted point
 ROAD_CAP = {"h401": hcm(100, 8, 0.08, 1.16), **{k: hcm(90, P["lanes"], 0.05, 1.16) for k, P in GPOINTS.items()}}
 CAP = {
-    "l1": 2 * read_output("model")["l1"]["capacity"],  # two branches, each scheduled for 28,000 an hour (wiki-line1)
-    "l2": read_output("model")["l2"]["capacity"],  # published: at capacity with almost 26,000 an hour (wiki-line2)
+    "l1": 2 * read_output("model")["l1"]["capacity"],  # two branches, each scheduled for 28,000 an hour (model.py)
+    "l2": read_output("model")["l2"]["capacity"],  # 25.5 trains an hour × 1,000 a train in 2016 (model.py)
     **{k: ROAD_CAP[k]["people"] for k in ROAD_CAP},
 }
 
@@ -164,9 +180,12 @@ out = {
            "daily_people": sum(sum(v["people"]) for v in P["flows"].values()), "capacity": CAP[k]}
        for k, P in GPOINTS.items()},
     "l1": {"label": "Line 1, both branches entering downtown", "dirs": {d: steps(p) for d, p in SUB["l1"].items()},
-           "periods": SUB["l1"], "capacity": CAP["l1"]},
+           "periods": SUB["l1"], "capacity": CAP["l1"],
+           "estimated": {d: evening(p, site) for (d, p), site in zip(SUB["l1"].items(), ("ON0032", "ON0033"))}},
     "l2": {"label": "Line 2, crossing the Don River", "dirs": {d: steps(p) for d, p in SUB["l2"].items()},
-           "periods": SUB["l2"], "capacity": CAP["l2"]},
+           "periods": SUB["l2"], "capacity": CAP["l2"],
+           "estimated": {d: evening(p, site) for (d, p), site in zip(SUB["l2"].items(), ("ON0032", "ON0033"))}},
+    "subway_closed": SUBWAY_CLOSED,
     "subway_scale": SUBWAY_2016_TO_2024,
     "road_capacity": ROAD_CAP,
 }
@@ -193,14 +212,38 @@ def peak_people(day, truck_share, site_in, site_out):
         veh = [day / 2 * x for x in norm(cvs_series(site, "Tot_Veh"))]
         best = max(best, max(people(veh, [truck_share] * 24)))
     return best
+def peak_people_both(day, truck_share, site_in, site_out):
+    """The busiest hour with both directions added."""
+    flows = [people([day / 2 * x for x in norm(cvs_series(s, "Tot_Veh"))], [truck_share] * 24) for s in (site_in, site_out)]
+    return max(a + b for a, b in zip(*flows))
 for k, day, ts in (("h401", h401_weekday, 0.08), *((k, P["day"], 0.05) for k, P in GPOINTS.items())):
     alt = [peak_people(day, ts, a, b) for a, b in zip(STATIONS["in"], STATIONS["out"])]
     out[k]["peak_range"] = [min(alt + [out[k]["peak"]]), max(alt + [out[k]["peak"]])]
+    # Both directions (the "at a glance" tiles): the busiest hour of the two added, with the same alternative shapes.
+    # Capacity, both directions: twice what the busier direction passes at its peak, when it is queued (each
+    # direction can pass as much), with its range.
+    both = max(sum(v[h] for v in out[k]["dirs"].values()) for h in HOURS)
+    alt = [peak_people_both(day, ts, a, b) for a, b in zip(STATIONS["in"], STATIONS["out"])]
+    out[k]["peak_both"] = both
+    out[k]["peak_both_range"] = [min(alt + [both]), max(alt + [both])]
+    out[k]["capacity_both"] = 2 * out[k]["peak"]
+    out[k]["capacity_both_range"] = [2 * x for x in out[k]["peak_range"]]
+# The expressways together (the 401 at Weston Rd and the Gardiner east of Hwy 427): both roads, both directions, added
+# hour by hour, and the busiest such hour (not each road's own peak, which may fall in another hour). Range: each
+# station pairing's shape applied to both roads.
+def both_roads(h401_flows, g427_flows):
+    return max(sum(f[h] for f in h401_flows + g427_flows) for h in HOURS)
+central = both_roads(list(out["h401"]["dirs"].values()), list(out["g427"]["dirs"].values()))
+alt = []
+for a, b in zip(STATIONS["in"], STATIONS["out"]):
+    flows = lambda day, ts: [people([day / 2 * x for x in norm(cvs_series(s, "Tot_Veh"))], [ts] * 24) for s in (a, b)]
+    alt.append(both_roads(flows(h401_weekday, 0.08), flows(GPOINTS["g427"]["day"], 0.05)))
+out["expressways_peak_both"] = central
+out["expressways_peak_both_range"] = [min(alt + [central]), max(alt + [central])]
 # Subways: the cordon counts give only period totals, at points that are not the lines' busiest stretches, so the
 # chart's "peak" is the busiest period's hourly average there (6-9 a.m. or 3-6 p.m.). The tile shows instead the
-# published peak-hour riders on each line's busiest stretch (model.py: Line 1 at or above its scheduled 28,000,
-# Line 2 almost 26,000, both 2016-2019), with their likely ranges (model.py: Line 1 up to what its gap trains carry,
-# Line 2 down to what its trains carry).
+# TTC's counted peak-hour riders on each line's busiest stretch, with their ranges (model.py: Line 1 28,000-30,000
+# south of Bloor-Yonge; Line 2 about 22,200-23,000 into Yonge and St George, 2016).
 _M = read_output("model")
 for k in ("l1", "l2"):
     out[k]["peak_range"] = [out[k]["peak"], out[k]["peak"]]
@@ -213,6 +256,32 @@ for k in ("l1", "l2"):
 # figure.
 out["l1"]["capacity_range"] = [_M["l1"]["capacity"], _M["l1"]["capacity"]]
 out["l2"]["capacity_range"] = sorted([_M["l2"]["capacity_trains"], _M["l2"]["capacity"]])
+# Both directions (the "at a glance" tiles). The TTC publishes the busy direction's peak-hour load only (the a.m.
+# rush); the other direction at that hour is ESTIMATED from the cordon count's a.m. period at each line's point: the
+# outbound riders per inbound rider (Line 1 ≈0.44, Line 2 ≈0.23). Capacity: both tracks, each the line's capacity.
+for k in ("l1", "l2"):
+    inbound, outbound = SUB[k].values()
+    r = outbound["am"] / inbound["am"]
+    out[k]["counter_ratio_am"] = r
+    out[k]["peak_both"] = out[k]["peak_published"] * (1 + r)
+    out[k]["peak_both_range"] = [x * (1 + r) for x in out[k]["peak_published_range"]]
+    out[k]["capacity_both"] = 2 * out[k]["capacity_one_track"]
+    out[k]["capacity_both_range"] = [2 * x for x in out[k]["capacity_range"]]
+# Usable spare capacity (the "at a glance" tiles): room a traveller can count on whichever direction they choose, so
+# the room left in the busier direction at the peak (room in the other direction alone does not count). Given as
+# capacity_usable = peak throughput (both directions) + that room. Subways: the busy direction's capacity less its
+# published peak load (none when above it: Line 1 runs over its scheduled capacity); range from the capacity's.
+# Roads: the busy direction is queued at the peak (@road-capacity), so none.
+for k in ("l1", "l2"):
+    o = out[k]
+    room = lambda cap: max(0.0, cap - o["peak_published"])
+    o["capacity_usable"] = o["peak_both"] + room(o["capacity_one_track"])
+    o["capacity_usable_range"] = sorted(o["peak_both"] + room(c) for c in o["capacity_range"])
+for k in ("h401", *GPOINTS):
+    out[k]["capacity_usable"] = out[k]["peak_both"]
+    out[k]["capacity_usable_range"] = out[k]["peak_both_range"]
+out["expressways_capacity_usable"] = out["expressways_peak_both"]
+out["expressways_capacity_usable_range"] = out["expressways_peak_both_range"]
 write_output("hourly", out, doc=__doc__, reads=["sources/hourly/"])
 
 for k in ("l1", "l2", "h401", *GPOINTS):

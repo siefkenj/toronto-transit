@@ -145,11 +145,11 @@
   "land_lo_ha": 19.738463119955803,
   "land_hi_ha": 35.78099774129576,
   "land_m2_per_ry": 0.9715547529282857,
-  "capacity": 26000,
-  "peak_riders": 26000,
+  "capacity": 25500.0,
+  "peak_riders": 22500,
   "peak_riders_range": [
-   25018.615040953093,
-   26000
+   22200,
+   23000
   ],
   "load_per_car": 183.00653594771242,
   "capacity_trains": 25018.615040953093,
@@ -424,10 +424,10 @@
   "land_hi_ha": 57.59506158233866,
   "land_m2_per_ry": 1.2453646738138608,
   "capacity": 28000,
-  "peak_riders": 28000,
+  "peak_riders": 29000,
   "peak_riders_range": [
    28000,
-   30745.098039215685
+   30000
   ],
   "load_per_car": 183.00653594771242,
   "capacity_trains": 22982.21614227086,

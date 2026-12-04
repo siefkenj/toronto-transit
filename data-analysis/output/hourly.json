@@ -155,6 +155,21 @@
   "peak_range": [
    19339.635309069494,
    21158.855368823784
+  ],
+  "peak_both": 38181.809033448706,
+  "peak_both_range": [
+   37460.5460399258,
+   38568.49865821202
+  ],
+  "capacity_both": 38679.27061813899,
+  "capacity_both_range": [
+   38679.27061813899,
+   42317.71073764757
+  ],
+  "capacity_usable": 38181.809033448706,
+  "capacity_usable_range": [
+   37460.5460399258,
+   38568.49865821202
   ]
  },
  "g427": {
@@ -279,6 +294,21 @@
   "peak_range": [
    9951.490362210163,
    10469.283362950446
+  ],
+  "peak_both": 19083.477546301787,
+  "peak_both_range": [
+   18535.268783995467,
+   19083.477546301787
+  ],
+  "capacity_both": 20938.56672590089,
+  "capacity_both_range": [
+   19902.980724420326,
+   20938.56672590089
+  ],
+  "capacity_usable": 19083.477546301787,
+  "capacity_usable_range": [
+   18535.268783995467,
+   19083.477546301787
   ]
  },
  "gspa": {
@@ -403,6 +433,21 @@
   "peak_range": [
    7158.089558782749,
    7530.537155806461
+  ],
+  "peak_both": 13726.711919269706,
+  "peak_both_range": [
+   13332.386318312532,
+   13726.711919269706
+  ],
+  "capacity_both": 15061.074311612922,
+  "capacity_both_range": [
+   14316.179117565498,
+   15061.074311612922
+  ],
+  "capacity_usable": 13726.711919269706,
+  "capacity_usable_range": [
+   13332.386318312532,
+   13726.711919269706
   ]
  },
  "dvp": {
@@ -527,6 +572,21 @@
   "peak_range": [
    4801.157630890868,
    5050.970043528724
+  ],
+  "peak_both": 9206.940921461388,
+  "peak_both_range": [
+   8942.45423789255,
+   9206.940921461388
+  ],
+  "capacity_both": 10101.940087057448,
+  "capacity_both_range": [
+   9602.315261781736,
+   10101.940087057448
+  ],
+  "capacity_usable": 9206.940921461388,
+  "capacity_usable_range": [
+   8942.45423789255,
+   9206.940921461388
   ]
  },
  "l1": {
@@ -604,22 +664,92 @@
    }
   },
   "capacity": 56000,
+  "estimated": {
+   "southbound (inbound)": [
+    1990.002473206925,
+    1221.7933498213793,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    6586.14784281396,
+    5589.835669139874,
+    4787.542181918109,
+    3837.89936795823,
+    2727.0112943116237
+   ],
+   "northbound (outbound)": [
+    1856.4839277334586,
+    1188.3926560300326,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    6707.231464101361,
+    5640.309948381042,
+    4798.110042233693,
+    3860.3528390427027,
+    2470.925445800094
+   ]
+  },
   "peak": 18166.666666666668,
   "sixteen_h_people": 283059.0,
   "peak_range": [
    18166.666666666668,
    18166.666666666668
   ],
-  "peak_published": 28000,
+  "peak_published": 29000,
   "peak_published_range": [
    28000,
-   30745.098039215685
+   30000
   ],
   "capacity_one_track": 28000,
   "cordon_peak_share": 0.3244047619047619,
   "capacity_range": [
    28000,
    28000
+  ],
+  "counter_ratio_am": 0.4376227993385858,
+  "peak_both": 41691.061180818986,
+  "peak_both_range": [
+   40253.4383814804,
+   43128.68398015757
+  ],
+  "capacity_both": 56000,
+  "capacity_both_range": [
+   56000,
+   56000
+  ],
+  "capacity_usable": 41691.061180818986,
+  "capacity_usable_range": [
+   41691.061180818986,
+   41691.061180818986
   ]
  },
  "l2": {
@@ -696,25 +826,99 @@
     "day_total": 63575.0
    }
   },
-  "capacity": 26000,
+  "capacity": 25500.0,
+  "estimated": {
+   "westbound (inbound)": [
+    968.944411730067,
+    594.8986770305813,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    3206.8357869116317,
+    2721.725277745063,
+    2331.0836572056683,
+    1868.6967455737445,
+    1327.7985278530207
+   ],
+   "eastbound (outbound)": [
+    885.730486469576,
+    566.9834193649303,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    3200.0273736899735,
+    2690.9979665258875,
+    2289.183481933365,
+    1841.7785077428437,
+    1178.8811981855154
+   ]
+  },
   "peak": 11946.666666666666,
   "sixteen_h_people": 146146.0,
   "peak_range": [
    11946.666666666666,
    11946.666666666666
   ],
-  "peak_published": 26000,
+  "peak_published": 22500,
   "peak_published_range": [
-   25018.615040953093,
-   26000
+   22200,
+   23000
   ],
-  "capacity_one_track": 26000,
-  "cordon_peak_share": 0.4594871794871795,
+  "capacity_one_track": 25500.0,
+  "cordon_peak_share": 0.4684967320261438,
   "capacity_range": [
    25018.615040953093,
-   26000
+   25500.0
+  ],
+  "counter_ratio_am": 0.22653459821428573,
+  "peak_both": 27597.028459821428,
+  "peak_both_range": [
+   27229.06808035714,
+   28210.29575892857
+  ],
+  "capacity_both": 51000.0,
+  "capacity_both_range": [
+   50037.230081906186,
+   51000.0
+  ],
+  "capacity_usable": 30597.028459821428,
+  "capacity_usable_range": [
+   30115.64350077452,
+   30597.028459821428
   ]
  },
+ "subway_closed": [
+  1.5,
+  6
+ ],
  "subway_scale": 1.0,
  "road_capacity": {
   "h401": {
@@ -766,5 +970,15 @@
    "people": 7640.627467021168
   }
  },
- "subway_scaled": false
+ "subway_scaled": false,
+ "expressways_peak_both": 57265.28657975049,
+ "expressways_peak_both_range": [
+  55995.814823921275,
+  57651.976204513805
+ ],
+ "expressways_capacity_usable": 57265.28657975049,
+ "expressways_capacity_usable_range": [
+  55995.814823921275,
+  57651.976204513805
+ ]
 }

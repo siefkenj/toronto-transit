@@ -203,15 +203,16 @@
 ]
 // Chart title stating what the chart measures and in what unit
 // (on the web page, outside a chart's picture, a paragraph styled by .chart-title in site/critical.css).
+// (unit: the line under the title; none: the title alone)
 #let charttitle(main, unit) = context if target() == "html" {
   html.elem("p", attrs: (class: "chart-title"), {
     html.elem("strong", main)
-    html.elem("span", unit)
+    if unit != none { html.elem("span", unit) }
   })
 } else {
   align(center, block(below: 16pt, text(font: "Fira Sans")[
-    #text(9pt, weight: "semibold", main) \
-    #text(7.5pt, fill: luma(90), unit)
+    #text(9pt, weight: "semibold", main)#if unit != none [ \
+      #text(7.5pt, fill: luma(90), unit)]
   ]))
 }
 #let barlabel(body) = text(font: "Fira Sans", size: 8pt, body)
@@ -822,6 +823,8 @@
         out += on-bar(wrapped)
         continue
       }
+      // (`lab-hide: true`: a bar too narrow for its name goes unlabelled)
+      if n.at("lab-hide", default: false) { continue }
       let amt-on = amt != none and measure(text(6.2pt, amt)).width + 4pt <= sw
       if amt-on { out += on-bar(text(6.2pt, fill: fill, amt)) }
       let body = if amt-on { name } else { both }
@@ -976,7 +979,8 @@
 // screen; site/critical.css), drawn at tile-width and scaled to fit, with the title as text above and the footer as a
 // small picture below. Each tile still opens full screen when tapped.
 // columns: panels to a row in the PDF (1: one under another, centred, for panels too wide to pair).
-#let panels(title, unit, foot: none, tile-width: 238pt, row-gutter: 6pt, columns: 2, ..tiles) = (
+// pdf-columns: the PDF's columns, when they differ from the web page's (columns)
+#let panels(title, unit, foot: none, tile-width: 238pt, row-gutter: 6pt, columns: 2, pdf-columns: none, ..tiles) = (
   kind: "panels",
   title: title,
   unit: unit,
@@ -985,10 +989,12 @@
   tile-width: tile-width,
   row-gutter: row-gutter,
   columns: columns,
+  pdf-columns: if pdf-columns == none { columns } else { pdf-columns },
 )
+#let pdf-columns(P) = P.at("pdf-columns", default: P.at("columns", default: 2))
 #let is-panels(x) = type(x) == dictionary and x.at("kind", default: none) == "panels"
 #let panels-pdf(P) = {
-  let n = P.at("columns", default: 2)
+  let n = pdf-columns(P)
   if n == 1 {
     // one under another, each kept whole, the title with the first and the footer with the last (so that a page
     // break between panels leaves neither alone)
@@ -1003,7 +1009,18 @@
   } else {
     charttitle(P.title, P.unit)
     set align(left)
-    grid(columns: (1fr,) * n, column-gutter: 10pt, row-gutter: P.row-gutter, align: top, ..P.tiles)
+    // Panels set in columns only for the PDF (pdf-columns) are centred in theirs, and shrunk, all by the same factor
+    // (so that they stay on one scale), if the widest is wider than its column.
+    let fitted = P.at("pdf-columns", default: none) != P.at("columns", default: 2)
+    let gutter = 10pt
+    layout(size => context {
+      let col = (size.width - gutter * (n - 1)) / n
+      let s = if fitted { calc.min(1, col / calc.max(..P.tiles.map(t => measure(t).width))) } else { 1 }
+      let tile(t) = if not fitted { t } else if s < 1 { align(center, scale(s * 100%, reflow: true, t)) } else {
+        align(center, t)
+      }
+      grid(columns: (1fr,) * n, column-gutter: gutter, row-gutter: P.row-gutter, align: top, ..P.tiles.map(tile))
+    })
     P.foot
   }
 }
@@ -1059,7 +1076,7 @@
   } else {
     let view(v) = if is-panels(v) { panels-pdf(v) } else { v }
     // (panels one under another may break across pages between panels, each panel kept whole)
-    let breaks(v) = is-panels(v) and v.at("columns", default: 2) == 1
+    let breaks(v) = is-panels(v) and pdf-columns(v) == 1
     block(breakable: breaks(main), view(main))
     v(gap)
     block(breakable: breaks(detail), view(detail))

@@ -98,6 +98,35 @@ ttc-service-summary-2024-10-06:
   author: {name: "Toronto Transit Commission"}
   date: 2024-10-06
   url: https://pw.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Transparency-and-accountability/Service-Summary-2024-10-06.pdf
+ttc-service-summary-2016:
+  type: report
+  title: "Service summary, January 3 to February 13, 2016"
+  author: {name: "Toronto Transit Commission"}
+  date: 2016-01-03
+  url: {value: "https://stevemunro.ca/wp-content/uploads/2016/06/service_summary_2016_01_03.pdf", date: 2026-12-04}
+ttc-2018-crowding:
+  type: report
+  title: "Managing crowding on Line 1 Yonge-University"
+  author: {name: "Toronto Transit Commission"}
+  date: 2018-01-18
+  url: {value: "http://web.archive.org/web/20180117074114/http://ttc.ca/About_the_TTC/Commission_reports_and_information/Commission_meetings/2018/January_18/Reports/6_Managing_Crowding_on_Line_1_Yonge.pdf", date: 2026-12-04}
+ttc-2019-line1-capacity:
+  type: report
+  title: "Line 1 capacity requirements: Status update and preliminary implementation strategy"
+  author: {name: "Toronto Transit Commission"}
+  date: 2019-04-11
+  url: {value: "https://transittoronto.ca/archives/reports/ttc-line-1-capacity-requirements-20190411.pdf", date: 2026-12-04}
+ttc-line2-modernization-2024:
+  type: report
+  title: "Line 2 modernization: Next steps on new subway train procurement and ATC"
+  author: {name: "Toronto Transit Commission"}
+  date: 2024-09-16
+  url: {value: "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2024/September-24/5_Line_2_Modernization_Next_Steps_on_New_Subway_Train_Procurement_and_ATC.pdf", date: 2026-12-04}
+ttc-line2-capacity:
+  type: web
+  title: "Line 2 Capacity Enhancement Program"
+  author: {name: "Toronto Transit Commission"}
+  url: {value: "https://www.ttc.ca/about-the-ttc/projects-and-plans/Major-Projects/Line-2-Capacity-Enhancement-Program", date: 2026-12-04}
 ttc-ghg-inventory:
   type: report
   title: "GHG emissions inventory"

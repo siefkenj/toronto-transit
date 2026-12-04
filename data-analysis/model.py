@@ -137,9 +137,13 @@ LINES = {
         other_sogr=None,  # computed: subway_sogr × opex_share
         repl_cost=30e9,  # ASSUMPTION ~$1.15B/km
         land_ha=None,  # measured: land.py
-        # wiki-line2: "As of 2016, Line 2 was running at capacity with almost 26,000 peak-hour riders": the same
-        # figure is its peak-hour use and its capacity. Cross-check from its trains: capacity_trains, below.
-        capacity=26000, peak_riders=26000,
+        # Peak-hour riders, 2016 a.m. rush (ttc-2018-crowding, p.7, counted): "about 22,200 per hour" westbound into
+        # Yonge and "approximately 22,500" eastbound into St George, its two busiest stretches, "approaching capacity";
+        # "no sections of Line 2 where demand exceeds scheduled capacity". The TTC's later page (ttc-line2-capacity,
+        # undated, before 2021): "more than 23,000 passengers per hour". Central: the busier stretch's 22,500.
+        # Capacity: 25.5 trains an hour in the 2016 a.m. peak (ttc-service-summary-2016, every 2'21") × the T1 train's
+        # 1,000 passengers (ttc-line2-modernization-2024, p.10). Cross-check from its trains: capacity_trains, below.
+        capacity=25.5 * 1000, peak_riders=22500, peak_riders_range=(22200, 23000),
         # TTC Service Summary Oct 2024, p.5: round trip 52.46 km; avg speed; combined interval (min)
         periods={"am": (30.0, 2 + 38 / 60), "midday": (28.6, 4 + 4 / 60), "pm": (30.0, 3 + 23 / 60), "late": (32.4, 5 + 23 / 60)},
         grades={"amort": "B", "trains": "A", "atc": "C"},  # amort B: the 1966 project is split by length
@@ -171,11 +175,11 @@ LINES = {
         other_sogr=None,  # computed: subway_sogr × opex_share
         repl_cost=44e9,  # ASSUMPTION ~$1.15B/km
         land_ha=None,  # measured: land.py
-        # wiki-line1: Line 1 "often runs above its scheduled capacity of 28,000 passengers per hour", with an
-        # average of 25.5 trains an hour through Bloor-Yonge and St George in the morning peak
-        capacity=28000, peak_riders=28000, capacity_tph=25.5,
-        # wiki-line1: "With three gap trains, it can run up to 28 trains per hour"
-        gap_tph=28,
+        # Capacity: 28,000 an hour at the scheduled 25.5 trains an hour (2'21") through Bloor-Yonge in the a.m. peak
+        # (ttc-2019-line1-capacity, Table 1; wiki-line1). Peak-hour riders south of Bloor-Yonge, the line's busiest
+        # point (counted): "historical maximums of 28,000 to 30,000 passengers per hour" (ttc-2018-crowding, p.3;
+        # ttc-2019-line1-capacity, p.1). Central: the middle of that range.
+        capacity=28000, capacity_tph=25.5, peak_riders=29000, peak_riders_range=(28000, 30000),
         # TTC Service Summary Oct 2024, p.5: round trip 76.78 km
         periods={"am": (29.2, 2 + 52 / 60), "midday": (29.7, 4 + 34 / 60), "pm": (29.2, 2 + 59 / 60), "late": (29.7, 6.0)},
         grades={"amort": "A", "trains": "B", "atc": "A"},
@@ -192,11 +196,6 @@ def trains_per_hour(P):
 LOAD_PER_CAR = LINES["l1"]["capacity"] / (LINES["l1"]["capacity_tph"] * 6)
 for _P in LINES.values():
     _P["capacity_trains"] = trains_per_hour(_P) * 6 * LOAD_PER_CAR
-# The published peak-hour riders' likely range. Line 1 "often runs above" its scheduled 28,000: from 28,000 up to what
-# its 28 trains an hour with gap trains carry at the same load per train (≈30,700). Line 2's "almost 26,000": from
-# what its 2024 a.m.-peak trains carry at Line 1's load per train (the cross-check above, ≈25,000) up to 26,000.
-LINES["l1"]["peak_riders_range"] = (LINES["l1"]["peak_riders"], LINES["l1"]["gap_tph"] * 6 * LOAD_PER_CAR)
-LINES["l2"]["peak_riders_range"] = tuple(sorted((LINES["l2"]["capacity_trains"], LINES["l2"]["peak_riders"])))
 
 def build_line(key, P, scale=None, all_scale=None):
     """scale, all_scale: subway and all-mode boardings relative to 2024 (fare revenue follows all-mode boardings).

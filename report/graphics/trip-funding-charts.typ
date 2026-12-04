@@ -414,7 +414,8 @@
       if narrow and road {
         let part(id, name, v, ..more) = (id: id, col: 1, fill: c-direct, val: v, ..more.named(), ..jlab(name, v))
         nodes = nodes.filter(n => n.id != "direct") + (
-          part("fees", [Parking fees], F.park-direct + F.fee-surplus),
+          // (unlabelled where too narrow for its name, as on the 401: a name below it would sit among the streams)
+          part("fees", [Parking fees], F.park-direct + F.fee-surplus, lab-hide: true),
           // fuel at the pump: its taxes split off into the road budget, the rest is the car's
           part("fuel", [Fuel], F.fuel-tax + F.fuel-pre),
           // (named from its left edge, rightward, in a darker brown)
@@ -672,9 +673,10 @@
       same scale] else [#unit, historical basis · all panels drawn to the same scale · roads: per
       car occupant · dashed = the rest of owning the car, not in the totals],
     row-gutter: if narrow { 24pt } else if by-corridor or compare != none { 14pt } else { 6pt },
-    // narrow panels are too wide to pair in the PDF: one under another (and on the web page, each its own picture
-    // at its width)
+    // narrow panels: one under another (on the web page, each its own picture at its width), except a mode's two
+    // corridors in the PDF, which sit side by side (the roads' shrunk to fit: lib.typ panels-pdf())
     columns: if narrow { 1 } else { 2 },
+    pdf-columns: if narrow and not (by-corridor and only != none) { 1 } else { 2 },
     tile-width: W,
     // (narrow: no colour key; its labels name every bar)
     foot: if narrow { none } else {
