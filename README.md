@@ -40,12 +40,16 @@ site/              the web page: build script, Vite config, TypeScript and CSS
 | `data-analysis/ramps.py` | The DVP's average trip, measured from the City's counts of its ramps (a test of the roads' trip lengths). |
 | `data-analysis/subway_delays.py` | Average unplanned delay per subway trip, from the TTC's 2019 delay log. |
 | `data-analysis/ridehail.py` | What each corridor's average trip costs by Uber or Lyft (City ride-hail trip data, 2024 fares). |
-| `data-analysis/fetch_open_data.py` | Downloads the City of Toronto and OpenStreetMap data behind `land.py`, `ramps.py`, `subway_delays.py`, `ridehail.py` and `map.py` and saves clipped extracts in `sources/opendata/` (not run by `run_all.py`; the full downloads go to `.cache/`, which git ignores). |
+| `data-analysis/fetch_open_data.py` | Downloads the City of Toronto, MTO and OpenStreetMap data behind `land.py`, `ramps.py`, `subway_delays.py`, `ridehail.py`, `collisions.py`, `policing.py` and `map.py` and saves clipped extracts in `sources/opendata/` (and the City's raw 401-ramp and Gardiner counts for `flow401.py` and `hourly.py` in `sources/road-volumes/`) (not run by `run_all.py`; the full downloads go to `.cache/`, which git ignores). |
 | `data-analysis/congestion.py` | Road speeds and travel times by hour of the day (2016 City of Toronto Bluetooth and MTO GPS data). |
 | `data-analysis/model.py` | The cost model: every cost, payer, time and footprint figure in the report. Costs are 2024's; usage is one year's (`USAGE_YEAR`, default 2019): the TTC's ridership that year, and for the roads the pre-pandemic counts, scaled from 2022 by the GTHA cordon count. |
 | `data-analysis/backtest.py` | Tests each estimating rule against published values and simulates the error bars. |
-| `data-analysis/hourly.py` | People per hour through key points of each corridor, by hour of the day. |
+| `data-analysis/flow401.py` | The 401 hour by hour, section by section, in each direction: a flow model from MTO's section volumes, its hourly counts at Milton and Whitby, and the City's counts of the 401's ramps. |
+| `data-analysis/hourly.py` | People per hour through each corridor's busiest points, by hour of the day, and each corridor's maximum capacity. |
+| `data-analysis/trips.py` | Trips per hour on each corridor through an average weekday (each one-way trip counted once), and the peaks the report shows. |
 | `data-analysis/gta_flows.py` | Public transportation money in Ontario and the GTA by payer, mode and corridor, with a population stream beside it. |
+| `data-analysis/collisions.py` | People killed and injured on each corridor a year, the health care their injuries need, and who pays for it: Ontario's health plan, auto insurers' accident benefits (already inside the insurance premium) or the rider (MTO road safety reports, the City's collision data, TTC injury counts and Ontario health-cost studies). |
+| `data-analysis/policing.py` | Police and fire response on each corridor a year and per trip, and who pays: the OPP (Province) on the 401, the Toronto Police (City) on the Gardiner–DVP and in the subway, the TTC's Special Constables (already in its budget), scaled from the 407 ETR's OPP detachment, the subway's share of major crimes and Toronto Fire's calls. |
 | `data-analysis/map.py` | The map's geometry: the corridors and an OpenStreetMap backdrop, projected to km and simplified, and an optional population-density grid from the City's 2021 neighbourhood profiles (for `report/graphics/corridor-map.typ`). |
 | `data-analysis/disruptions.py` | Subway trips affected by planned closures and slow zones (for `report/disruptions-chart.typ`). |
 | `data-analysis/common.py` | Paths and the output format the scripts share. |

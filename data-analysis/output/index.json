@@ -163,12 +163,37 @@
    "gdvp"
   ]
  },
+ "flow401": {
+  "name": "flow401",
+  "script": "data-analysis/flow401.py",
+  "description": "Highway 401 through Toronto, hour by hour and section by section, in each direction: a flow model through its ramps.",
+  "reads": [
+   "sources/road-volumes/",
+   "sources/hourly/"
+  ],
+  "file": "data-analysis/output/flow401.json",
+  "keys": [
+   "sections",
+   "km",
+   "corridor",
+   "flows",
+   "point",
+   "person_km",
+   "checks",
+   "ramps",
+   "n_ramps",
+   "n_counts"
+  ]
+ },
  "hourly": {
   "name": "hourly",
   "script": "data-analysis/hourly.py",
   "description": "People per hour through key points of each corridor, by hour of an average weekday, in each direction.",
   "reads": [
-   "sources/hourly/"
+   "flow401",
+   "model",
+   "sources/hourly/",
+   "sources/road-volumes/"
   ],
   "file": "data-analysis/output/hourly.json",
   "keys": [
@@ -179,14 +204,36 @@
    "dvp",
    "l1",
    "l2",
+   "l2_west",
+   "tts_subway_trips",
    "subway_closed",
    "subway_scale",
    "road_capacity",
-   "subway_scaled",
-   "expressways_peak_both",
-   "expressways_peak_both_range",
-   "expressways_capacity_usable",
-   "expressways_capacity_usable_range"
+   "subway_scaled"
+  ]
+ },
+ "trips": {
+  "name": "trips",
+  "script": "data-analysis/trips.py",
+  "description": "Trips per hour on each corridor, by hour of an average weekday: every one-way trip counted once, whatever its length.",
+  "reads": [
+   "model",
+   "hourly",
+   "flow401",
+   "sources/station-usage/",
+   "sources/hourly/",
+   "sources/opendata/"
+  ],
+  "file": "data-analysis/output/trips.json",
+  "keys": [
+   "l1",
+   "l2",
+   "h401",
+   "gdvp",
+   "subways",
+   "expressways",
+   "subway_closed",
+   "peak_check"
   ]
  },
  "gta_flows": {
@@ -208,6 +255,61 @@
    "money_topology_in_people",
    "population_topology_in_money",
    "dollars"
+  ]
+ },
+ "collisions": {
+  "name": "collisions",
+  "script": "data-analysis/collisions.py",
+  "description": "People killed and injured on each corridor, the health care their injuries need, and who pays for it.",
+  "reads": [
+   "model",
+   "sources/opendata/",
+   "sources/"
+  ],
+  "file": "data-analysis/output/collisions.json",
+  "keys": [
+   "per_injured",
+   "per_death",
+   "levy",
+   "levy_share",
+   "severity",
+   "hospital_share",
+   "rates_per_100M_vkm",
+   "rates_2019_per_100M_vkm",
+   "toronto_ph_vkm_B",
+   "on_injured",
+   "h401",
+   "gdvp",
+   "toronto_ph_ksi_per_100M_vkm",
+   "l1",
+   "l2",
+   "subway"
+  ]
+ },
+ "policing": {
+  "name": "policing",
+  "script": "data-analysis/policing.py",
+  "description": "Policing and fire response on each corridor, and who pays for it.",
+  "reads": [
+   "model",
+   "collisions",
+   "sources/opendata/"
+  ],
+  "file": "data-analysis/output/policing.json",
+  "keys": [
+   "per_1000_vkm_407",
+   "collision_factor",
+   "fire_per_incident",
+   "fire_calls",
+   "seg_401_share",
+   "mci_subway_share",
+   "mci_subway",
+   "mci_all",
+   "h401",
+   "gdvp",
+   "l1",
+   "l2",
+   "subway"
   ]
  },
  "disruptions": {

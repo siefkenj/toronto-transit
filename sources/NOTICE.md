@@ -20,9 +20,13 @@ recompressed (images at lower resolution) to keep the repository small; the text
 
 `opendata/` holds clipped extracts of City of Toronto open datasets (Property Boundaries, Toronto Centreline,
 Neighbourhoods and Neighbourhood Profiles (2021 population),
-Traffic Volumes – Midblock Vehicle Speed, Volume and Classification Counts, TTC Subway Delay Data 2019, and Private
-Transportation Companies trip data 2024, summarized), used under the Open Government Licence –
-Toronto, and of OpenStreetMap data (TTC track, yards, stations and bus terminals, and for the report's map Lake Ontario's
+Traffic Volumes – Midblock Vehicle Speed, Volume and Classification Counts, TTC Subway Delay Data 2019, Private
+Transportation Companies trip data 2024, summarized, and the Toronto Police Service's Motor Vehicle Collisions involving
+Killed or Seriously Injured Persons, the Gardiner and DVP records only, and Toronto Fire Services' Basic Incident
+Details, the expressway collision and subway calls of 2023–2025 only), used under the Open Government Licence –
+Toronto, of the Ontario Ministry of Transportation's Traffic Volumes (AADT of the provincial highways in Toronto,
+2015–2019), used under the Open Government Licence – Ontario, of the Toronto Police Service's Major Crime Indicators
+(counts by premises and location type, 2019 and 2024), used under the terms of its Public Safety Data Portal, and of OpenStreetMap data (TTC track, yards, stations and bus terminals, and for the report's map Lake Ontario's
 shore, the motorways and the City of Toronto's boundary; © OpenStreetMap contributors,
 available under the Open Database License, <https://www.openstreetmap.org/copyright>).
 `data-analysis/fetch_open_data.py` makes them from the full downloads.
@@ -42,3 +46,22 @@ them; they carry the same terms as the originals.
 
 If you hold rights in any of these files and would like it removed, please open an issue at
 <https://github.com/siefkenj/toronto-transit/issues> and it will be taken down.
+
+The Ontario statutes and regulations (`ontario-*.doc`) are copies of the consolidated texts on e-Laws
+(<https://www.ontario.ca/laws>), as they read in December 2026. `ho-2021-subway-trauma.xml` is the article's
+PubMed Central XML (CC BY-NC-ND 4.0, as published by the Canadian Journal of Surgery).
+
+`hourly/dmg-cordon-2001-appendix.pdf` is the 2001 GTA Cordon Count's technical appendix (McCormick Rankin
+Corporation for the Ministry of Transportation, Ontario and its partners, 2003), as published by the Data Management
+Group, University of Toronto. `hourly/dmg-2001-central-area-cordon-persons-30min.csv` holds the values read from its
+chart of the Central Area boundary's persons by half-hour (p. 40) for this repository. `road-volumes/toronto-svc-*.csv`
+are extracts of the City of Toronto's Traffic Volumes raw counts (Open Government Licence – Toronto), made by
+`data-analysis/fetch_open_data.py svc`.
+
+`hourly/ccdrs-*-subway-15min.csv` (the Toronto cordon counts of 1998 and 2016 by 15 minutes) and
+`hourly/tts2016-start-time-by-n-subway.csv` (a cross-tabulation of the 2016 Transportation Tomorrow Survey) were
+retrieved from the Data Management Group's data retrieval system (<https://drs.dmg.utoronto.ca>, free registration).
+Their copyright belongs to the Data Management Group, University of Toronto, and its funding agencies, whose terms
+of use ask that data derived from them be credited to the Data Management Group. `hourly/ccdrs_manual.pdf` and `hourly/corcnt2022.pdf` are that system's user
+manual and the list of what each cordon count covered. `text/dmg-tts-2022-data-guide.txt` is the text of the 2022 TTS
+data guide (variable definitions and codes, with tabulations back to 1986), kept without the 8 MB PDF.

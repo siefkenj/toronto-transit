@@ -382,10 +382,6 @@ main {
   font-size: 1.1rem;
   margin: 0 0 0.6rem;
 }
-.doc-title .blurb {
-  color: var(--muted);
-  margin: 0;
-}
 .doc-title .abstract {
   font-family: var(--serif);
   margin: 1rem 0 0;

@@ -1,15 +1,17 @@
 """People per hour through key points of each corridor, by hour of an average weekday, in each direction.
 
-Writes data-analysis/output/hourly.json, which report/toronto-transit-report.typ reads (section "Through the day").
-Data are in sources/hourly/ (text in sources/text/).
+Writes data-analysis/output/hourly.json. The report reads it for each corridor's maximum capacity and for the roads'
+peaks against their HCM capacity (section "Road Capacity and Queues"); trips.py reads its subway cordon counts for
+the subways' trips by hour. Data are in sources/hourly/ and sources/road-volumes/ (text in sources/text/).
 
 No agency publishes hourly flows at these points, so each series combines a published daily or period total
-at the busiest point with an hourly shape measured somewhere similar. Grades say which part is which.
+at the point with an hourly shape measured there or nearby. Grades say which part is which.
 
 All inputs are from before 2020, so that pandemic-era travel (2020-2024) does not distort the pattern: the flows
-describe a typical pre-pandemic weekday (2012-2016 data), not 2024.
+describe a typical pre-pandemic weekday (1998-2016 data), not 2024.
 """
 import csv
+import datetime
 from collections import defaultdict
 
 from common import cvs_series, read_output, write_output
@@ -43,22 +45,30 @@ def people(veh, truck_share):
 # ---------------------------------------------------------------- Highway 401, Weston Road - Highway 400
 # Daily: AADT 416,500 in 2016 (wiki-401, MTO volume table; 2021: 424,600), the busiest point on the corridor.
 # Average day = 0.90 x average weekday (the model's factor, back-tested against the 407 ETR at ±4%).
-# Hourly shape: MTO Commercial Vehicle Survey, modelled 2012 weekday hourly counts (mto-cvs-hourly-401.json; field
-# descriptions in mto-cvs-field-descriptions.txt) at the two 401 stations nearest Toronto that have data: east of James Snow
-# Parkway, Milton (ON0032 EB, ON0033 WB) and east of Thickson Road, Whitby (ON0034 EB, ON0034W WB). The Toronto
-# stations (ON0115/0116 at Hwy 400, ON0139/0140 at Kennedy) carry no counts.
-# (cvs_series in common.py reads them.)
-
+# Hour by hour: the 401 flow model's section from Weston Rd to Hwy 400 (flow401.py: MTO's 2016 volumes section by
+# section, the MTO Commercial Vehicle Survey's 2012 weekday hourly counts at Milton and Whitby at its ends, and the
+# City's ramp counts between them). Range: the model run from either end alone.
+# Trucks: the MTO stations' hourly pattern (cvs_series in common.py reads them), rescaled so the day averages the
+# model's 8% for this stretch.
+FLOW = read_output("flow401")
 h401_weekday = 416_500 / 0.90
-H401 = {}
-for direction, sites in (("eastbound", ("ON0032", "ON0034")), ("westbound", ("ON0033", "ON0034W"))):
-    shape = avg(*(norm(cvs_series(s, "Tot_Veh")) for s in sites))
-    truck_ratio = avg(*([t / v for t, v in zip(cvs_series(s, "Tot_Tru"), cvs_series(s, "Tot_Veh"))] for s in sites))
-    veh = [h401_weekday / 2 * x for x in shape]
-    # trucks: the stations' hourly pattern, rescaled so the day averages the model's 8% for this stretch
-    day_share = sum(v * r for v, r in zip(veh, truck_ratio)) / sum(veh)
-    ts = [r * 0.08 / day_share for r in truck_ratio]
-    H401[direction] = {"vehicles": veh, "people": people(veh, ts)}
+assert abs(FLOW["point"]["weekday"] - h401_weekday) < 1, "flow401's point is not hourly.py's"
+H401_SITES = {"eastbound": ("ON0032", "ON0034"), "westbound": ("ON0033", "ON0034W")}
+FLOW_DIR = {"eastbound": "EB", "westbound": "WB"}
+
+
+def h401_flows(variant):
+    out = {}
+    for direction, sites in H401_SITES.items():
+        truck_ratio = avg(*([t / v for t, v in zip(cvs_series(s, "Tot_Tru"), cvs_series(s, "Tot_Veh"))] for s in sites))
+        veh = FLOW["point"]["vehicles"][variant][FLOW_DIR[direction]]
+        day_share = sum(v * r for v, r in zip(veh, truck_ratio)) / sum(veh)
+        ts = [r * 0.08 / day_share for r in truck_ratio]
+        out[direction] = {"vehicles": veh, "people": people(veh, ts)}
+    return out
+
+
+H401 = h401_flows("blend")
 
 # ---------------------------------------------------------------- Gardiner Expressway and Don Valley Parkway
 # Daily: weekday volumes from the City's 2015 tolling study (toronto-83671-road-pricing-2015, p. 1), split evenly by
@@ -67,15 +77,37 @@ for direction, sites in (("eastbound", ("ON0032", "ON0034")), ("westbound", ("ON
 #     of the corridor's bottleneck, where the road narrows to three lanes each way east of the Humber.
 #   west of Spadina Ave: 164,000 on three lanes each way, the elevated downtown section: the bottleneck.
 #   DVP north of Bloor St / Bayview Ave: 110,000 on three lanes each way.
-# Hourly shape: no pre-2020 hourly count of either road is published (the City's open-data counts of their main lanes
-# start in 2022), so all three borrow the 401's at Milton (MTO CVS 2012), where eastbound is likewise the inbound
-# commute into Toronto (ON0032) and westbound the outbound (ON0033). The inbound direction is eastbound on the
-# Gardiner and southbound on the DVP. Trucks: the model's 5%, flat. Like the 401's, these are borrowed shapes: they say
-# how large each road's volume is against its capacity, not in which hours it reaches capacity (the speeds do that).
-def borrowed(day, inbound, outbound):
+# Hourly shape: the City's 2001 counts of the Gardiner's main lanes at Islington Ave (express and collectors, a week
+# each way; sources/road-volumes/toronto-svc-gardiner-mainline-2001-15min.csv), the weekdays averaged: eastbound is the
+# inbound commute, westbound the outbound. The DVP has no usable count (the City's 1997 main-lane counts hold only
+# overnight hours), so it takes the Gardiner's, inbound = southbound. Trucks: the model's 5%, flat.
+# Range: the 401's shape at Milton (MTO CVS 2012: ON0032 eastbound, the inbound commute, and ON0033 westbound).
+def weekday_hours(ids):
+    """Weekday vehicles by hour, the counts' average weekdays added (each count one carriageway)."""
+    tot = [0.0] * 24
+    for cid in ids:
+        byday = defaultdict(lambda: [0] * 24)
+        n = defaultdict(int)
+        for r in GARDINER_2001:
+            if r["count_id"] == cid:
+                t = datetime.datetime.fromisoformat(r["time_start"])
+                byday[t.date()][t.hour] += int(r["volume_15min"] or 0)
+                n[t.date()] += 1
+        days = [d for d in byday if d.weekday() < 5 and n[d] >= 96]
+        for h in HOURS:
+            tot[h] += sum(byday[d][h] for d in days) / len(days)
+    return tot
+
+
+GARDINER_2001 = list(csv.DictReader(open("sources/road-volumes/toronto-svc-gardiner-mainline-2001-15min.csv")))
+ISLINGTON = {"inbound": norm(weekday_hours(["346025", "350924"])), "outbound": norm(weekday_hours(["350894", "350742"]))}
+MILTON = {"inbound": norm(cvs_series("ON0032")), "outbound": norm(cvs_series("ON0033"))}
+
+
+def borrowed(day, inbound, outbound, shape=ISLINGTON):
     out = {}
-    for direction, site in ((inbound, "ON0032"), (outbound, "ON0033")):
-        veh = [day / 2 * x for x in norm(cvs_series(site, "Tot_Veh"))]
+    for direction, side in ((inbound, "inbound"), (outbound, "outbound")):
+        veh = [day / 2 * x for x in shape[side]]
         out[direction] = {"vehicles": veh, "people": people(veh, [0.05] * 24)}
     return out
 
@@ -88,59 +120,88 @@ GPOINTS = {
             "flows": borrowed(110_000, "southbound (inbound)", "northbound (outbound)")},
 }
 
-# ---------------------------------------------------------------- subways: Central Area cordon counts, 2016
-# GTHA Cordon Count Program, Toronto 2016 (sources/hourly/cc2016_toronto_{am,pm,13}.csv):
-# subway passengers crossing each screenline, counted by the TTC, for 6-9 h, 15-18 h and 6-19 h.
-# Line 2: Central Area Cordon East (the Don River: Broadview - Castle Frank), one station from its busiest stretch.
-# Line 1: Central Area Cordon North, both branches together (Yonge and University). Its single busiest stretch,
+# ---------------------------------------------------------------- subways: Central Area cordon counts, by hour
+# GTHA Cordon Count Program, Toronto, from DMG's Cordon Count Data Retrieval System (CCDRS): subway passengers
+# crossing each screenline by 15 minutes, counted by the TTC (sources/hourly/ccdrs-{2016,1998}-subway-15min.csv).
+# Line 2: Central Area Cordon East (1035, the Don River: Broadview - Castle Frank), one station from its busiest
+# stretch; also the cordon west (1014, Bathurst), which trips.py averages with it.
+# Line 1: Central Area Cordon North (1058), both branches together (Yonge and University). Its single busiest stretch,
 # southbound below Bloor-Yonge, also carries riders who transfer there and is not counted on the cordon.
-# Left at 2016 levels (pre-pandemic), like the road flows.
+# 2016: counted 6-20 h. Its 15-minute counts add up exactly to the published 6-9 h, 15-18 h and 6-19 h totals
+# (sources/hourly/cc2016_toronto_{am,pm,13}.csv), checked below. Left at 2016 levels (pre-pandemic), like the roads.
 SUBWAY_2016_TO_2024 = 1.0
-def cordon(screen):
-    out = {}
-    for per in ("am", "pm", "13"):
-        rows = list(csv.reader(open(f"sources/hourly/cc2016_toronto_{per}.csv", encoding="latin-1")))
-        col = [i for i, x in enumerate(rows[0]) if "SUBWAY" in x.upper()][0]
-        for r in rows[1:]:
-            if r[1] in (screen + "I", screen + "O"):
-                out[(r[1][-1], per)] = float(r[col])
+SCREENS = {"l1": "1058", "l2": "1035", "l2_west": "1014"}
+def ccdrs(year):
+    """{screenline + I/O: {15-minute end time (hhmm): subway passengers}}; a screenline's directions with no subway
+    (the Don's north and south crossings) add nothing."""
+    rows = list(csv.reader(open(f"sources/hourly/ccdrs-{year}-subway-15min.csv")))
+    hdr = [x.lower() for x in rows[1]]
+    s, e, p = hdr.index("sline"), hdr.index("endtime"), hdr.index("subway_oc1")
+    out = defaultdict(lambda: defaultdict(float))
+    for r in rows[2:]:
+        if r:
+            out[r[s]][int(r[e])] += float(r[p])
     return out
 
-def periods(c, d):
-    am, pm, day = c[(d, "am")], c[(d, "pm")], c[(d, "13")]
-    s = SUBWAY_2016_TO_2024
-    # hourly averages over each counted period; 9-15 h and 18-19 h are what the 13-hour count leaves (7 hours)
-    return {"am": am / 3 * s, "pm": pm / 3 * s, "midday": (day - am - pm) / 7 * s, "am_total": am * s,
-            "pm_total": pm * s, "day_total": day * s}
-
-def steps(p):
-    """Hourly values from period averages, 6-19 h only (none counted outside)."""
+def by_hour(q):
+    """Hourly totals (h:00-h+1:00) for the hours whose four quarter-hours were all counted with subway riders."""
     v = [None] * 24
-    for h in range(6, 19):
-        v[h] = p["am"] if h < 9 else p["pm"] if 15 <= h < 18 else p["midday"]
+    for h in HOURS:
+        ends = [h * 100 + m for m in (15, 30, 45, 100)]
+        if all(q.get(t, 0) > 0 for t in ends):
+            v[h] = sum(q[t] for t in ends)
     return v
 
-# Outside the counted hours (ESTIMATE): from 7 p.m. until the subway closes at about 1:30 a.m., each direction's
-# counted midday rate (its hourly average over 9-15 h and 18-19 h), scaled hour by hour by how the 401's traffic at
-# Milton falls from its own midday average (MTO CVS 2012: ON0032 eastbound, the inbound commute, for the inbound
-# direction; ON0033 westbound for the outbound). A borrowed shape: no evening count of the subway is published.
+C16, C98 = ccdrs(2016), ccdrs(1998)
+for per, (a, b) in (("am", (6, 9)), ("pm", (15, 18)), ("13", (6, 19))):
+    pub = list(csv.reader(open(f"sources/hourly/cc2016_toronto_{per}.csv", encoding="latin-1")))
+    col = [i for i, x in enumerate(pub[0]) if "SUBWAY" in x.upper()][0]
+    for r in pub[1:]:
+        if r[1] in C16:
+            got = sum(v for t, v in C16[r[1]].items() if a * 100 < t <= b * 100)
+            assert abs(got - float(r[col])) < 1, (r[1], per, got, r[col])
+
+# After 8 p.m. (ESTIMATE), until the subway closes at about 1:30 a.m.:
+# 8-9 p.m.: the 2016 count for 7-8 p.m. × the 1998 count's ratio of 8-9 p.m. to 7-8 p.m. at the same screenline and
+#   direction (1998 is the last count with subway riders after 8 p.m.; they were counted until 9 p.m.). 1998 has no
+#   count at the Don (1035), so Line 2 there takes Bathurst's (1014) ratio, the same line.
+# 9 p.m. on: the 8-9 p.m. rate × the TTS 2016's subway trips (trips with at least one subway or RT link, expanded) that
+#   start in each hour ÷ those starting 8-9 p.m. (DMG, TTS 2016, transit cross-tabulation, start time × links on the
+#   TTC subway/RT; sources/hourly/tts2016-start-time-by-n-subway.csv). A survey of trip starts in both directions,
+#   so the same fall for each direction.
 # Hour 1 is the rate while open (until 1:30). Closed 1:30-6 h: none.
 SUBWAY_CLOSED = [1.5, 6]
-MIDDAY_HOURS = [9, 10, 11, 12, 13, 14, 18]
-EVENING_HOURS = [19, 20, 21, 22, 23, 0, 1]
-def evening(p, site):
-    shape = norm(cvs_series(site, "Tot_Veh"))
-    ref = sum(shape[h] for h in MIDDAY_HOURS) / len(MIDDAY_HOURS)
-    v = [None] * 24
-    for h in EVENING_HOURS:
-        v[h] = p["midday"] * shape[h] / ref
+EVENING_HOURS = [20, 21, 22, 23, 0, 1]
+def tts_subway():
+    """Subway trips by start hour (0-23), the survey's 4:00-27:59 day folded onto the clock."""
+    v = [0.0] * 24
+    for r in csv.reader(open("sources/hourly/tts2016-start-time-by-n-subway.csv")):
+        if len(r) == 6 and r[0].isdigit():
+            v[int(r[0]) // 100 % 24] += sum(float(x) for x in r[2:])
     return v
+TTS = tts_subway()
 
-c2, c1 = cordon("1035"), cordon("1058")
-SUB = {
-    "l2": {"westbound (inbound)": periods(c2, "I"), "eastbound (outbound)": periods(c2, "O")},
-    "l1": {"southbound (inbound)": periods(c1, "I"), "northbound (outbound)": periods(c1, "O")},
-}
+def evening(counted, screen98, d):
+    q = by_hour(C98[screen98 + d])
+    ratio = q[20] / q[19]
+    v = [None] * 24
+    v[20] = counted[19] * ratio
+    for h in EVENING_HOURS[1:]:
+        v[h] = v[20] * TTS[h] / TTS[20]
+    return v, ratio
+
+DIRS = {"l1": ("southbound (inbound)", "northbound (outbound)"), "l2": ("westbound (inbound)", "eastbound (outbound)"),
+        "l2_west": ("eastbound (inbound)", "westbound (outbound)")}
+SCREEN98 = {"l1": "1058", "l2": "1014", "l2_west": "1014"}
+def screenline(key):
+    out = {"screenline": SCREENS[key], "dirs": {}, "estimated": {}, "ratio_1998": {}}
+    for name, d in zip(DIRS[key], "IO"):
+        counted = [None if x is None else x * SUBWAY_2016_TO_2024 for x in by_hour(C16[SCREENS[key] + d])]
+        out["dirs"][name] = counted
+        out["estimated"][name], out["ratio_1998"][name] = evening(counted, SCREEN98[key], d)
+    return out
+
+SUB = {k: screenline(k) for k in SCREENS}
 
 # ---------------------------------------------------------------- capacity, people per hour per direction
 # Roads: the Highway Capacity Manual's capacity of a basic freeway segment (HCM 7th ed., TRB 2022, ch. 12): the
@@ -179,12 +240,10 @@ out = {
            "vehicles": {d: v["vehicles"] for d, v in P["flows"].items()}, "daily_vehicles": P["day"], "lanes": P["lanes"],
            "daily_people": sum(sum(v["people"]) for v in P["flows"].values()), "capacity": CAP[k]}
        for k, P in GPOINTS.items()},
-    "l1": {"label": "Line 1, both branches entering downtown", "dirs": {d: steps(p) for d, p in SUB["l1"].items()},
-           "periods": SUB["l1"], "capacity": CAP["l1"],
-           "estimated": {d: evening(p, site) for (d, p), site in zip(SUB["l1"].items(), ("ON0032", "ON0033"))}},
-    "l2": {"label": "Line 2, crossing the Don River", "dirs": {d: steps(p) for d, p in SUB["l2"].items()},
-           "periods": SUB["l2"], "capacity": CAP["l2"],
-           "estimated": {d: evening(p, site) for (d, p), site in zip(SUB["l2"].items(), ("ON0032", "ON0033"))}},
+    "l1": {"label": "Line 1, both branches entering downtown", **SUB["l1"], "capacity": CAP["l1"]},
+    "l2": {"label": "Line 2, crossing the Don River", **SUB["l2"], "capacity": CAP["l2"]},
+    "l2_west": {"label": "Line 2, crossing Bathurst St", **SUB["l2_west"]},
+    "tts_subway_trips": TTS,
     "subway_closed": SUBWAY_CLOSED,
     "subway_scale": SUBWAY_2016_TO_2024,
     "road_capacity": ROAD_CAP,
@@ -196,94 +255,32 @@ for k in ("h401", *GPOINTS):
     out[k]["peak_veh_lane"] = max(max(v) for v in out[k]["vehicles"].values()) / out[k]["lanes"]
     out[k]["peak_share_of_capacity"] = out[k]["peak_veh_lane"] / ROAD_CAP[k]["veh_lane"]
     out[k]["day_veh_lane"] = out[k]["daily_vehicles"] / 2 / out[k]["lanes"]
-    out[k]["sixteen_h_people"] = sum(sum(v[6:19]) for v in out[k]["dirs"].values())
 for k in ("l1", "l2"):
     out[k]["peak"] = max(max(x for x in v if x is not None) for v in out[k]["dirs"].values())
-    out[k]["sixteen_h_people"] = sum(p["day_total"] for p in out[k]["periods"].values())
 
-# ---------------------------------------------------------------- ranges for the peak hour (the "at a glance" tile)
-# Roads: the peak comes from a counted daily volume and an hourly shape borrowed from the MTO stations at Milton
-# (ON0032 EB, ON0033 WB) and Whitby (ON0034 EB, ON0034W WB). Range: the peak with each station's shape alone, in the
-# same direction pairing (the 401's central shape averages the two; the Gardiner-DVP's uses Milton's).
-STATIONS = {"in": ("ON0032", "ON0034"), "out": ("ON0033", "ON0034W")}
-def peak_people(day, truck_share, site_in, site_out):
-    best = 0.0
-    for site in (site_in, site_out):
-        veh = [day / 2 * x for x in norm(cvs_series(site, "Tot_Veh"))]
-        best = max(best, max(people(veh, [truck_share] * 24)))
-    return best
-def peak_people_both(day, truck_share, site_in, site_out):
-    """The busiest hour with both directions added."""
-    flows = [people([day / 2 * x for x in norm(cvs_series(s, "Tot_Veh"))], [truck_share] * 24) for s in (site_in, site_out)]
-    return max(a + b for a, b in zip(*flows))
-for k, day, ts in (("h401", h401_weekday, 0.08), *((k, P["day"], 0.05) for k, P in GPOINTS.items())):
-    alt = [peak_people(day, ts, a, b) for a, b in zip(STATIONS["in"], STATIONS["out"])]
-    out[k]["peak_range"] = [min(alt + [out[k]["peak"]]), max(alt + [out[k]["peak"]])]
-    # Both directions (the "at a glance" tiles): the busiest hour of the two added, with the same alternative shapes.
-    # Capacity, both directions: twice what the busier direction passes at its peak, when it is queued (each
-    # direction can pass as much), with its range.
-    both = max(sum(v[h] for v in out[k]["dirs"].values()) for h in HOURS)
-    alt = [peak_people_both(day, ts, a, b) for a, b in zip(STATIONS["in"], STATIONS["out"])]
-    out[k]["peak_both"] = both
-    out[k]["peak_both_range"] = [min(alt + [both]), max(alt + [both])]
+# ---------------------------------------------------------------- maximum capacity, both directions (the tables of 2.1)
+# Roads: twice what the busier direction passes at its peak, when it is queued (each direction can pass as much;
+# @road-capacity). Range: the peak under the other hourly shapes (the 401: the flow model from either end alone; the
+# Gardiner and the DVP: the 401's shape at Milton).
+def busier_peak(flows):
+    return max(max(v["people"]) for v in flows.values())
+ALT = {"h401": [h401_flows(v) for v in ("upstream", "downstream")],
+       **{k: [borrowed(P["day"], *P["flows"].keys(), shape=MILTON)] for k, P in GPOINTS.items()}}
+for k in ("h401", *GPOINTS):
+    alt = [busier_peak(f) for f in ALT[k]] + [out[k]["peak"]]
+    out[k]["peak_range"] = [min(alt), max(alt)]
     out[k]["capacity_both"] = 2 * out[k]["peak"]
     out[k]["capacity_both_range"] = [2 * x for x in out[k]["peak_range"]]
-# The expressways together (the 401 at Weston Rd and the Gardiner east of Hwy 427): both roads, both directions, added
-# hour by hour, and the busiest such hour (not each road's own peak, which may fall in another hour). Range: each
-# station pairing's shape applied to both roads.
-def both_roads(h401_flows, g427_flows):
-    return max(sum(f[h] for f in h401_flows + g427_flows) for h in HOURS)
-central = both_roads(list(out["h401"]["dirs"].values()), list(out["g427"]["dirs"].values()))
-alt = []
-for a, b in zip(STATIONS["in"], STATIONS["out"]):
-    flows = lambda day, ts: [people([day / 2 * x for x in norm(cvs_series(s, "Tot_Veh"))], [ts] * 24) for s in (a, b)]
-    alt.append(both_roads(flows(h401_weekday, 0.08), flows(GPOINTS["g427"]["day"], 0.05)))
-out["expressways_peak_both"] = central
-out["expressways_peak_both_range"] = [min(alt + [central]), max(alt + [central])]
-# Subways: the cordon counts give only period totals, at points that are not the lines' busiest stretches, so the
-# chart's "peak" is the busiest period's hourly average there (6-9 a.m. or 3-6 p.m.). The tile shows instead the
-# TTC's counted peak-hour riders on each line's busiest stretch, with their ranges (model.py: Line 1 28,000-30,000
-# south of Bloor-Yonge; Line 2 about 22,200-23,000 into Yonge and St George, 2016).
+# Subways: both tracks, each at the line's capacity. Line 1's is the TTC's scheduled figure; Line 2's runs from its
+# a.m.-peak trains × Line 1's people per train (model.py) to its published figure.
 _M = read_output("model")
-for k in ("l1", "l2"):
-    out[k]["peak_range"] = [out[k]["peak"], out[k]["peak"]]
-    out[k]["peak_published"] = _M[k]["peak_riders"]
-    out[k]["peak_published_range"] = _M[k]["peak_riders_range"]
-    out[k]["capacity_one_track"] = _M[k]["capacity"]
-    out[k]["cordon_peak_share"] = out[k]["peak"] / out[k]["capacity"]
-# Capacity ranges: roads from the HCM capacity down to the flow out of a queue (in the report); Line 1's is the TTC's
-# scheduled figure; Line 2's runs from its a.m.-peak trains × Line 1's people per train (model.py) to its published
-# figure.
 out["l1"]["capacity_range"] = [_M["l1"]["capacity"], _M["l1"]["capacity"]]
 out["l2"]["capacity_range"] = sorted([_M["l2"]["capacity_trains"], _M["l2"]["capacity"]])
-# Both directions (the "at a glance" tiles). The TTC publishes the busy direction's peak-hour load only (the a.m.
-# rush); the other direction at that hour is ESTIMATED from the cordon count's a.m. period at each line's point: the
-# outbound riders per inbound rider (Line 1 ≈0.44, Line 2 ≈0.23). Capacity: both tracks, each the line's capacity.
 for k in ("l1", "l2"):
-    inbound, outbound = SUB[k].values()
-    r = outbound["am"] / inbound["am"]
-    out[k]["counter_ratio_am"] = r
-    out[k]["peak_both"] = out[k]["peak_published"] * (1 + r)
-    out[k]["peak_both_range"] = [x * (1 + r) for x in out[k]["peak_published_range"]]
-    out[k]["capacity_both"] = 2 * out[k]["capacity_one_track"]
+    out[k]["capacity_both"] = 2 * _M[k]["capacity"]
     out[k]["capacity_both_range"] = [2 * x for x in out[k]["capacity_range"]]
-# Usable spare capacity (the "at a glance" tiles): room a traveller can count on whichever direction they choose, so
-# the room left in the busier direction at the peak (room in the other direction alone does not count). Given as
-# capacity_usable = peak throughput (both directions) + that room. Subways: the busy direction's capacity less its
-# published peak load (none when above it: Line 1 runs over its scheduled capacity); range from the capacity's.
-# Roads: the busy direction is queued at the peak (@road-capacity), so none.
-for k in ("l1", "l2"):
-    o = out[k]
-    room = lambda cap: max(0.0, cap - o["peak_published"])
-    o["capacity_usable"] = o["peak_both"] + room(o["capacity_one_track"])
-    o["capacity_usable_range"] = sorted(o["peak_both"] + room(c) for c in o["capacity_range"])
-for k in ("h401", *GPOINTS):
-    out[k]["capacity_usable"] = out[k]["peak_both"]
-    out[k]["capacity_usable_range"] = out[k]["peak_both_range"]
-out["expressways_capacity_usable"] = out["expressways_peak_both"]
-out["expressways_capacity_usable_range"] = out["expressways_peak_both_range"]
-write_output("hourly", out, doc=__doc__, reads=["sources/hourly/"])
+write_output("hourly", out, doc=__doc__, reads=["flow401", "model", "sources/hourly/", "sources/road-volumes/"])
 
 for k in ("l1", "l2", "h401", *GPOINTS):
     o = out[k]
-    print(k, o["label"], "peak/h", round(o["peak"]), "6-19h people", round(o["sixteen_h_people"]), "cap/dir", round(o["capacity"]))
+    print(k, o["label"], "peak/h one way", round(o["peak"]), "capacity both ways", round(o["capacity_both"]))

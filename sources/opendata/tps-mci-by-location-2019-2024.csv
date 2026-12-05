@@ -1,0 +1,107 @@
+year,PREMISES_TYPE,LOCATION_TYPE,n
+2019,Apartment,"Apartment (Rooming House, Condo)",9550
+2019,Commercial,,1
+2019,Commercial,"Bank And Other Financial Institutions (Money Mart, Tsx)",222
+2019,Commercial,Bar / Restaurant,1885
+2019,Commercial,"Commercial Dwelling Unit (Hotel, Motel, B & B, Short Term Rental)",490
+2019,Commercial,"Construction Site (Warehouse, Trailer, Shed)",220
+2019,Commercial,Convenience Stores,584
+2019,Commercial,"Dealership (Car, Motorcycle, Marine, Trailer, Etc.)",220
+2019,Commercial,"Gas Station (Self, Full, Attached Convenience)",216
+2019,Commercial,"Other Commercial / Corporate Places (For Profit, Warehouse, Corp. Bldg",5106
+2019,Educational,Schools During Supervised Activity,670
+2019,Educational,Schools During Un-Supervised Activity,327
+2019,Educational,Universities / Colleges,73
+2019,House,"Single Home, House (Attach Garage, Cottage, Mobile)",6840
+2019,Other,Cargo Train,2
+2019,Other,Community Group Home,39
+2019,Other,"Group Homes (Non-Profit, Halfway House,",6
+2019,Other,"Group Homes (Non-Profit, Halfway House, Social Agency)",190
+2019,Other,Halfway House,7
+2019,Other,Homeless Shelter / Mission,287
+2019,Other,"Hospital / Institutions / Medical Facilities (Clinic, Dentist, Morgue)",353
+2019,Other,Jails / Detention Centres,239
+2019,Other,Nursing Home,165
+2019,Other,"Other Non Commercial / Corporate Places (Non-Profit, Gov'T, Firehall)",353
+2019,Other,Other Train Tracks,1
+2019,Other,Pharmacy,90
+2019,Other,"Police / Courts (Parole Board, Probation Office)",152
+2019,Other,"Private Property Structure (Pool, Shed, Detached Garage)",350
+2019,Other,"Religious Facilities (Synagogue, Church, Convent, Mosque)",98
+2019,Other,Retirement Home,64
+2019,Other,Unknown,98
+2019,Outside,"Open Areas (Lakes, Parks, Rivers)",750
+2019,Outside,Other Train Yard,1
+2019,Outside,"Parking Lots (Apt., Commercial Or Non-Commercial)",3224
+2019,Outside,"Streets, Roads, Highways (Bicycle Path, Private Road)",6137
+2019,Outside,Ttc Bus Stop / Shelter / Loop,122
+2019,Transit,Go Bus,10
+2019,Transit,Go Station,49
+2019,Transit,Go Train,11
+2019,Transit,Other Passenger Train,5
+2019,Transit,Other Passenger Train Station,14
+2019,Transit,Other Regional Transit System Vehicle,8
+2019,Transit,Other Train Admin Or Support Facility,3
+2019,Transit,Ttc Admin Or Support Facility,5
+2019,Transit,Ttc Bus,393
+2019,Transit,Ttc Bus Garage,3
+2019,Transit,Ttc Light Rail Transit Station,14
+2019,Transit,Ttc Light Rail Vehicle,1
+2019,Transit,Ttc Street Car,59
+2019,Transit,Ttc Subway Station,448
+2019,Transit,Ttc Subway Train,96
+2019,Transit,Ttc Subway Tunnel / Outdoor Tracks,1
+2019,Transit,Ttc Wheel Trans Vehicle,3
+2024,Apartment,"Apartment (Rooming House, Condo)",10272
+2024,Commercial,,33
+2024,Commercial,"Bank And Other Financial Institutions (Money Mart, Tsx)",144
+2024,Commercial,Bar / Restaurant,1598
+2024,Commercial,"Commercial Dwelling Unit (Hotel, Motel, B & B, Short Term Rental)",405
+2024,Commercial,"Construction Site (Warehouse, Trailer, Shed)",408
+2024,Commercial,Convenience Stores,606
+2024,Commercial,"Dealership (Car, Motorcycle, Marine, Trailer, Etc.)",215
+2024,Commercial,"Gas Station (Self, Full, Attached Convenience)",208
+2024,Commercial,"Other Commercial / Corporate Places (For Profit, Warehouse, Corp. Bldg",5097
+2024,Educational,Schools During Supervised Activity,597
+2024,Educational,Schools During Un-Supervised Activity,350
+2024,Educational,Universities / Colleges,110
+2024,House,"Single Home, House (Attach Garage, Cottage, Mobile)",8341
+2024,Other,Cargo Train,2
+2024,Other,Community Group Home,91
+2024,Other,"Group Homes (Non-Profit, Halfway House,",1
+2024,Other,Halfway House / Young Offender Group Home,6
+2024,Other,Homeless Shelter / Mission,237
+2024,Other,"Hospital / Institutions / Medical Facilities (Clinic, Dentist, Morgue)",363
+2024,Other,Jails / Detention Centres,883
+2024,Other,Nursing Home,154
+2024,Other,"Other Non Commercial / Corporate Places (Non-Profit, Gov'T, Firehall)",336
+2024,Other,Other Train Tracks,8
+2024,Other,Pharmacy,112
+2024,Other,"Police / Courts (Parole Board, Probation Office)",85
+2024,Other,"Private Property Structure (Pool, Shed, Detached Garage)",529
+2024,Other,"Religious Facilities (Synagogue, Church, Convent, Mosque)",85
+2024,Other,Retirement Home,65
+2024,Other,Unknown,120
+2024,Outside,"Open Areas (Lakes, Parks, Rivers)",810
+2024,Outside,Other Train Yard,1
+2024,Outside,"Parking Lots (Apt., Commercial Or Non-Commercial)",5464
+2024,Outside,"Streets, Roads, Highways (Bicycle Path, Private Road)",7245
+2024,Outside,Ttc Bus Stop / Shelter / Loop,122
+2024,Transit,Go Bus,7
+2024,Transit,Go Station,107
+2024,Transit,Go Train,19
+2024,Transit,Other Passenger Train,6
+2024,Transit,Other Passenger Train Station,32
+2024,Transit,Other Regional Transit System Vehicle,20
+2024,Transit,Other Train Admin Or Support Facility,3
+2024,Transit,Ttc Admin Or Support Facility,31
+2024,Transit,Ttc Bus,388
+2024,Transit,Ttc Bus Garage,6
+2024,Transit,Ttc Light Rail Transit Station,9
+2024,Transit,Ttc Light Rail Vehicle,2
+2024,Transit,Ttc Street Car,131
+2024,Transit,Ttc Subway Station,742
+2024,Transit,Ttc Subway Train,219
+2024,Transit,Ttc Subway Tunnel / Outdoor Tracks,5
+2024,Transit,Ttc Support Vehicle,1
+2024,Transit,Ttc Wheel Trans Vehicle,1

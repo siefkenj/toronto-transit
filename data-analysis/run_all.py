@@ -23,8 +23,12 @@ SCRIPTS = [
     "model",  # the cost model                              -> read by backtest, gta_flows
     "backtest",  # back-tests and error bars
     "ridehail",  # the same trips by Uber or Lyft (2024 fares)
-    "hourly",  # people per hour at key points
+    "flow401",  # the 401 hour by hour through its ramps    -> read by hourly, trips
+    "hourly",  # people per hour at key points, capacity    -> read by trips
+    "trips",  # trips per hour on each corridor
     "gta_flows",  # transportation money and population streams
+    "collisions",  # people killed and injured, health care and who pays
+    "policing",  # police and fire response on each corridor
     "disruptions",  # subway closures and slow zones (report/disruptions-chart.typ)
     "map",  # the corridors on a map (report/graphics/corridor-map.typ)
 ]

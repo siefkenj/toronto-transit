@@ -1,0 +1,1377 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" xml:lang="en" style="" class=" js no-touch svg inlinesvg svgclippaths no-ie8compat">
+
+
+<head>
+
+<link href="css/froala_style.min.css" type="text/css" rel="stylesheet" wd_script_id="froala_style.min.css">
+
+
+
+
+
+<link href="css/wd_modal.css" type="text/css" rel="stylesheet" wd_script_id="wd_modal.css">
+<link href="css/wd_wcag.css" type="text/css" rel="stylesheet" wd_script_id="wd_wcag.css">
+
+
+
+<style type="text/css" wd_script_id="asset_modal_support_style" nonce="YzdmNjYxZGU3ZTk1YjE1M2VjZTA3M2VjZjAwMGQyZDNmNmE5YWEyNA==">
+			.wd_asset_modal .wd_captioned_image {
+				max-width: 100%;
+				max-height: 100%;
+			}
+			.wd_asset_modal img {
+				max-width: 100%;
+				max-height: 100%;
+			}
+			.wd_asset_modal div.wd_toolbar.wd_toolbar-asset_modal {
+				position: fixed;
+				background: transparent;
+				top: 5%;
+				left: 50%;
+				transform: translate(-50%,-50%);
+				border: none;
+				margin: 0;
+			}
+		</style>
+<style type="text/css" wd_script_id="asset_carousel_style" nonce="YzdmNjYxZGU3ZTk1YjE1M2VjZTA3M2VjZjAwMGQyZDNmNmE5YWEyNA==">
+			.wd_asset_carousel_aspect {
+				position: relative;
+				height: 100%;
+				clear: both;
+			}
+			.wd_asset_carousel {
+				background-color: #666666;
+			}
+			.wd_carousel.wd_asset_carousel_wrapper a.wd_carousel-arrow:link,
+			.wd_carousel.wd_asset_carousel_wrapper a.wd_carousel-arrow:visited {
+				color: #aaaaaa;
+				font-size: 2em;
+				position: relative;
+				left: 0;
+				top: 0;
+				right: 0;
+				bottom: 0;
+				transform: none;
+				margin: 10px 0;
+			}
+			.wd_carousel.wd_asset_carousel_wrapper a.wd_carousel-arrow:hover {
+				color: #666666;
+			}
+			.wd_carousel.wd_asset_carousel_wrapper .wd_carousel-prev {
+				float: left;
+			}
+			.wd_carousel.wd_asset_carousel_wrapper .wd_carousel-next {
+				float: right;
+			}
+			.wd_asset_carousel_list div.wd_toolbar {
+				border: none;
+				font-size: 10px;
+				position: relative;
+			}
+			.wd_asset_carousel_list span.wd_tool_icon a {
+				font-size: 10px;
+				width: 16px;
+				height: 16px;
+				padding: 3px;
+			}
+		</style>
+
+<link href="css/wd_carousel.css" type="text/css" rel="stylesheet" wd_script_id="wd_carousel.css">
+
+
+<link href="css/wd_slideshow.css" type="text/css" rel="stylesheet" wd_script_id="wd_slideshow.css">
+
+
+<link href="thirdparty/font-awesome/css/font-awesome.min.css" type="text/css" rel="stylesheet" wd_script_id="font-awesome.min.css">
+
+<style type="text/css" wd_script_id="template asset_carousel_item:videos:system style" nonce="YzdmNjYxZGU3ZTk1YjE1M2VjZTA3M2VjZjAwMGQyZDNmNmE5YWEyNA==">
+.wd_videos_asset {
+	display: block;
+	height: 100%;
+	width: 100%;
+	position: relative;
+	color: #ffffff;
+	min-height: 100px;
+}
+a.wd_videos_asset:hover {
+	text-decoration: none;
+	background-color: inherit;
+}
+.wd_videos_asset .wd_asset_image {
+	height: 100%;
+	width: 100%;
+	margin: 0;
+	padding: 0;
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: -moz-box;
+	display: -ms-flexbox;
+	display: flex;
+	-webkit-box-pack: center;
+	-webkit-justify-content: center;
+	-moz-justify-content: center;
+	-ms-flex-pack: center;
+	justify-content: center;
+	-webkit-box-align: center;
+	-webkit-align-items: center;
+	-moz-box-align: center;
+	-ms-flex-align: center;
+	align-items: center;
+	font-size: 0px;
+}
+.wd_videos_asset .wd_asset_image > div {
+	width: 100%;
+	text-align: center;
+}
+.wd_videos_asset .wd_asset_image img {
+	max-width: 100%;
+	max-height: 100%;
+	margin: 0;
+	float: none;
+}
+.wd_videos_asset .wd_icon_underlay {
+	position: absolute;
+	top: 0px;
+	left: 0px;
+	width: 100%;
+	height: 100%;
+	background: transparent none center center no-repeat;
+	color: #ffffff;
+	font-size: 50px;
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: -moz-box;
+	display: -ms-flexbox;
+	display: flex;
+	-webkit-box-pack: center;
+	-webkit-justify-content: center;
+	-moz-justify-content: center;
+	-ms-flex-pack: center;
+	justify-content: center;
+	-webkit-box-align: center;
+	-webkit-align-items: center;
+	-moz-box-align: center;
+	-ms-flex-align: center;
+	align-items: center;
+}
+.wd_videos_asset .wd_icon_overlay {
+	position: absolute;
+	top: 0px;
+	left: 0px;
+	width: 100%;
+	height: 100%;
+	background: rgba(0, 0, 0, .75) none center center no-repeat;
+	color: #888888;
+	font-size: 50px;
+	opacity: 0.0;
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: -moz-box;
+	display: -ms-flexbox;
+	display: flex;
+	-webkit-box-pack: center;
+	-webkit-justify-content: center;
+	-moz-justify-content: center;
+	-ms-flex-pack: center;
+	justify-content: center;
+	-webkit-box-align: center;
+	-webkit-align-items: center;
+	-moz-box-align: center;
+	-ms-flex-align: center;
+	align-items: center;
+}
+.wd_videos_asset .wd_title_overlay {
+	position: absolute;
+	bottom: 0px;
+	left: 0px;
+	width: 100%;
+	height: 100%;
+	box-sizing: border-box;
+	padding: 10px;
+	pointer-events: none;
+	color: #ffffff;
+	pointer-events: none;
+	opacity: 0.0;
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: -moz-box;
+	display: -ms-flexbox;
+	display: flex;
+	-webkit-box-pack: start;
+	-webkit-justify-content: flex-start;
+	-moz-justify-content: flex-start;
+	-ms-flex-pack: start;
+	justify-content: flex-start;
+	-webkit-box-align: end;
+	-webkit-align-items: flex-end;
+	-moz-box-align: end;
+	-ms-flex-align: end;
+	align-items: flex-end;
+}
+.wd_videos_asset .wd_icon_overlay .wd_link_underlay {
+	display: block;
+	position: absolute;
+	bottom: 0px;
+	left: 0px;
+	width: 100%;
+	height: 100%;
+	box-sizing: border-box;
+}
+.wd_videos_asset .wd_icon_overlay a.wd_link_underlay:hover {
+	background-color: transparent;
+}
+.wd_videos_asset .wd_icon_overlay .wd_icon_container {
+	font-size: 50px;
+	position: relative;
+	text-align: center;
+}
+.wd_videos_asset .wd_icon_overlay .wd_icon_container > a,
+.wd_videos_asset .wd_icon_overlay .wd_icon_container > a:link,
+.wd_videos_asset .wd_icon_overlay .wd_icon_container > a:visited {
+	color: #cccccc;
+}
+.wd_videos_asset .wd_icon_overlay .wd_icon_container > a:hover {
+	text-decoration: none;
+	background-color: transparent;
+}
+.wd_videos_asset:hover .wd_icon_overlay,
+.wd_videos_asset:hover .wd_title_overlay,
+.wd_videos_asset:focus-within .wd_icon_overlay,
+.wd_videos_asset:focus-within .wd_title_overlay {
+	opacity: 1.0;
+}</style>
+
+<style type="text/css" wd_script_id="template asset_carousel_item:gallery:system style" nonce="YzdmNjYxZGU3ZTk1YjE1M2VjZTA3M2VjZjAwMGQyZDNmNmE5YWEyNA==">
+.wd_gallery_asset {
+	height: 100%;
+	width: 100%;
+	position: relative;
+	color: #ffffff;
+	min-height: 100px;
+	min-width: 100px;
+}
+.wd_gallery_asset .wd_asset_image {
+	height: 100%;
+	width: 100%;
+	margin: 0;
+	padding: 0;
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: -moz-box;
+	display: -ms-flexbox;
+	display: flex;
+	-webkit-box-pack: center;
+	-webkit-justify-content: center;
+	-moz-justify-content: center;
+	-ms-flex-pack: center;
+	justify-content: center;
+	-webkit-box-align: center;
+	-webkit-align-items: center;
+	-moz-box-align: center;
+	-ms-flex-align: center;
+	align-items: center;
+	font-size: 0px;
+}
+.wd_gallery_asset .wd_asset_image img {
+	max-width: 100%;
+	max-height: 100%;
+	flex-shrink: 0;
+	margin: 0;
+	float: none;
+}
+.wd_gallery_asset .wd_icon_overlay {
+	position: absolute;
+	top: 0px;
+	left: 0px;
+	width: 100%;
+	height: 100%;
+	background: rgba(0, 0, 0, .75) none center center no-repeat;
+	opacity: 0.0;
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: -moz-box;
+	display: -ms-flexbox;
+	display: flex;
+	-webkit-box-pack: center;
+	-webkit-justify-content: center;
+	-moz-justify-content: center;
+	-ms-flex-pack: center;
+	justify-content: center;
+	-webkit-box-align: center;
+	-webkit-align-items: center;
+	-moz-box-align: center;
+	-ms-flex-align: center;
+	align-items: center;
+}
+.wd_gallery_asset .wd_icon_overlay .wd_link_underlay {
+	display: block;
+	position: absolute;
+	bottom: 0px;
+	left: 0px;
+	width: 100%;
+	height: 100%;
+	box-sizing: border-box;
+	z-index: 1;
+}
+.wd_gallery_asset .wd_icon_overlay a.wd_link_underlay:hover {
+	background-color: transparent;
+}
+.wd_gallery_asset .wd_icon_overlay .wd_icon_container {
+	font-size: 50px;
+	position: relative;
+	text-align: center;
+	z-index: 2;
+}
+.wd_gallery_asset .wd_icon_overlay .wd_icon_container > a,
+.wd_gallery_asset .wd_icon_overlay .wd_icon_container > a:link,
+.wd_gallery_asset .wd_icon_overlay .wd_icon_container > a:visited {
+	color: #cccccc;
+}
+.wd_gallery_asset .wd_icon_overlay .wd_icon_container > a:hover {
+	text-decoration: none;
+	background-color: transparent;
+}
+.wd_gallery_asset .wd_title_overlay {
+	position: absolute;
+	bottom: 0px;
+	left: 0px;
+	width: 100%;
+	height: 100%;
+	box-sizing: border-box;
+	padding: 10px;
+	pointer-events: none;
+	opacity: 0.0;
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: -moz-box;
+	display: -ms-flexbox;
+	display: flex;
+	-webkit-box-pack: start;
+	-webkit-justify-content: flex-start;
+	-moz-justify-content: flex-start;
+	-ms-flex-pack: start;
+	justify-content: flex-start;
+	-webkit-box-align: end;
+	-webkit-align-items: flex-end;
+	-moz-box-align: end;
+	-ms-flex-align: end;
+	align-items: flex-end;
+}
+.wd_gallery_asset:hover .wd_icon_overlay,
+.wd_gallery_asset:hover .wd_title_overlay,
+.wd_gallery_asset:focus-within .wd_icon_overlay,
+.wd_gallery_asset:focus-within .wd_title_overlay {
+	opacity: 1.0;
+}</style>
+
+<style type="text/css" wd_script_id="template asset_carousel_type_link:base:system style" nonce="YzdmNjYxZGU3ZTk1YjE1M2VjZTA3M2VjZjAwMGQyZDNmNmE5YWEyNA==">
+ul.wd_asset_carousel_type_link_list {
+	margin: 10px 0 0;
+	padding: 2px;
+	text-align: center;
+}
+li.wd_asset_carousel_type_link {
+	position: relative;
+	display: inline;
+}
+li.wd_asset_carousel_type_link a {
+	position: relative;
+	text-align:center;
+	vertical-align:middle;
+	position: relative;
+	margin-right: 20px;
+	width: 40px;
+}
+li.wd_asset_carousel_type_link a:link,
+li.wd_asset_carousel_type_link a:visited {
+	color: #aaaaaa;
+}
+li.wd_asset_carousel_type_link a:hover {
+	color: #666666;
+	background-color: inherit;
+	text-decoration: none;
+}
+li.wd_asset_carousel_type_link.wd_active a:link,
+li.wd_asset_carousel_type_link.wd_active a:visited {
+	color: #666666;
+}
+li.wd_asset_carousel_type_link .wd_count {
+	font-family: arial;
+	position: absolute;
+	background: #666666;
+	top:-5px;
+	right:-5px;
+	width:16px;
+	height:16px;
+	line-height: 16px;
+	text-align: center;
+	font-size: 12px;
+	border-radius: 50%;
+	color:white;
+	border:2px solid #ffffff;
+	font-weight: 700;
+}</style>
+<style type="text/css" wd_script_id="template_list_simple_style" nonce="YzdmNjYxZGU3ZTk1YjE1M2VjZTA3M2VjZjAwMGQyZDNmNmE5YWEyNA==">
+						ul.wd_layout-simple {
+							padding: 0;
+							margin: 10px 0;
+							list-style: none;
+						}
+					</style>
+
+
+
+<style type="text/css" wd_script_id="template detail:newsfeed_releases:site style" nonce="YzdmNjYxZGU3ZTk1YjE1M2VjZTA3M2VjZjAwMGQyZDNmNmE5YWEyNA==">.wd_title {
+	font-size: 1.3em;
+	font-weight: bold;
+}
+.wd_subtitle {
+	font-weight: bold;
+}
+table.wd_extimagetable {
+	border-style: none; 
+	border-spacing:0px;
+	clear: right; 
+	float: right; 
+}
+td.wd_extimagecell {
+	text-align: right; 
+	margin: 0px 0px 5px 5px;
+	padding:0px;
+}
+td.wd_extimagecell img {
+	padding-left:10px;
+	padding-bottom:10px;
+	border-style: none; 
+}
+blockquote.wd_pullquote {
+	font-style: italic;
+	width:200px;
+	margin:0 0 20px 20px;
+	line-height: 1.8em;
+	float: right;
+	clear: right;
+}
+blockquote.wd_pullquote:before {
+	content: "“ ";
+	font-size: xx-large;
+}
+blockquote.wd_pullquote:after {
+	content: " ”";
+	font-size: xx-large;
+	float: right;
+}
+.fullscreen-button {
+	border: 1px solid #d1d1d1;
+	background: #e3e3e3 url(images/webdriver/view_full_screen_button_background.png) no-repeat;
+	padding: 3px 3px 3px 30px;
+	margin: 5px 0px 5px 0px;
+	color: #727272;
+	width: 220px;
+	-moz-border-radius: 3px;
+	border-radius: 3px;
+	cursor: pointer;
+}
+.wd_contact {
+	margin: 1em 0;
+}
+.wd_release_data {
+	margin: 1em 0;
+}
+.wd_caption {
+	text-align: center;
+	font-size: 0.72em;
+	font-style: italic;
+	margin: 1em 0 0 0;
+}
+</style>
+
+
+
+
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="HandheldFriendly" content="true">
+    <meta name="author" content="www.407etr.com">
+    <meta name="SKYPE_TOOLBAR" content="SKYPE_TOOLBAR_PARSER_COMPATIBLE">
+    <meta http-equiv="cache-control" content="max-age=0">
+    <meta http-equiv="cache-control" content="no-cache">
+    <meta http-equiv="pragma" content="no-cache">
+
+    <meta class="foundation-data-attribute-namespace">
+    <meta class="foundation-mq-xxlarge">
+    <meta class="foundation-mq-xlarge">
+    <meta class="foundation-mq-large">
+    <meta class="foundation-mq-medium">
+    <meta class="foundation-mq-small">
+
+    <link rel="shortcut icon" href="images/407-favicon.png">
+
+
+
+    <link rel="stylesheet" type="text/css" href="css/foundation-icons.css">
+
+    <link rel="stylesheet" type="text/css" data-norem="true" href="css/css.css">
+    <link rel="stylesheet" type="text/css" href="css/app.css">
+    <link rel="stylesheet" type="text/css" href="css/app_002.css">
+
+    <link rel="stylesheet" type="text/css" href="css/foundation-datepicker.css">
+    <link rel="stylesheet" type="text/css" href="css/select2.css">
+    <link rel="stylesheet" type="text/css" href="css/tipso.min.css">
+
+    
+    <link rel="stylesheet" type="text/css" href="css/salesforce-lightning-design-system.min.css">
+    <link rel="stylesheet" type="text/css" href="css/livechat.css">
+
+    
+
+
+    
+
+
+
+
+    <link href="css/esw.min.css" type="text/css" rel="stylesheet">
+    <style id="inert-style">
+        [inert] {
+            pointer-events: none;
+            cursor: default;
+        }
+
+        [inert],
+        [inert] * {
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+    </style>
+
+	<title>On Law Enforcement Appreciation Day, 407 ETR is celebrating its unique partnership with the Ontario Provincial Police that keeps millions of drivers safe every week - Jan 9, 2026</title>
+    
+
+	
+ <meta name="keywords" content="" />
+ <meta name="description" content="" />
+ <meta name="twitter:card" content="summary" />
+ <meta name="twitter:title" content="On Law Enforcement Appreciation Day, 407 ETR is celebrating its unique partnership with the Ontario Provincial Police that keeps millions of drivers safe every week" />
+ <meta name="twitter:description" content="The Company invests over $8 million annually for a dedicated OPP detachment to uphold the law and enhance safety on the highway TORONTO, Jan. 9, 2026 /CNW/ - Unlike any other highway in Ontario,..." />
+ <meta name="twitter:image" content="https://mma.prnewswire.com/media/2858463/407_ETR_Concession_Company_Limited_On_National_Law_Enforcement_D.jpg?p=twitter" />
+ <meta property="og:site_name" content="Newsroom | 407 ETR" />
+ <meta property="og:url" content="https://newsroom.407etr.com/2026-01-09-On-Law-Enforcement-Appreciation-Day,-407-ETR-is-celebrating-its-unique-partnership-with-the-Ontario-Provincial-Police-that-keeps-millions-of-drivers-safe-every-week" />
+ <meta property="og:title" content="On Law Enforcement Appreciation Day, 407 ETR is celebrating its unique partnership with the Ontario Provincial Police that keeps millions of drivers safe every week" />
+ <meta property="og:description" content="The Company invests over $8 million annually for a dedicated OPP detachment to uphold the law and enhance safety on the highway TORONTO, Jan. 9, 2026 /CNW/ - Unlike any other highway in Ontario,..." />
+ <meta name="image" property="og:image" content="https://mma.prnewswire.com/media/2858463/407_ETR_Concession_Company_Limited_On_National_Law_Enforcement_D.jpg?p=facebook" />
+    
+    <link rel="stylesheet" type="text/css" href="slick/slick.css" />
+    
+	<link rel="stylesheet" type="text/css" href="css/wdcontent.css">
+    <link rel="stylesheet" type="text/css" href="css/nav/desktop.css">
+    <link rel="stylesheet" type="text/css" href="css/nav/mobile.css">
+    <link rel="stylesheet" type="text/css" href="css/nav/footer.css">
+	<link rel="alternate" href="https://newsroom.407etr.com/news-releases?pagetemplate=rss" type="application/rss+xml" title="Newsroom | 407 ETR">
+
+<link rel="canonical" href="https://newsroom.407etr.com/2026-01-09-On-Law-Enforcement-Appreciation-Day,-407-ETR-is-celebrating-its-unique-partnership-with-the-Ontario-Provincial-Police-that-keeps-millions-of-drivers-safe-every-week" />
+
+</head>
+
+<body class="wd_pageid_2429 wd_item_page wd_item_122793 antialiased">
+
+
+    
+    
+    <nav class="MuiBox-root css-76gutp" id="nav">
+        <div class="MuiCollapse-root MuiCollapse-vertical MuiCollapse-entered css-cpol9d"
+            style="min-height: 0px; height: auto; transition-duration: 300ms;">
+            <div class="MuiCollapse-wrapper MuiCollapse-vertical css-hboir5">
+                <div class="MuiCollapse-wrapperInner MuiCollapse-vertical css-8atqhb"><a
+                        class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-ul8ww1"
+                        href="/fr/home">Français</a></div>
+            </div>
+        </div>
+        <div class="MuiBox-root css-cxmp86">
+            <div class="MuiBox-root css-179un3s"><button
+                    class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium css-n6f0lc mobile-toggle" tabindex="0"
+                    type="button" aria-label="Open menu"><svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-vubbuv"
+                        focusable="false" aria-hidden="true" viewBox="0 0 24 24" data-testid="MenuIcon">
+                        <path d="M3 18h18v-2H3zm0-5h18v-2H3zm0-7v2h18V6z"></path>
+                    </svg><span class="MuiTouchRipple-root css-w0pj6f"></span></button><a
+                    class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-txi056"
+                    aria-label="Home" href="https://www.407etr.com/"><img
+                        alt="Logo 407 ETR" loading="lazy" decoding="async"
+                        data-nimg="1" style="color: transparent;"
+                        src="images/407ETR_Logo_Horizontal_Primary_RGB.png"></a>
+                <ul class="MuiBox-root css-1d44qw7">
+                    <li class="MuiBox-root css-0"><a
+                            class="MuiButtonBase-root MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeLarge MuiButton-header-menuSizeLarge MuiButton-colorPrimary MuiButton-fullWidth MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeLarge MuiButton-header-menuSizeLarge MuiButton-colorPrimary MuiButton-fullWidth Button_rectangular__PkF_h css-oc13vb"
+                            tabindex="0" href="https://www.407etr.com/en/travel-with-us">Travel With Us<span
+                                class="MuiButton-icon MuiButton-endIcon MuiButton-iconSizeLarge css-1ab87kf"><svg
+                                    class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-bqjkhe" focusable="false"
+                                    aria-hidden="true" viewBox="0 0 24 24" data-testid="ChevronRightIcon">
+                                    <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path>
+                                </svg></span><span class="MuiTouchRipple-root css-w0pj6f"></span></a>
+                        <div class="MuiBox-root css-xkpzwb">
+                            <ul class="MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation8 css-ugznxa">
+                                <li class="MuiBox-root css-106roxc"><a
+                                        class="MuiButtonBase-root MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth css-fsyths"
+                                        tabindex="0" href="https://www.407etr.com/en/trip-calculator">Calculate
+                                        Your Trip<span class="MuiTouchRipple-root css-w0pj6f"></span></a></li>
+                                <li class="MuiBox-root css-106roxc"><a
+                                        class="MuiButtonBase-root MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth css-fsyths"
+                                        tabindex="0" href="https://www.407etr.com/en/rates">Rates &amp; Fees<span
+                                            class="MuiTouchRipple-root css-w0pj6f"></span></a></li>
+                                <li class="MuiBox-root css-106roxc"><a
+                                        class="MuiButtonBase-root MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth css-fsyths"
+                                        tabindex="0" href="https://www.407etr.com/en/save-with-transponder  ">Save
+                                        With A Transponder<span class="MuiTouchRipple-root css-w0pj6f"></span></a></li>
+                                <li class="MuiBox-root css-106roxc"><a
+                                        class="MuiButtonBase-root MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth css-fsyths"
+                                        tabindex="0" href="https://www.407etr.com/en/promotions">Driving Offers<span
+                                            class="MuiTouchRipple-root css-w0pj6f"></span></a></li>
+                                <li class="MuiBox-root css-106roxc"><a
+                                        class="MuiButtonBase-root MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth css-fsyths"
+                                        tabindex="0" href="https://www.407etr.com/en/business-customers">Business
+                                        Customers<span class="MuiTouchRipple-root css-w0pj6f"></span></a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="MuiBox-root css-0"><a
+                            class="MuiButtonBase-root MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeLarge MuiButton-header-menuSizeLarge MuiButton-colorPrimary MuiButton-fullWidth MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeLarge MuiButton-header-menuSizeLarge MuiButton-colorPrimary MuiButton-fullWidth Button_rectangular__PkF_h css-oc13vb"
+                            tabindex="0" href="https://www.407etr.com/en/billing-and-payments">Billing &amp;
+                            Payments<span class="MuiButton-icon MuiButton-endIcon MuiButton-iconSizeLarge css-1ab87kf"><svg
+                                    class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-bqjkhe" focusable="false"
+                                    aria-hidden="true" viewBox="0 0 24 24" data-testid="ChevronRightIcon">
+                                    <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path>
+                                </svg></span><span class="MuiTouchRipple-root css-w0pj6f"></span></a>
+                        <div class="MuiBox-root css-xkpzwb">
+                            <ul class="MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation8 css-ugznxa">
+                                <li class="MuiBox-root css-106roxc"><a
+                                        class="MuiButtonBase-root MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth css-fsyths"
+                                        tabindex="0" href="https://www.407etr.com/en/pay-your-bill">Pay Your
+                                        Bill<span class="MuiTouchRipple-root css-w0pj6f"></span></a></li>
+                                <li class="MuiBox-root css-106roxc"><a
+                                        class="MuiButtonBase-root MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth css-fsyths"
+                                        tabindex="0" href="https://www.407etr.com/en/one-simple-bill">One Simple
+                                        Bill<span class="MuiTouchRipple-root css-w0pj6f"></span></a></li>
+                                <li class="MuiBox-root css-106roxc"><a
+                                        class="MuiButtonBase-root MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth css-fsyths"
+                                        tabindex="0"
+                                        href="https://www.407etr.com/en/financial-assistance">Financial
+                                        Assistance<span class="MuiTouchRipple-root css-w0pj6f"></span></a></li>
+                                <li class="MuiBox-root css-106roxc"><a
+                                        class="MuiButtonBase-root MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth css-fsyths"
+                                        tabindex="0"
+                                        href="https://www.407etr.com/en/collections-code-of-conduct">Collections<span
+                                            class="MuiTouchRipple-root css-w0pj6f"></span></a></li>
+                                <li class="MuiBox-root css-106roxc"><a
+                                        class="MuiButtonBase-root MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth css-fsyths"
+                                        tabindex="0"
+                                        href="https://www.407etr.com/en/anonymous-accounts">Anonymous
+                                        Accounts<span class="MuiTouchRipple-root css-w0pj6f"></span></a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="MuiBox-root css-0"><a
+                            class="MuiButtonBase-root MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeLarge MuiButton-header-menuSizeLarge MuiButton-colorPrimary MuiButton-fullWidth MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeLarge MuiButton-header-menuSizeLarge MuiButton-colorPrimary MuiButton-fullWidth Button_rectangular__PkF_h css-oc13vb"
+                            tabindex="0" href="https://www.407etr.com/en/community-impact">Community<span
+                                class="MuiButton-icon MuiButton-endIcon MuiButton-iconSizeLarge css-1ab87kf"><svg
+                                    class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-bqjkhe" focusable="false"
+                                    aria-hidden="true" viewBox="0 0 24 24" data-testid="ChevronRightIcon">
+                                    <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path>
+                                </svg></span><span class="MuiTouchRipple-root css-w0pj6f"></span></a>
+                        <div class="MuiBox-root css-xkpzwb">
+                            <ul class="MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation8 css-ugznxa">
+                                <li class="MuiBox-root css-106roxc"><a
+                                        class="MuiButtonBase-root MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth css-fsyths"
+                                        tabindex="0"
+                                        href="https://www.407etr.com/en/promoting-health-and-well-being">Promoting
+                                        Health &amp; Well-Being <span class="MuiTouchRipple-root css-w0pj6f"></span></a>
+                                </li>
+                                <li class="MuiBox-root css-106roxc"><a
+                                        class="MuiButtonBase-root MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth css-fsyths"
+                                        tabindex="0"
+                                        href="https://www.407etr.com/en/driving-social-impact">Driving Social
+                                        Impact<span class="MuiTouchRipple-root css-w0pj6f"></span></a></li>
+                                <li class="MuiBox-root css-106roxc"><a
+                                        class="MuiButtonBase-root MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth css-fsyths"
+                                        tabindex="0"
+                                        href="https://www.407etr.com/en/preserving-nature">Preserving Nature<span
+                                            class="MuiTouchRipple-root css-w0pj6f"></span></a></li>
+                                <li class="MuiBox-root css-106roxc"><a
+                                        class="MuiButtonBase-root MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth css-fsyths"
+                                        tabindex="0"
+                                        href="https://www.407etr.com/en/407-solution-to-gridlock-congestion-gta">Reducing Congestion<span
+                                            class="MuiTouchRipple-root css-w0pj6f"></span></a></li>
+                                <li class="MuiBox-root css-106roxc"><a
+                                        class="MuiButtonBase-root MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth css-fsyths"
+                                        tabindex="0"
+                                        href="https://www.407etr.com/en/driving-ontario-forward">Economic Impact<span
+                                            class="MuiTouchRipple-root css-w0pj6f"></span></a></li>
+                                <li class="MuiBox-root css-106roxc"><a
+                                        class="MuiButtonBase-root MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth css-fsyths"
+                                        tabindex="0" href="https://www.407etr.com/en/esg-reporting">ESG
+                                        Reporting<span class="MuiTouchRipple-root css-w0pj6f"></span></a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="MuiBox-root css-0"><a
+                            class="MuiButtonBase-root MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeLarge MuiButton-header-menuSizeLarge MuiButton-colorPrimary MuiButton-fullWidth MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeLarge MuiButton-header-menuSizeLarge MuiButton-colorPrimary MuiButton-fullWidth Button_rectangular__PkF_h css-oc13vb"
+                            tabindex="0" href="https://www.407etr.com/en/support">Support<span
+                                class="MuiButton-icon MuiButton-endIcon MuiButton-iconSizeLarge css-1ab87kf"><svg
+                                    class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-bqjkhe" focusable="false"
+                                    aria-hidden="true" viewBox="0 0 24 24" data-testid="ChevronRightIcon">
+                                    <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path>
+                                </svg></span><span class="MuiTouchRipple-root css-w0pj6f"></span></a>
+                        <div class="MuiBox-root css-xkpzwb">
+                            <ul class="MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation8 css-ugznxa">
+                              <li class="MuiBox-root css-106roxc">
+                                <a class="MuiButtonBase-root MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth Button_rectangular__PkF_h css-fsyths" tabindex="0" href="https://www.407etr.com/en/support">Customer Support <span class="MuiTouchRipple-root css-w0pj6f"></span>
+                                </a>
+                              </li>
+                              <li class="MuiBox-root css-106roxc">
+                                <a class="MuiButtonBase-root MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth Button_rectangular__PkF_h css-fsyths" tabindex="0" href="https://www.407etr.com/en/fraud-awareness">Fraud Awareness <span class="MuiTouchRipple-root css-w0pj6f"></span>
+                                </a>
+                              </li>
+                              <li class="MuiBox-root css-106roxc">
+                                <a class="MuiButtonBase-root MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth Button_rectangular__PkF_h css-fsyths" tabindex="0" href="https://www.407etr.com/en/faq">Frequently Asked Questions <span class="MuiTouchRipple-root css-w0pj6f"></span>
+                                </a>
+                              </li>
+                              <li class="MuiBox-root css-106roxc">
+                                <a class="MuiButtonBase-root MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth Button_rectangular__PkF_h css-fsyths" tabindex="0" href="https://www.407etr.com/en/dispute-resolution">Dispute Resolution <span class="MuiTouchRipple-root css-w0pj6f"></span>
+                                </a>
+                              </li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <li class="MuiBox-root css-0">
+                        <a
+                            class="MuiButtonBase-root MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeLarge MuiButton-header-menuSizeLarge MuiButton-colorPrimary MuiButton-fullWidth MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeLarge MuiButton-header-menuSizeLarge MuiButton-colorPrimary MuiButton-fullWidth Button_rectangular__PkF_h css-oc13vb"
+                            tabindex="0" href="https://newsroom.407etr.com">Newsroom<span
+                                class="MuiButton-icon MuiButton-endIcon MuiButton-iconSizeLarge css-1ab87kf"><svg
+                                    class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-bqjkhe" focusable="false"
+                                    aria-hidden="true" viewBox="0 0 24 24" data-testid="ChevronRightIcon">
+                                    <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path>
+                                </svg></span><span class="MuiTouchRipple-root css-w0pj6f"></span></a>
+                        <div class="MuiBox-root css-xkpzwb">
+                            <ul class="MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation8 css-ugznxa">
+                                
+<li class="MuiBox-root css-106roxc">
+    <a class="MuiButtonBase-root MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth css-fsyths"
+    tabindex="0" href="https://newsroom.407etr.com/home" target="_self">Home<span class="MuiTouchRipple-root css-w0pj6f"></span>
+    </a>
+</li>
+
+
+<li class="MuiBox-root css-106roxc">
+    <a class="MuiButtonBase-root MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth css-fsyths"
+    tabindex="0" href="https://newsroom.407etr.com/news-releases" target="_self">News Releases<span class="MuiTouchRipple-root css-w0pj6f"></span>
+    </a>
+</li>
+
+
+<li class="MuiBox-root css-106roxc">
+    <a class="MuiButtonBase-root MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth MuiButton-root MuiButton-header-menu MuiButton-header-menuPrimary MuiButton-sizeMedium MuiButton-header-menuSizeMedium MuiButton-colorPrimary MuiButton-fullWidth css-fsyths"
+    tabindex="0" href="https://newsroom.407etr.com/media-gallery" target="_self">Media Gallery<span class="MuiTouchRipple-root css-w0pj6f"></span>
+    </a>
+</li>
+
+
+                            </ul>
+                        </div>
+                    </li>
+
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+
+    <main>
+
+            
+            
+                        <div class="wd_home_hero" style="background-image: url(/image/banner+19-Radell-1FNL.1.png);">
+                <div class="wd_header_content">
+                News Releases                </div>
+            </div>
+            
+
+        <div class="wd_content">
+
+
+            <div id="wd_printable_content" class="fr-view">
+<div class="wd_newsfeed_releases-detail">
+<div class="wd_title wd_language_left">On Law Enforcement Appreciation Day, 407 ETR is celebrating its unique partnership with the Ontario Provincial Police that keeps millions of drivers safe every week</div>
+
+
+
+<div wd_move_after=".wd_body &gt; p ~ p|.wd_body &gt; p">
+			<div class="wd_asset_modal wd_asset_modal_main" style="display:none;">
+				
+				<ul class="wd_layout-slideshow wd_asset_slideshow_list wd_asset_slideshow_main_list">
+					<li class="wd_asset_slideshow wd_asset_type_147 wd_asset_147-1520" wd_item_hash="assets_147:1520" wd_ajax_url="https://newsroom.407etr.com/news-releases?videos=1520&ajax=ajax&op=modal">
+					</li>
+				
+					<li class="wd_asset_slideshow wd_asset_type_149 wd_asset_149-19282" wd_item_hash="assets_149:19282" wd_ajax_url="https://newsroom.407etr.com/news-releases?gallery=19282&ajax=ajax&op=modal">
+					</li>
+				</ul>
+			</div>
+		
+			<div class="wd_asset_carousel_aspect" wd_resize="adjustAspectRatio" wd_fixed_aspect="height:32:9:100:200">
+			<ul class="wd_layout-carousel wd_asset_list wd_asset_carousel_list wd_asset_carousel_main_list" wd_carousel_options="{&quot;class&quot;:&quot;wd_asset_wrapper wd_asset_carousel_wrapper wd_asset_carousel_main_wrapper&quot;}" wd_onload="loadCarousel">
+				<li class="wd_asset_carousel wd_asset_type_147 wd_asset_147-1520" style="height: 100%;">
+					
+						<div class="wd_videos_asset" wd_resize="adjustAspectRatio" wd_fixed_aspect="width:16:9:50:99999">
+	
+		<div class="wd_asset_image">
+			<div>
+				<img src="https://i.ytimg.com/vi/HrjUJxOnuXI/hqdefault.jpg" alt="407 ETR Concession Company Limited-On National Law Enforcement D" title="407 ETR Concession Company Limited-On National Law Enforcement D" border="0"/>
+			</div>
+		</div>
+	
+	<div class="wd_icon_overlay">
+		<a href="https://newsroom.407etr.com/2026-01-09-On-Law-Enforcement-Appreciation-Day,-407-ETR-is-celebrating-its-unique-partnership-with-the-Ontario-Provincial-Police-that-keeps-millions-of-drivers-safe-every-week#assets_147:1520" class="wd_link_underlay" tabindex="-1"></a>
+		<div>
+			<div class="wd_icon_container"><a href="https://newsroom.407etr.com/2026-01-09-On-Law-Enforcement-Appreciation-Day,-407-ETR-is-celebrating-its-unique-partnership-with-the-Ontario-Provincial-Police-that-keeps-millions-of-drivers-safe-every-week#assets_147:1520"><span class="fa fa-play-circle-o"></span><span class="wd_sr-only wd_sr-only-focusable">Play File</span></a></div>
+			
+		</div>
+	</div>
+	<div class="wd_title_overlay">
+		407 ETR Concession Company Limited-On National Law Enforcement D
+	</div>
+</div>
+
+					
+				</li>
+			
+				<li class="wd_asset_carousel wd_asset_type_149 wd_asset_149-19282" style="height: 100%;">
+					
+						<div class="wd_gallery_asset">
+	<div class="wd_asset_image">
+		<img src="https://mma.prnewswire.com/media/2858463/407_ETR_Concession_Company_Limited_On_National_Law_Enforcement_D.jpg?w=600" alt="" title="407 ETR Concession Company Limited-On National Law Enforcement D" border="0"/>
+	</div>
+	<div class="wd_icon_overlay">
+		<a href="https://newsroom.407etr.com/2026-01-09-On-Law-Enforcement-Appreciation-Day,-407-ETR-is-celebrating-its-unique-partnership-with-the-Ontario-Provincial-Police-that-keeps-millions-of-drivers-safe-every-week#assets_149:19282" class="wd_link_underlay" tabindex="-1"></a>
+		<div>
+			<div class="wd_icon_container"><a href="https://newsroom.407etr.com/2026-01-09-On-Law-Enforcement-Appreciation-Day,-407-ETR-is-celebrating-its-unique-partnership-with-the-Ontario-Provincial-Police-that-keeps-millions-of-drivers-safe-every-week#assets_149:19282"><span class="fa fa-search-plus"></span><span class="wd_sr-only wd_sr-only-focusable">View File</span></a> <a href="https://mma.prnewswire.com/media/2858463/407_ETR_Concession_Company_Limited_On_National_Law_Enforcement_D.jpg?p=original" class="wd_hi_res_icon_link wd_hi_res_download" data-hi-res-url="https://mma.prnewswire.com/media/2858463/407_ETR_Concession_Company_Limited_On_National_Law_Enforcement_D.jpg?p=original" data-hi-res-filename="407_ETR_Concession_Company_Limited_On_National_Law_Enforcement_D.jpg"><span class="fa fa-download"></span><span class="wd_sr-only wd_sr-only-focusable">Download File</span></a></div>
+			
+		</div>
+	</div>
+	<div class="wd_title_overlay">
+		407 ETR Concession Company Limited-On National Law Enforcement D
+	</div>
+</div>
+
+					
+				</li>
+			</ul>
+			</div>
+		
+				
+					<ul class="wd_layout-simple wd_asset_carousel_type_link_list">
+						<li class="wd_asset_carousel_type_link wd_asset_type_all">
+							<a href="https://newsroom.407etr.com/2026-01-09-On-Law-Enforcement-Appreciation-Day,-407-ETR-is-celebrating-its-unique-partnership-with-the-Ontario-Provincial-Police-that-keeps-millions-of-drivers-safe-every-week#assets_all" onclick="window.location.replace(this.href);return false;" title="All Assets" style="font-size: 2em;" class="fa fa-th">
+	<span class="wd_count">2</span>
+</a>
+
+						</li>
+					
+						<li class="wd_asset_carousel_type_link wd_asset_type_147">
+							<a href="https://newsroom.407etr.com/2026-01-09-On-Law-Enforcement-Appreciation-Day,-407-ETR-is-celebrating-its-unique-partnership-with-the-Ontario-Provincial-Police-that-keeps-millions-of-drivers-safe-every-week#assets_147" onclick="window.location.replace(this.href);return false;" title="Video" style="font-size: 2em;" class="fa fa-video-camera">
+	<span class="wd_count">1</span>
+</a>
+
+						</li>
+					
+						<li class="wd_asset_carousel_type_link wd_asset_type_149">
+							<a href="https://newsroom.407etr.com/2026-01-09-On-Law-Enforcement-Appreciation-Day,-407-ETR-is-celebrating-its-unique-partnership-with-the-Ontario-Provincial-Police-that-keeps-millions-of-drivers-safe-every-week#assets_149" onclick="window.location.replace(this.href);return false;" title="Photos" style="font-size: 2em;" class="fa fa-photo">
+	<span class="wd_count">1</span>
+</a>
+
+						</li>
+					</ul>
+				
+			</div>
+
+			
+		
+
+			
+		
+
+<style type="text/css">
+
+
+/* Style Definitions */
+span.prnews_span
+{
+font-size:8pt;
+font-family:"Arial";
+color:black;
+}
+a.prnews_a
+{
+color:blue;
+}
+li.prnews_li
+{
+font-size:8pt;
+font-family:"Arial";
+color:black;
+}
+p.prnews_p
+{
+font-size:0.62em;
+font-family:"Arial";
+color:black;
+margin:0in;
+}
+
+					span.prnews_span{
+						font-size:inherit;
+						font-family:inherit;
+					}
+					li.prnews_li{
+						font-size: inherit;
+						font-family: inherit;           
+					}
+					p.prnews_p{
+						font-size: inherit;
+						font-family: inherit;           
+					}
+				
+					div.PRN_ImbeddedAssetReference{
+						display: none;
+					}
+					div[id^="prni_dvprne"]{
+						display: none;
+					}
+				</style>
+
+<div class="wd_body wd_news_body fr-view" wd_resize="formatNews" wd_print_url="https://newsroom.407etr.com/2026-01-09-On-Law-Enforcement-Appreciation-Day,-407-ETR-is-celebrating-its-unique-partnership-with-the-Ontario-Provincial-Police-that-keeps-millions-of-drivers-safe-every-week?printable=1">
+<p><i>The Company invests over <span class="xn-money">$8 million</span> annually for a dedicated OPP detachment to uphold the law and enhance safety on the highway</i></p>
+<p><span class="legendSpanClass"><span class="xn-location">TORONTO</span></span>, <span class="legendSpanClass"><span class="xn-chron">Jan. 9, 2026</span></span> /CNW/ - Unlike any other highway in Ontario, Highway 407 ETR is privately operated yet publicly travelled. That means 407 ETR covers the costs for road maintenance and law enforcement to keep drivers safe.</p>
+
+    <div class="PRN_ImbeddedAssetReference" id="DivAssetPlaceHolder1">
+                <p title="Video showcasing the teamwork of 407 ETR field operations patrollers removing debris from the highway while the 407 Detachment officers hold back traffic."><iframe width="560" height="315" src="https://www.youtube.com/embed/HrjUJxOnuXI" frameborder="0"> </iframe></p>
+
+    </div>
+<p>407 ETR invests millions each year to fund an OPP detachment for the entire highway corridor – spanning 108 km across five regions. Based out of a full-service facility on Bathurst Street built by the Company, the detachment has over 30 officers who work closely with the 407 ETR highway control centre and field operations patrollers.</p>
+<p>"By working together with the OPP, we've created a safety network that helps make this highway one of the safest in <span class="xn-location">Ontario</span>," says <span class="xn-person">Jose Espinosa</span>, President & CEO, 407 ETR. "We appreciate this partnership that helps to ensure peace of mind for everyone who travels on Highway 407 ETR."</p>
+<p>"The 407 Detachment is unwavering in our commitment to ensuring traffic safety," says <span class="xn-person">Nathan Majer</span>, Staff Sergeant and Detachment Commander, OPP. "We prioritize the enforcement of the 'Big Four' offenses: impaired driving, speeding, distracted driving and occupant restraint to significantly mitigate the risk of injury and fatalities for all who travel on our roadways."</p>
+<p>With over 10,000 charges laid last year targeting these areas - it represents lives protected, accidents prevented and safety upheld for Highway 407 ETR and its customers.</p>
+<p>"Thank you to the officers at the 407 OPP Detachment, and across <span class="xn-location">Canada</span>, for their tireless efforts and commitment to protecting our communities," continues Espinosa.</p>
+<p><b>Fast facts:</b></p>
+<ul type="disc"><li>The Company covers 100% of the costs necessary to operate Highway 407 ETR, including maintenance, snow removal and policing.</li><li>Highway 407 ETR has a 60% lower collision rate than other 400-series highways.</li><li>According to a <a href="https://edge.prnewswire.com/c/link/?t=0&l=en&o=4592841-1&h=2777613647&u=https%3A%2F%2Fedge.prnewswire.com%2Fc%2Flink%2F%3Ft%3D0%26l%3Den%26o%3D4577953-1%26h%3D1281768471%26u%3Dhttps%253A%252F%252Fwww.407etr.com%252Fen%252Fdriving-ontario-forward%26a%3Drecent%2Breport&a=recent+report" target="_blank" rel="nofollow">recent report</a> by global infrastructure consultancy Steer, 407 ETR drivers save up to one hour for a typical rush hour trip. This translates to <span class="xn-money">$990 million</span> annually in travel time savings and reliability.</li><li>For every <span class="xn-money">$1</span> spent on Highway 407 ETR, there is nearly $2 added in economic value across the GTA's economy. In 2024, 407 ETR's operations contributed $490 million in annual GDP.</li><li>From 2020 to 2024, the company has invested over <span class="xn-money">$10 million</span> in community programs - from youth initiatives to environmental partnerships and has plans to expand its community investment in 2026. </li></ul><p><b>Hashtags:</b> #OPP #safety #407ETR #police #DriveSafeOntario</p>
+<p><b>About 407 ETR</b></p>
+<p>Highway 407 ETR is an all-electronic open-access toll highway located in the <span class="xn-location">Greater Toronto Area</span> in <span class="xn-location">Ontario, Canada</span>. The highway spans 108 kilometres from <span class="xn-location">Burlington</span> in the west to Pickering in the east.</p>
+<p>407 International Inc. is the sole shareholder of 407 ETR and is owned by:</p>
+<ul type="disc"><li>Cintra Global S.E., a subsidiary of Ferrovial S.A. (48.29%)</li><li>Canada Pension Plan Investment Board (CPP Investments) and other institutional investors (44.20%)</li><li>Public Sector Pension Investment Board (PSP Investments) (7.51%)</li></ul>
+<div class="PRN_ImbeddedAssetReference" id="DivAssetPlaceHolder2">
+                <p>
+                        <a href="https://mma.prnewswire.com/media/2858463/407_ETR_Concession_Company_Limited_On_National_Law_Enforcement_D.html" target="_blank" rel="nofollow">
+                    <img src="https://mma.prnewswire.com/media/2858463/407_ETR_Concession_Company_Limited_On_National_Law_Enforcement_D.jpg" title="Nathan Majer, Staff Sergeant and Detachment Commander, OPP, and Jose Espinosa, President & CEO, 407 ETR, outside the Highway 407 detachment's dedicated facility. (CNW Group/407 ETR Concession Company Limited)" alt="Nathan Majer, Staff Sergeant and Detachment Commander, OPP, and Jose Espinosa, President & CEO, 407 ETR, outside the Highway 407 detachment's dedicated facility. (CNW Group/407 ETR Concession Company Limited)"/>
+                        </a>
+                </p>
+
+                <p>
+                        <a href="https://mma.prnewswire.com/media/2858462/407_ETR_Concession_Company_Limited_On_National_Law_Enforcement_D.html" target="_blank" rel="nofollow">
+                    <img src="https://mma.prnewswire.com/media/2858462/407_ETR_Concession_Company_Limited_On_National_Law_Enforcement_D.jpg" title="407 ETR logo (CNW Group/407 ETR Concession Company Limited)" alt="407 ETR logo (CNW Group/407 ETR Concession Company Limited)"/>
+                        </a>
+                </p>
+
+</div>
+<p>SOURCE  407 ETR Concession Company Limited</p>
+<img alt="" src="https://rt.newswire.ca/rt.gif?NewsItemId=C1728&Transmission_Id=202601091438CANADANWCANADAPR_C1728&DateId=20260109" style="border:0px; width:1px; height:1px;"/></div>
+
+<div class="wd_contact">For media inquiries: media@407etr.com, 416-706-1861, 407etr.com/newsroom</div>
+
+
+ 
+				
+			
+
+
+
+</div>
+</div>		</div>
+
+    </main>
+
+
+   
+
+    
+    <footer class="MuiBox-root css-1adflju">
+        <div class="MuiBox-root css-1r5j8i4">
+            <div class="MuiBox-root css-jwu3n4"><a
+                    class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-arwj4i"
+                    aria-label="Home" href="https://www.407etr.com/"><img
+                        alt="Logo 407 25th Anniversary White" loading="lazy" width="3264" height="696" decoding="async"
+                        data-nimg="1" style="color: transparent;"
+                        srcset="images/407ETR_Logo_Horizontal_Reverse+Path_RGBnew.png"
+                        src="images/407ETR_Logo_Horizontal_Reverse+Path_RGBnew.png"></a>
+                <ul class="MuiBox-root css-68nm6l">
+                    <li class="MuiBox-root css-1hl9t92">
+                        <ul class="MuiBox-root css-nb1pr9">
+                            <li class="MuiBox-root css-0"><a
+                                    class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-1fa3m1b"
+                                    href="https://www.407etr.com/en/about-us">About Us<svg
+                                        class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1im7z5v" focusable="false"
+                                        aria-hidden="true" viewBox="0 0 24 24" data-testid="ChevronRightIcon">
+                                        <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path>
+                                    </svg></a></li>
+                            <li class="MuiBox-root css-0"><a
+                                    class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-1fa3m1b"
+                                    href="https://www.407etr.com/en/careers">Careers<svg
+                                        class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1im7z5v" focusable="false"
+                                        aria-hidden="true" viewBox="0 0 24 24" data-testid="ChevronRightIcon">
+                                        <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path>
+                                    </svg></a></li>
+                            <li class="MuiBox-root css-0"><a
+                                    class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-1fa3m1b"
+                                    target="_blank" rel="noopener noreferrer"
+                                    href="https://newsroom.407etr.com">Newsroom<svg
+                                        class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1im7z5v" focusable="false"
+                                        aria-hidden="true" viewBox="0 0 24 24" data-testid="ChevronRightIcon">
+                                        <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path>
+                                    </svg></a></li>
+                        </ul>
+                    </li>
+                    <li class="MuiBox-root css-1hl9t92">
+                        <ul class="MuiBox-root css-nb1pr9">
+                            <li class="MuiBox-root css-0"><a
+                                    class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-1fa3m1b"
+                                    href="https://www.407etr.com/en/investors">Investors<svg
+                                        class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1im7z5v" focusable="false"
+                                        aria-hidden="true" viewBox="0 0 24 24" data-testid="ChevronRightIcon">
+                                        <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path>
+                                    </svg></a></li>
+                            <li class="MuiBox-root css-0"><a
+                                    class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-1fa3m1b"
+                                    href="https://www.407etr.com/en/information-for-suppliers">Information for
+                                    Suppliers<svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1im7z5v"
+                                        focusable="false" aria-hidden="true" viewBox="0 0 24 24"
+                                        data-testid="ChevronRightIcon">
+                                        <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path>
+                                    </svg></a></li>
+                            <li class="MuiBox-root css-0"><a
+                                    class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-1fa3m1b"
+                                    href="https://www.407etr.com/en/community-impact">Community<svg
+                                        class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1im7z5v" focusable="false"
+                                        aria-hidden="true" viewBox="0 0 24 24" data-testid="ChevronRightIcon">
+                                        <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path>
+                                    </svg></a></li>
+                        </ul>
+                    </li>
+                    <li class="MuiBox-root css-1hl9t92">
+                        <ul class="MuiBox-root css-nb1pr9">
+                            <li class="MuiBox-root css-0"><a
+                                    class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-1fa3m1b"
+                                    href="https://www.407etr.com/en/legal">Legal<svg
+                                        class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1im7z5v" focusable="false"
+                                        aria-hidden="true" viewBox="0 0 24 24" data-testid="ChevronRightIcon">
+                                        <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path>
+                                    </svg></a></li>
+                            <li class="MuiBox-root css-0"><a
+                                    class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-1fa3m1b"
+                                    href="https://www.407etr.com/en/accessibility">Accessibility<svg
+                                        class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1im7z5v" focusable="false"
+                                        aria-hidden="true" viewBox="0 0 24 24" data-testid="ChevronRightIcon">
+                                        <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path>
+                                    </svg></a></li>
+                            <li class="MuiBox-root css-0"><a
+                                    class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-1fa3m1b"
+                                    href="https://www.407etr.com/en/support">Support<svg
+                                        class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1im7z5v" focusable="false"
+                                        aria-hidden="true" viewBox="0 0 24 24" data-testid="ChevronRightIcon">
+                                        <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path>
+                                    </svg></a>
+                            </li>
+
+                            <li class="MuiBox-root css-0 mobile-links"><a
+                                    class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-1fa3m1b"
+                                    href="https://www.407etr.com/en/website-terms-of-use">Website Terms of Use<svg
+                                        class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1im7z5v" focusable="false"
+                                        aria-hidden="true" viewBox="0 0 24 24" data-testid="ChevronRightIcon">
+                                        <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path>
+                                    </svg></a>
+                            </li>
+                            <li class="MuiBox-root css-0 mobile-links"><a
+                                    class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-1fa3m1b"
+                                    href="https://www.407etr.com/en/privacy-notice">Privacy Notice<svg
+                                        class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1im7z5v" focusable="false"
+                                        aria-hidden="true" viewBox="0 0 24 24" data-testid="ChevronRightIcon">
+                                        <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path>
+                                    </svg></a>
+                            </li>
+
+                        </ul>
+                    </li>
+                </ul>
+                <hr class="MuiDivider-root MuiDivider-fullWidth css-nuf4dx">
+                <div class="MuiStack-root css-1vfemag">
+                    <p class="MuiTypography-root MuiTypography-body1 css-wg9bid">Download the App and get more</p>
+                    <div class="MuiStack-root css-6vdsi9"><a
+                            class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-j7xye8"
+                            target="_blank" rel="noopener noreferrer"
+                            href="https://apps.apple.com/ca/app/407-etr/id1389837029"><img alt="Apple Store Download"
+                                loading="lazy" width="120" height="40" decoding="async" data-nimg="1"
+                                style="color: transparent;"
+                                srcset="https://images.ctfassets.net/oqdgumaqmw49/3j5QAFSGI4k8yRQ9thepnz/1129014fc06d645904675809711744e9/App_Store.svg?w=128 1x, https://images.ctfassets.net/oqdgumaqmw49/3j5QAFSGI4k8yRQ9thepnz/1129014fc06d645904675809711744e9/App_Store.svg?w=256 2x"
+                                src="https://images.ctfassets.net/oqdgumaqmw49/3j5QAFSGI4k8yRQ9thepnz/1129014fc06d645904675809711744e9/App_Store.svg?w=256"></a><a
+                            class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-j7xye8"
+                            target="_blank" rel="noopener noreferrer"
+                            href="https://play.google.com/store/apps/details?id=com.mobile.a407.selfserviceandroid&amp;hl=en_CA"><img
+                                alt="Google Play Download" loading="lazy" width="136" height="40" decoding="async"
+                                data-nimg="1" style="color: transparent;"
+                                srcset="https://images.ctfassets.net/oqdgumaqmw49/2ctOqLsrvhaEokqxzTAAf/1b006157ed10fed0b3623f7bb787182f/Google_Play_Store.svg?w=256 1x, https://images.ctfassets.net/oqdgumaqmw49/2ctOqLsrvhaEokqxzTAAf/1b006157ed10fed0b3623f7bb787182f/Google_Play_Store.svg?w=384 2x"
+                                src="https://images.ctfassets.net/oqdgumaqmw49/2ctOqLsrvhaEokqxzTAAf/1b006157ed10fed0b3623f7bb787182f/Google_Play_Store.svg?w=384"></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="MuiBox-root css-1b080m7">
+            <div class="MuiBox-root css-oe88ey">
+                <ul class="MuiBox-root css-zbl989">
+                    <li class="MuiBox-root css-0"><a
+                            class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-j7xye8"
+                            target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/407ETR/"><img
+                                alt="Facebook Icon" loading="lazy" width="24" height="24" decoding="async" data-nimg="1"
+                                style="color: transparent;"
+                                srcset="https://images.ctfassets.net/oqdgumaqmw49/2IiCn0Ov6Df2BAEJiUeNkh/faedb126b844cd645dda85a723fb261f/facebook.svg?w=32 1x, https://images.ctfassets.net/oqdgumaqmw49/2IiCn0Ov6Df2BAEJiUeNkh/faedb126b844cd645dda85a723fb261f/facebook.svg?w=48 2x"
+                                src="https://images.ctfassets.net/oqdgumaqmw49/2IiCn0Ov6Df2BAEJiUeNkh/faedb126b844cd645dda85a723fb261f/facebook.svg?w=48"></a>
+                    </li>
+                    <li class="MuiBox-root css-0"><a
+                            class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-j7xye8"
+                            target="_blank" rel="noopener noreferrer" href="https://twitter.com/407ETR"><img alt="X Icon"
+                                loading="lazy" width="24" height="24" decoding="async" data-nimg="1"
+                                style="color: transparent;"
+                                srcset="https://images.ctfassets.net/oqdgumaqmw49/1pO8D4NR13yedSdrNHiSuj/68aea6604819982a11ef68b972a2f5ab/twitter.svg?w=32 1x, https://images.ctfassets.net/oqdgumaqmw49/1pO8D4NR13yedSdrNHiSuj/68aea6604819982a11ef68b972a2f5ab/twitter.svg?w=48 2x"
+                                src="https://images.ctfassets.net/oqdgumaqmw49/1pO8D4NR13yedSdrNHiSuj/68aea6604819982a11ef68b972a2f5ab/twitter.svg?w=48"></a>
+                    </li>
+                    <li class="MuiBox-root css-0"><a
+                            class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-j7xye8"
+                            target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/407etr/"><img
+                                alt="Instagram Icon" loading="lazy" width="24" height="24" decoding="async" data-nimg="1"
+                                style="color: transparent;"
+                                srcset="https://images.ctfassets.net/oqdgumaqmw49/2s0UFPa7KeQqrNUQI5jFq1/fafa7b30edee9644021ea91db16688a6/instagram.svg?w=32 1x, https://images.ctfassets.net/oqdgumaqmw49/2s0UFPa7KeQqrNUQI5jFq1/fafa7b30edee9644021ea91db16688a6/instagram.svg?w=48 2x"
+                                src="https://images.ctfassets.net/oqdgumaqmw49/2s0UFPa7KeQqrNUQI5jFq1/fafa7b30edee9644021ea91db16688a6/instagram.svg?w=48"></a>
+                    </li>
+                    <li class="MuiBox-root css-0"><a
+                            class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-j7xye8"
+                            target="_blank" rel="noopener noreferrer" href="https://ca.linkedin.com/company/407etr"><img
+                                alt="Linkedin Icon" loading="lazy" width="24" height="24" decoding="async" data-nimg="1"
+                                style="color: transparent;"
+                                srcset="https://images.ctfassets.net/oqdgumaqmw49/6voSMsp8S5WzwGE28ZPu5A/0825abaf8a8ad25a8f6571a8fba4eaa0/linkedin.svg?w=32 1x, https://images.ctfassets.net/oqdgumaqmw49/6voSMsp8S5WzwGE28ZPu5A/0825abaf8a8ad25a8f6571a8fba4eaa0/linkedin.svg?w=48 2x"
+                                src="https://images.ctfassets.net/oqdgumaqmw49/6voSMsp8S5WzwGE28ZPu5A/0825abaf8a8ad25a8f6571a8fba4eaa0/linkedin.svg?w=48"></a>
+                    </li>
+                    <li class="MuiBox-root css-0"><a
+                            class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-j7xye8"
+                            target="_blank" rel="noopener noreferrer"
+                            href="https://www.youtube.com/channel/UCaGOqUX57pmLTHjigT8p6rg"><img alt="Youtube Icon"
+                                loading="lazy" width="24" height="24" decoding="async" data-nimg="1"
+                                style="color: transparent;"
+                                srcset="https://images.ctfassets.net/oqdgumaqmw49/1XNff06TfZH9ClhyKKdhvQ/97ee7ba382a0aa088ff7ad23ed730d9c/youtube.svg?w=32 1x, https://images.ctfassets.net/oqdgumaqmw49/1XNff06TfZH9ClhyKKdhvQ/97ee7ba382a0aa088ff7ad23ed730d9c/youtube.svg?w=48 2x"
+                                src="https://images.ctfassets.net/oqdgumaqmw49/1XNff06TfZH9ClhyKKdhvQ/97ee7ba382a0aa088ff7ad23ed730d9c/youtube.svg?w=48"></a>
+                    </li>
+                </ul>
+                <ul class="MuiBox-root css-1je7fca">
+                    <li class="MuiBox-root css-0"><a
+                            class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-s5553t"
+                            href="https://www.407etr.com/en/website-terms-of-use">Website Terms of Use</a></li>
+                    <li class="MuiBox-root css-0"><a
+                            class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-s5553t"
+                            href="https://www.407etr.com/en/privacy-notice">Privacy Notice</a></li>
+                </ul>
+                <hr class="MuiDivider-root MuiDivider-fullWidth css-10r5m6k">
+                <p class="MuiTypography-root MuiTypography-body1 css-1xo2cgc">© 2026, 407 ETR. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+
+
+    
+    <div role="presentation" class="MuiDrawer-root MuiDrawer-modal MuiModal-root css-1227nev">
+        <div aria-hidden="true" class="MuiBackdrop-root MuiModal-backdrop css-1x46j4"
+            style="opacity: 1; transition: opacity 225ms cubic-bezier(0.4, 0, 0.2, 1);"></div>
+        <div tabindex="0" data-testid="sentinelStart"></div>
+        <div class="MuiPaper-root MuiPaper-elevation MuiPaper-elevation16 MuiDrawer-paper MuiDrawer-paperAnchorLeft css-ay1szr"
+            style="transition: transform 225ms cubic-bezier(0, 0, 0.2, 1);" tabindex="-1">
+            <div class="MuiStack-root css-rkw0sz"><a
+                    class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-1mvdp31"
+                    href="https://www.407etr.com/en/home"><img alt="Logo 407 ETR 25th Anniversary" loading="lazy"
+                        width="3264" height="696" decoding="async" data-nimg="1" style="color: transparent;"
+                        srcset="images/contour_logo.svg"
+                        src="images/contour_logo.svg"></a>
+                <div class="MuiStack-root css-1u8h5t9">
+
+                        <button
+                        class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium css-148fdm8" tabindex="0"
+                        type="button" aria-label="Close menu"><svg
+                            class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-vubbuv" focusable="false"
+                            aria-hidden="true" viewBox="0 0 24 24" data-testid="CloseIcon">
+                            <path
+                                d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z">
+                            </path>
+                        </svg><span class="MuiTouchRipple-root css-w0pj6f"></span></button></div>
+            </div>
+            <ul class="MuiStack-root css-t71r7l">
+                <li class="MuiStack-root css-1kkt86i">
+                    <ul class="MuiStack-root css-saz7om">
+                        <li class="MuiBox-root css-0"><a
+                                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-xj0moc"
+                                href="https://www.407etr.com/en/travel-with-us">Travel With Us</a></li>
+                        <li class="MuiBox-root css-1a5e83i"><a
+                                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-gkp6mv"
+                                href="https://www.407etr.com/en/trip-calculator">Calculate Your Trip</a></li>
+                        <li class="MuiBox-root css-1a5e83i"><a
+                                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-gkp6mv"
+                                href="https://www.407etr.com/en/rates">Rates &amp; Fees</a></li>
+                        <li class="MuiBox-root css-1a5e83i"><a
+                                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-gkp6mv"
+                                href="https://www.407etr.com/en/save-with-transponder  ">Save With A
+                                Transponder</a></li>
+                        <li class="MuiBox-root css-1a5e83i"><a
+                                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-gkp6mv"
+                                href="https://www.407etr.com/en/promotions">Driving Offers</a></li>
+                        <li class="MuiBox-root css-1a5e83i"><a
+                                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-gkp6mv"
+                                href="https://www.407etr.com/en/business-customers">Business Customers</a></li>
+                    </ul>
+                </li>
+                <li class="MuiStack-root css-1kkt86i">
+                    <ul class="MuiStack-root css-saz7om">
+                        <li class="MuiBox-root css-0"><a
+                                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-xj0moc"
+                                href="https://www.407etr.com/en/billing-and-payments">Billing &amp; Payments</a></li>
+                        <li class="MuiBox-root css-1a5e83i"><a
+                                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-gkp6mv"
+                                href="https://www.407etr.com/en/pay-your-bill">Pay Your Bill</a></li>
+                        <li class="MuiBox-root css-1a5e83i"><a
+                                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-gkp6mv"
+                                href="https://www.407etr.com/en/one-simple-bill">One Simple Bill</a></li>
+                        <li class="MuiBox-root css-1a5e83i"><a
+                                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-gkp6mv"
+                                href="https://www.407etr.com/en/financial-assistance">Financial Assistance</a>
+                        </li>
+                        <li class="MuiBox-root css-1a5e83i"><a
+                                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-gkp6mv"
+                                href="https://www.407etr.com/en/collections-code-of-conduct-code-of-conduct">Collections</a></li>
+                        <li class="MuiBox-root css-1a5e83i"><a
+                                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-gkp6mv"
+                                href="https://www.407etr.com/en/anonymous-accounts">Anonymous Accounts</a></li>
+                    </ul>
+                </li>
+                <li class="MuiStack-root css-1kkt86i">
+                    <ul class="MuiStack-root css-saz7om">
+                        <li class="MuiBox-root css-0"><a
+                                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-xj0moc"
+                                href="https://www.407etr.com/en/community-impact">Community</a></li>
+                        <li class="MuiBox-root css-1a5e83i"><a
+                                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-gkp6mv"
+                                href="https://www.407etr.com/en/promoting-health-and-well-being">Promoting Health
+                                &amp; Well-Being </a></li>
+                        <li class="MuiBox-root css-1a5e83i"><a
+                                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-gkp6mv"
+                                href="https://www.407etr.com/en/driving-social-impact">Driving Social Impact</a>
+                        </li>
+                        <li class="MuiBox-root css-1a5e83i"><a
+                                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-gkp6mv"
+                                href="https://www.407etr.com/en/preserving-nature">Preserving Nature</a></li>
+                        <li class="MuiBox-root css-1a5e83i"><a
+                                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-gkp6mv"
+                                href="https://www.407etr.com/en/407-solution-to-gridlock-congestion-gta">Reducing Congestion</a></li>
+                        <li class="MuiBox-root css-1a5e83i"><a
+                                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-gkp6mv"
+                                href="https://www.407etr.com/en/driving-ontario-forward">Economic Impact</a></li>
+                        <li class="MuiBox-root css-1a5e83i"><a
+                                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-gkp6mv"
+                                href="https://www.407etr.com/en/esg-reporting">ESG Reporting</a></li>
+                    </ul>
+                </li>
+                <li class="MuiStack-root css-1kkt86i">
+                    <ul class="MuiStack-root css-saz7om">
+                      <li class="MuiBox-root css-0">
+                        <a class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-xj0moc" href="https://www.407etr.com/en/support">Support</a>
+                      </li>
+                      <li class="MuiBox-root css-1a5e83i">
+                        <a class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-gkp6mv" href="https://www.407etr.com/en/support">Customer Support</a>
+                      </li>
+                      <li class="MuiBox-root css-1a5e83i">
+                        <a class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-gkp6mv" href="https://www.407etr.com/en/fraud-awareness">Fraud Awareness</a>
+                      </li>
+                      <li class="MuiBox-root css-1a5e83i">
+                        <a class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-gkp6mv" href="https://www.407etr.com/en/faq">Frequently Asked Questions</a>
+                      </li>
+                      <li class="MuiBox-root css-1a5e83i">
+                        <a class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-gkp6mv" href="https://www.407etr.com/en/dispute-resolution">Dispute Resolution</a>
+                      </li>
+                    </ul>
+                </li>
+
+                <li class="MuiStack-root css-1kkt86i">
+                    <ul class="MuiStack-root css-saz7om">
+                        <li class="MuiBox-root css-0"><a
+                                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-xj0moc"
+                                href="/" style="pointer-events: none;">Newsroom</a>
+                        </li>
+                        
+
+<li class="MuiBox-root css-1a5e83i"><a class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-gkp6mv" href="https://newsroom.407etr.com/home" target="_self">Home</a></li>
+
+
+
+
+<li class="MuiBox-root css-1a5e83i"><a class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-gkp6mv" href="https://newsroom.407etr.com/news-releases" target="_self">News Releases</a></li>
+
+
+
+
+<li class="MuiBox-root css-1a5e83i"><a class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-gkp6mv" href="https://newsroom.407etr.com/media-gallery" target="_self">Media Gallery</a></li>
+
+
+
+
+                    </ul>
+                </li>
+
+
+
+            </ul>
+        </div>
+        <div tabindex="0" data-testid="sentinelEnd"></div>
+    </div>
+
+
+
+
+
+
+
+<noscript>
+	<img src="https://stats.drivetheweb.com/piwik.php?idsite=7074&rec=1" style="border:0" alt="" />
+</noscript>
+
+		
+
+</body>
+
+
+
+
+
+
+
+
+
+</html>
+

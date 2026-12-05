@@ -14,6 +14,7 @@
 #let BT = output("backtest")
 #let MC = BT.mc
 #let HRG = output("hourly")
+#let TR = output("trips") // trips per hour (@fig-hourly-total, @fig-hourly)
 #let RH = output("ridehail")
 #let TM = d.time
 #let tt(t) = t.ride + t.wait
@@ -130,6 +131,8 @@
 #let grade-factor(gr) = calc.exp(1.2816 * BT.pool.at(gr))
 // The simulated 80% range of a corridor's yearly usage (q: "trips_M" or "pkm_B"), from its own inputs (@bt-totals).
 #let urng(key, q, k: 1) = (lo: MC.usage.at(key).at(q).p10 * k, hi: MC.usage.at(key).at(q).p90 * k)
+// Trips per day (an average weekday, trips.py): the range of the trips per year, as a share of their value.
+#let day-rng(key, year-M, day) = urng(key, "trips_M", k: day / year-M)
 // Measured land per km of route: the measurement's range (land.py).
 #let lrng(x) = (lo: x.land_km2_per_km_range.at(0), hi: x.land_km2_per_km_range.at(1))
 // The same range for the corridor's whole land (km²): per km times its length.
@@ -271,13 +274,11 @@
 // section(..) takes tile's arguments. The box spans two rows of the tile grid (tilegrid in lib.typ) and is as tall as
 // its content.
 #let section(..args) = args
-#let stacked(top, bottom) = grid.cell(rowspan: 2, tile-box({
-  tile-content(..top)
+#let stacked(..secs) = grid.cell(rowspan: 2, tile-box(secs.pos().map(s => tile-content(..s)).join({
   v(5pt)
   line(length: 100%, stroke: 0.5pt + luma(200))
   v(5pt)
-  tile-content(..bottom)
-}))
+})))
 
 // ---------- the four corridors' rows
 #let l1r = (name: "Line 1", c: l1c)
@@ -348,37 +349,35 @@
       f: x => fmt(x),
       u: " M",
     ),
-    // each corridor's busiest point in the peak hour, both directions added (@fig-glance-pair adds the corridors up;
-    // hourly.py): the subways' counted peak loads (TTC) with the other direction estimated from the cordon counts,
-    // the roads' busiest hour, each with its range; dashed, the usable spare capacity (hourly.py: room a traveller can
-    // count on in either direction, so in the busier one), where it has any
+    // one-way trips on an average weekday (trips.py; @fig-hourly adds them up hour by hour)
+    day: section(
+      [Trips per day],
+      [Millions of one-way trips on an average weekday],
+      (("l1", l1r, L1.boardings_M), ("l2", l2r, L.boardings_M), ("h401", hr, H.car_trips_M), ("gdvp", gr, G.car_trips_M))
+        .map(((k, r, y)) => {
+          let v = TR.at(k).day / 1e6
+          (..r, v: v, ..day-rng(k, y, v), lab: fmt(v, dec: 2) + " M")
+        }),
+      f: x => fmt(x, dec: 2),
+      u: " M",
+    ),
+    // each corridor's trips per hour at the busiest time of the day, both directions: the highest point of its curve in
+    // @fig-hourly (trips.py), with its range
     peak: section(
-      [Peak throughput],
-      [People per hour in both directions at each corridor's busiest point; dashed area indicates
-        usable spare capacity.],
-      table-unit: [people/hour],
-      (("l1", l1r), ("l2", l2r), ("h401", hr), ("g427", gr)).map(((k, r)) => {
-        let x = HRG.at(k)
-        (
-          ..r,
-          v: x.peak_both,
-          lo: x.peak_both_range.at(0),
-          hi: x.peak_both_range.at(1),
-          ..if x.capacity_usable > x.peak_both { (ext: x.capacity_usable) },
-          lab: r100(x.peak_both) + " people/hour",
-        )
+      [Peak trips per hour],
+      [One-way trips per hour in both directions at the busiest time of an average weekday.],
+      table-unit: [trips/hour],
+      (("l1", l1r), ("l2", l2r), ("h401", hr), ("gdvp", gr)).map(((k, r)) => {
+        let x = TR.at(k)
+        (..r, v: x.peak, lo: x.peak_range.at(0), hi: x.peak_range.at(1), lab: r100(x.peak) + " trips/hour")
       }),
-      note: [At their peak, both expressways and Line 1 are full in the direction of the rush. Only
-        Line 2 has room a traveller can count on in either direction, for about #r100(
-          HRG.l2.capacity_usable - HRG.l2.peak_both,
-        ) more people an hour.],
       f: x => r100(x),
     ),
-    // table only (the chart's dashed area is the usable spare capacity instead): each corridor's maximum capacity at
-    // that point, both directions (hourly.py): the subways' two tracks, each at the line's scheduled capacity (Line 2's down to what its
-    // 2024 trains carry); a road's, twice what its busier direction passes when queued at its peak (@road-capacity)
+    // table only: each corridor's maximum capacity at its busiest point, both directions (hourly.py): the subways' two
+    // tracks, each at the line's scheduled capacity (Line 2's down to what its 2024 trains carry); a road's, twice what
+    // its busier direction passes when queued at its peak (@road-capacity)
     cap: section(
-      [Maximum capacity],
+      [Maximum capacity at the busiest point],
       [],
       table-unit: [people/hour],
       (("l1", l1r), ("l2", l2r), ("h401", hr), ("g427", gr)).map(((k, r)) => {
@@ -517,7 +516,7 @@
   )
   if table { return glance-table(secs.values(), header, columns: columns) }
   tilecolumns(
-    (stacked(secs.trips, secs.peak), stacked(secs.dist, secs.trip)),
+    (stacked(secs.trips, secs.day, secs.peak), stacked(secs.dist, secs.trip)),
     (stacked(secs.co2, secs.co2ry), stacked(secs.land, secs.lpk)),
   )
 }
@@ -552,8 +551,8 @@
   // sentence follows the data in every usage year. say(big, small, p) writes it, with "subway" or "expressway".
   let sw-lpk = land-pkm(sw.land, land-rng((L1, L)), sw.pkm, urng("subways", "pkm_B"))
   let ex-lpk = land-pkm(ex.land, land-rng((H, G)), ex.pkm, urng("expressways", "pkm_B"))
-  let sw = (..sw, lpk: sw-lpk.v)
-  let ex = (..ex, lpk: ex-lpk.v)
+  let sw = (..sw, lpk: sw-lpk.v, day: TR.subways.day / 1e6)
+  let ex = (..ex, lpk: ex-lpk.v, day: TR.expressways.day / 1e6)
   let compare(q, say) = {
     let (big, small, r) = if sw.at(q) >= ex.at(q) {
       ("subway", "expressway", sw.at(q) / ex.at(q))
@@ -563,35 +562,19 @@
     let p = (r - 1) * 100
     say(big, small, (if p < 100 { fmt(p) } else { sig(p) }) + "%")
   }
-  // Peak throughput (the busiest hour's flow) at the busiest points, both directions, the two corridors added (as in
-  // @fig-glance), with their ranges and capacities. Dashed: the usable spare capacity (hourly.py), each corridor's
-  // added (one running above its capacity has none to lend the other).
+  // Peak trips per hour: the highest point of the two corridors' curve added hour by hour (@fig-hourly-total; trips.py),
+  // with its range; and, for the table, the corridors' maximum capacities at their busiest points, both directions,
+  // added.
   let r100(x) = fmt(calc.round(x / 100) * 100)
-  let both(ks) = (
-    use: ks.map(k => HRG.at(k).peak_both).sum(),
-    spare: ks.map(k => calc.max(0, HRG.at(k).capacity_usable - HRG.at(k).peak_both)).sum(),
-    lo: ks.map(k => HRG.at(k).peak_both_range.at(0)).sum(),
-    hi: ks.map(k => HRG.at(k).peak_both_range.at(1)).sum(),
+  let both(T, ks) = (
+    use: T.peak,
+    lo: T.peak_range.at(0),
+    hi: T.peak_range.at(1),
     cap: ks.map(k => HRG.at(k).capacity_both).sum(),
     cap-lo: ks.map(k => HRG.at(k).capacity_both_range.at(0)).sum(),
     cap-hi: ks.map(k => HRG.at(k).capacity_both_range.at(1)).sum(),
   )
-  // (the subways: both lines' published peaks are the a.m. rush, so they add; the expressways: added hour by hour,
-  // the busiest such hour (hourly.py), as the two roads' own peaks may fall in different hours)
-  let pk = (
-    sw: both(("l1", "l2")),
-    ex: {
-      let x = both(("h401", "g427"))
-      let use = HRG.expressways_peak_both
-      (
-        ..x,
-        use: use,
-        spare: calc.max(0, HRG.expressways_capacity_usable - use),
-        lo: HRG.expressways_peak_both_range.at(0),
-        hi: HRG.expressways_peak_both_range.at(1),
-      )
-    },
-  )
+  let pk = (sw: both(TR.subways, ("l1", "l2")), ex: both(TR.expressways, ("h401", "g427")))
   let users(m) = if m == "subway" [subway riders] else [expressway users]
   let Users(m) = if m == "subway" [Subway riders] else [Expressway users]
   let an(m) = if m == "subway" [a] else [an]
@@ -611,23 +594,33 @@
         ).]),
       u: " M",
     ),
-    // each corridor's busiest point in the peak hour, both directions, the two added (as @fig-glance shows them one
-    // by one)
+    // one-way trips on an average weekday, as @fig-hourly-total adds them up hour by hour
+    day: psection(
+      [Trips per day],
+      [Millions of one-way trips on an average weekday],
+      (
+        (..sr, v: sw.day, ..day-rng("subways", sw.trips, sw.day), lab: fmt(sw.day, dec: 2) + " M"),
+        (..er, v: ex.day, ..day-rng("expressways", ex.trips, ex.day), lab: fmt(ex.day, dec: 2) + " M"),
+      ),
+      note: compare("day", (b, s, p) => [On an average weekday, #users(b) make #p more one-way trips than
+        #users(s).]),
+      f: x => fmt(x, dec: 2),
+      u: " M",
+    ),
+    // the two corridors' trips per hour at the busiest time of the day, both directions, added (as @fig-glance shows
+    // them one by one)
     peak: psection(
-      [Peak throughput],
-      [People per hour (both directions combined) at each corridor's busiest point; dashed area
-        indicates usable spare capacity.],
-      table-unit: [people/hour],
+      [Peak trips per hour],
+      [One-way trips per hour (both directions combined) at the busiest time of an average weekday.],
+      table-unit: [trips/hour],
       ((sr, pk.sw), (er, pk.ex)).map(((r, x)) => (
         ..r,
         v: x.use,
         lo: x.lo,
         hi: x.hi,
-        ..if x.spare > 0 { (ext: x.use + x.spare) },
-        lab: r100(x.use) + " people/hour",
+        lab: r100(x.use) + " trips/hour",
       )),
-      // how full each is, and the busier of the two as a percentage more than the other, as compare() writes the
-      // other notes
+      // the busier of the two as a percentage more than the other, as compare() writes the other notes
       note: {
         let (b, o, r) = if pk.sw.use >= pk.ex.use {
           ("subway", "expressway", pk.sw.use / pk.ex.use)
@@ -635,16 +628,14 @@
           ("expressway", "subway", pk.ex.use / pk.sw.use)
         }
         let p = (r - 1) * 100
-        [At their peak the expressways are full in the peak directions; the subways have room for
-          about #r100(pk.sw.spare) more people an hour. At its busiest, the #b carries #(
-            if p < 100 { fmt(p) } else { sig(p) }
-          )% more people than the #o at its busiest.]
+        [At its busiest, the #b carries #(if p < 100 { fmt(p) } else { sig(p) })% more trips an hour than
+          the #o at its busiest.]
       },
       f: x => r100(x),
     ),
     // table only, as in @fig-glance's: the two corridors' capacities at their busiest points, both directions, added
     cap: psection(
-      [Maximum capacity],
+      [Maximum capacity at the busiest point],
       [],
       table-unit: [people/hour],
       ((sr, pk.sw), (er, pk.ex)).map(((r, x)) => (
@@ -743,7 +734,7 @@
   )
   if table { return glance-table(secs.values(), header, columns: columns) }
   tilecolumns(
-    (stacked(secs.trips, secs.peak), stacked(secs.dist, secs.trip)),
+    (stacked(secs.trips, secs.day, secs.peak), stacked(secs.dist, secs.trip)),
     (stacked(secs.co2, secs.co2ry), stacked(secs.land, secs.lpk)),
   )
 }
@@ -762,7 +753,7 @@
           ext: L1.per_trip_hist,
           lo: MC.l1.hist.p10 / RY,
           hi: MC.l1.hist.p90 / RY,
-          lab: usd(L1.per_trip_hist, dec: 2) + " · ≈" + usd(L1.ry.total_hist) + "/yr",
+          lab: usd(L1.per_trip_hist, dec: 2),
         ),
         (
           ..l2r,
@@ -770,24 +761,24 @@
           ext: L.per_trip_hist,
           lo: MC.l2.hist.p10 / RY,
           hi: MC.l2.hist.p90 / RY,
-          lab: usd(L.per_trip_hist, dec: 2) + " · ≈" + usd(L.ry.total_hist) + "/yr",
+          lab: usd(L.per_trip_hist, dec: 2),
         ),
         (
           ..hr,
           v: H.per_trip_hist,
           lo: MC.h401.hist.p10 / RY,
           hi: MC.h401.hist.p90 / RY,
-          lab: usd(H.per_trip_hist, dec: 2) + " · ≈" + usd(H.ry.total_hist) + "/yr",
+          lab: usd(H.per_trip_hist, dec: 2),
         ),
         (
           ..gr,
           v: G.per_trip_hist,
           lo: MC.gdvp.hist.p10 / RY,
           hi: MC.gdvp.hist.p90 / RY,
-          lab: usd(G.per_trip_hist, dec: 2) + " · ≈" + usd(G.ry.total_hist) + "/yr",
+          lab: usd(G.per_trip_hist, dec: 2),
         ),
       ),
-      note: [Total cost per trip; "/yr" is a rider-year of #RY trips. Public money per subway trip:
+      note: [Total cost per one-way trip. Public money per subway trip:
         #usd(L1.net_public_trip.hist, dec: 2) / #usd(L.net_public_trip.hist, dec: 2). Fares: #usd(
           d.fares.per_boarding,
           dec: 2,

@@ -394,7 +394,8 @@ def tag_fuel(v):
 ALL_DRIVING = 0.55 * tag_fuel(34.1) + 0.45 * tag_fuel(77.7)
 
 # Each road's car fuel use: the curve at each hour's speed, weighted by the hour's traffic (common.hour_shape: the MTO
-# stations' weekday pattern, as hourly.py gives each road), both directions. Speeds (congestion.py, 2016 weekdays):
+# stations' weekday pattern at Milton and Whitby; hourly.py and trips.py have since moved to the 401 flow model and the
+# Gardiner's own 2001 counts, which this weighting does not yet use), both directions. Speeds (congestion.py, 2016 weekdays):
 # the 401, MTO's car GPS speeds by hour, Hwy 427 - Kennedy Rd, each direction (hours without data interpolated); the
 # Gardiner and the DVP, the City's Bluetooth travel times by 15 minutes (median), each a quarter of its hour's traffic,
 # combined by vehicle-km (the weekday volumes in ROADS below: Gardiner 140,000 × 18 km, DVP 105,000 × 15 km).
@@ -427,7 +428,7 @@ def _bt_speeds(route):
     r = _CG["routes"][route]
     return [r["km"] / (b["p50"] / 60) for b in r["by_bin"]]
 
-INBOUND, OUTBOUND = hour_shape("ON0032"), hour_shape("ON0033")  # as hourly.py borrows for the Gardiner-DVP
+INBOUND, OUTBOUND = hour_shape("ON0032"), hour_shape("ON0033")  # Milton's, the inbound and outbound commute
 ROAD_FUEL_CURVE = {
     "h401": _road_fuel([(hour_shape("ON0032", "ON0034"), _filled(_CG["mto"]["h401_eb"]["speed"])),
                         (hour_shape("ON0033", "ON0034W"), _filled(_CG["mto"]["h401_wb"]["speed"]))]),

@@ -1,0 +1,69 @@
+Loi sur les assurances
+ONTARIO REGULATION 401/96
+ASSESSMENT OF HEALTH SYSTEM COSTS
+Consolidation Period:  From October 1, 2006 to the
+HYPERLINK "http://www.e-laws.gov.on.ca/navigation?file=currencyDates&lang=en"
+e-Laws currency date
+HYPERLINK "https://www.ontario.ca/laws/regulation/R06429"
+Legislative History:
+HYPERLINK "https://www.ontario.ca/laws/regulation/R06429"
+HYPERLINK "https://www.ontario.ca/laws/consolidated-regulations-change-notices"
+This Regulation is made in English only.
+“assessment period” means a period from April 1 of one year to March 31 of the next year with respect to which the Lieutenant Governor in Council makes an assessment under section 14.1 of the Act.  O.Reg. 401/96, s.1(1).
+(2)For the purpose of this Regulation, an insurer’s direct premiums for automobile insurance in a year are the premiums paid to the insurer in the year for automobile insurance, other than premiums paid to the insurer in the year under agreements for reinsurance.  O.Reg. 401/96, s.1(2).
+2.(1)The amount of $142,327,944, incurred by the Ministry of Health and Long-Term Care under Acts and programs administered by that ministry, is prescribed for the purposes of section 14.1 of the Act.  O.Reg. 429/06, s.1.
+(2)Despite subsection (1), the amount of $102,327,944, incurred by the Ministry of Health and Long-Term Care under Acts and programs administered by that ministry, is prescribed for the purposes of section 14.1 of the Act for the period from October 1, 2006 to March 31, 2007.  O.Reg. 429/06, s.1.
+(3)For the purposes of section 3, an insurer’s share of the assessment in respect of the period mentioned in subsection (2) shall be determined on the basis of an assessment period that is from October 1, 2006 to March 31, 2007.  O.Reg. 429/06, s.1.
+3.An insurer’s share of an assessment under section 14.1 of the Act in respect of an assessment period shall be determined in accordance with the following formula:
+where,
+A =the insurer’s share of the assessment,
+B =the amount prescribed under section 2 for the assessment period,
+C =the insurer’s direct premiums for automobile insurance in Ontario in the year beginning on January 1 immediately preceding the beginning of the assessment period,
+D =the total, for all insurers that have issued motor vehicle liability policies in Ontario, of all direct premiums for automobile insurance in Ontario in the year beginning on January 1 immediately preceding the beginning of the assessment period.
+5.Omitted (provides for coming into force of provisions of this Regulation).  O. Reg. 401/96, s.5.
+
+HYPERLINK  \l "Top"
+[Content_Types].xml¬‘ËNÃ0
+theme/theme/themeManager.xml
+theme/theme/theme1.xmlìYÍ
+ß¼þéÍW_½yý÷|nÊ’;FidÊýòÝ
+oTùAn7jah¹í+µ¥õ¹y±ÍÎ^@ò
+MuO’¥
+theme/theme/_rels/themeManager.xml.rels
+[Content_Types].xmlPK
+theme/theme/themeManager.xmlPK
+theme/theme/theme1.xmlPK
+theme/theme/_rels/themeManager.xml.relsPK
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+
+<a:clrMap xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/>
+
+Insurance Act - O. Reg. 401/96
+ASSESSMENT OF HEALTH SYSTEM COSTS
+Microsoft Office Word
+Insurance Act - O. Reg. 401/96
+MSIP_Label_034a106e-6316-442c-ad35-738afd673d2b_Enabled
+MSIP_Label_034a106e-6316-442c-ad35-738afd673d2b_SiteId
+MSIP_Label_034a106e-6316-442c-ad35-738afd673d2b_Owner
+MSIP_Label_034a106e-6316-442c-ad35-738afd673d2b_SetDate
+MSIP_Label_034a106e-6316-442c-ad35-738afd673d2b_Name
+MSIP_Label_034a106e-6316-442c-ad35-738afd673d2b_Application
+MSIP_Label_034a106e-6316-442c-ad35-738afd673d2b_Extended_MSFT_Method
+Sarah.D'Angelo@ontario.ca
+OPS - Unclassified Information
+Microsoft Azure Information Protection
+OPS - Unclassified Information
+OPS - Unclassified Information
+Microsoft Word 97-2003 Document
+Insurance Act - O. Reg. 401/96
+MSIP_Label_034a106e-6316-442c-ad35-738afd673d2b_Enabled
+MSIP_Label_034a106e-6316-442c-ad35-738afd673d2b_SiteId
+MSIP_Label_034a106e-6316-442c-ad35-738afd673d2b_Owner
+MSIP_Label_034a106e-6316-442c-ad35-738afd673d2b_SetDate
+MSIP_Label_034a106e-6316-442c-ad35-738afd673d2b_Name
+MSIP_Label_034a106e-6316-442c-ad35-738afd673d2b_Application
+MSIP_Label_034a106e-6316-442c-ad35-738afd673d2b_Extended_MSFT_Method
+OPS - Unclassified Information
+OPS - Unclassified Information
+classified Information
+- Unclassified Information

@@ -1,0 +1,2301 @@
+Toronto Transit Commission
+CEO’s Report
+March 2020
+
+
+
+
+                             Performance scorecard   2
+
+                             CEO’s commentary        9
+
+                             Performance updates:
+
+                             Safety and security     10
+                             Ridership               16
+                             Customer experience     21
+Ongoing trend indicators:     Favourable         Mixed   Unfavourable   Not applicable
+*Represents four-quarter average of actual results
+
+                                                                             Toronto Transit Commission │ CEO’s Report │ March 2020   1
+Performance scorecard
+
+TTC performance scorecard – March 2020
+
+                                                                           Latest                                       Current       Ongoing
+Key performance indicator              Description                                      Current          Target                                 Page
+                                                                           measure                                      status        trend
+
+Safety and security
+
+
+     Lost-time injuries                Injuries per 100 employees          Q4 2019            5.37          4.77*                                10
+
+                                       Injury incidents per 1M
+     Customer injury incidents                                             Q4 2019            1.24          1.22*                                12
+                                       boardings
+
+     Offences against
+                                       Offences per 1M boardings           Q4 2019            0.68          1.00                                 14
+     customers
+
+     Offences against staff            Offences per 100 employees          Q4 2019            4.48          4.18                                 15
+
+
+Ridership
+
+
+     Ridership                         Monthly ridership                   Jan 2020           44.7M        44.7M                                 16
+
+                                                                           2020 YTD
+     Ridership                         Year-to-date ridership                                 44.7M        44.7M                                 16
+                                                                            (to Jan)
+
+
+
+   Ongoing trend indicators:     Favourable         Mixed   Unfavourable     Not applicable
+   *Represents four-quarter average of actual results
+
+                                                                                  Toronto Transit Commission │ CEO’s Report │ March 2020   2
+                                                                           Latest                                       Current       Ongoing
+Key performance indicator              Description                                      Current          Target                                 Page
+                                                                           measure                                      status        trend
+
+     PRESTO ridership                  Monthly ridership                   Jan 2020           40.0M        39.5M                                 18
+
+                                                                           2020 YTD
+     PRESTO ridership                  Year-to-date ridership                                 40.0M        39.5M                                 18
+                                                                            (to Jan)
+
+     Wheel-Trans ridership             Monthly ridership                   Jan 2020        341.3K         334.4K                                 20
+
+                                                                           2020 YTD
+     Wheel-Trans ridership             Year-to-date ridership                              341.3K         334.4K                                 20
+                                                                            (to Jan)
+
+Customer experience
+
+
+     Customer satisfaction             Customer satisfaction score         Q4 2019            81%           80%                                  21
+
+
+     Subway services
+
+         On-time performance           Scheduled headway
+                                                                           Jan 2020           91.7%         90%                                  22
+         Line 1                        performance at end terminals
+
+         On-time performance           Scheduled headway
+                                                                           Jan 2020           96.2%         90%                                  23
+         Line 2                        performance at end terminals
+
+         On-time performance           Scheduled headway
+                                                                           Jan 2020           98.1%         90%                                  24
+         Line 3                        performance at end terminals
+
+
+   Ongoing trend indicators:     Favourable         Mixed   Unfavourable     Not applicable
+   *Represents four-quarter average of actual results
+
+                                                                                  Toronto Transit Commission │ CEO’s Report │ March 2020   3
+                                                                           Latest                                      Current       Ongoing
+Key performance indicator              Description                                     Current          Target                                 Page
+                                                                           measure                                     status        trend
+
+         On-time performance           Scheduled headway
+                                                                           Jan 2020          99.6%         90%                                  25
+         Line 4                        performance at end terminals
+
+         Capacity Line 1               Trains-per-hour during peak         Jan 2020          98.6%         96%                                  26
+
+
+         Capacity Bloor Station        Trains-per-hour (8 a.m. to 9
+                                                                           Jan 2020          98.0%         96%                                  26
+                                       a.m.)
+
+         Capacity St George            Trains-per-hour (8 a.m. to 9
+                                                                           Jan 2020          98.8%         96%                                  26
+         Station                       a.m.)
+
+          Capacity Line 2              Trains-per-hour during peak         Jan 2020          98.7%         96%                                  27
+
+
+          Capacity Line 3              Trains-per-hour during peak         Jan 2020          99.3%         98%                                  28
+
+
+          Capacity Line 4              Trains-per-hour during peak         Jan 2020          100%          98%                                  29
+
+                                       Average weekly service hours                          10,704       11,131
+     Amount of service                                                     Jan 2020                                                             30
+                                       delivered                                               h            h
+
+     Vehicle reliability               Mean distance between                             547,656         300,000
+                                                                           Jan 2020                                                             31
+     T1 trains                         failures                                            km              km
+
+     Vehicle reliability               Mean distance between                             769,357         600,000
+                                                                           Jan 2020                                                             32
+     TR trains                         failures                                            km              km
+
+
+   Ongoing trend indicators:     Favourable         Mixed   Unfavourable    Not applicable
+   *Represents four-quarter average of actual results
+
+                                                                                 Toronto Transit Commission │ CEO’s Report │ March 2020   4
+                                                                           Latest                                      Current       Ongoing
+Key performance indicator              Description                                     Current          Target                                 Page
+                                                                           measure                                     status        trend
+
+                                       Daily average service
+     Service availability                                                  Jan 2020          100%         100%                                  33
+                                       delivered
+
+     Subway cleanliness                Audit score                         Q4 2019           90.1%         90%                                  34
+
+
+     Streetcar services
+
+                                       On-time departures from end
+     On-time performance                                                   Jan 2020          76.9%         90%                                  35
+                                       terminals
+
+     Short turns                       Monthly total short turns           Jan 2020           75          1,074                                 37
+
+                                                                                             19,002       19,139
+     Amount of service                 Average weekly service hours        Jan 2020                                                             38
+                                                                                               h            h
+     Vehicle reliability LFLRV
+                                       Mean distance between                                 50,939       35,000
+     (Low-Floor Light Rail                                                 Jan 2020                                                             39
+                                       failures                                                km           km
+     Vehicle) – Contractual
+     Vehicle reliability LFLRV
+                                       Mean distance between                                 25,470
+     (Low-Floor Light Rail                                                 Jan 2020                        TBD                                  39
+                                       failures                                                km
+     Vehicle) – Operational
+     Road calls and change             Average daily road calls or
+                                                                           Jan 2020            4            2.4                                 41
+     offs                              vehicle change offs
+
+                                       Daily number of vehicles
+     Service availability                                                  Jan 2020          98.8%        100%                                  42
+                                       available for service
+
+   Ongoing trend indicators:     Favourable         Mixed   Unfavourable    Not applicable
+   *Represents four-quarter average of actual results
+
+                                                                                 Toronto Transit Commission │ CEO’s Report │ March 2020   5
+                                                                           Latest                                      Current       Ongoing
+Key performance indicator              Description                                     Current          Target                                 Page
+                                                                           measure                                     status        trend
+
+     Streetcar cleanliness             Audit score                         Q4 2019           80.7%          90%                                 43
+
+
+     Bus services
+
+                                       On-time departures from end
+     On-time performance                                                   Jan 2020          86.0%         90%                                  44
+                                       terminals
+
+     Short turns                       Monthly total short turns           Jan 2020           73          1,590                                 45
+
+                                                                                         151,439         151,866
+     Amount of service                 Average weekly service hours        Jan 2020                                                             46
+                                                                                            h               h
+
+                                       Mean distance between                                 20,000       12,000
+     Vehicle reliability                                                   Jan 2020                                                             47
+                                       failures                                                km           km
+
+     Road calls and change             Average daily road calls or
+                                                                           Jan 2020           24             24                                 49
+     offs                              vehicle change offs
+
+                                       Daily average service
+     Service availability                                                  Jan 2019      101.0%           100%                                  50
+                                       delivered
+
+     Bus cleanliness                   Audit score                         Q4 2019           88.1%         90%                                  51
+
+
+     Wheel-Trans services
+
+
+
+   Ongoing trend indicators:     Favourable         Mixed   Unfavourable    Not applicable
+   *Represents four-quarter average of actual results
+
+                                                                                 Toronto Transit Commission │ CEO’s Report │ March 2020   6
+                                                                           Latest                                      Current       Ongoing
+Key performance indicator              Description                                     Current          Target                                 Page
+                                                                           measure                                     status        trend
+
+                                       % within 20 minutes of
+     On-time performance                                                   Jan 2020          93.9%         90%                                  52
+                                       schedule
+
+                                       Mean distance between                                 16,751       12,000
+     Vehicle reliability                                                   Jan 2020                                                             53
+                                       failures                                                km           km
+
+                                       Percentage of requested trips
+     Accommodation rate                                                    Jan 2020          99.9%         99%                                  54
+                                       completed
+                                       Average amount of time a
+                                       customer waits before call is                          3.6           15
+     Average wait time                                                     Jan 2020                                                             55
+                                       answered                                               min           min
+
+
+     Station services
+
+
+     Station cleanliness               Audit score                         Q4 2019           74.9%         75%                                  56
+
+
+     Elevator availability             Per cent available                  Jan 2020          96.9%         98%                                  57
+
+
+     Escalator availability            Per cent available                  Jan 2020          97.4%         97%                                  58
+
+     Fare gates equipped with
+                                       Per cent available                  Jan 2020          99.1%        99.5%                                 59
+     PRESTO
+
+     PRESTO fare card
+                                       Per cent available                  Jan 2020      99.30%          99.99%                                 61
+     readers
+
+   Ongoing trend indicators:     Favourable         Mixed   Unfavourable    Not applicable
+   *Represents four-quarter average of actual results
+
+                                                                                 Toronto Transit Commission │ CEO’s Report │ March 2020   7
+                                                                           Latest                                      Current       Ongoing
+Key performance indicator              Description                                     Current          Target                                 Page
+                                                                           measure                                     status        trend
+
+     PRESTO Fare Vending
+                                       Per cent available                  Jan 2020      98.87%          95.00%                                 62
+     Machines
+
+     PRESTO Self-Serve
+                                       Per cent available                  Jan 2020      99.70%          95.00%                                 63
+     Reload Machines
+
+     PRESTO Fares and
+                                       Per cent available                  Jan 2020      99.06%          95.00%                                 64
+     Transfer Machines
+
+
+
+
+   Ongoing trend indicators:     Favourable         Mixed   Unfavourable    Not applicable
+   *Represents four-quarter average of actual results
+
+                                                                                 Toronto Transit Commission │ CEO’s Report │ March 2020   8
+CEO’s commentary
+ During unprecedented and                 ridership, service delivered and the               I’m truly grateful for the
+ uncertain times, the sharing of          status of our workforce.                           understanding and kindness shown
+ information is paramount. Although                                                          by our customers towards our staff
+ my commentary this month will be         The data shared in this report dates
+                                                                                             during this challenging time. I’m
+ brief, we will continue to publish the   back to January — a time when it
+                                                                                             extremely proud of how we have all
+ CEO’s Report and its key                 was very much business as usual
+                                                                                             risen to the occasion.
+ performance indicators to ensure         for the TTC. It tells a different story
+ transparency.                            from the reality we find ourselves in
+                                                                                             The TTC is often described as the
+                                          today.
+                                                                                             lifeblood of Toronto. It’s an
+ Outside of this report, the TTC is                                                          essential service that keeps our
+ communicating daily and sharing          Ridership is now estimated to be
+                                          down by nearly 80 per cent. We’ve                  great city moving, morning, noon
+ regular updates with our                                                                    and night. This is an unpredictable
+ employees, customers,                    made significant adjustments to our
+                                          daily service. Our workforce, like                 and ever-evolving situation.
+ stakeholders and the Board as we
+ all work together to flatten the         many other businesses, has been
+                                          impacted.                                          Come what may, we will carry the
+ COVID-19 curve. I want to assure
+                                                                                             city through it.
+ all that the TTC remains resilient       We’ve taken the necessary action
+ and ready to serve the citizens of       to support the health and safety of
+ Toronto.                                 our customers and employees.
+ From the outset of this crisis, the
+ TTC has been participating in daily      Bus access is now limited to rear
+ conference calls with Toronto’s          doors, except to accommodate
+ Medical Officer of Health and is         accessibility needs, to allow for
+ receiving the most up-to-date            greater physical distancing.
+ information available about the
+ pandemic.                                We’ve increased cleaning of our
+                                          vehicles. We’ve discontinued the                   Richard J. Leary
+ We’re also embedded in the City’s        use of cash, tickets and tokens on                 Chief Executive Officer
+ Emergency Operations Centre and          buses. We’ve implemented physical                  March 2020
+ actively reporting on a number of        distancing plans in our workplaces.
+ key metrics including
+
+
+
+                                                             Toronto Transit Commission │ CEO’s Report │ March 2020           9
+Safety and security
+
+                                                                                                Messaging about slips, trips and
+                                             Results
+   Lost-time injuries rate                                                                      falls safety was provided to
+                                                                                                employees through various
+   (LTIR)                                    The LTIR for Q4 of 2019 was 5.4                    communications channels, such
+                                             injuries per 100 employees.                        as TTC-TV and posters on safety
+                                                                                                boards
+                                             Analysis
+                                                                                                Musculoskeletal/ergonomic type
+                                             The LTIR for Q4 was 13% higher                     injuries (e.g. overexertion,
+                                             than the four-quarter average.                     reach/bend/twist, repetition)
+                                             There has been an upward trend                     continue to account for 23% of all
+                                             in the LTIR since 2015.                            lost-time injuries and continue to
+                                                                                                represent the highest injury event
+                                             Action plan                                        type since 2014. The Ergonomic
+                                                                                                Musculoskeletal Disorder
+                                             Slips, trips and falls injuries                    Prevention Program, currently
+                                             account for 15% of all lost-time                   being implemented, focuses on
+                                             injuries and represent the third                   preventing such injuries and
+                                             highest injury type since 2014.                    resolving ergonomic concerns.
+   Definition                                                                                   Specific training modules for high
+                                             These types of injuries are higher
+   Number of lost-time injuries                                                                 risk groups (e.g. Elevating
+                                             during the winter months with
+   reported per 100 employees.                                                                  Devices, Wheel-Trans Operators,
+                                             heavy snow and rain.
+                                                                                                and Track Maintenance) have
+   Contact                                                                                      been developed. A train-the-
+   Betty Hasserjian,                         In November 2019, in support of
+                                             National Fall Prevention Month, a                  trainer session is scheduled for
+   Chief Safety Officer (Acting)                                                                March 2020.
+                                             slip, trip, and fall prevention
+                                             campaign was rolled out to
+                                                                                                Note: In January 2018, under the
+   Note: Q1 2020 data will be available in   employees and customers.
+                                                                                                Workplace Safety and Insurance
+   the June CEO’s Report.                                                                       Board Act, the Province introduced
+
+
+
+                                                              Toronto Transit Commission │ CEO’s Report │ March 2020            10
+two legislative changes: 1) The new
+policy on Chronic Mental Stress
+allows for compensation due to work-
+related stressors like bullying or
+harassment; 2) The policy on
+Traumatic Mental Stress is revised to
+broaden the spectrum of
+psychological claims. These changes
+have created an opportunity for an
+increase in the reporting of claims
+related to emotional trauma injuries.
+
+
+
+
+                                        Toronto Transit Commission │ CEO’s Report │ March 2020   11
+Customer injury                   Results                                         controller to reduce accidental
+                                                                                  engaging of the emergency brake.
+incidents rate (CIIR)
+                                  The CIIR for Q4 of 2019 was 1.24
+                                                                                  Note: Q1 2020 data will be available in
+                                  injury incidents per one million
+                                                                                  the June CEO’s Report.
+                                  vehicle boardings.
+
+                                  Analysis
+
+                                  The CIIR for Q4 was 2% higher
+                                  than the four-quarter average rate
+                                  of 1.22 injury incidents per one
+                                  million vehicle boardings.
+
+                                  Action plan
+
+                                  The minor increase in the Q4 CIIR
+                                  was mainly due to the increase in
+                                  the streetcar customer injury rate.
+                                  The majority of streetcar customer
+                                  injuries involved standing
+                                  customers and were a result of
+                                  operator hard brake/emergency
+                                  brake applications to prevent
+                                  collisions.
+
+                                  To minimize the injuries due to
+                                  streetcar braking, a review of
+Definition                        potential vehicle design
+Number of customer injuries per   improvements is underway. These
+one million boardings.            include increasing the number of
+Contact                           handholds and straps, and
+Betty Hasserjian,                 modification of the master
+Chief Safety Officer (Acting)
+
+                                                             Toronto Transit Commission │ CEO’s Report │ March 2020    12
+Regulatory compliance
+At the May 29, 2019 Audit and       Order compliance
+Risk Management Committee
+meeting, a commitment was made
+to report to the Board on                                          Number of Orders Issued
+                                            Type                                                                      Status
+compliance to Safety, Health and                          Requirement Orders 1 Non-compliance Orders 2
+Environment regulatory orders       Ministry of Labour
+and to provide assurance that       Orders                         16                         7              Compliance Achieved
+                                    Ministry of the
+Commissioners have discharged
+                                    Environment,
+their legal responsibilities. The
+                                    Conservation and
+table entitled Order compliance,    Parks Orders                   0                          0                   Not Applicable
+summarizes the number of            Technical
+regulatory orders issued from       Standards and
+January 1 to December 31, 2019      Safety Authority
+and their status.                   Orders                         0                          0                   Not Applicable
+                                    City of Toronto -
+                                    Notice of Violation            0                          2              Compliance Achieved
+Contact                             Toronto Fire
+Betty Hasserjian,                   Services Code
+Chief Safety Officer (Acting)       Violations                     8                         59              Compliance Achieved
+
+
+
+                                    1 Orders issued to provide
+
+                                    documentation/information.
+
+                                    2 Orders issued to remedy contraventions
+
+                                    of the Occupational Health and Safety
+                                    Act or regulations, Environmental
+                                    Protection Act, City of Toronto Sewers
+                                    By-Law and Ontario Fire Code.
+
+                                    Note: The next update will be available
+                                    in the June CEO’s Report.
+
+
+                                                                    Toronto Transit Commission │ CEO’s Report │ March 2020     13
+Offences against                    Results                                          customers and employees’ safety
+                                                                                     and security.
+customers
+                                    In Q4, the total number of
+                                    offences against customers per
+                                    one million vehicle boardings
+                                    increased slightly to 0.68 from last
+                                    quarter (0.67). The current rate is
+                                    6% higher than the same time last
+                                    year (0.64).
+
+                                    Analysis
+
+                                    The number of robberies and
+                                    sexual assaults decreased in
+                                    comparison to Q3. However, there
+                                    was a small increase in the
+                                    number of assaults and thefts.
+Definition                          Overall, there was no change in
+Number of offences against          the number of offences from last
+customers per one million vehicle   quarter.
+boardings.
+                                    Action Plan
+Contact
+Kirsten Watson
+Deputy Chief Executive Officer –    This year, we will hire 50 Special
+Operations                          Constables to support our
+                                    revenue protection team. The new
+                                    Constables will be deployed
+                                    strategically throughout the TTC
+                                    system to ensure revenue
+                                    protection and will also serve as a
+                                    presence to assist with our
+
+
+
+                                                                Toronto Transit Commission │ CEO’s Report │ March 2020   14
+Offences against staff             Results                                         customers and employees’ safety
+                                                                                   and security.
+                                   In Q4, the total number of
+                                   offences against staff increased to
+                                   4.48 offences per 100 employees.
+                                   The current rate is 13% higher
+                                   than last quarter (3.98) and 9%
+                                   higher than the same time last
+                                   year (4.11).
+
+
+                                   Analysis
+
+                                   There was an increase in threats
+                                   and other offences against
+Definition
+                                   employees such as mischief,
+Number of offences per 100
+                                   harassment, indecent exposure,
+employees.
+                                   sexual assault and robbery
+                                   compared to Q3. The number of
+Contact
+                                   assaults against employees
+Kirsten Watson
+                                   decreased.
+Deputy Chief Executive Officer –
+Operations
+                                   Action Plan
+
+                                   This year, we will hire 50 Special
+                                   Constables to support our
+                                   revenue protection team. The new
+                                   Constables will be deployed
+                                   strategically throughout the TTC
+                                   system to ensure revenue
+                                   protection and will also serve as a
+                                   presence to assist with our
+
+                                                              Toronto Transit Commission │ CEO’s Report │ March 2020   15
+Ridership
+
+  Ridership                               Results                                       severe snow storms during January
+                                                                                        2020 compared to January 2019.
+                                          Period 1 (January 1 to February 1,
+                                          2020) revenue ridership totalled 44.7         Year-over-year there were 10 more
+                                          million or 9.8 million passengers per         partial closures on Line 1, two fewer
+                                          week. This was 0.056 million (0.1%)           partial closures on Line 3 and two
+                                          below the budget of 44.7 million              fewer full closures on Line 3 in 2020
+                                          rides, but 0.281 million (0.6%) above         compared to 2019 for the same
+                                          the comparable period in 2019.                period.
+
+
+                                          Analysis                                      PRESTO period pass sales for
+                                                                                        January were 21,220 or 9.6% below
+                                          Period 1 ridership analysis shows             budget, but 6,353 or 3.3% above
+                                          that the adult group was 0.345 million        2019. Period pass rides were -1.6
+                                          over budget while the other groups            million below budget while e-purse
+  Definition                              fell below budget:                            rides were +2.4 million above budget.
+  Average number of journeys per
+  week, including paid and free              Senior/youth (-0.058 million)             Adult cash rides were 1.109 million
+  journeys (e.g. two-hour transfers and      Children (-0.343 million)                 above budget, but PRESTO one-ride
+  children 12 and under). A journey          Weekday ridership was 0.233               and two-rides tickets were -0.521
+  with transfers is counted as one            million or 0.6% above budget              million below budget.
+  journey. The total is derived from          while weekend/holiday ridership
+  cash, tickets and token counts,             was 0.289 million below budget.           PRESTO Self-Serve Reload
+  Metropass and PRESTO data, diary                                                      Machines cash rides on streetcars
+  studies and ridership analytics.        Year-over-year weather analysis               was also above budget by 0.086
+                                          shows five fewer inclement weather            million for adults and 0.033 million for
+  Contact                                 days, 13 fewer extremely cold                 senior/youths.
+  Josie La Vita,                          temperature alerts and two fewer
+  Chief Financial Officer
+
+
+                                                                      Toronto Transit Commission │ CEO’s Report │ March 2020   16
+Legacy fares collected continue to     4. Prioritize Transit on Key Surface
+drop. In Period 1, only 10.5% or 4.7      Corridors: A fast service that
+million rides were paid using non-        values our customers’ journey
+PRESTO products.                          time.
+
+                                       5. Accelerate Integration with
+Action Plan                               Regional Transit Agencies and
+                                          Complementary Modes of
+The vision for the 5-Year Service         Transport: An integrated network
+Plan and 10-Year Outlook is to focus      that provides our customers with
+on improvements that directly             a seamless connection to and
+enhance the TTC’s core-                   from our services.
+competency: mass transit — moving
+large volumes of customers safely,
+reliably and swiftly across Toronto.
+The emerging pillars of opportunity
+are:
+
+1. Enhance the Transit Network: An
+   expansive network that gets
+   customers to where they want to
+   go, when they want to go.
+
+2. Enhance the Customer
+   Experience at Key Stops: A
+   pleasant experience that begins
+   before our customers get on a
+   vehicle.
+
+3. Improve Service Reliability: A
+   reliable service that our
+   customers can count on.
+
+
+
+                                                                   Toronto Transit Commission │ CEO’s Report │ March 2020   17
+PRESTO ridership                      Results                                        pass sales with an increase of 5,279,
+                                                                                     which exceeded budget by 846 or
+                                      Period 1 (January 1 to February 1,             1.9%. The next largest growth in
+                                      2020) PRESTO ridership totalled                sales was in youth concessions,
+                                      40.0 million or 8.7 million passengers         which was 745 actual sales over last
+                                      per week. This was approximately               year and 0.2% above budgeted
+                                      0.5 million (1.4%) above the budget            sales. Senior sales were 367 above
+                                      and 4.7 million higher than period 1           last year and 6.0% above budgeted
+                                      2019 ridership of 35.3 million.                sales. The largest group, adults, was
+                                                                                     slightly below last year (-38 sales)
+                                      Analysis                                       and -14.3% below the budgeted
+                                                                                     sales. In the adult group, transit fare
+                                      The PRESTO adoption rate for                   pass sales were 891 higher than last
+                                      period 1 was 89.5%, representing a             year, but -3.6% below budget.
+                                      2.7% increase over period 12, 2019
+                                      (86.8.%). This was mainly due to the           Customers continue to use e-purse
+Definition                            policy decision to stop the sale of            as their preferred choice of fare
+Average number of journeys per        legacy fares in stations, now into its         payment to benefit from the two-hour
+week using PRESTO fare media,         second month.                                  transfer.
+including PRESTO taps and
+PRESTO pass rides.                    Substantial progress has been made             In period 1, 24.7 million or 46.5% of
+                                      with numerous fare products now                the rides were paid using e-purse
+PRESTO ridership is included in TTC   available on PRESTO. Fare card                 and an additional 3.9 million rides
+ridership totals.                     readers have been installed on all             were taken for free within the two-
+                                      buses and streetcars. Fare gates               hour transfer period.
+Contact                               equipped with PRESTO and fare
+Josie La Vita,                        vending machines are at all station            PRESTO one-ride and two-ride
+Chief Financial Officer               entrances.                                     tickets in period 1 had 0.4 million
+                                                                                     rides of 0.8%.
+                                      Period pass year-over-year growth
+                                      was 3.3% for January or an increase            Action Plan
+                                      of 6,353 sales. The largest growth
+                                      was seen in post-secondary period              PRESTO adoption is expected to
+
+
+                                                                   Toronto Transit Commission │ CEO’s Report │ March 2020   18
+increase over time as legacy media
+is phased out, more PRESTO fare
+options are made available and
+marketing initiatives encourage
+further PRESTO adoption. The
+PRESTO adoption rate is expected
+to continue to increase during 2020,
+reaching approximately 95% once
+legacy fare media are no longer sold.
+
+
+
+
+                                        Toronto Transit Commission │ CEO’s Report │ March 2020   19
+Wheel-Trans ridership                   Results                                        Action Plan
+
+                                        Ridership in period 1 (January 1 to            We will continue to monitor this
+                                        February 1, 2020) was 341,278 or               ridership trend as well as the impact
+                                        74,678 passengers per week. This               to other key performance indicators.
+                                        figure was 2.1% higher than the                This increase may also have an
+                                        budgeted 73,169 customers per                  impact on budget, therefore close
+                                        week.                                          monitoring of service will be required
+                                                                                       to ensure the most cost efficient
+                                                                                       schedule options are considered.
+                                        Analysis
+
+                                        Ridership trends in the previous three
+                                        years for Wheel-Trans remain fairly
+                                        flat with a small decline in 2018 and
+Definition                              2019. The 2020 ridership growth was
+Average number of journeys per          set at one per cent growth over the
+week using both Wheel-Trans             previous year's adjusted budget with
+dedicated services and contracted       ridership anticipated to continue to
+services.                               remain flat.
+
+Wheel-Trans ridership is not included   The period 1 increase was higher
+in the TTC ridership totals.            than anticipated at 2.1%. Weather in
+                                        period 1 was more favourable when
+Contact                                 compared to the previous year,
+Kirsten Watson,                         resulting in a higher demand for trips
+Deputy Chief Executive Officer –        from our customers. This first
+Operations                              ridership data for 2020 represents
+                                        the second highest ridership for
+                                        period 1 when compared to the past
+                                        six years.
+
+
+
+
+                                                                     Toronto Transit Commission │ CEO’s Report │ March 2020   20
+Customer experience
+
+                                                                                         Action plan
+                                          Results
+ Customer satisfaction
+                                                                                         On January 5, 2020, collector booths
+                                          Four in five (81%) customers
+                                                                                         were closed at 20 additional stations,
+                                          reported high levels of overall
+                                                                                         as part of our Stations
+                                          satisfaction in Q4 2019, which is
+                                                                                         Transformation program. The
+                                          consistent with last quarter (81%)
+                                                                                         remaining 45 station booths will be
+                                          and the same time last year (80%).
+                                                                                         closed on March 29, 2020. Outside of
+                                                                                         the booths, collectors will be more
+                                          Analysis                                       visible and in a better position to
+                                                                                         actively engage with and assist
+                                          Satisfaction with the level of crowding        customers. We expect this transition
+                                          inside streetcars continues to rise, up        to have a positive impact on
+                                          to 70% this quarter compared to 60%            customer satisfaction.
+                                          in Q3. Our now fully accessible fleet
+                                          of streetcars are moving more
+                                          customers, more comfortably.
+
+ Definition                               Frontline staff continue to deliver a
+ Overall satisfaction: How satisfied      high level of customer service on a
+ were you overall with the quality of     daily basis. In Q4 2018, 82% of
+ the TTC’s service on the last TTC trip   customers were satisfied with the
+ you took?                                helpfulness of staff across all modes.
+                                          Scores on this key driver of customer
+ Contact                                  satisfaction have remained high and
+ Kathleen Llewellyn-Thomas,               consistent over the years, but there is
+ Chief Customer Officer                   still room for improvement.
+
+
+
+
+                                                                       Toronto Transit Commission │ CEO’s Report │ March 2020   21
+Subway services                          Results                                          avoidance as we have seen in
+                                                                                          previous phases. Once
+                                         This measure remained almost static              commissioned, ATC will be in service
+Line 1 (Finch and Vaughan                from the December 2019 results, with             from Vaughan Metro Centre to
+Metropolitan Centre terminal             a 91.7% average. Year-over-year,                 Queen stations.
+stations): On-time                       however, we did see an improvement
+performance (OTP)                        from the 88.7% achieved in January
+                                         2019.
+
+                                         Our target of 90% was met.
+
+                                         Analysis
+
+                                         The relatively milder weather, and a
+                                         12.2% decrease in delay minutes on
+                                         this line had a favourable impact on
+                                         OTP. A major track project in the
+                                         Lawrence Station area may affect
+Definition                               this measure later in Q1, but plans
+OTP measures the headway                 are in place to mitigate that impact.
+adherence of all service trains at end
+terminals. Data represents Monday-       When compared to 2019 year-to-
+to-Friday service between 6 a.m. and     date, there has been a 21.9%
+2 a.m. To be on time a train must be     reduction in delay minutes in 2020.
+within 1.5 times of its scheduled
+headway.
+                                         Action plan
+Contact
+James Ross,                              Our Automatic Train Control (ATC)
+Chief Operating Officer                  project will be commissioning a new
+                                         phase in Q1 2020, which will have a
+                                         positive impact trip times. It will also
+                                         improve reliability and delay
+
+
+                                                                        Toronto Transit Commission │ CEO’s Report │ March 2020   22
+Line 2 (Kennedy and Kipling              Results                                        Action plan
+terminal stations): On-time
+performance (OTP)                        Results for this measure improved in           All of the strategies we have been
+                                         January to 96.2%, up from the 94.9%            employing throughout 2019 will be
+                                         we recorded in December.                       maintained, including additional
+                                         Compared to a year ago (January                supervisory resources during peaks
+                                         2019 was 87%), we have seen                    and the use of Run-As-Directed
+                                         significant improvements in OTP on             trains.
+                                         this line. These results are the best
+                                         we've achieved since this
+                                         performance measure was adopted.
+
+                                         Our target of 90% was met.
+
+                                         Analysis
+
+                                         A partial derailment of a train at
+                                         Keele Yard disrupted morning peak
+Definition                               service on January 22, causing a
+OTP measures the headway                 258-minute delay. However, without
+adherence of all service trains at end   that incident, there was an overall
+terminals. Data represents Monday-       reduction in delay minutes on this
+to-Friday service between 6 a.m. and     line.
+2 a.m. To be on time a train must be
+within 1.5 times of its scheduled        Compared to last year, we have been
+headway.                                 relatively fortunate with the minor
+                                         impact of inclement weather on
+Contact                                  operations.
+James Ross,
+Chief Operating Officer
+
+
+
+
+                                                                      Toronto Transit Commission │ CEO’s Report │ March 2020   23
+Line 3 (Kennedy and                      Results
+McCowan terminal stations):
+On-time performance (OTP)                OTP in January was 98.1%, which is
+                                         the highest performance ever
+                                         recorded for this metric.
+
+                                         Our target of 90% was met.
+
+                                         Analysis
+
+                                         When compared to January 2019,
+                                         the biggest improvement was due to
+                                         the milder weather, which resulted in
+                                         145 fewer delay minutes.
+
+                                         Action plan
+Definition
+OTP measures the headway                 Line 3 continues to run as scheduled
+adherence of all service trains at end   and consistently delivers at or above
+terminals. Data represents Monday-       target.
+to-Friday service between 6 a.m. and
+2 a.m. To be on time a train must be
+within 1.5 times of its scheduled
+headway.
+
+Contact
+James Ross,
+Chief Operating Officer
+
+
+
+
+                                                                      Toronto Transit Commission │ CEO’s Report │ March 2020   24
+Line 4 (Don Mills and                    Results
+Sheppard terminal stations):
+On-time performance (OTP)                OTP in January was 99.6%. Our
+                                         target of 90% was met.
+
+                                         Analysis
+
+                                         When compared to 2019 year-to-
+                                         date, there has been an insignificant
+                                         8-minute increase in total delay
+                                         minutes.
+
+                                         Action plan
+
+                                         Line 4 will continue to be managed in
+                                         the same, effective manner providing
+Definition
+                                         consistent, reliable service to our
+OTP measures the headway
+                                         customers.
+adherence of all service trains at end
+terminals. Data represents Monday-
+to-Friday service between 6 a.m. and
+2 a.m. To be on time a train must be
+within 1.5 times of its scheduled
+headway.
+
+Contact
+James Ross,
+Chief Operating Officer
+
+
+
+
+                                                                      Toronto Transit Commission │ CEO’s Report │ March 2020   25
+Line 1: Capacity                        Results                                        Station to Queen Station near the
+                                                                                       end of February, which will improve
+                                        The p.m. peak performance                      trip times along the line.
+                                        improved by 0.1% in January, and
+                                        the a.m. peak dropped by 0.8%. As a
+                                        result, resulting the combined
+                                        average dropped slightly from the
+                                        98.9% in December to 98.6%.
+                                        However, this is a significant
+                                        improvement from the same time last
+                                        year (90.1%).
+Definition                              Our target of 96% was met.
+Total number of trains that travelled
+through 12 key sampling points
+                                        Analysis
+during a.m. and p.m. peak as a
+percentage of trains scheduled. Data
+is based on Monday-to-Friday            Our worst performing day in January
+service.                                was 20.5 trains-per-hours, or 80%,
+                                        due to a major delay (injury at track
+Peak periods: 6 a.m. to 9 a.m. and      level). This is an improvement from
+3 p.m. to 7 p.m.                        December 2019, when our worst day
+                                        was 17 trains-per-hour, or 66.7%.
+Contact
+James Ross,                             Action plan
+Chief Operating Officer
+                                        Major track work will be initiated in
+                                        the Lawrence Station area of the line
+                                        towards the end of February and into
+                                        March, requiring restricted speeds
+                                        that will negatively impact service.
+                                        We will be extending our Automatic
+                                        Train Control area from St. Patrick
+
+
+                                                                     Toronto Transit Commission │ CEO’s Report │ March 2020   26
+Line 2: Capacity                         Results                                        Yard, but is not expected to have an
+                                                                                        impact to a.m. service build up.
+                                         Line 2 capacity in January dropped
+                                         slightly from 99.3% in December to             We continue to see the benefits of
+                                         98.7%. However, this result is a               Run-As-Directed trains added in
+                                         significant improvement from the               2019, providing resiliency to the
+                                         89.0% we achieved in January 2019.             service during delay incidents.
+
+                                         Our target of 96% was met.
+
+                                         Analysis
+Definition
+                                         A partial derailment of a train at
+Total number of trains that travelled
+                                         Keele Yard on the morning of
+through 10 key sampling points
+                                         January 22 resulted in 258 minutes
+during a.m. and p.m. peak as a
+                                         of delay and caused capacity to fall
+percentage of trains scheduled. Data
+                                         to 11.3 trains-per-hour, which
+based on Monday-to-Friday service.
+                                         brought down the overall monthly
+                                         average.
+Peak periods: 6 a.m. to 9 a.m. and
+3 p.m. to 7 p.m.
+                                         Service was also slowed by a
+                                         restricted speed zone in the second
+Note: Capacity delivered is the actual
+                                         half of the month between Castle
+train count divided by the scheduled
+                                         Frank and Broadview stations,
+train count for each hour at sampled
+                                         having a minor impact on capacity
+locations. Data is based on weekday
+                                         delivered.
+service from Monday to Friday.
+
+Contact                                  Action plan
+James Ross,
+Chief Operating Officer                  As a result of necessary track work at
+                                         Keele Yard, train storage has been
+                                         temporarily relocated to Greenwood
+
+
+                                                                      Toronto Transit Commission │ CEO’s Report │ March 2020   27
+Line 3: Capacity                        Results
+
+                                        Performance on this measure
+                                        improved slightly from the 99.1% in
+                                        December to 99.3%. We saw a
+                                        significant improvement from the
+                                        84.0% we achieved in January 2019.
+
+                                        Analysis
+
+                                        Delay minutes increased overall in
+                                        January by 161 minutes, which is still
+Definition
+                                        relatively low when compared to
+Total number of trains that travelled
+                                        Lines 1 and 2.
+through two key sampling points
+during a.m. and p.m. peak as a
+                                        The worst performing delay was 8.8
+percentage of trains scheduled. Data
+                                        trains-per-hour, caused by a 36-
+is based on Monday to Friday
+                                        minute delay due to a rolling stock
+service.
+                                        incident.
+Peak periods: 6 a.m. to 9 a.m. and
+                                        There were significant year-to-year
+3 p.m. to 7 p.m.
+                                        improvements from January 2019
+Contact                                 (84.0%), and January 2018 (93.0%).
+James Ross,
+Chief Operating Officer                 Action plan
+
+                                        The consistent approach to
+                                        managing this line as well as peak
+                                        period line supervision are expected
+                                        to maintain this level of performance
+                                        as long as weather conditions remain
+                                        favourable.
+
+
+                                                                     Toronto Transit Commission │ CEO’s Report │ March 2020   28
+Line 4: Capacity                        Results
+
+                                        This measure remained at 100% and
+                                        met our target of 98%.
+
+                                        Analysis
+
+                                        There are relatively few issues on
+                                        this line and it continues to provide
+                                        consistent, dependable service to our
+                                        customers.
+
+                                        Action plan
+Definition
+Total number of trains that travelled   Line 4 continues to run as scheduled
+through two key sampling points         and consistently delivers at 100%
+during a.m. and p.m. peak as a          capacity.
+percentage of trains scheduled. Data
+is based on Monday to Friday
+service.
+
+Peak periods: 6 a.m. to 9 a.m. and
+3 p.m. to 7 p.m.
+
+Contact
+James Ross,
+Chief Operating Officer
+
+
+
+
+                                                                    Toronto Transit Commission │ CEO’s Report │ March 2020   29
+Subway: Weekly service                 Results
+hours
+                                       In the January 2020 Board Period,
+                                       11,119 subway weekly hours were
+                                       budgeted for service while 11,131
+                                       subway weekly hours were
+                                       scheduled to operate, which
+                                       represents a variance of 0.11%.
+
+                                       Of the 11,131 subway weekly hours
+                                       scheduled to operate, 10,704 weekly
+                                       hours were actually delivered, which
+                                       represents a variance of -3.84%.
+
+Definition                             Analysis
+Calculated duration of time that all
+revenue trains are in service.         Scheduled service hours are
+                                       matched with budgeted service
+Contact                                hours. Actual service hours are lower
+Kathleen Llewellyn-Thomas,             than scheduled service hours due to
+Chief Customer Officer                 subway closures during the
+                                       weekend.
+
+                                       Action Plan
+
+                                       No action required at this time.
+
+
+
+
+                                                                    Toronto Transit Commission │ CEO’s Report │ March 2020   30
+Subway T1 train:                         Results                                        The defective cab side master door
+Mean distance between                                                                   control was replaced, and doors were
+                                         The MDBF in January was 547,656                cycle tested to be working properly.
+failures (MDBF)                          kilometres, an increase from both last         The defective door interlock was
+                                         month (438,524 kilometres) and the             removed and replaced with a new
+                                         same time last year (306,277                   door interlock. Passenger doors were
+                                         kilometres) with a rolling annual              cycle tested and returned back into
+                                         average of 504,223 kilometres.                 revenue service. The door control
+                                                                                        relay panel was replaced on
+                                         Our target of 300,000 kilometres was           speculation as the initial problem
+                                         met.                                           could not be recreated. Replaced
+                                                                                        door control relay panel was in
+                                         Analysis                                       service for more than 6300 days.
+                                                                                        The defective OMV and door
+                                         In January, there were six delay               cylinders were both replaced and
+                                         incidents greater than or equal to five        doors were tested without further
+                                         minutes. The highest number of                 issues. All trains have since returned
+                                         delays were attributed to the                  back into revenue service with no
+                                         passenger doors system with four               further issues reported.
+                                         delay incidents. This was followed by
+Definition                               the propulsion system with two                 The two propulsion-related incidents
+Total kilometres travelled in month      incidents.                                     were a result of a faulty propulsion
+compared to the number of rolling                                                       electronic control unit (PECU) and a
+stock equipment incidents resulting in                                                  tachometer board. Both the faulty
+                                         Action Plan
+delays of five minutes or more.                                                         PECU and tachometer board were
+Includes all seven days of service.      The four passenger doors system                replaced and both trains returned
+                                         incidents were due to a defective cab          back into service with no further
+Contact                                  side master door control panel, a              issues detected. A failure analysis
+Rich Wong,                               defective door interlock, a faulty door        report has been requested on the
+Chief Vehicles Officer                   relay panel and a defective open               faulty PECU.
+                                         magnet valve (OMV) and door
+                                         cylinder.
+
+
+
+                                                                      Toronto Transit Commission │ CEO’s Report │ March 2020   31
+Subway TR train: Mean                    Results                                       2020. This program is scheduled to
+distance between failures                                                              commence Q2, 2020
+                                         The MDBF in January was 769,357
+(MDBF)                                   kilometres, an increase from both last        The two cab seat-related incidents
+                                         month (552,686 kilometres) and the            were due to air leaks in the cab seat.
+                                         same time last year (596,35                   The disconnected air hose was
+                                         kilometres) with a rolling annual             reconnected and the seat was tested
+                                         average 658,220 kilometres.                   to be working. The second cab seat
+                                                                                       had a defective quick connect fitting,
+                                         Our target of 600,000 kilometres was          which has since been replaced with a
+                                         met.                                          new quick connect fitting. Both cab
+                                                                                       seats have been utilized in revenue
+                                         Analysis                                      service with no further issues.
+                                                                                       The two trainline-related incidents
+                                         In January, there were six delay
+                                                                                       were a result of the train vehicle
+                                         incidents greater or equal to five
+                                                                                       control unit-operation (TVCU-O)
+                                         minutes. The passenger door, cab
+                                                                                       being offline. One TVCU-O was
+                                         seat, and trainline systems each had
+                                                                                       reprogrammed and yard tested to be
+                                         two delay incidents.
+                                                                                       functioning properly. The other
+Definition                                                                             TVCU-O was replaced and both
+                                         Action Plan                                   trains were tested to be working.
+Total kilometres travelled in month
+compared to the number of rolling        The passenger door-related incidents          Analysis of the TVCU-O failure
+stock equipment incidents resulting in   were a result of a broken door roller         history shows a random failure
+delays of five minutes or more.          and a defective door control unit             pattern. The replaced unit was in
+Includes all seven days of service.      (DCU). The broken door roller and             service for more than 500 days.
+                                         faulty DCU have since been replaced           TVCU-Os are being actively
+Contact                                  with a new door roller and DCU.               monitored by technical staff for an
+Rich Wong,                               Both door sets were cycled tested,            increase in failure trend.
+Chief Vehicles Officer                   and have since returned back into
+                                         revenue service with no further
+                                         issues detected. A door rollers
+                                         replacement program is planned for
+
+
+                                                                     Toronto Transit Commission │ CEO’s Report │ March 2020   32
+Subway: Service availability          Results
+
+                                      The vehicle availability in January
+                                      was 100%.
+
+                                      Analysis
+
+                                      We continue to meet the service
+                                      requirements, meeting the target of
+                                      100% vehicle availability. All vehicles
+                                      were available for service when
+                                      required.
+
+                                      Action Plan
+Definition
+Daily average number of trains put    We will continue with the delivery of
+into service (including RADs)         safe, reliable and clean vehicles to
+compared to the number of trains      service on all subway lines.
+scheduled for the a.m. peak period.
+Data represents Monday to Friday
+only. Holidays excluded.
+
+
+Contact
+Rich Wong,
+Chief Vehicles Officer
+
+
+
+
+                                                                    Toronto Transit Commission │ CEO’s Report │ March 2020   33
+Subway: Vehicle cleanliness              Results                                        continues to be addressed once
+                                                                                        every 14 days.
+                                         The average rating of 90.1% in Q4
+                                         was above the target of 90.0%. We              Starting in Q2 2020, the vehicle
+                                         have recorded a score greater than             cleanliness score will be broken
+                                         90% since Q4 2016.                             down into pre-service cleanliness
+                                                                                        and in-service/post-service
+                                                                                        cleanliness. By breaking this out, the
+                                         Analysis                                       scores will provide a better indicator
+                                                                                        of TTC performance with respect to
+                                         The performance score takes into               the cleaning of vehicles and of the
+                                         account pre-service, in-service and            condition of vehicles during and after
+                                         post-service audit results.                    service.
+
+                                         Areas of strength in vehicle
+                                         cleanliness across all fleets and lines
+                                         were the ceilings, etching/scratchitti,
+Definition                               graffiti/stickers and mandatory
+Average results of third party audit     decals. Factors affecting the quarter-
+conducted each quarter. Average of       to-quarter overall cleanliness scores
+“prior” “mid-day” and “end of service”   in Q4 2019 were door cleanliness,
+results. Audits conducted weekdays       floors, anti-draft panels and windows.
+only, excluding holidays.
+
+Contact                                  Action Plan
+Rich Wong,
+Chief Vehicles Officer
+                                         Exterior vehicle washes are generally
+                                         halted during the winter season as
+                                         temperatures drop and excess
+                                         exterior water freezes. Exterior
+                                         vehicle washes are still performed
+                                         whenever possible, weather
+                                         permitting. The floor wash cycle
+
+                                                                      Toronto Transit Commission │ CEO’s Report │ March 2020   34
+Streetcar services                      Results                                         followed by a new LFLRV schedule
+                                                                                        for the April Board Period.
+                                        OTP in January was 76.9%, an
+Streetcar: On-time                                                                      Numerous unplanned events
+                                        increase compared to December
+performance (OTP)                       (74.6%), and a significant                      negatively impacted OTP for the
+                                        improvement over the same period                period, including:
+                                        last year (57.8%).
+                                                                                           A streetcar disablement that
+                                        Our target of 90% was not met.                      caused a major delay to the
+                                                                                            morning run-outs from Leslie
+                                                                                            Barns on January 14.
+                                        Analysis                                           A major snowfall led to numerous
+                                                                                            operational challenges on
+                                        OTP continues to trend positively.                  January 18.
+                                        The first two weeks of the period                  On January 22, the 504B King
+                                        showed strong performance. This                     route was negatively impacted by
+                                        was due in part to the decrease in                  a broken rail at Dufferin Gate
+                                        road traffic and passenger volumes                  Loop. This branch of the King
+                                        typically experienced during the first              service was extended to
+Definition                              two weeks of the year.                              Sunnyside Loop and therefore
+On-time performance measures                                                                operated off schedule for most of
+vehicle departures from end             The 505 Dundas route continued to                   the day.
+terminals. Vehicles are considered      bring down the network figure for the              On the last day of the period, a
+on time if they depart within 59        period. When excluding the 505                      watermain break at King Street
+seconds earlier or five minutes later   Dundas route from the network                       and Yonge Street led to an
+than their scheduled departure time.    score, the OTP in January increases                 unscheduled westbound diversion
+Includes all seven days of service.     to slightly more than 82%.                          for both branches of the 504 King
+Night routes are excluded.                                                                  service.
+                                        As noted previously, the existing 505
+Contact                                 route schedule is deficient in run              In terms of planned infrastructure
+James Ross,                             time. A slightly improved interim               work, a Harbourfront tunnel
+Chief Operating Officer                 schedule will be introduced for the             inspection occurred the weekend of
+                                        February/March Board Period,                    January 25 & 26 (impacting the 509
+
+
+                                                                      Toronto Transit Commission │ CEO’s Report │ March 2020   35
+Harbourfront and 510 Spadina
+routes). As well, road repair work at
+Queen/Bay Streets led to a
+westbound diversion on the last day
+of the period (impacting the 501
+Queen service). This planned work
+negatively impacted OTP.
+
+
+Action Plan
+
+Schedule reviews and route structure
+planning for Spring 2020 has been
+completed. Several major
+construction projects will be
+addressed from the spring into the
+summer months and will prove
+challenging, however, lessons
+learned from previous years have
+been instrumental in planning efforts
+to provide the best possible service
+to customers during these periods.
+The route management team will
+continue to work towards our goal of
+90% OTP.
+
+
+
+
+                                        Toronto Transit Commission │ CEO’s Report │ March 2020   36
+Streetcar: Short turns                  Results                                       positive impact on the customer
+                                                                                      experience, especially during the
+                                        There were 75 short turns in January,         cold winter months. The day-to-day
+                                        a decrease compared to December               efforts to keep streetcar short turns
+                                        (77) and a significant decrease from          low will continue.
+                                        the same period last year (1,153).
+
+
+                                        Analysis
+
+                                        January is the ninth consecutive
+                                        month with short turn numbers at
+                                        significantly decreased levels
+                                        compared to 2018 or early 2019.
+                                        There were, on average, less than
+                                        three streetcar short turns per day
+Definition                              throughout the network for the
+Total short turns per month. Includes   January period. The route with the
+all seven days of service, excluding    highest number of short turns during
+night routes.                           the period was the 506 Carlton route
+                                        (23). More than two-thirds of the 506
+Contact                                 Carlton short turns for the period
+James Ross,                             were due to accidents, heavy traffic
+Chief Operating Officer                 or emergency services deployed on
+                                        the route.
+
+
+                                        Action Plan
+
+                                        Recent improvements to streetcar
+                                        schedules and our focus on reducing
+                                        short turns continues to have a
+
+
+                                                                    Toronto Transit Commission │ CEO’s Report │ March 2020   37
+Streetcar: Weekly service               Results
+hours
+                                        In the January 2020 Board Period,
+                                        19,349 streetcar weekly hours were
+                                        budgeted for service while 19,139
+                                        streetcar weekly hours were
+                                        scheduled to operate, which
+                                        represents a variance of -1.09%.
+
+                                        Of the 19,139 streetcar weekly hours
+                                        scheduled to operate, 19,002
+                                        streetcar weekly hours were actually
+                                        delivered, which represents a
+                                        variance of -0.72%.
+
+                                        Analysis
+Definition
+Service hours are calculated from the   Scheduled streetcar hours are lower
+time a streetcar leaves the yard to     than budgeted due to some changes
+when it returns to the yard.            in construction projects.
+Measured daily.
+                                        Actual service hours are lower than
+Contact                                 scheduled service hours.
+Kathleen Llewellyn-Thomas,
+Chief Customer Officer                  Action Plan
+
+                                        No action required at this time.
+
+
+
+
+                                                                     Toronto Transit Commission │ CEO’s Report │ March 2020   38
+LFLRV streetcar: Mean                         Results                                        With respect to the operational
+distance between failures                                                                    MDBF method, there were a total of
+                                              The monthly contractual MDBF for               38 delays. The top contributors to
+(MDBF)
+                                              the LFLRV fleet in January was                 these failures in addition to the
+                                              50,939 kilometres. This is an                  contractual reliability failures include
+                                              increase of 239 kilometres compared            the high voltage system with seven,
+                                              to last month and an increase of               the ramp system with three and the
+                                              43,362 kilometres compared to the              carbody structure with two failures.
+                                              same time last year.
+                                                                                             Compared to December, failures
+                                                                                             related to the air conditioning,
+                                              The 12-month average contractual
+                                                                                             sanders and passenger door
+                                              MDBF was 26,718 kilometres. The
+                                                                                             systems have decreased, which has
+                                              contractual target of 35,000
+                                                                                             contributed to improved operational
+                                              kilometres MDBF must be met within
+                                                                                             reliability in January.
+                                              one year of commissioning the 204th
+                                              vehicle.
+
+Definition                                    The monthly operational MDBF for               Action Plan
+Total kilometres travelled by the Low-        the LFLRV fleet in January was
+Floor Light Rail Vehicle (LFLRV)              25,470 kilometres. This is an
+compared to the number of incidents
+                                                                                             Bombardier and TTC Engineering
+                                              increase of 11,721 kilometres from             staff continue to develop, implement
+(defined contractually) resulting in delays
+of five minutes or more. Includes all
+                                              the previous period.                           and complete vehicle modification
+seven days of service. A threshold of                                                        programs. These programs are
+35,000 km was established to reflect the      Analysis                                       designed to improve overall vehicle
+manufacturer’s obligations for reliability.                                                  reliability and maintainability. At the
+The operational MDBF includes                 In January, there were a total of 19           same time, front line operations
+incidents defined contractually, as well      relevant failures under the                    continue to collect and analyze in-
+as delay incidents that are caused by         contractual reliability method. The top        service data to perform root cause
+failures of equipment from other vendors                                                     analysis of operational and
+                                              contributors were the train and cab
+and delays caused by TTC operations.                                                         maintenance issues. As more data is
+                                              controls system with six, the
+                                              communication system with four and             collected on the fleet, operational
+Contact                                                                                      processes and preventative
+                                              the door system with three
+Rich Wong, Chief Vehicles Officer                                                            maintenance activities will be
+                                              relevant failures.
+
+                                                                           Toronto Transit Commission │ CEO’s Report │ March 2020   39
+adjusted and refined through a           the main switch, and replacement of             Carbody structure & interior:
+continuous improvement                   some of trolley pole and pantograph             Prioritize vehicle modification
+process. The combination of vehicle      components with more robust ones                program and improve inspection
+modification programs and                (e.g. bracket and chain).                       requirements.
+refinement of
+operational/maintenance activities       Brake system: Quality control                   In total there are 52 vehicle
+will help improve both the contractual   containment and improvements have               modification programs in progress to
+and operational MDBF.                    been implemented at supplier                    assist with improvement to vehicle
+                                         sites. In addition, component                   reliability.
+Train and cab control system: We         improvements (e.g. seals, guidance
+are continuing to work with              shaft and locking pins) are in
+Bombardier to design and implement       validation and planning stages with
+a more reliable master controller on     implementation targeted for Q4 2020.
+the fleet through an upcoming fleet
+modification. An inspection of all       Carbody structure and interior:
+electrical connectors is being carried   Vehicle modification program to
+out on all new cars.                     install improved inter-car dampers
+                                         and articulation flooring designs is
+Communication system: A camera           currently underway to address these
+modification program has recently        failures.
+commenced that addresses known
+issues with image quality and            In addition to the contractual
+stability. Also passenger information    programs, operational reliability
+system failures are under                improvements being made to
+investigation.                           improve MDBF include:
+
+Door system: Failures are under          High voltage power system:
+investigation                            Continuous improvement of wear
+                                         item inspections and additional
+High voltage power system:               auditing to ensure quality of repairs.
+Multiple modifications aimed to
+improve various sub-systems are          Ramp system: Implement an
+being implemented on the fleet. This     improved maintenance program to
+includes adjusting the limit switch on   include updated processes as
+                                         specified by TTC Engineering staff.
+
+                                                                       Toronto Transit Commission │ CEO’s Report │ March 2020   40
+Streetcar: Road calls and                 Results                                       Bombardier is aware of the issues
+change offs (RCCOs)                                                                     related to the LFLRV reliability and is
+                                          The target for the maximum number             implementing various modification
+                                          of RCCOs is 1.5% of peak daily                programs to address the issues. Pre-
+                                          service. In January, 2.5% (or 4 of 160        service inspections and preventative
+                                          vehicles) of the peak daily service,          maintenance activities will continue
+                                          including Run-As-Directed vehicles,           to address RCCOs.
+                                          resulted in a RCCO.
+
+                                          Analysis
+
+                                          The daily average number of RCCOs
+                                          for January decreased by one
+                                          compared to December 2019.
+
+                                          The improvement from the previous
+Definition                                month can be attributed to the
+Average daily number of vehicle-          decommissioning of the legacy fleet.
+equipment failures requiring a road       In addition, failures of systems
+call for service repair or a change off   related to car body, high voltage and
+to a repair facility for a replacement    ramp equipment were offset by a
+vehicle. Includes Monday to Friday        reduction in failures of air
+only.                                     conditioning, passenger door and
+                                          vehicle control related
+Contact                                   systems. Overall there was a net
+Rich Wong                                 reduction in RCCOs.
+Chief Vehicles Officer
+                                          Action Plan
+
+                                          Staff will continue to focus on
+                                          underperforming systems on the
+                                          vehicles to reduce failures.
+
+
+                                                                      Toronto Transit Commission │ CEO’s Report │ March 2020   41
+Streetcar: Service availability      Results
+
+                                     The target for streetcar availability is
+                                     100% of peak daily service, including
+                                     Run-As-Directed vehicles. In
+                                     January, an average of 98.8% of the
+                                     required 160 vehicles was provided
+                                     for service.
+
+                                     Analysis
+
+                                     The availability numbers for January
+                                     were impacted due to all the legacy
+                                     vehicles being decommissioned by
+                                     Dec 31, 2019. As there was a minor
+                                     delay in the delivery and
+Definition
+                                     commissioning of the last remaining
+Daily average number of streetcars
+                                     vehicles delivered, there was a
+put into service (including RADs)
+                                     temporary shortage of five LFLRVs
+compared to the number of
+                                     for service at the beginning of the
+streetcars scheduled for the a.m.
+                                     month
+peak period. Data represents
+Monday-to-Friday only. Holidays      Action Plan
+excluded.
+                                     Newly commissioned LFLRVs have
+Contact                              replaced the legacy fleet and through
+Rich Wong,
+                                     proper maintenance will be available
+Chief Vehicles Officer
+                                     to meet 100% of the service
+                                     requirements.
+
+
+
+
+                                                                   Toronto Transit Commission │ CEO’s Report │ March 2020   42
+Streetcar: Cleanliness                    Results                                        Action Plan
+
+                                          The streetcar cleanliness score                Staff continues to investigate
+                                          decreased in Q4 2019 to 80.7%. This            opportunities to further improve
+                                          is a decrease from the previous                cleanliness, including increasing the
+                                          quarter (86.5%) and the same time              frequency of cleaning activities.
+                                          last year (91.8%). Overall
+                                          performance on streetcar cleanliness           Starting in Q2 2020, the vehicle
+                                          is below the target of 90%.                    cleanliness score will be broken
+                                                                                         down into pre-service cleanliness
+                                                                                         and in-service/post-service
+                                          Analysis                                       cleanliness. By breaking this out, the
+                                                                                         scores will provide a better indicator
+                                          The performance score takes into               of TTC performance with respect to
+                                          account pre-service, in-service and            the cleaning of vehicles and of the
+                                          post-service audit results.                    condition of vehicles during and after
+                                                                                         service.
+                                          High demand for service vehicles
+                                          limited the availability for
+Definition
+                                          exterior/interior wash scheduling.
+Average results of third-party audit
+                                          Unfavourable weather conditions
+conducted each quarter. Average of
+                                          have also affected cleanliness
+“prior,” “mid-day” and “end of service”
+                                          results, particularly flooring.
+results. Audits conducted weekdays
+only, excluding holidays.
+                                          Heavy snowfall in December caused
+                                          an accumulation of snow and dirt
+Contact
+                                          residue on the floors, and contributed
+Rich Wong,
+                                          to a decrease in overall cleanliness.
+Chief Vehicles Officer
+                                          Efforts to improve scores in these
+                                          areas are underway.
+
+
+
+
+                                                                       Toronto Transit Commission │ CEO’s Report │ March 2020   43
+Bus services                              Results                                          45 Kipling (79.4% in 2019 to
+                                                                                            90.7% in 2020)
+                                          OTP in January was 86.0%, a                      52 Lawrence West (69% in 2019
+Bus: On-time performance                  significant improvement compared to               to 88% in 2020)
+(OTP)                                     the 73.6% achieved in the same                   112 The West Mall (74% in 2019
+                                          period last year, and compared to the             to 89% in 2020)
+                                          81.2% we recorded in December.                   954 Lawrence East Express (75%
+                                                                                            in 2019 to 94% in 2020)
+                                          Our target of 90% was not met.
+
+                                          Analysis                                      Action plan
+
+                                          OTP in January was the highest                The following reliability improvements
+                                          monthly performance across the                will be implemented in the February
+                                          system over the last five years and           2020 Board Period: 21 Brimley, 53
+                                          included a 90.1% weekly average in            Steeles East, 54 Lawrence East, 116
+                                          the first week of the period — the            Morningside, 129 McCowan North,
+                                          highest weekly performance since              945 Kipling Express and 953 Steeles
+                                          this measure was adopted in 2014.             East Express.
+Definition                                Daily performance remained
+OTP measures vehicle departures           consistently above 80% throughout
+from end terminals. Vehicles are          the period, except during the
+considered on time if they depart         snowstorm on the January 18 and 19
+within 59 seconds earlier or up to five   weekend. Six days in the month of
+minutes later than their scheduled        January met the 90% target.
+departure time. Includes all seven
+days of service. Night routes are         Four schedule changes were
+excluded.                                 implemented as part of the January
+                                          5, 2020 Board Period with a
+Contact                                   combined average of 89.0%, a
+James Ross,                               significant improvement from 72.9%
+Chief Operating Officer                   in 2018. These weekday reliability
+                                          improvements include:
+
+
+                                                                      Toronto Transit Commission │ CEO’s Report │ March 2020   44
+Bus: Short turns                        Results                                        53 Steeles East (7%) and 41 Keele
+                                                                                       (7%).
+                                        There were 73 short turns in January,
+                                        a significant improvement from the             Action plan
+                                        same period last year (2,195), and
+                                        from last month (187). Our target of           We will continue to review and
+                                        1,590 short turns this period was              implement schedule changes to
+                                        met.                                           target high incident routes where
+                                                                                       increased traffic congestion has
+                                        Analysis                                       resulted in unreliable service and
+                                                                                       schedules that no longer reflect
+                                        The significant reduction in short             operating conditions.
+                                        turns for January continued to be
+                                        driven by increased management
+                                        oversight, focusing on alternate route
+                                        management techniques to minimize
+                                        the impact on customers. On routes
+                                        where schedules did not reflect
+Definition                              actual operating conditions, vehicles
+Total short turns per month. Includes   were allowed to operate late with a
+all seven days of service, night        reduced emphasis on schedule
+routes excluded.                        adherence and allowing full trips to
+                                        be completed.
+Contact
+James Ross,                             Short turns this period continued to
+Chief Operating Officer                 be mainly driven by increased traffic
+                                        congestion and weather.
+
+                                        The top five routes accounted for
+                                        approximately half of the short turns
+                                        in the period: 109 Ranee (14%), 35
+                                        Jane (14%), 24 Victoria Park (7%),
+
+
+                                                                     Toronto Transit Commission │ CEO’s Report │ March 2020   45
+Bus: Weekly service hours               Results
+
+                                        In the January 2020 Board Period,
+                                        152,220 bus weekly hours were
+                                        budgeted for service while 151,866
+                                        bus weekly hours were scheduled to
+                                        operate, which represents a variance
+                                        of 0.23%.
+
+                                        Of the 151,866 bus weekly hours
+                                        scheduled to operate, 151,439 hours
+                                        were actually delivered, which
+                                        represents a variance of -0.28%.
+
+Definition                              Analysis
+Service hours are calculated from the
+time a bus leaves a garage to the       Scheduled service hours are slightly
+time it returns to the garage.          lower than budgeted service hours
+Measured daily. Board Period total      due to a few construction projects
+calculated using a weekly average.      being delayed.
+
+Contact                                 Actual service hours are lower than
+Kathleen Llewellyn-Thomas,              scheduled service hours.
+Chief Customer Officer
+                                        Action plan
+
+                                        No action required at this time.
+
+
+
+
+                                                                     Toronto Transit Commission │ CEO’s Report │ March 2020   46
+Bus: Mean distance between                Results                                           filter design change due to
+failures (MDBF)                                                                             obsolescence.
+                                          The MDBF in January was 20,000
+                                          kilometres, exceeding the target of               Action Plan
+                                          12,000 kilometres.
+                                                                                            We continue to monitor the
+                                          Analysis                                          effectiveness of the winter
+                                                                                            preparedness program. Results so
+                                          The MDBF for the bus fleet remains                far are trending positively with record
+                                          high and above target. Recent                     low interruptions to service, however
+                                          vehicle procurement additions to the              this winter has been unusually mild.
+                                          fleet contribute to this high reliability.        We will continue to monitor fleet
+                                                                                            performance closely and will report
+                                          Another contributing factor is the                on lessons learned.
+                                          implementation of several key
+                                          reliability and retrofit programs.                We are in the process of procuring
+Definition                                Examples include: state of good                   parts for the spring seasonal program
+Total kilometres accumulated over         repair inspections, road call and                 based on the submitted bill of
+the entire fleet compared to the total    change off root cause analysis,                   materials. None of the parts are at
+number of chargeable mechanical           special seasonal preventive                       risk of short supply. Spring Seasonal
+road calls. Data included for all seven   maintenance programs, engine oil                  Standard Operating Procedure for
+days of service.                          analysis, engineering modifications               the Nova Hybrid buses has been
+                                          and upgrades to assets, and various               verified and in process for field
+Contact                                   other system specific programs                    validation, planned to be released
+Rich Wong                                 targeting high failure rate systems.              before February 28, 2020.
+Chief Vehicles Officer
+                                          Notable highlights of current                     We are in the testing phase of
+                                          engineering projects include ramp                 several VISION on road health
+                                          snow guard addition, front door                   monitoring reports that will enable us
+                                          sensitive edge sensors, forward                   to better predict and mitigate service
+                                          camera activation, idle shutdown                  interrupting failures related to
+                                          functionality, and auxiliary heater               complex systems such as the latest
+                                                                                            Cummins engines and associated
+
+
+                                                                          Toronto Transit Commission │ CEO’s Report │ March 2020   47
+exhaust after-treatment systems,
+electric and hybrid drive powertrain
+and controls. We are also reviewing
+proposals from firms providing
+predictive and prescriptive engine
+and exhaust after-treatment
+diagnostic services using VISION
+vehicle health monitoring data.
+
+
+
+
+                                       Toronto Transit Commission │ CEO’s Report │ March 2020   48
+Bus: Road calls and change                Results
+offs (RCCOs)
+                                          The average number of RCCOs in
+                                          January was 24 per day.
+
+                                          Analysis
+
+                                          Peak revenue service was 1635
+                                          buses per day, including Run-As-
+                                          Directed buses in January. The
+                                          average number of RCCOs per day
+                                          equates to 1.46% of service, below
+                                          the 1.50% target.
+
+                                          Action Plan
+
+                                          We continue to monitor and control
+                                          road calls via daily tracking, gap
+Definition                                analysis, reliability programs, and
+Average daily number of vehicle-          working closely with the
+equipment failures requiring a road       transportation department and
+call for service repair or a change off   service line contractor to look at
+to a repair facility for a replacement    opportunities to reduce road calls.
+vehicle. Monday to Friday data only.
+
+Contact
+Rich Wong,
+Chief Vehicles Officer
+
+
+
+
+                                                                      Toronto Transit Commission │ CEO’s Report │ March 2020   49
+Bus: Service availability             Results
+
+                                      The average number of buses
+                                      provided for a.m. peak service in
+                                      January was 1,635 per day or
+                                      101.0% of planned service, above
+                                      the target of 1,619 buses.
+
+                                      Analysis
+
+                                      The significant number of new bus
+                                      procurements from 2016 into period
+                                      12, 2019 (~950) has boosted fleet
+                                      performance and permitted a higher
+                                      number of vehicles available for
+Definition
+                                      service. The available vehicles are
+Daily average number of buses put
+                                      being utilized for training purposes
+into service (including RADs)
+                                      and permitting additional state of
+compared to the number of buses
+                                      good repair preventative
+scheduled for the a.m. peak period.
+                                      maintenance inspections.
+Data represents Monday to Friday
+only. Holidays excluded.
+                                      Action Plan
+Contact
+Rich Wong,                            We will continue to monitor and
+Chief Vehicles Officer                control all aspects of maintenance
+                                      that support continuous improvement
+                                      initiatives.
+
+
+
+
+                                                                  Toronto Transit Commission │ CEO’s Report │ March 2020   50
+Bus: Cleanliness                          Results                                        Starting in Q2 2020, the vehicle
+                                                                                         cleanliness score will be broken
+                                          The bus cleanliness audit score in             down into pre-service cleanliness
+                                          Q4 was 88.1%, which is below the               and in-service/post-service
+                                          target of 90%. The average score for           cleanliness. By breaking this out, the
+                                          2019 was 90%.                                  scores will provide a better indicator
+                                                                                         of TTC performance with respect to
+                                          Analysis                                       the cleaning of vehicles and of the
+                                                                                         condition of vehicles during and after
+                                                                                         service.
+                                          The performance score takes into
+                                          account pre-service, in-service and
+                                          post-service audit results. The pre-
+                                          service score was 97%. However,
+                                          this score was offset by the post-
+                                          service score, which was 81.3%.
+Definition                                Poor post-service scores are
+Average results of third party audit      attributed to winter weather
+conducted each quarter. Average of        conditions. Snow, salt and debris
+“prior,” “mid-day” and “end of service”   accumulate on the floor throughout
+results. Audits conducted weekdays        service.
+only, excluding holidays.
+                                          Action Plan
+Contact
+Rich Wong,                                We will be investigating the root
+Chief Vehicles Officer                    cause of the lower audit score for
+                                          wheel assemblies by reviewing audit
+                                          criteria, contractor performance and
+                                          other discovered contributing factors.
+                                          We will continue to closely monitor
+                                          and control cleaning contractor
+                                          performance.
+
+
+
+
+                                                                       Toronto Transit Commission │ CEO’s Report │ March 2020   51
+Wheel-Trans Services                    Results
+
+Wheel-Trans: On-time                    OTP in January increased by 3.5%
+performance (OTP)                       from the previous period to 93.9%,
+                                        and is 1.1% higher than the same
+                                        period in 2019.
+
+                                        Our 90% target was met.
+
+                                        Analysis
+
+                                        OTP increased due to the continued
+                                        focus on service adjustments and
+                                        vehicle lateness being monitored by
+                                        our dispatch team.
+
+                                        Action Plan
+
+                                        A daily plan is in place for consistent
+Definition                              service adjustments to keep OTP
+Measures on-time performance of all     above 90%.
+trips conducted by Wheel-Trans
+buses. Seven days a week, all time
+periods included. To be on time, the
+trip must arrive within 20 minutes of
+its scheduled arrival.
+
+Contact
+Kirsten Watson,
+Deputy Chief Executive Officer –
+Operations
+
+
+
+                                                                      Toronto Transit Commission │ CEO’s Report │ March 2020   52
+Wheel-Trans: Mean distance                Results                                        wheel functions while remaining in
+between failures (MDBF)                                                                  service, we have reprogrammed 53%
+                                          The January MDBF of 16,751                     of the second-generation fleet and
+                                          kilometres exceeded the target of              are aiming for a mid-March
+                                          12,000 kilometres. This is a marginal          completion.
+                                          increase compared to the same time
+                                          last year (16,264 kilometres).                 Engineering retrofit programs are
+                                                                                         underway on our ProMaster fleet to
+                                          Analysis                                       correct side ramp failures (85%
+                                                                                         complete) and water leaks (30%
+                                                                                         complete).
+                                          The Wheel-Trans fleet currently
+                                          consists of 128 ProMaster and 127
+                                          Friendly buses. Mechanical driveline
+                                          failures and diesel exhaust fumes
+                                          detected by operators continue to
+                                          account for the most road calls and
+                                          change-offs for the Friendly bus fleet.
+                                          Some water leaks and side ramp
+Definition                                issues have been experienced on the
+Total kilometres accumulated over         ProMaster bus fleet.
+the entire fleet compared to the total
+number of chargeable mechanical           Action Plan
+road calls. Data included for all seven
+days of service.
+                                          To help mitigate exhaust system
+                                          issues on the Friendly bus fleet, we
+Contact
+                                          continue to perform post repair
+Rich Wong,
+                                          exhaust system checks on all
+Chief Vehicles Officer
+                                          Friendly buses. A small pilot has just
+                                          begun on a new programing feature
+                                          for second-generation Friendly buses
+                                          that will allow the operator to preform
+                                          parked regens through the steering
+
+
+                                                                       Toronto Transit Commission │ CEO’s Report │ March 2020   53
+Wheel-Trans: Accommodated             Results
+service
+                                      The accommodated rate in January
+                                      was 99.9%. This is 0.9% higher than
+                                      our target, and consistent with the
+                                      same period last year.
+
+                                      Analysis
+
+                                      Our service delivery goal is to
+                                      provide every customer with a trip.
+                                      For the past 16 months, Wheel-Trans
+                                      has been able to maintain an
+                                      accommodation rate of 99.9% of all
+                                      trip requests.
+
+                                      Action Plan
+Definition                            As ridership grows and the Family of
+Accommodated rate is the              Services program expands, we will
+percentage of passengers requesting   continue to find scheduling
+Wheel-Trans services that are         efficiencies in order to maintain the
+actually provided trips by either a   high rate of accommodation.
+Wheel-Trans bus, accessible taxi or
+sedan taxi.
+
+Contact
+Kirsten Watson,
+Deputy Chief Executive Officer –
+Operations
+
+
+
+
+                                                                  Toronto Transit Commission │ CEO’s Report │ March 2020   54
+Wheel-Trans Contact Centre:          Results                                       been placed on call handling
+Average wait time                                                                  techniques and professionalism to
+                                     The average wait time in January              improve the customer experience.
+                                     was 3.6 minutes. This is 11.4
+                                     minutes below our target.
+
+                                     Analysis
+
+                                     January is historically less busy as
+                                     many schools, day programs and
+                                     offices are closed due to the holidays
+                                     in the first week. We have had
+                                     several weather contingency days
+                                     where trip bookings and times are
+                                     impacted as a result of inclement
+                                     weather. This, combined with
+                                     strategic scheduling of resources
+                                     has assisted in the favorable trend in
+                                     the average wait time numbers.
+Definition
+The average amount of time a         Action Plan
+customer waits in the queue before
+their call is answered.              With ongoing upgrades and
+                                     improvements to our self-booking
+Contact                              website, we expect our customers
+Kirsten Watson,                      will continue to take advantage of
+Deputy Chief Executive Officer –     this option to book their
+Operations                           trips. Supervisory staff monitor call
+                                     volumes daily to ensure the average
+                                     wait time for our customers remains
+                                     below our target. More focus has
+
+
+                                                                  Toronto Transit Commission │ CEO’s Report │ March 2020   55
+Station services                         Results                                       until then will be maintaining stations
+                                                                                       during winter months.
+                                         The station cleanliness audit score in
+Station cleanliness                      Q4 was 74.9%, a slight decrease of
+                                         0.82% from last quarter (75.7%). The
+                                         result was just below our target of
+                                         75%.
+
+
+                                         Analysis
+
+                                         Of 22 components that are scored,
+                                         two increased, eight remained the
+                                         same and 12 saw a slight decrease.
+
+                                         The top three scoring stations in Q4
+                                         were: York University (92.2%),
+                                         Pioneer Village (88.8%) and
+                                         Downsview Park (87.3%)
+
+                                         The bottom three scoring stations
+Definition
+                                         were: Yorkdale (67.5%), Dufferin
+Average results of a third party audit
+                                         (66.9%) and Dundas West (65.5%).
+conducted each quarter of all 75
+                                         Yorkdale has been impacted by
+stations. Audits are conducted
+                                         construction, while Dufferin and
+weekdays only, excluding holidays.
+                                         Dundas West saw slight
+                                         improvements for the second straight
+Contact
+                                         quarter.
+James Ross,
+Chief Operating Officer
+                                         Action Plan
+
+                                         Seasonal projects will start up again
+                                         near the end of Q1 2020. The focus
+
+                                                                      Toronto Transit Commission │ CEO’s Report │ March 2020   56
+Elevator availability                  Results
+
+                                       Elevator availability in January was
+                                       96.9%, below the target of 98%.
+                                       Performance marginally decreased
+                                       compared to December (97%).
+
+                                       Analysis
+
+                                       Ongoing elevator overhaul work at
+                                       Bathurst and Scarborough Centre
+                                       stations negatively impacted
+                                       performance in January.
+
+                                       Action Plan
+
+                                       The overhaul work is scheduled to
+                                       be completed by mid-March 2020.
+Definition
+Percentage of total available subway   We will continue performing
+elevator service hours during          preventative maintenance to meet
+subway revenue service in a given      reliability and availability targets.
+month.
+
+Contact
+Fort Monaco,
+Chief Infrastructure and Engineering
+Officer
+
+
+
+
+                                                                      Toronto Transit Commission │ CEO’s Report │ March 2020   57
+Escalator availability                 Results
+
+                                       Escalator availability in January was
+                                       97.3%, above the target of 97%.
+                                       Performance increased compared to
+                                       the previous month (96.5%).
+
+                                       Analysis
+
+                                       Escalator maintenance was
+                                       completed as planned and
+                                       scheduled.
+
+                                       Action Plan
+
+                                       We will continue performing
+                                       preventative maintenance to meet
+                                       reliability and availability targets.
+Definition
+Percentage of total available
+escalator service hours during
+subway revenue service in a given
+month.
+
+Contact
+Fort Monaco,
+Chief Infrastructure and Engineering
+Officer
+
+
+
+
+                                                                      Toronto Transit Commission │ CEO’s Report │ March 2020   58
+Fare gates equipped with               Results                                        are currently being implemented.
+PRESTO                                                                                These include:
+                                       Fare gate availability averaged
+                                       99.1% in January, which represents                 The program to replace the
+                                       a 0.29% increase from last month                    industrial computers in the fare
+                                       and an increase of 1.77% of the                     gates was completed in Q4 2019.
+                                       same time last year. Availability was               It is expected that S&B's second-
+                                       below the 99.5% target.                             generation industrial computer
+                                                                                           with a new Solid State Drive, will
+                                       Analysis                                            provide a number of
+                                                                                           improvements including:
+                                       This increase reflects the continued                Extending the hard drive
+                                       ongoing efforts by both TTC and                     capacity, improving and
+                                       Scheidt & Bachmann (S&B) to                         protecting the hard drive sectors,
+                                       address the hardware and software                   increasing the hard drive speed
+                                       issues with the fare gates. We                      (faster read/write – start-up time
+                                       expect performance to continue to                   will be improved), extending the
+                                       improve throughout 2020 with the                    data logging, and helping
+Definition                             current modification programmes in                  address USB disconnect issue
+Percentage of time fare gates are      place.                                              we are currently having with the
+available for use. Availability data                                                       fare gates.
+provided by manufacturer for 24        The issue related to the availability
+hours a day, seven days a week.        data has been addressed and the                    A software update was installed
+                                       data for the past three months has                  in late Q3 2019. This software
+Contact                                been corrected.                                     update has improved passage
+James Ross,                                                                                detection, leading to a more
+Chief Operating Officer                                                                    reliable interface for the
+                                       Action Plan
+                                                                                           customers; provided an upgrade
+                                                                                           to the motor control interface,
+                                       We continue to work with S&B to                     improving motor reliability; and
+                                       address ongoing hardware and                        resolved an ongoing issue with
+                                       software issues. A number of                        the card readers on the gates.
+                                       programs have been developed and
+
+
+                                                                     Toronto Transit Commission │ CEO’s Report │ March 2020   59
+   S&B development teams are
+    currently completing an in-depth
+    review of ongoing issues with the
+    fare gate motors. The final report
+    is still outstanding; steps are
+    being taken to implement some
+    of the fixes indicated in the initial
+    reports. Once the final report is
+    completed and the
+    recommendations are reviewed
+    an action plan will be developed
+    based on the findings.
+
+These plans will help to address the
+following issues: screen freezing,
+tap/no entry, card reader failures,
+motor and heater failures. We have
+additional software and hardware
+updates scheduled, which will add
+functionality and provide further fixes
+to know problems, improving gate
+availability for customers.
+
+
+
+
+                                            Toronto Transit Commission │ CEO’s Report │ March 2020   60
+PRESTO card readers                  Results                                        Note: Availability data from Metrolinx may
+                                                                                    be subject to inaccuracies, as indicated in
+                                                                                    previous updates and confirmed by the
+                                     PRESTO card reader availability                Auditor General's recent report. We are
+                                     averaged 99.30% in January, which              working with Metrolinx to improve the
+                                     represents an increase of 0.09%                methodology for determining availability,
+                                                                                    including the frequency at which the devices
+                                     from last month. Availability remains
+                                                                                    are polled for availability status. Technical
+                                     below the target of 99.99%.                    changes are also being developed to
+                                                                                    improve the reliability of card readers.
+                                                                                    Further updates will be provided.
+                                     Analysis
+
+                                     Metrolinx has enhanced their
+Definition                           backend monitoring capability to
+The total percentage of all PRESTO   remotely recover/resolve some
+card readers that are in working     device failures. This has resulted in
+order and available for customer     an increase in card reader
+use.                                 availability.
+
+PRESTO card readers are devices      Action Plan
+that are installed onboard TTC
+surface vehicles (buses and          Metrolinx continues to investigate the
+streetcars) and allow customers to   root cause of card readers freezing
+pay their fare by tapping on the     intermittently.
+device.
+
+Contact
+Kirsten Watson,
+Deputy Chief Executive Officer –
+Operations
+
+
+
+
+                                                                   Toronto Transit Commission │ CEO’s Report │ March 2020    61
+PRESTO Fare Vending                      Results                                        Note: Availability data from Metrolinx may
+                                                                                        be subject to inaccuracies, as indicated in
+Machines (FVM)                                                                          previous updates. We are working with
+                                         PRESTO FVM availability averaged               Metrolinx to improve the methodology for
+                                         98.87% in January, which represents            determining availability. Further updates will
+                                         an increase of 0.70% from the                  be provided.
+                                         previous month. Availability remains
+                                         above the target of 95.00%.
+
+                                         Analysis
+
+                                         Continued enhancements to remote
+                                         device monitoring and incident
+Definition                               management resulted in improved
+The average percentage of daily          availability.
+availability of PRESTO FVMs are
+based on duration of identified fault
+                                         Action Plan
+incidents to time of resolution. Cash
+collection incidents are currently not
+reflected in the calculation.            We will continue to monitor
+                                         availability.
+PRESTO FVMs allow customers to
+load funds onto their PRESTO cards
+via credit or debit payment, purchase
+new PRESTO cards, view balance
+and card history and activate any
+products purchased online. The
+FVMs are installed at station
+entrances.
+
+Contact
+Kirsten Watson,
+Deputy Chief Executive Officer –
+Operations
+
+
+                                                                       Toronto Transit Commission │ CEO’s Report │ March 2020     62
+PRESTO Self-Serve Reload                Results                                        Note: Availability data from Metrolinx may
+                                                                                       be subject to inaccuracies, as indicated in
+Machines (SSRM)                                                                        previous updates. We are working with
+                                        PRESTO SSRM availability                       Metrolinx to improve the methodology for
+                                        averaged 99.70% in January, which              determining availability. Further updates will
+                                        represents an increase of 0.01%                be provided.
+                                        from the previous month. Availability
+                                        remains above the target of 95.00%.
+
+                                        Analysis
+
+                                        The software update to address
+                                        incidents where the device
+                                        touchscreen freezes intermittently
+Definition                              has resulted in improved availability.
+The average percentage of daily         No incidents of device touchscreen
+PRESTO SSRM availability are            freezing occurred in January.
+based on duration of identified fault
+incidents to time of resolution.        Action Plan
+
+PRESTO SSRMs allow customers to         We will continue to monitor
+load funds onto their PRESTO cards      availability.
+via credit or debit payment. The
+device also allows customers to view
+their balance and card history, and
+activate any products purchased
+online. The SSRMs are installed at
+subway station entrances.
+
+Contact
+Kirsten Watson,
+Deputy Chief Executive Officer –
+Operations
+
+
+                                                                      Toronto Transit Commission │ CEO’s Report │ March 2020     63
+PRESTO Fares and Transfer                Results                                         Note: Availability data from Metrolinx may
+                                                                                         be subject to inaccuracies, as indicated in
+Machines (FTM)                                                                           previous updates and confirmed by the
+                                         PRESTO FTM availability averaged                Auditor General's recent report. We are
+                                         99.06% in January, which is an                  working with Metrolinx to improve the
+                                         increase 0.24% from the previous                methodology for determining availability. We
+                                                                                         are also in discussions with Metrolinx to
+                                         month. Availability remains above
+                                                                                         restore the debit/credit payment feature for
+                                         the target of 95.00%.                           new streetcars. Further updates will be
+                                                                                         provided.
+                                         Analysis
+
+                                         The increase in availability is
+                                         attributed to a decrease in a number
+                                         of device coin vault related issues.
+                                         Additional changes to the process for
+Definition                               scheduling streetcars for PRESTO
+The average percentage of daily          equipment maintenance have also
+availability of PRESTO FTMs are          been implemented, which has
+based on duration of identified fault    resulted in improved availability.
+incidents to time of resolution. Cash
+collection incidents are currently not
+reflected in the calculation.
+                                         Action Plan
+The FTMs are Single Ride Vending
+Machines (SRVMs), installed on the       Additional changes are planned to
+new TTC streetcars and at selected       align cash collection activities with
+streetcar stops. These allow             vehicles availability.
+customers to purchase Proof of
+Payment tickets.
+
+Contact
+Kirsten Watson,
+Deputy Chief Executive Officer –
+Operations
+
+
+                                                                        Toronto Transit Commission │ CEO’s Report │ March 2020   64
+For further information on TTC
+performance, projects and services,
+please visit ttc.ca
+
+
+
+
+                                      Toronto Transit Commission │ CEO’s Report │ March 2020   65
+Toronto Transit Commission │ CEO’s Report │ March 2020   66
+

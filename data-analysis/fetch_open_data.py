@@ -16,6 +16,19 @@ Licence – Toronto; OpenStreetMap, ODbL):
     hour, with average fare (City fees and HST included, tips excluded) and distance. Kept as weekday totals by time
     of day and trip distance (0.5 km bins).
   - TTC Subway Delay Data, 2019: every delay incident, with the gap it left between trains (copied whole).
+  - Motor Vehicle Collisions involving Killed or Seriously Injured Persons (Toronto Police Service): one row per
+    person in each collision; only the collisions that name the Gardiner or the DVP are kept (collisions.py).
+    `python3 data-analysis/fetch_open_data.py ksi` fetches only this.
+  - MTO Traffic Volumes 1988–2024 (Ontario Ministry of Transportation; Open Government Licence – Ontario): the AADT
+    of every provincial highway section. Only the 400-series sections inside the City of Toronto, 2015–2019, are
+    kept (collisions.py). `python3 data-analysis/fetch_open_data.py ksi` fetches this too.
+  - Fire Services Basic Incident Details, 2023 onward (Toronto Fire Services): the vehicle collisions on the 401, the
+    Gardiner and the DVP and the subway fire and rescue calls, 2023-2025. Major Crime Indicators (Toronto Police
+    Service): counts by premises and location type, 2019 and 2024, from its ArcGIS service (policing.py).
+    `python3 data-analysis/fetch_open_data.py policing` fetches only these.
+  - Traffic Volumes – the raw 15-minute counts, 1990–2004: every count of a 401 ramp (flow401.py) and the Gardiner's
+    2001 main-lane counts (hourly.py, trips.py), kept whole in sources/road-volumes/.
+    `python3 data-analysis/fetch_open_data.py svc` fetches only these (about 470 MB).
   - OpenStreetMap (via Overpass): TTC subway track (with tunnel and bridge tags), yards, stations, bus terminals
     and commuter lots; and, for the report's map (map.py), Lake Ontario's shoreline, the motorways and the City of
     Toronto's boundary. `python3 data-analysis/fetch_open_data.py map` fetches only the map backdrop.
@@ -54,6 +67,16 @@ URLS = {
                                                    "/download/nbhd_2021_census_profile_full_158model.xlsx",
     "ttc-subway-delay-2019.xlsx": CKAN + "/dataset/996cfe8d-fb35-40ce-b569-698d51fc683b/resource/1df6aace-fa16-40e9-a0d3-416a912bfaf1"
                                          "/download/ttc-subway-delay-data-2019.xlsx",
+    "mto-traffic-volumes.csv": "https://www.library.mto.gov.on.ca/SydneyPLUS/TechPubs/Theme.aspx?r=702797"
+                               "&f=files%2fTraffic_Volumes_1988-2024.csv&m=resource",
+    "tfs-incidents-2023-onward.csv": CKAN + "/datastore/dump/3f499c4a-258d-434b-9ec6-ebd5f980c1d0",
+    "ksi.csv": CKAN + "/dataset/73a8e475-9683-42e1-ac06-b8690dcba062/resource/b95f5270-4eb0-40c2-917d-37fb494328a1"
+                      "/download/motor-vehicle-collisions-with-ksi-data-4326.csv",
+    # the City's raw 15-minute counts behind svc_summary.csv, by five-year file
+    **{f"svc-raw-volume-{a}-{a + 4}.csv": CKAN + f"/dataset/7a0ac637-43da-4e42-a79c-6d8279e21d85/resource/{r}"
+                                              f"/download/svc_raw_data_volume_{a}_{a + 4}.csv"
+       for a, r in ((1990, "48d704d1-7b0c-4f45-9a9b-91070dbed939"), (1995, "73cb2759-23ed-45aa-bca6-6fbd87a6d3a1"),
+                    (2000, "26d88d9d-f465-451c-8ce2-1dc99581db3c"))},
 }
 OVERPASS = "https://maps.mail.ru/osm/tools/overpass/api/interpreter"  # an Overpass mirror (ODbL data)
 OSM_QUERY = """[out:json][timeout:180];
@@ -234,6 +257,114 @@ def uninhabited_land():
     print("uninhabited areas:", len(feats), "of", n, "elements; residential areas near the islands:", len(homes))
 
 
+def ksi_extract():
+    """The KSI rows (one per person involved) of every collision that names the Gardiner or the DVP in any of its
+    street fields, ramps and cross streets included; collisions.py decides which are on the corridors."""
+    names = re.compile(r"GARDINER|\\bFGX\\b|DON VALLEY P|\\bDVP\\b", re.I)
+    keep = ("collision_id", "accdate", "stname1", "stname2", "stname3", "acclass", "road_class", "latitude",
+            "longitude", "per_no", "road_user", "injury")
+    with open(fetch("ksi.csv", URLS["ksi.csv"]), encoding="utf-8") as f:
+        rows = [r for r in csv.DictReader(f) if any(names.search(r[k] or "") for k in ("stname1", "stname2", "stname3"))]
+    with open(OUT / "ksi-gardiner-dvp.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=keep, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(sorted(rows, key=lambda r: (r["accdate"], r["collision_id"], r["per_no"])))
+    print("KSI rows kept:", len(rows))
+
+    # MTO AADT: the provincial highways inside Toronto, by LHRS (each row is the section starting at its point).
+    # 401: Hwy 2 / Kingston Rd (near the Rouge) to Renforth Dr (the last row runs on to the Etobicoke Creek boundary);
+    # 400 and 404: to Steeles; 409; 427: south end to Steeles. The QEW's 1.5 km in Toronto is not in the file.
+    toronto = {"401": (47614, 47672), "400": (46795, 46815), "404": (48440, 48469), "409": (48980, 48990),
+               "427": (50205, 50355)}
+    with open(fetch("mto-traffic-volumes.csv", URLS["mto-traffic-volumes.csv"]), encoding="latin-1") as f:
+        rd = csv.DictReader(f)
+        rows = [r for r in rd if "2015" <= r["Year"] <= "2019" and not r["Hwy No Suffix"] and r["Hwy No"] in toronto
+                and r["LHRS"].isdigit() and toronto[r["Hwy No"]][0] <= int(r["LHRS"]) <= toronto[r["Hwy No"]][1]]
+    with open(OUT / "mto-aadt-toronto-2015-2019.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=["Year", "Hwy No", "LHRS", "Offset", "Description", "Length", "AADT"],
+                           extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+    print("MTO AADT rows kept:", len(rows))
+
+
+MCI_QUERY = ("https://services.arcgis.com/S9th0jAJ7bqgIRjw/arcgis/rest/services/Major_Crime_Indicators_Open_Data"
+             "/FeatureServer/0/query")
+# Toronto Fire incidents counted in policing.py: vehicle collisions and extrications whose location names the 401, the
+# Gardiner or the DVP (ramps included), and every fire or rescue call the dispatcher typed as a subway call.
+TFS_VEHICLE = ("62 - Vehicle Collision", "61 - Vehicle Extrication")
+TFS_ROADS = {"401": re.compile(r"\b401\b"), "Gardiner": re.compile(r"gardiner", re.I),
+             "DVP": re.compile(r"\bdvp\b|don valley p", re.I)}
+
+
+def policing_extract():
+    """Toronto Fire's incidents on the expressways and in the subway (2023-2025), and the Toronto Police's major crimes
+    by premises and location type (2019 and 2024), for policing.py."""
+    csv.field_size_limit(10 ** 9)
+    keep = ("INCIDENT_NUMBER", "Initial_CAD_Event_Type", "Final_Incident_Type", "Intersection", "TFS_Alarm_Time",
+            "Last_TFS_Unit_Clear_Time", "road")
+    rows = []
+    with open(fetch("tfs-incidents-2023-onward.csv", URLS["tfs-incidents-2023-onward.csv"]), encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if not "2023" <= r["TFS_Alarm_Time"][:4] <= "2025":
+                continue
+            if "subway" in r["Initial_CAD_Event_Type"].lower():
+                rows.append({**r, "road": "subway"})
+            elif r["Final_Incident_Type"] in TFS_VEHICLE:
+                road = next((k for k, p in TFS_ROADS.items() if p.search(r["Intersection"])), None)
+                if road:
+                    rows.append({**r, "road": road})
+    with open(OUT / "tfs-corridor-incidents-2023-2025.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=keep, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(sorted(rows, key=lambda r: r["TFS_Alarm_Time"]))
+    print("TFS incidents kept:", len(rows))
+
+    out = []
+    for year in (2019, 2024):
+        q = urllib.parse.urlencode({
+            "where": f"OCC_YEAR={year}", "groupByFieldsForStatistics": "PREMISES_TYPE,LOCATION_TYPE", "f": "json",
+            "outStatistics": json.dumps([{"statisticType": "count", "onStatisticField": "OBJECTID",
+                                          "outStatisticFieldName": "n"}])})
+        with urllib.request.urlopen(urllib.request.Request(f"{MCI_QUERY}?{q}", headers={"User-Agent": "Mozilla/5.0"}),
+                                    timeout=300) as r:
+            out += [{"year": year, **x["attributes"]} for x in json.load(r)["features"]]
+    with open(OUT / "tps-mci-by-location-2019-2024.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=["year", "PREMISES_TYPE", "LOCATION_TYPE", "n"])
+        w.writeheader()
+        w.writerows(sorted(out, key=lambda r: (r["year"], r["PREMISES_TYPE"] or "", r["LOCATION_TYPE"] or "")))
+    print("MCI groups kept:", len(out))
+
+
+# The Gardiner's 2001 mainline counts (express + collectors, both directions): at Islington (hourly.py's and trips.py's
+# hourly shape) and at the Humber.
+GARDINER_2001 = ("346025", "350924", "350894", "350742", "350910", "350912", "350914", "350916", "350920", "350922")
+
+
+def svc_raw_extract():
+    """The City's raw 15-minute counts (1990-2004) of every 401 ramp (flow401.py) and of the Gardiner's main lanes in
+    2001 (hourly.py, trips.py), into sources/road-volumes/."""
+    csv.field_size_limit(10 ** 9)
+    with open(fetch("svc_summary.csv", URLS["svc_summary.csv"]), encoding="utf-8") as f:
+        ramps = {r["count_id"] for r in csv.DictReader(f)
+                 if "401" in r["location_name"] and ":" not in r["location_name"] and "Ramp" in r["location_name"]}
+    want = {"toronto-svc-401-ramps-1990-2004-15min.csv": ramps,
+            "toronto-svc-gardiner-mainline-2001-15min.csv": set(GARDINER_2001)}
+    rows = {k: [] for k in want}
+    for name in sorted(n for n in URLS if n.startswith("svc-raw-volume-")):
+        with open(fetch(name, URLS[name]), encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                for k, ids in want.items():
+                    if r["count_id"] in ids:
+                        rows[k].append(r)
+    for k, rs in rows.items():
+        with open(ROOT / "sources" / "road-volumes" / k, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=list(rs[0]))
+            w.writeheader()
+            w.writerows(sorted(rs, key=lambda r: (int(r["count_id"]), r["time_start"], r["direction"], int(r["id"]))))
+        print(k, "rows kept:", len(rs))
+
+
 def main():
     csv.field_size_limit(10 ** 9)
     OUT.mkdir(parents=True, exist_ok=True)
@@ -328,11 +459,20 @@ def main():
         json.dump(osm, f, separators=(",", ":"))
     print("OSM elements:", len(osm["elements"]))
     map_backdrop()
+    ksi_extract()
+    policing_extract()
+    svc_raw_extract()
 
 
 if __name__ == "__main__":
     import sys
     if sys.argv[1:] == ["map"]:
         map_backdrop()
+    elif sys.argv[1:] == ["ksi"]:
+        ksi_extract()
+    elif sys.argv[1:] == ["policing"]:
+        policing_extract()
+    elif sys.argv[1:] == ["svc"]:
+        svc_raw_extract()
     else:
         main()

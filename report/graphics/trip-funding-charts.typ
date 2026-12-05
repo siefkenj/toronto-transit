@@ -6,6 +6,7 @@
 #import "../lib.typ": *
 #let d = output("model")
 #let RY = d.rider_year_trips
+#let ptrip(x) = usd(x / RY, dec: 2) // an amount per rider-year, in $ per one-way trip
 
 #let TF = d.trip_funding
 #let FA = d.fares
@@ -708,33 +709,33 @@
   P.foot
 }
 
-// Who pays for one year of commuting, corridor by corridor: shares of each all-in cost.
+// Who pays for one commuting trip, corridor by corridor: shares of each all-in cost, amounts per trip.
 #let split-chart(dfare: 0) = {
   let fund = fund.with(dfare: dfare)
   let fsh = fsh.with(dfare: dfare)
   let W = 290pt
-  charttitle([Who pays for one year of commuting], [Bar length = share of each corridor's all-in
-    cost · amounts in 2026 \$ per rider-year (#RY one-way trips)])
+  charttitle([Who pays for one commuting trip], [Bar length = share of each corridor's all-in cost ·
+    amounts in 2026 \$ per one-way trip])
   set align(left)
   v(8pt)
   let row(k) = {
     let F = fund(k)
     bar(
       (
-        (v: fsh(k, "direct"), fill: c-direct, name: "Your direct cost", val: usd(F.direct)),
+        (v: fsh(k, "direct"), fill: c-direct, name: "Your direct cost", val: ptrip(F.direct)),
         // a sliver too thin to label is named in the end label instead
         (
           v: fsh(k, "tax"),
           fill: c-tax,
           ..if fsh(k, "tax") >= 0.03 {
-            (name: "Your taxes", val: usd(F.tax))
+            (name: "Your taxes", val: ptrip(F.tax))
           },
         ),
         (
           v: fsh(k, "ext"),
           fill: c-ext,
           ..if fsh(k, "ext") >= 0.03 {
-            (name: "Outside money", val: usd(F.ext))
+            (name: "Outside money", val: ptrip(F.ext))
           },
         ),
       ).filter(p => p.v > 0),
@@ -745,10 +746,10 @@
     let F = fund(k)
     let small = (("tax", "taxes"), ("ext", "outside")).filter(((p, n)) => fsh(k, p) < 0.03)
     box(baseline: 30%, text(font: "Fira Sans", size: 7.5pt)[
-      *#usd(F.allin)* · #usd(F.allin / RY, dec: 2)/trip \
+      *#ptrip(F.allin)* a trip \
       #text(fill: luma(90))[#(
-        small.map(((p, n)) => n + " " + usd(F.at(p)))
-          + if F.road { ("+ " + usd(F.own) + " ownership",) } else { () }
+        small.map(((p, n)) => n + " " + ptrip(F.at(p)))
+          + if F.road { ("+ " + ptrip(F.own) + " ownership",) } else { () }
       ).join(" · ")]
     ])
   }
@@ -764,24 +765,22 @@
   )
 }
 
-// Who pays for one year of commuting, by subway and by expressway (each the use-weighted average of its two
-// corridors, as in funding-chart()), on one dollar scale so the bars compare directly. The rest of owning the car
+// Who pays for one commuting trip, by subway and by expressway (each the use-weighted average of its two
+// corridors, as in funding-chart()), on one dollar scale so the bars compare directly. Bars are drawn from the
+// rider-year amounts; labels and axis are per trip. The rest of owning the car
 // is a dotted box at the end of the expressway bar: also yours, but not in the totals.
 #let dollar-chart(dfare: 0) = {
   let SUB = fund-avg(("l1", "l2"), dfare: dfare)
-  charttitle([One year of commuting, in dollars], [2026 \$ per rider-year (#RY one-way trips),
-    historical basis · both bars drawn to the same scale · dotted = the rest of owning the car, not
-    in the totals])
+  charttitle([One commuting trip, in dollars], [2026 \$ per one-way trip, historical basis · both
+    bars drawn to the same scale · dotted = the rest of owning the car, not in the totals])
   set align(left)
   let lw = 64pt // row labels
   let ew = 126pt // room after the longest bar for its total
   let W = TW - lw - 6pt // the bars and their totals
   let top = calc.max(..(SUB, EXP).map(F => F.allin + F.own))
-  let step = 1000 // axis ticks
-  let vmax = calc.ceil(top / 500) * 500
   let sc = (W - ew - 3pt) / top
   // A segment too narrow for its label gets a short one above it, with a tick (bar's `above`).
-  let seg(v, fill, name) = (v: v, fill: fill, name: name, val: usd(v))
+  let seg(v, fill, name) = (v: v, fill: fill, name: name, val: ptrip(v))
   let row(F) = bar(
     (
       seg(F.direct, c-direct, "Your direct cost"),
@@ -798,7 +797,7 @@
             thickness: 1pt,
             tc: c-direct.darken(30%),
             name: "Owning the car",
-            val: usd(F.own),
+            val: ptrip(F.own),
           ),
         )
       },
@@ -806,18 +805,15 @@
     sc,
   )
   let endl(F) = box(baseline: 30%, text(font: "Fira Sans", size: 7.5pt)[
-    *#usd(F.allin)* · #usd(F.allin / RY, dec: 2)/trip#if F.road [
+    *#ptrip(F.allin)* a trip#if F.road [
       \
-      #text(fill: luma(90))[with the car: #usd(F.allin + F.own) · #usd(
-          (F.allin + F.own) / RY,
-          dec: 2,
-        )/trip]]
+      #text(fill: luma(90))[with the car: #ptrip(F.allin + F.own)]]
   ])
-  // a dollar axis under the bars
+  // a dollar axis under the bars, a tick for each dollar a trip
   let axis = box(width: W, height: 12pt, {
-    for t in range(0, vmax + 1, step: step).filter(t => t <= top) {
-      place(dx: t * sc, dy: 0pt, line(angle: 90deg, length: 3pt, stroke: 0.5pt + luma(120)))
-      place(dx: t * sc - 15pt, dy: 4pt, box(width: 30pt, align(center, text(
+    for t in range(0, calc.floor(top / RY) + 1) {
+      place(dx: t * RY * sc, dy: 0pt, line(angle: 90deg, length: 3pt, stroke: 0.5pt + luma(120)))
+      place(dx: t * RY * sc - 15pt, dy: 4pt, box(width: 30pt, align(center, text(
         font: "Fira Sans",
         6.5pt,
         fill: luma(90),

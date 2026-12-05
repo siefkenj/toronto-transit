@@ -190,6 +190,12 @@ wiki-line1:
   author: {name: "Wikipedia"}
   date: 2026-11-24
   url: {value: "https://en.wikipedia.org/wiki/Line_1_Yonge%E2%80%93University", date: 2026-11-28}
+wiki-toronto-rocket:
+  type: report
+  title: "Toronto Rocket"
+  author: {name: "Wikipedia"}
+  date: 2026-11-22
+  url: {value: "https://en.wikipedia.org/wiki/Toronto_Rocket", date: 2026-11-29}
 wiki-line2:
   type: report
   title: "Line 2 Bloor–Danforth"
@@ -535,6 +541,33 @@ mto-cvs-traffic-counts:
   author: {name: "Ontario Ministry of Transportation"}
   date: 2012
   url: {value: "https://icorridor-mto-on-ca.hub.arcgis.com/datasets/7882c0fdd4c54ca78ace56e0d7c7ea44_0/about", date: 2026-11-29}
+dmg-cordon-2001-appendix:
+  type: report
+  title: "2001 GTA Cordon Count: Transportation trends 1991–2001, technical appendix (part A)"
+  author: {name: "McCormick Rankin Corporation for the Ministry of Transportation, Ontario, et al."}
+  date: 2003-03
+  url: {value: "https://dmg.utoronto.ca/wp-content/uploads/2022/09/MRC_Cordon_TechAppend_PartA.pdf", date: 2026-12-04}
+ttc-subway-ridership-2019:
+  type: report
+  title: "Subway ridership, 2019"
+  genre: "Station usage by station"
+  author: {name: "Toronto Transit Commission"}
+  date: 2019
+  url: {value: "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/About-the-TTC/Projects-Landing-Page/Transit-Planning/TTCca---Subway-Ridership-2019.pdf", date: 2026-12-04}
+dmg-ccdrs:
+  type: report
+  title: "Cordon Count Data Retrieval System: Toronto, 1998 and 2016, subway passengers by 15 minutes"
+  genre: "Data set"
+  author: {name: "Data Management Group, University of Toronto"}
+  date: 2016
+  url: {value: "https://drs.dmg.utoronto.ca", date: 2026-12-05}
+dmg-tts-2016:
+  type: report
+  title: "Transportation Tomorrow Survey 2016: Transit trips by start time and links on the TTC subway"
+  genre: "Data set"
+  author: {name: "Data Management Group, University of Toronto"}
+  date: 2016
+  url: {value: "https://drs.dmg.utoronto.ca", date: 2026-12-05}
 ontario-cordon-2016:
   type: report
   title: "Cordon data: Directional traffic counts"
@@ -787,3 +820,184 @@ nrcan-cvs-2009:
   author: {name: "Natural Resources Canada"}
   date: 2009
   url: {value: "https://oee.nrcan.gc.ca/publications/statistics/cvs/2009/chapter1.cfm", date: 2026-11-29}
+
+# ---------- Collisions, injuries and health care ----------
+mto-orsar-2015:
+  type: report
+  title: "Ontario road safety annual report 2015"
+  author: {name: "Ontario Ministry of Transportation"}
+  date: 2021-11-18
+  url: {value: "https://files.ontario.ca/mto-3/mto-orsar-2015-en-2021-11-18.pdf", date: 2026-12-04}
+mto-orsar-2016:
+  type: report
+  title: "Ontario road safety annual report 2016"
+  author: {name: "Ontario Ministry of Transportation"}
+  date: 2021-11-18
+  url: {value: "https://files.ontario.ca/mto-3/mto-orsar-2016-en-2021-11-18.pdf", date: 2026-12-04}
+mto-orsar-2017:
+  type: report
+  title: "Ontario road safety annual report 2017"
+  author: {name: "Ontario Ministry of Transportation"}
+  date: 2021-11-18
+  url: {value: "https://files.ontario.ca/mto-1/mto-orsar-2017-en-2021-11-18.pdf", date: 2026-12-04}
+mto-orsar-2018:
+  type: report
+  title: "Ontario road safety annual report 2018"
+  author: {name: "Ontario Ministry of Transportation"}
+  date: 2021-11-18
+  url: {value: "https://files.ontario.ca/mto-2/mto-orsar-2018-en-2021-11-18.pdf", date: 2026-12-04}
+mto-orsar-2019:
+  type: report
+  title: "Ontario road safety annual report 2019"
+  author: {name: "Ontario Ministry of Transportation"}
+  date: 2022-08-09
+  url: {value: "https://files.ontario.ca/pdf-2_0/mto-orsar-final-2019-en-pdf-2022-08-09.pdf", date: 2026-12-04}
+mto-traffic-volumes:
+  type: report
+  title: "Traffic volumes 1988–2024"
+  genre: "Data set"
+  author: {name: "Ontario Ministry of Transportation"}
+  date: 2024
+  url: {value: "https://www.library.mto.gov.on.ca/SydneyPLUS/TechPubs/tvSplash.aspx", date: 2026-12-04}
+toronto-ksi:
+  type: report
+  title: "Motor vehicle collisions involving killed or seriously injured persons"
+  genre: "Data set"
+  author: {name: "Toronto Police Service"}
+  date: 2026
+  url: {value: "https://open.toronto.ca/dataset/motor-vehicle-collisions-involving-killed-or-seriously-injured-persons/", date: 2026-12-04}
+pho-cost-of-injury-ontario-2024:
+  type: report
+  title: "The cost of injury in Ontario"
+  author: {name: "Public Health Ontario"}
+  date: 2024-09
+  url: {value: "https://www.publichealthontario.ca/-/media/Documents/C/24/cost-of-injury-ontario.pdf", date: 2026-12-04}
+hsprn-mva-public-cost-2016:
+  type: report
+  title: "Cost of public health services for Ontario residents injured as a result of a motor vehicle accident"
+  author: ["Bai, Yu Qing", "Santos, Goncalo", "Wodchis, Walter P."]
+  organization: "Health System Performance Research Network"
+  date: 2016-01
+  url: {value: "https://hspn.ca/wp-content/uploads/2025/01/AHRQ-Cost-of-Public-Health-Services-for-Ontario-Residents-Injured-as-a-Result-of-a-Motor-Vehicle-Accident.pdf", date: 2026-12-04}
+marshall-2017-auto-insurance-review:
+  type: report
+  title: "Fair benefits fairly delivered: A review of the auto insurance system in Ontario"
+  author: "Marshall, David"
+  date: 2017-04-11
+  url: {value: "https://www.casact.org/sites/default/files/2021-03/6C_Marshall.pdf", date: 2026-12-04}
+ibc-hcdb-2026h1:
+  type: report
+  title: "Ontario Health Claims Database (HCDB) standard report 2026H1"
+  author: {name: "Insurance Bureau of Canada"}
+  date: 2026-09
+  url: {value: "https://a.storyblok.com/f/339220/x/8f21d92cec/hcdb-standard-report-2026h1.pdf", date: 2026-12-04}
+toronto-252552-paramedic-budget-2025:
+  type: report
+  title: "2025 budget notes: Toronto Paramedic Services"
+  author: {name: "City of Toronto"}
+  date: 2025
+  url: {value: "https://www.toronto.ca/legdocs/mmis/2025/bu/bgrd/backgroundfile-252552.pdf", date: 2026-12-04}
+ontario-health-insurance-act:
+  type: legislation
+  title: "Health Insurance Act, R.S.O. 1990, c. H.6"
+  author: {name: "Province of Ontario"}
+  url: {value: "https://www.ontario.ca/laws/statute/90h06", date: 2026-12-04}
+ontario-insurance-act:
+  type: legislation
+  title: "Insurance Act, R.S.O. 1990, c. I.8"
+  author: {name: "Province of Ontario"}
+  url: {value: "https://www.ontario.ca/laws/statute/90i08", date: 2026-12-04}
+ontario-reg-401-96:
+  type: legislation
+  title: "O. Reg. 401/96: Assessment of health system costs (Insurance Act)"
+  author: {name: "Province of Ontario"}
+  url: {value: "https://www.ontario.ca/laws/regulation/960401", date: 2026-12-04}
+ontario-reg-34-10-sabs:
+  type: legislation
+  title: "O. Reg. 34/10: Statutory accident benefits schedule (Insurance Act)"
+  author: {name: "Province of Ontario"}
+  url: {value: "https://www.ontario.ca/laws/regulation/100034", date: 2026-12-04}
+ttc-ped-business-case-2025:
+  type: report
+  title: "Platform edge door study: Business case"
+  author: {name: "AECOM Canada"}
+  organization: "Toronto Transit Commission"
+  date: 2025-03-28
+  url: {value: "https://www.toronto.ca/legdocs/mmis/2025/ttc/bgrd/backgroundfile-256342.pdf", date: 2026-12-04}
+ttc-ceo-report-2020-03:
+  type: report
+  title: "CEO's report: March 2020"
+  author: {name: "Toronto Transit Commission"}
+  date: 2020-03
+  url: {value: "https://www.ttc.ca/transparency-and-accountability/CEOs-Report/2020-CEOs-Report", date: 2026-12-04}
+ttc-2019-financial-statements:
+  type: report
+  title: "Draft consolidated financial statements of Toronto Transit Commission for the year ended December 31, 2019"
+  author: {name: "Toronto Transit Commission"}
+  date: 2020-06-17
+  url: {value: "https://www.toronto.ca/legdocs/mmis/2020/au/bgrd/backgroundfile-157416.pdf", date: 2026-12-04}
+ho-2021-subway-trauma:
+  type: article
+  title: "Subway-related trauma at a level 1 trauma centre in Toronto, Ontario"
+  author: ["Ho, Jordan", "Mansour, Muhammad", "Gomez, David"]
+  date: 2021-11-02
+  page-range: E588–E593
+  parent: {type: periodical, title: "Canadian Journal of Surgery", volume: 64, issue: 6}
+  serial-number: {doi: "10.1503/cjs.020219"}
+# Policing and fire response
+etr407-opp-2026:
+  type: web
+  title: "On Law Enforcement Appreciation Day, 407 ETR is celebrating its unique partnership with the Ontario Provincial Police that keeps millions of drivers safe every week"
+  author: {name: "407 ETR Concession Company"}
+  date: 2026-01-09
+  url: {value: "https://newsroom.407etr.com/2026-01-09-On-Law-Enforcement-Appreciation-Day,-407-ETR-is-celebrating-its-unique-partnership-with-the-Ontario-Provincial-Police-that-keeps-millions-of-drivers-safe-every-week", date: 2026-12-04}
+etr407-results-2019:
+  type: web
+  title: "407 International reports 2019 results"
+  author: {name: "407 International"}
+  date: 2020-02-19
+  url: {value: "https://newsroom.407etr.com/2020-02-19-407-International-Reports-2019-Results", date: 2026-12-05}
+toronto-tps-program-summary-2024:
+  type: report
+  title: "2024 program summary: Toronto Police Service"
+  author: {name: "City of Toronto"}
+  date: 2024
+  url: {value: "https://www.toronto.ca/wp-content/uploads/2024/04/976e-2024-Public-Book-Police-V1.pdf", date: 2026-12-04}
+toronto-tps-mci:
+  type: report
+  title: "Major crime indicators open data"
+  genre: "Data set"
+  author: {name: "Toronto Police Service"}
+  date: 2026
+  url: {value: "https://data.torontopolice.on.ca/datasets/TorontoPS::major-crime-indicators-open-data", date: 2026-12-05}
+ttc-254416-special-constable-2024:
+  type: report
+  title: "TTC Special Constable Service 2024 annual report"
+  author: {name: "Toronto Transit Commission"}
+  date: 2025-04-16
+  url: {value: "https://www.toronto.ca/legdocs/mmis/2025/ttc/bgrd/backgroundfile-254416.pdf", date: 2026-12-04}
+ttc-254417-special-constable-report-2024:
+  type: report
+  title: "Special Constable Service 2024 annual report"
+  author: {name: "Toronto Transit Commission"}
+  date: 2025-04-16
+  url: {value: "https://www.toronto.ca/legdocs/mmis/2025/ttc/bgrd/backgroundfile-254417.pdf", date: 2026-12-04}
+ttc-287330-safety-2026:
+  type: report
+  title: "Advancing safety on the TTC: 2026 focus areas"
+  author: {name: "Toronto Transit Commission"}
+  date: 2026-06-03
+  url: {value: "https://www.toronto.ca/legdocs/mmis/2026/ttc/bgrd/backgroundfile-287330.pdf", date: 2026-12-04}
+toronto-242354-fire-budget-2024:
+  type: report
+  title: "2024 budget notes: Toronto Fire Services"
+  author: {name: "City of Toronto"}
+  date: 2024
+  url: {value: "https://www.toronto.ca/legdocs/mmis/2024/bu/bgrd/backgroundfile-242354.pdf", date: 2026-12-04}
+toronto-tfs-incidents:
+  type: report
+  title: "Fire services basic incident details"
+  genre: "Data set"
+  author: {name: "Toronto Fire Services"}
+  date: 2026
+  url: {value: "https://open.toronto.ca/dataset/fire-services-emergency-incident-basic-detail/", date: 2026-12-04}

@@ -155,8 +155,8 @@ def read_output(name):
 # ---------------------------------------------------------------- road traffic by hour of an average weekday
 # MTO Commercial Vehicle Survey, modelled 2012 weekday hourly counts (sources/hourly/mto-cvs-hourly-401.json; field
 # descriptions in mto-cvs-field-descriptions.txt) at the two 401 stations nearest Toronto that have data: east of James
-# Snow Parkway, Milton (ON0032 EB, ON0033 WB) and east of Thickson Road, Whitby (ON0034 EB, ON0034W WB). hourly.py builds
-# each road's hourly flows from them; model.py weights its road speeds by them.
+# Snow Parkway, Milton (ON0032 EB, ON0033 WB) and east of Thickson Road, Whitby (ON0034 EB, ON0034W WB). flow401.py
+# starts the 401's flows from them at its ends; model.py weights its road speeds by them.
 _CVS = None
 
 def cvs_series(site, prefix="Tot_Veh"):
