@@ -68,6 +68,38 @@
   margin: 1rem 0;
 }
 
+/* ---------- definition lists (Typst's term lists), as in the PDF: the term in bold, its description running on from
+   it on the same line, and the lines after it hanging 2em in; a nested list starts at that indent ---------- */
+dl {
+  margin: 0.7rem 0;
+  padding-left: 2em;
+}
+dt {
+  float: left;
+  clear: left;
+  margin-left: -2em;
+  margin-right: 0.6em;
+  font-weight: 700;
+}
+dd {
+  margin: 0 0 0.5rem;
+}
+dd::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+dd > :first-child {
+  margin-top: 0;
+}
+/* a description that starts with a list (a term followed by its items): the list goes under the term, as in the PDF */
+dd > :is(ul, ol, dl):first-child {
+  clear: left;
+}
+dd > :last-child {
+  margin-bottom: 0;
+}
+
 /* ---------- references (Typst's bibliography): numbered (report/apa-numbered.csl), the number hanging in
    the margin; long URLs may break ---------- */
 section[role="doc-bibliography"] ul {
@@ -150,23 +182,40 @@ tbody tr:last-child td {
   border: none;
   background: #fff;
 }
+/* the page stays put under the viewer */
+html:has(.zoom[open]) {
+  overflow: hidden;
+}
 .zoom::backdrop {
   background: rgb(0 0 0 / 0.6);
 }
+/* The viewer's own pan and zoom (main.ts, setUpZoom) take every gesture, so the page itself never zooms or scrolls
+   under it. */
 .zoom-body {
-  cursor: zoom-out;
+  position: relative;
   width: 100%;
   height: 100%;
-  overflow: auto;
-  -webkit-overflow-scrolling: touch;
-  padding: 3rem 1rem 1rem;
-  touch-action: pan-x pan-y pinch-zoom;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  overscroll-behavior: contain;
+  cursor: zoom-out;
 }
+.zoom-body.zoomed {
+  cursor: grab;
+}
+.zoom-body.zoomed.dragging {
+  cursor: grabbing;
+}
+/* sized and placed by main.ts: fitted to the screen, then moved and scaled from its top-left corner */
 .zoom-body svg {
+  position: absolute;
+  top: 0;
+  left: 0;
   display: block;
-  width: max(100%, 52rem) !important;
-  height: auto !important;
-  margin: 0 auto;
+  max-width: none;
+  transform-origin: 0 0;
 }
 .zoom-close {
   position: fixed;

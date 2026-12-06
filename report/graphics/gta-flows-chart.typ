@@ -64,9 +64,9 @@
       (id: "rest", col: 1, fill: luma(170), name: "Rest of Ontario"),
       (id: "roads", col: 2, fill: luma(110), name: "Roads"),
       (id: "transit", col: 2, fill: luma(110), name: "Transit"),
-      (id: "hwys", col: 3, fill: hwy, name: [#corridor-icon(hwy)#h(0.25em)401 + Gardiner–DVP]),
+      (id: "hwys", col: 3, fill: hwy, name: cname(hwy)[401 + Gardiner–DVP]),
       (id: "oroads", col: 3, fill: luma(185), name: "Other roads"),
-      (id: "subs", col: 3, fill: ttc, name: [#corridor-icon(ttc)#h(0.25em)Lines 1 + 2]),
+      (id: "subs", col: 3, fill: ttc, name: cname(ttc)[Lines 1 + 2]),
       (id: "otransit", col: 3, fill: luma(185), name: "Other transit"),
     )
     let mlinks = (
@@ -101,8 +101,8 @@
       (id: "on", col: 0, fill: luma(90), name: "Ontario"),
       (id: "gta", col: 1, fill: luma(70), name: "The GTA"),
       (id: "rest", col: 1, fill: luma(170), name: "Rest of Ontario"),
-      (id: "hwys", col: 3, fill: hwy, name: [#corridor-icon(hwy)#h(0.25em)401 + Gardiner–DVP users]),
-      (id: "subs", col: 3, fill: ttc, name: [#corridor-icon(ttc)#h(0.25em)Lines 1 + 2 users]),
+      (id: "hwys", col: 3, fill: hwy, name: cname(hwy)[401 + Gardiner–DVP users]),
+      (id: "subs", col: 3, fill: ttc, name: cname(ttc)[Lines 1 + 2 users]),
       (id: "other", col: 3, fill: luma(185), name: "Other GTA residents"),
     )
     let plinks = (

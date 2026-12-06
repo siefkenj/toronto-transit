@@ -27,41 +27,204 @@ function addChartHints(root: ParentNode): void {
   }
 }
 
-/** A tap (or Enter) on a chart opens it full screen, where it can be pinch-zoomed and scrolled; another tap closes it.
+/** A tap (or Enter) on a chart opens it full screen, fitted to the screen whatever its shape. There it zooms (pinch,
+ * the mouse wheel or a trackpad pinch, double-tap or double-click, + and −) and pans (one finger, click-and-drag, the
+ * arrow keys), and never leaves the screen: a chart smaller than the screen stays centred, a larger one keeps its
+ * edges at the screen's. A tap or click without zooming in closes it, as do the Close button and Escape.
  * Returns the function that makes the charts in a piece of the page open it. */
 function setUpZoom(): (root: ParentNode) => void {
   const dialog = document.createElement("dialog");
   dialog.className = "zoom";
-  dialog.setAttribute("aria-label", "Chart");
+  dialog.setAttribute("aria-label", "Chart (drag to pan, pinch or scroll to zoom)");
   const close = document.createElement("button");
   close.className = "zoom-close";
   close.type = "button";
   close.textContent = "Close ✕";
-  const body = document.createElement("div");
-  body.className = "zoom-body";
-  dialog.append(close, body);
+  const stage = document.createElement("div");
+  stage.className = "zoom-body";
+  dialog.append(close, stage);
   document.body.append(dialog);
 
-  const shut = () => {
-    dialog.close();
-    body.replaceChildren();
+  const MAX = 8; // the most it zooms in, times the fitted size
+  const TAP = 8; // px a tap may move and still be a tap
+  let svg: SVGSVGElement | null = null;
+  let aspect = 1; // the chart's width / height
+  let baseW = 0; // its fitted size, px
+  let baseH = 0;
+  let s = 1; // zoom, times the fitted size
+  let x = 0; // its top-left corner in the stage, px
+  let y = 0;
+
+  const draw = () => {
+    if (svg) svg.style.transform = `translate(${x}px, ${y}px) scale(${s})`;
+    stage.classList.toggle("zoomed", s > 1.001);
   };
-  dialog.addEventListener("cancel", () => body.replaceChildren());
-  // A click or tap anywhere in the viewer (the chart, the space around it, or the close button) zooms back out;
-  // a swipe that scrolls the enlarged chart does not.
+  // Keep the chart on the screen: centred along a side it is shorter than, its edges at the screen's along a side it
+  // is longer than.
+  const clamp = () => {
+    const pad = 8;
+    const [vw, vh] = [stage.clientWidth, stage.clientHeight];
+    const [cw, ch] = [baseW * s, baseH * s];
+    x = cw <= vw - 2 * pad ? (vw - cw) / 2 : Math.min(pad, Math.max(vw - cw - pad, x));
+    y = ch <= vh - 2 * pad ? (vh - ch) / 2 : Math.min(pad, Math.max(vh - ch - pad, y));
+  };
+  // Fit the whole chart in the screen, below the Close button.
+  const fit = () => {
+    const top = close.offsetHeight + 16;
+    const [vw, vh] = [stage.clientWidth - 16, stage.clientHeight - top - 8];
+    baseW = Math.min(vw, vh * aspect);
+    baseH = baseW / aspect;
+    if (svg) Object.assign(svg.style, { width: `${baseW}px`, height: `${baseH}px` });
+    s = 1;
+    x = (stage.clientWidth - baseW) / 2;
+    y = top + (vh - baseH) / 2;
+    draw();
+  };
+  // Zoom by f about the point (px, py) of the stage, which stays where it is.
+  const zoomAt = (f: number, px: number, py: number) => {
+    const next = Math.min(MAX, Math.max(1, s * f));
+    x = px - ((px - x) * next) / s;
+    y = py - ((py - y) * next) / s;
+    s = next;
+    if (s === 1) fit();
+    else {
+      clamp();
+      draw();
+    }
+  };
+  const local = (e: { clientX: number; clientY: number }) => {
+    const r = stage.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  };
+
+  const shut = () => {
+    if (dialog.open) dialog.close();
+  };
+  dialog.addEventListener("close", () => {
+    clearTimeout(tapTimer);
+    stage.replaceChildren();
+    svg = null;
+  });
+  close.addEventListener("click", shut);
+
+  // Pointers: one drags, two pinch. A tap is one pointer that barely moved; a second tap soon after at the same
+  // place zooms in there (or back out); a lone tap while not zoomed in closes the viewer.
+  const pts = new Map<number, { x: number; y: number }>();
+  let downAt = { x: 0, y: 0 };
   let moved = false;
-  body.addEventListener("pointerdown", () => (moved = false));
-  body.addEventListener("scroll", () => (moved = true), { passive: true });
-  dialog.addEventListener("click", (event) => {
-    if (event.target === close || !moved) shut();
+  let multi = false;
+  let lastTap = { t: 0, x: 0, y: 0 };
+  let tapTimer = 0;
+  const pair = () => {
+    const [a, b] = [...pts.values()];
+    return { mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) || 1 };
+  };
+  let prev = { mx: 0, my: 0, d: 1 };
+  stage.addEventListener("pointerdown", (e) => {
+    if (e.button > 0) return;
+    stage.setPointerCapture(e.pointerId);
+    const p = local(e);
+    pts.set(e.pointerId, p);
+    if (pts.size === 1) {
+      downAt = p;
+      moved = false;
+      multi = false;
+    } else {
+      multi = true;
+      prev = pair();
+    }
+    stage.classList.toggle("dragging", true);
+  });
+  stage.addEventListener("pointermove", (e) => {
+    const old = pts.get(e.pointerId);
+    if (!old) return;
+    const p = local(e);
+    pts.set(e.pointerId, p);
+    if (Math.hypot(p.x - downAt.x, p.y - downAt.y) > TAP) moved = true;
+    if (pts.size === 1) {
+      x += p.x - old.x;
+      y += p.y - old.y;
+      clamp();
+      draw();
+    } else if (pts.size >= 2) {
+      const now = pair();
+      x += now.mx - prev.mx;
+      y += now.my - prev.my;
+      zoomAt(now.d / prev.d, now.mx, now.my);
+      prev = now;
+    }
+  });
+  const lift = (e: PointerEvent) => {
+    if (!pts.delete(e.pointerId)) return;
+    if (pts.size >= 2) prev = pair();
+    if (pts.size > 0) return;
+    stage.classList.toggle("dragging", false);
+    if (e.type !== "pointerup" || moved || multi) return;
+    const p = local(e);
+    const t = performance.now();
+    if (t - lastTap.t < 300 && Math.hypot(p.x - lastTap.x, p.y - lastTap.y) < 30) {
+      // a double tap: zoom in there, or back out
+      clearTimeout(tapTimer);
+      lastTap.t = 0;
+      if (s > 1.001) fit();
+      else zoomAt(2.5, p.x, p.y);
+      return;
+    }
+    lastTap = { t, x: p.x, y: p.y };
+    clearTimeout(tapTimer);
+    if (s <= 1.001) tapTimer = window.setTimeout(shut, 300);
+  };
+  stage.addEventListener("pointerup", lift);
+  stage.addEventListener("pointercancel", lift);
+  // The wheel (and a trackpad pinch, which browsers report as the wheel with Ctrl) zooms about the pointer.
+  stage.addEventListener(
+    "wheel",
+    (e) => {
+      e.preventDefault();
+      const p = local(e);
+      const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? stage.clientHeight : 1;
+      zoomAt(Math.exp(-e.deltaY * unit * (e.ctrlKey ? 0.01 : 0.002)), p.x, p.y);
+    },
+    { passive: false },
+  );
+  dialog.addEventListener("keydown", (e) => {
+    const [cx, cy] = [stage.clientWidth / 2, stage.clientHeight / 2];
+    const step = 60;
+    const keys: Record<string, () => void> = {
+      "+": () => zoomAt(1.5, cx, cy),
+      "=": () => zoomAt(1.5, cx, cy),
+      "-": () => zoomAt(1 / 1.5, cx, cy),
+      "0": fit,
+      ArrowLeft: () => (x += step),
+      ArrowRight: () => (x -= step),
+      ArrowUp: () => (y += step),
+      ArrowDown: () => (y -= step),
+    };
+    const act = keys[e.key];
+    if (!act) return;
+    e.preventDefault();
+    act();
+    if (e.key.startsWith("Arrow")) {
+      clamp();
+      draw();
+    }
+  });
+  // A turned phone or a resized window fits the chart again.
+  window.addEventListener("resize", () => {
+    if (dialog.open) fit();
   });
 
   const open = (frame: HTMLElement) => {
-    const svg = frame.querySelector("svg");
-    if (!svg) return;
-    body.replaceChildren(svg.cloneNode(true));
+    const original = frame.querySelector("svg");
+    if (!original) return;
+    svg = original.cloneNode(true) as SVGSVGElement;
+    const vb = svg.viewBox.baseVal;
+    const r = original.getBoundingClientRect();
+    aspect = vb && vb.width && vb.height ? vb.width / vb.height : r.width / r.height || 1;
+    stage.replaceChildren(svg);
+    pts.clear();
     dialog.showModal();
-    body.scrollTo(0, 0);
+    fit();
   };
 
   return (root) => {

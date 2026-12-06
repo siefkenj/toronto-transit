@@ -614,6 +614,11 @@
   // boxes: groups of bars in a row to enclose in a dotted, rounded box, each (row, ids, label); the label sits above
   // the box at its left
   boxes: (),
+  // head: what goes above the drawing, at its left edge (e.g. the panel's name and amounts); with head-from, a point
+  // in it to aim from and the height at which to start ((x, y, y-start) from its top left), a line runs from it to
+  // the first box's top, over the part that nothing above reaches, as thick arrows broken round the box's label
+  head: none,
+  head-from: none,
   bottom: 36pt, // room under the last row, for its labels
   // fit: the picture only as wide as what it draws (bars and labels), not W
   fit: false,
@@ -633,12 +638,17 @@
   let last-row = ys.len() - 1
   context {
     let pos = pos
+    // (a head: the rows moved down below it)
+    let head-h = if head == none { 0pt } else { measure(box(head)).height + 4pt }
+    let ys = ys.map(y => y + head-h)
     // what is drawn, and how far it reaches left and right (for `fit`)
     let out = []
     let (lo, hi) = (W, 0pt)
     let marks = ()
     let dh = (:)
     let share-labels = ()
+    let entries = () // where streams from the rows above enter a boxed row: (row, x)
+    let arrows = () // drawn once the left edge is known (the head's arrow starts under it)
     // a box's area: around its bars, `pad` out (its grey ground is drawn first, under everything; its outline later)
     let pad = 4pt
     let box-c = black // the boxes' outline and label: black, which nothing else in the chart is
@@ -695,6 +705,7 @@
         }
       }
       let xb = x0 + pos.at(l.to).y + pos.at(l.to).inn
+      if s.col < t.col and boxes.any(bx => bx.row == t.col and t.id in bx.ids) { entries.push((row: t.col, x: xb)) }
       pos.at(l.from).out += th
       pos.at(l.to).inn += th
       let dashed = l.at("dashed", default: false)
@@ -764,10 +775,21 @@
       ))
       let lab = block({
         set par(leading: 0.3em)
-        text(7pt, fill: box-c, bx.label)
+        text(7pt, fill: box-c, if head-from != none { align(center, bx.label) } else { bx.label })
       })
-      out += place(dx: a + 1pt, dy: y - measure(lab).height - 3pt, lab)
-      (lo, hi) = (calc.min(lo, a), calc.max(hi, z, a + 1pt + measure(lab).width))
+      let (lw_, lh) = (measure(lab).width, measure(lab).height)
+      if head-from != none and bx == boxes.first() {
+        // the part of the box's top that nothing above reaches: from its left edge to the first bar or stream
+        // above it
+        let above = nodes.filter(n => n.col < bx.row).map(n => x0 + pos.at(n.id).y)
+        let free-z = calc.min(z, ..above, ..entries.filter(e => e.row == bx.row).map(e => e.x)) - 3pt
+        // (placed at the end, with the arrows: where they start depends on the drawing's left edge)
+        (lo, hi) = (calc.min(lo, a), calc.max(hi, z))
+        arrows.push((lab: lab, lw: lw_, lh: lh, a: a, free-z: free-z, top: y))
+      } else {
+        out += place(dx: a + 1pt, dy: y - lh - 3pt, lab)
+        (lo, hi) = (calc.min(lo, a), calc.max(hi, z, a + 1pt + lw_))
+      }
     }
     // the width of a node's solid part: dashed add-ons sit at its right end
     let solid(id) = if nodes.find(n => n.id == id).at("dashed", default: false) { pos.at(id).h } else {
@@ -821,6 +843,13 @@
       }
       if wrapped != none {
         out += on-bar(wrapped)
+        continue
+      }
+      // (`lab-fit: true`: a name too big for its bar is shrunk to fit on it, with its amount, rather than put
+      // beside it)
+      if n.at("lab-fit", default: false) {
+        let k = calc.min((sw - 4pt) / m2.width, (jw - 2pt) / m2.height)
+        out += on-bar(scale(k * 100%, reflow: true, two))
         continue
       }
       // (`lab-hide: true`: a bar too narrow for its name goes unlabelled)
@@ -933,6 +962,55 @@
     }
     // (fit: a little room at each side, for the streams' curves)
     let (lo, hi) = if fit { (lo - 2pt, hi + 2pt) } else { (0pt, W) }
+    if head != none {
+      out += place(dx: lo, dy: 0pt, head)
+      hi = calc.max(hi, lo + measure(box(head)).width)
+    }
+    // a thick arrow from s to t, curved by the control points c1 and c2 (a cubic curve), with a filled head at t that
+    // points along the curve's end
+    let arrow-ink = box-c
+    let arrow(s, c1, c2, t) = {
+      let (dx, dy) = (t.at(0) - c2.at(0), t.at(1) - c2.at(1))
+      let n = calc.sqrt(calc.pow(dx.pt(), 2) + calc.pow(dy.pt(), 2))
+      let (ux, uy) = (dx.pt() / n, dy.pt() / n)
+      let (L, B) = (6, 3.6) // the head's length and half-width, pt
+      let base = (t.at(0) - ux * L * 1pt, t.at(1) - uy * L * 1pt)
+      place(curve(
+        stroke: (paint: arrow-ink, thickness: 2pt, cap: "round"),
+        curve.move(s),
+        curve.cubic(c1, c2, base),
+      ))
+      place(polygon(
+        fill: arrow-ink,
+        t,
+        (base.at(0) - uy * B * 1pt, base.at(1) + ux * B * 1pt),
+        (base.at(0) + uy * B * 1pt, base.at(1) - ux * B * 1pt),
+      ))
+    }
+    // one arrow from the amount (s) to the box's top (t), the label centred on it. t: the middle of the
+    // part of the box's top that nothing above reaches (from its left edge to free-z), but no further left than keeps
+    // the label right of the drawing's left edge
+    for ar in arrows {
+      let (cx, cy) = (lo + head-from.at(0), head-from.at(1))
+      // (the tip a little above the box's dotted outline)
+      let ty = ar.top - 3.5pt
+      let tx = calc.max((ar.a + ar.free-z) / 2, 2 * (lo + ar.lw / 2) - cx)
+      // the start: on the line from the aiming point, at the starting height
+      let sy = head-from.at(2)
+      let sx = cx + (tx - cx) * ((sy - cy) / (ty - cy))
+      // one arrow the whole way, a gentle S: it leaves the amount steeply, crosses over, and comes down onto the box
+      // straight, so that its head points into the box. The label sits over its middle on a white ground that hides
+      // the arrow behind it (the charts are always on white, the web page's included).
+      let (dx, dy) = (tx - sx, ty - sy)
+      let c1 = (sx + 0.25 * dx, sy + 0.4 * dy)
+      let c2 = (tx - 0.08 * dx, ty - 0.35 * dy)
+      out += arrow((sx, sy), c1, c2, (tx, ty))
+      // the curve's middle (a cubic's point halfway along: an eighth of each end and three eighths of each control)
+      let (mx, my) = ((sx + tx + 3 * (c1.at(0) + c2.at(0))) / 8, (sy + ty + 3 * (c1.at(1) + c2.at(1))) / 8)
+      let pad = 4pt
+      out += place(dx: mx - ar.lw / 2 - pad, dy: my - ar.lh / 2 - pad, box(fill: white, inset: pad, radius: 2pt, ar.lab))
+      hi = calc.max(hi, mx + ar.lw / 2 + pad)
+    }
     box(width: hi - lo, height: ys.last() + jw + bottom, place(dx: -lo, block(width: W, height: 100%, out)))
   }
 }

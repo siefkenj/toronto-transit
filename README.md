@@ -23,7 +23,9 @@ site/              the web page: build script, Vite config, TypeScript and CSS
 
 | Path | What it is |
 | --- | --- |
-| `report/toronto-transit-report.typ` | The report. |
+| `report/toronto-transit-report.typ` | The report: its title page, then each section in order. |
+| `report/sections/` | The report's text, one file per section (`01-corridors.typ` … `06-data.typ`) and appendix (`a1-takeaways.typ` … `a9-capital.typ`). Compile a file on its own to see and edit just that section, with its own number and the works it cites; references to other sections show as their label in grey. |
+| `report/preamble.typ` | What every section shares: the imports, the definitions used by more than one section, the report's title, names and date, and `standalone()`, the wrapper a section uses when compiled on its own. |
 | `report/disruptions-chart.typ` | A stand-alone chart of planned subway closures and slow zones, 2016–2026: the trips they affected, then how many there were and the hours of service they took. |
 | `report/references.yml` | The bibliography (Hayagriva YAML), cited with `@key` and listed by `report/apa-numbered.csl`: APA 7th edition with the entries numbered. A source with a local copy in `sources/` has that file's name as its key. |
 | `report/data.typ` | The analysis outputs the report reads, the short names its text uses for them (`L1`, `H`, `ptrip()` and so on) and number formatting. |
@@ -87,6 +89,7 @@ npm run data      # just the analysis (python3 data-analysis/run_all.py)
 
 Typst is run from the repository root with `--root .`, because the report reads `data-analysis/output/`:
 `typst compile --root . --ignore-system-fonts --font-path report/fonts report/toronto-transit-report.typ`.
+One section on its own: the same command with `report/sections/<file>.typ`.
 
 The web page uses Typst's experimental HTML export. Prose and tables become HTML, so they reflow on small
 screens. Each chart is drawn by Typst as an inline SVG, so it looks the same as in the PDF. On a phone, a chart

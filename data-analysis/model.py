@@ -79,12 +79,22 @@ pgt_operating = 91.6  # toronto-243004-gas-tax: PGT applied to TTC operating
 city_own_operating = conv_net_city - pgt_operating
 subway_share_of_opex = 0.36  # ASSUMPTION, range 0.32-0.40
 
-nonfare_operating = conv["expenses"] - conv["fares"]
+# The TTC's commuter lots (ttc-255188-commuter-parking-2025, 2024 actuals; costed with the parking, below): their
+# running costs are in the TTC's operating expenses and their fees in its ancillary revenue ("advertising, parking and
+# subway concessions": ttc-2024-budget-capital-plan). The lots are counted on their own (the subway's "Other", paid by
+# their fees and the City), so both come out of the TTC's totals before the subway's shares are taken.
+LOTS_COST_M, LOTS_REVENUE_M = 12.6, 7.7
+ttc_opex_M = conv["expenses"] - LOTS_COST_M  # the TTC's operating expenses, less the lots'
+ancillary_M = conv["ancillary"] - LOTS_REVENUE_M  # advertising, station concessions, third-party cost recoveries
+# Each line's ancillary revenue is the TTC's by the line's share of all boardings, as its fares are. What fares and
+# ancillary revenue leave is split as the TTC's public operating funding is: the City, the provincial gas tax, the
+# provincial New Deal and the TTC's reserves.
+public_operating = ttc_opex_M - conv["fares"] - ancillary_M
 op_share = {
-    "city": city_own_operating / nonfare_operating,
-    "prov_pgt": pgt_operating / nonfare_operating,
-    "prov_new_deal": conv["prov_new_deal"] / nonfare_operating,
-    "other": (conv["ancillary"] + conv["reserve"]) / nonfare_operating,
+    "city": (public_operating - pgt_operating - conv["prov_new_deal"] - conv["reserve"]) / public_operating,
+    "prov_pgt": pgt_operating / public_operating,
+    "prov_new_deal": conv["prov_new_deal"] / public_operating,
+    "reserve": conv["reserve"] / public_operating,
 }
 # ttc-2024-budget-capital-plan Table 6 (2024-2033)
 cap_share = {"city": 0.648, "prov": 0.116, "fed": 0.212, "other": 0.024}
@@ -274,8 +284,9 @@ def build_line(key, P, scale=None, all_scale=None):
     pkm = boardings * P["trip_km"]
     # less the TTC's Special Constables on the subway: policing is counted for no corridor (policing.py has all four)
     sc = SC_SUBWAY * P["opex_share"]
-    opex = conv["expenses"] * M * subway_share_of_opex * P["opex_share"] - sc
+    opex = ttc_opex_M * M * subway_share_of_opex * P["opex_share"] - sc
     fares = conv["fares"] * M * all_scale * boardings / (all_boardings * all_scale)
+    ancillary = ancillary_M * M * boardings / all_boardings  # (as the fares)
     trains = P["trains_cost"] / 40
     atc = P["atc_cost"] / 25
     other = subway_sogr * P["opex_share"]
@@ -290,7 +301,7 @@ def build_line(key, P, scale=None, all_scale=None):
     # who pays: the Special Constables from the TTC's operating funds (as its other operating costs), the Toronto
     # Police and Toronto Fire by the City, health care by Ontario
     oth_pay = {k: sc * v for k, v in (("city", op_share["city"]), ("prov", op_share["prov_pgt"] + op_share["prov_new_deal"]),
-                                      ("other", op_share["other"]))}
+                                      ("other", op_share["reserve"]))}
     oth_pay["city"] += oth["police"] - sc + oth["fire"]
     oth_pay["prov"] = oth_pay.get("prov", 0.0) + oth["health"]
     segs = [(lab, yr, nom, nom * con2024(yr), split) for lab, yr, nom, split in P["segments"]]
@@ -300,15 +311,17 @@ def build_line(key, P, scale=None, all_scale=None):
 
     # who pays
     op_sub = opex - fares
+    op_pub = op_sub - ancillary  # what fares and ancillary revenue leave
     keys = ["riders", "city", "prov", "fed", "other"]
     detail = {
-        "op_city": op_sub * op_share["city"],
-        "op_pgt": op_sub * op_share["prov_pgt"],
-        "op_new_deal": op_sub * op_share["prov_new_deal"],
-        "op_other": op_sub * op_share["other"],
-        # split of op_other: TTC's own non-fare revenue (advertising, parking, rents) vs. its reserves (public money)
-        "op_ancillary": op_sub * conv["ancillary"] / nonfare_operating,
-        "op_reserve": op_sub * conv["reserve"] / nonfare_operating,
+        "op_city": op_pub * op_share["city"],
+        "op_pgt": op_pub * op_share["prov_pgt"],
+        "op_new_deal": op_pub * op_share["prov_new_deal"],
+        # op_other: the TTC's own non-fare revenue (advertising, station concessions, cost recoveries) and its
+        # reserves (public money)
+        "op_other": ancillary + op_pub * op_share["reserve"],
+        "op_ancillary": ancillary,
+        "op_reserve": op_pub * op_share["reserve"],
     }
     cap = {k: 0.0 for k in keys}
     for amount, split in ((trains, P["trains_split"]), (atc, P["atc_split"]), (other, None)):
@@ -402,7 +415,7 @@ def build_line(key, P, scale=None, all_scale=None):
 
     # sensitivity
     k = TRIPS_PER_RIDER_YEAR / boardings
-    E = conv["expenses"] * M
+    E = ttc_opex_M * M
     s_lo = E * 0.32 * (P["opex_share"] - 0.04) - sc + renewal * 0.75 + amort_hist + oth_all
     s_hi = E * 0.40 * (P["opex_share"] + 0.04) - sc + renewal * 1.22 + amort_hist + oth_all
     L["sens"] = {
@@ -995,8 +1008,8 @@ for key in ("h401", "gdvp"):
 # operating costs $12.6 M (TPA operation $4.2 M, Hydro One licences $8.3 M, taxes $0.1 M); parking revenue $7.7 M.
 # Land the City owns under its lots (≈2,900 of the spaces are on Hydro One land, already paid through licences), at an
 # assumed $4 M per acre and 145 spaces per acre, 3% a year (grade D), is left out like all other land; shown for reference.
-lots_cash = 12.6e6
-lots_revenue = 7.7e6
+lots_cash = LOTS_COST_M * M
+lots_revenue = LOTS_REVENUE_M * M
 lots_land = (12043 - 2900) * 4e6 / 145 * 0.03
 lots_total = lots_cash
 sub_boardings_base = subway_boardings * SUBWAY_SCALE
