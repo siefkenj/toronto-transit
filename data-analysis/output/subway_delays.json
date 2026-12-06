@@ -8,14 +8,14 @@
   ]
  },
  "l1": {
-  "incidents": 7415,
-  "delay_min": 23046.0,
-  "extra_wait_min_per_trip": 0.49711699449714036
+  "incidents": 9275,
+  "delay_min": 23198.0,
+  "extra_wait_min_per_trip": 0.5007693771221259
  },
  "l2": {
-  "incidents": 6479,
-  "delay_min": 17222.0,
-  "extra_wait_min_per_trip": 0.30493911719939754
+  "incidents": 8200,
+  "delay_min": 17340.0,
+  "extra_wait_min_per_trip": 0.30577391406159177
  },
  "interval_min": 3.5,
  "service_min_per_dir": 427050.0

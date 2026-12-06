@@ -1,0 +1,152 @@
+{
+ "_meta": {
+  "name": "subway_trips",
+  "script": "data-analysis/subway_trips.py",
+  "description": "Each subway line's average trip, fitted to the riders the TTC counted crossing the Central Area cordon.",
+  "reads": [
+   "sources/hourly/",
+   "sources/station-usage/",
+   "sources/opendata/"
+  ]
+ },
+ "length_km": {
+  "l1": 38.4,
+  "l2": 26.2
+ },
+ "screens": {
+  "north": {
+   "line": "l1",
+   "counted": 332122.77383734897,
+   "trip_km": 5.948652495832703
+  },
+  "don": {
+   "line": "l2",
+   "counted": 175616.56817262326,
+   "trip_km": 6.029284820475084
+  },
+  "bathurst_e": {
+   "line": "l2",
+   "counted": 206816.86654659105,
+   "trip_km": 6.3321028954921355
+  },
+  "bathurst_w": {
+   "line": "l2",
+   "counted": 206816.86654659105,
+   "trip_km": 6.728865040232915
+  }
+ },
+ "peaks": {
+  "l1_bloor_yonge_sb": {
+   "line": "l1",
+   "label": "Line 1 southbound below Bloor-Yonge",
+   "counted": 29000,
+   "modelled": 27525.73541883915,
+   "implied_trip_km": 6.288190582489109,
+   "reached": true,
+   "peak_share": 0.09036417362543715
+  },
+  "l2_into_yonge_wb": {
+   "line": "l2",
+   "label": "Line 2 westbound into Bloor-Yonge",
+   "counted": 22200,
+   "modelled": 23634.533852606743,
+   "implied_trip_km": 6.203596558448372,
+   "reached": true,
+   "peak_share": 0.11124235146650277
+  },
+  "l2_into_st_george_eb": {
+   "line": "l2",
+   "label": "Line 2 eastbound into St George",
+   "counted": 22500,
+   "modelled": 14372.05610148024,
+   "implied_trip_km": 9.15353269343572,
+   "reached": true,
+   "peak_share": 0.062780179473781
+  }
+ },
+ "tts_scaled": {
+  "l1": {
+   "weights": {
+    "0600-0859": 0.6162576405740542,
+    "0900-1459": 1.3168091738396865,
+    "1500-1859": 0.7964065338222588,
+    "1900-2759": 1.0985574725124032
+   },
+   "scaled_trips": 646647.4073159344,
+   "usage_trips": 857693.5,
+   "rest": 211046.09268406557,
+   "scaled_km": 6.471816867998474,
+   "non_crossing_km": 2.764857615478969,
+   "trip_km": 5.559673700324607,
+   "trip_km_low": 5.125408658219761
+  },
+  "l2": {
+   "weights": {
+    "0600-0859": 0.6692720166609173,
+    "0900-1459": 1.3088536327979052,
+    "1500-1859": 0.8596333469368517,
+    "1900-2759": 1.387442926304877
+   },
+   "scaled_trips": 472889.7450588045,
+   "usage_trips": 559017.5,
+   "rest": 86127.75494119548,
+   "scaled_km": 7.468701463349825,
+   "non_crossing_km": 3.621843649476458,
+   "trip_km": 6.876016570503165,
+   "trip_km_low": 6.472069453755945
+  }
+ },
+ "l1": {
+  "trip_km": 5.754163098078655,
+  "fit_km": 5.948652495832703,
+  "survey_km": 5.559673700324607,
+  "stations": 38,
+  "weekday_trips": 857693.5
+ },
+ "l2": {
+  "trip_km": 6.577950482335984,
+  "fit_km": 6.279884394168804,
+  "survey_km": 6.876016570503165,
+  "stations": 31,
+  "weekday_trips": 559017.5
+ },
+ "tts": {
+  "journeys": 1009947.0,
+  "line_trips": {
+   "l1": 749025.0,
+   "l2": 497731.0
+  },
+  "changes": 253182.0,
+  "change_share": 0.2030726140479773,
+  "trip_km": {
+   "l1": 6.537598528906719,
+   "l2": 7.6194778153627745
+  },
+  "crossings": {
+   "north": 385934.0,
+   "don": 199602.0,
+   "bathurst_e": 216582.0,
+   "bathurst_w": 209790.0
+  }
+ },
+ "transfers": {
+  "bound_by_station": {
+   "Bloor-Yonge": 208626,
+   "St George": 124275,
+   "Spadina": 16731
+  },
+  "bound": 349632,
+  "tts_share": 0.2030726140479773,
+  "tts_overstates_cordon": {
+   "north": 1.330608182622688,
+   "don": 1.2765273247490143,
+   "bathurst_e": 1.176161932539698,
+   "bathurst_w": 1.1392775568953246
+  },
+  "weekday": [
+   216213.31499214433,
+   287695.206120524,
+   349632
+  ]
+ }
+}

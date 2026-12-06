@@ -8,7 +8,10 @@ count at the platforms, so a trip that changes lines counts on each), spread ove
 2016 cordon count at the line's screenlines, counted by the hour from 6 a.m. to 8 p.m. (hourly.py; Line 1: the
 Central Area cordon north, both branches; Line 2: the cordon east at the Don and west at Bathurst, averaged). After
 8 p.m. the hours to closing are hourly.py's estimate (8-9 p.m. from the 1998 count's fall at the same screenline,
-later hours falling like the TTS 2016's subway trips by start hour).
+later hours falling like the TTS 2016's subway trips by start hour). Each pair counts a trip on both of its
+corridors once (linked_trips.py): the two lines' trips added × the share that are not the second half of a change
+between them, and the two expressways' × the share that are not the second half of a drive between the DVP and the
+401 (or the Gardiner and the 401 by way of Hwy 427).
     A check on the shape, the station model: trips between each pair of a line's stations by a doubly constrained
     gravity model on their usage and distance (OpenStreetMap station positions), its distance decay set so the mean
     trip is the line's average trip (model.py). Its daily load on Line 1 southbound from Bloor-Yonge to Wellesley,
@@ -34,6 +37,7 @@ import math
 from common import cvs_series, read_output, write_output
 
 M = read_output("model")
+LJ = read_output("linked_trips")
 HR = read_output("hourly")
 FLOW = read_output("flow401")
 HOURS = range(24)
@@ -53,9 +57,7 @@ def norm(xs):
 
 
 # ================================================================ subways
-usage = {"1": [], "2": []}
-for r in csv.DictReader(open("sources/station-usage/ttc-subway-station-usage-2019.csv")):
-    usage[r["line"]].append((r["station"], int(r["usage"])))
+from subway_trips import gravity, positions, usage  # noqa: E402
 
 
 # ---------------------------------------------------------------- the cordon's two-way shape at each screenline
@@ -81,73 +83,21 @@ PROF = {"north": screen("l1"), "don": screen("l2"), "bathurst": screen("l2_west"
 
 
 # ---------------------------------------------------------------- the station model (the peak-hour factor)
-OSM = json.load(open("sources/opendata/osm-ttc-subway.json"))["elements"]
-NODES = [e for e in OSM if e["type"] == "node" and "name" in e.get("tags", {})]
-# OSM's names where they differ (TMU = Dundas, Cedarvale = Eglinton West)
-ALIAS = {"Dundas": ["TMU", "Dundas"], "Eglinton West": ["Cedarvale", "Eglinton West"],
-         "Vaughan Metropolitan Centre": ["Vaughan Metropolitan Centre", "Vaughan Metro Centre"]}
-
-
-def hav(a, b):
-    p1, p2 = math.radians(a[0]), math.radians(b[0])
-    dp, dl = p2 - p1, math.radians(b[1] - a[1])
-    return 2 * 6371.0 * math.asin(math.sqrt(math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2))
-
-
-def coord(name, near=None):
-    names = ALIAS.get(name, [name])
-    want = [n.replace("St ", "St. ") for n in names] + names
-    cands = [e for e in NODES if e["tags"]["name"] in want]
-    if near and len(cands) > 1:  # a station with two lines' platforms: the one nearest the line's previous station
-        cands.sort(key=lambda e: hav((e["lat"], e["lon"]), near))
-    return (cands[0]["lat"], cands[0]["lon"])
-
-
-def positions(line, key):
-    """km along the line: straight lines between stations, scaled to the route length (model.py)."""
-    pts, prev = [], None
-    for name, _ in usage[line]:
-        prev = coord(name, prev)
-        pts.append(prev)
-    x = [0.0]
-    for a, b in zip(pts, pts[1:]):
-        x.append(x[-1] + hav(a, b))
-    return [v * M[key]["length_km"] / x[-1] for v in x]
-
-
-def gravity(P, x, mean_km):
-    """T_ij = a_i b_j P_i P_j exp(-beta |x_i - x_j|), beta set so the mean trip is mean_km (beta < 0 favours long
-    trips, where popularity alone gives trips shorter than the line's average)."""
-    n = len(P)
-
-    def solve(beta):
-        f = [[0.0 if i == j else math.exp(-beta * abs(x[i] - x[j])) for j in range(n)] for i in range(n)]
-        a, b = [1.0] * n, [1.0] * n
-        for _ in range(200):
-            a = [1 / sum(b[j] * P[j] * f[i][j] for j in range(n)) for i in range(n)]
-            b = [1 / sum(a[i] * P[i] * f[i][j] for i in range(n)) for j in range(n)]
-        T = [[a[i] * b[j] * P[i] * P[j] * f[i][j] for j in range(n)] for i in range(n)]
-        return T, sum(T[i][j] * abs(x[i] - x[j]) for i in range(n) for j in range(n)) / sum(map(sum, T))
-
-    lo, hi = -1.0, 2.0
-    for _ in range(60):
-        mid = (lo + hi) / 2
-        lo, hi = (mid, hi) if solve(mid)[1] > mean_km else (lo, mid)
-    return solve((lo + hi) / 2)[0]
+# subway_trips.py: the station positions and the doubly constrained gravity model
 
 
 # Line 1 southbound, Bloor-Yonge -> Wellesley: its daily load (trips from north of Bloor-Yonge to south of it) × the
 # north cordon's inbound share in its busiest a.m. hour, against the TTC's counted peak hour there.
 names1 = [s for s, _ in usage["1"]]
-T1 = gravity([u / 2 for _, u in usage["1"]], positions("1", "l1"), M["l1"]["trip_km"])
+T1 = gravity([u / 2 for _, u in usage["1"]], positions("l1"), M["l1"]["trip_km"])
 k = names1.index("Bloor-Yonge")
 n = len(names1)
 two_way = (sum(T1[i][j] for i in range(k + 1) for j in range(k + 1, n))
            + sum(T1[i][j] for i in range(k + 1, n) for j in range(k + 1)))
-# The model's hour would need every train at crush load: a six-car Toronto Rocket holds 1,458 (wiki-toronto-rocket),
-# × the 25.5 trains an hour Line 1 is scheduled for (model.py). The cordon's own busiest hour entering downtown on
-# both branches (hourly.py) is in line with the TTC's count, so the model's load on the stretch is taken to be high
-# and is not used to adjust the counted hours.
+# Each line's average trip is fitted to the cordon's daily count (subway_trips.py), so the model's hour here is a check
+# on the trip length and the hourly shape together, not an independent count. It is not used to adjust the counted
+# hours. For scale: a six-car Toronto Rocket at crush load holds 1,458 (wiki-toronto-rocket), × the 25.5 trains an hour
+# Line 1 is scheduled for (model.py).
 CRUSH_TRAIN = 1458
 CHECK = {"modelled": two_way * max(PROF["north"]["in"][6:9]), "ttc": M["l1"]["peak_riders"],
          "crush_train": CRUSH_TRAIN, "crush_hour": CRUSH_TRAIN * 25.5,
@@ -286,13 +236,17 @@ def summary(C):
             "busiest_hour": max(HOURS, key=lambda h: hourly[h]), "busiest_hour_trips": max(hourly), "day_check": area}
 
 
-def together(*Cs):
+def together(*Cs, k=1.0):
+    """The corridors' trips added hour by hour, × k (the share of their trips that are not the second half of a trip on
+    both, so each such trip counts once)."""
     people = [series(C)[0] for C in Cs]
     est = [series(C)[1] for C in Cs]
     p = people[0]
     e = est[0]
     for q, r in zip(people[1:], est[1:]):
         p, e = plus(p, q), plus(e, r)
+    p = [None if v is None else v * k for v in p]
+    e = [None if v is None else v * k for v in e] if e else e
     return {"trips": p, "est": e, "peak": smooth_peak(p, e)}
 
 
@@ -311,18 +265,23 @@ alt = [summary(H401[v])["peak"] for v in H401]
 out["h401"]["peak_range"] = [min(alt), max(alt)]
 alt = [summary(G)["peak"] for G in GDVP.values()]
 out["gdvp"]["peak_range"] = [min(alt), max(alt)]
-out["subways"] = together(SUB["l1"]["cordon"], SUB["l2"]["cordon"])
-alt = [together(a, b)["peak"] for a in SUB["l1"].values() for b in SUB["l2"].values()]
+# Each pair together: a trip on both of its corridors once (linked_trips.py), the same share at every hour
+PB = LJ["subways"]["share"][1]
+EB = LJ["expressways"]["share"][1]
+out["subways"] = together(SUB["l1"]["cordon"], SUB["l2"]["cordon"], k=PB)
+alt = [together(a, b, k=PB)["peak"] for a in SUB["l1"].values() for b in SUB["l2"].values()]
 out["subways"]["peak_range"] = [min(alt), max(alt)]
-out["subways"]["day"] = out["l1"]["day"] + out["l2"]["day"]
-out["expressways"] = together(H401["blend"], GDVP["islington"])
-alt = [together(H, G)["peak"] for H in H401.values() for G in GDVP.values()]
+out["subways"]["day"] = (out["l1"]["day"] + out["l2"]["day"]) * PB
+out["subways"]["people_per_boarding"] = PB
+out["expressways"] = together(H401["blend"], GDVP["islington"], k=EB)
+alt = [together(H, G, k=EB)["peak"] for H in H401.values() for G in GDVP.values()]
 out["expressways"]["peak_range"] = [min(alt), max(alt)]
-out["expressways"]["day"] = out["h401"]["day"] + out["gdvp"]["day"]
+out["expressways"]["day"] = (out["h401"]["day"] + out["gdvp"]["day"]) * EB
+out["expressways"]["people_per_trip"] = EB
 out["subway_closed"] = CLOSED
 out["peak_check"] = CHECK
 write_output("trips", out, doc=__doc__,
-             reads=["model", "hourly", "flow401", "sources/station-usage/", "sources/hourly/", "sources/opendata/"])
+             reads=["model", "linked_trips", "subway_trips", "hourly", "flow401", "sources/station-usage/", "sources/hourly/", "sources/opendata/"])
 
 print(f"Line 1 Bloor-Yonge -> Wellesley, busiest a.m. hour: modelled {CHECK['modelled']:,.0f}, TTC {CHECK['ttc']:,.0f} "
       f"({CHECK['ratio']:.2f}×)")

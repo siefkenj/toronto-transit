@@ -388,6 +388,12 @@ mto-central-region-2023:
   author: {name: "Ontario Ministry of Transportation"}
   date: 2023
   url: https://tcp.mto.gov.on.ca/sites/default/files/2023-11/Central-%20ORBA%20President%27s%20Tour%202023%20Presentation-%20Director%20Approved.pdf
+mto-tenders-2025-q4:
+  type: report
+  title: "MTO Tenders – October 1, 2025 to December 31, 2025"
+  author: {name: "Ontario Ministry of Transportation"}
+  date: 2025
+  url: {value: "https://tcp.mto.gov.on.ca/sites/default/files/2025-10/Oct.%20-%20Dec.%202025%20Tenders_0.pdf", date: 2026-12-05}
 constructconnect-401-eb-rehab:
   type: report
   title: "Hwy 401 EB core and collector rehabilitation"
@@ -426,13 +432,12 @@ etr407-2024-results:
   url: https://newsroom.407etr.com/2025-02-13-407-International-Reports-2024-Results
 
 # ---------- Inflation, fuel and taxes ----------
-cpi-annual-statcan-via-bc:
+statcan-18100005-cpi-annual:
   type: report
-  title: "Consumer Price Index, annual average, Canada (2002 = 100)"
+  title: "Consumer Price Index, annual average, not seasonally adjusted (table 18-10-0005-01)"
   author: {name: "Statistics Canada"}
   date: 2026-01
-  publisher: BC Data Catalogue
-  url: {value: "https://catalogue.data.gov.bc.ca/dataset/2c75c627-3eb6-41ee-bb54-7b089eade484", date: 2026-11-28}
+  url: {value: "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000501", date: 2026-12-06}
 cpi-monthly-boc:
   type: report
   title: "Total CPI, Canada, monthly (series V41690973)"
@@ -561,6 +566,13 @@ dmg-ccdrs:
   author: {name: "Data Management Group, University of Toronto"}
   date: 2016
   url: {value: "https://drs.dmg.utoronto.ca", date: 2026-12-05}
+subway-ridership-2016:
+  type: report
+  title: "Subway ridership, 2016"
+  genre: "Station usage by station and line totals"
+  author: {name: "Toronto Transit Commission"}
+  date: 2016
+  note: "Local copy: sources/disruptions/ridership/subway-ridership-2016.pdf"
 dmg-tts-2016:
   type: report
   title: "Transportation Tomorrow Survey 2016: Transit trips by start time and links on the TTC subway"
@@ -673,13 +685,6 @@ toronto-neighbourhoods:
   author: {name: "City of Toronto"}
   date: 2026
   url: {value: "https://open.toronto.ca/dataset/neighbourhoods/", date: 2026-12-01}
-toronto-neighbourhood-profiles:
-  type: report
-  title: "Neighbourhood profiles (2021 Census)"
-  genre: "Data set"
-  author: {name: "City of Toronto"}
-  date: 2021
-  url: {value: "https://open.toronto.ca/dataset/neighbourhood-profiles/", date: 2026-12-01}
 osm:
   type: report
   title: "OpenStreetMap"
@@ -708,6 +713,13 @@ statcan-census-2021:
   author: {name: "Statistics Canada"}
   date: 2022
   url: https://www12.statcan.gc.ca/census-recensement/2021/dp-pd/prof/index.cfm
+statcan-2021-gaf:
+  type: report
+  title: "2021 Census – Geographic Attribute File (92-151-X)"
+  genre: "Data set"
+  author: {name: "Statistics Canada"}
+  date: 2022
+  url: {value: "https://www12.statcan.gc.ca/census-recensement/2021/geo/aip-pia/attribute-attribs/index-eng.cfm", date: 2026-12-06}
 
 # ---------- Construction and operating cost benchmarks ----------
 uoft-transit-costs-canada-2025:
@@ -988,6 +1000,13 @@ ttc-287330-safety-2026:
   author: {name: "Toronto Transit Commission"}
   date: 2026-06-03
   url: {value: "https://www.toronto.ca/legdocs/mmis/2026/ttc/bgrd/backgroundfile-287330.pdf", date: 2026-12-04}
+tps-news-64697-2025-12-01:
+  type: report
+  title: "Toronto Police Service budget focuses on continuing investment in core service delivery and safety of Toronto residents"
+  genre: "News release"
+  author: {name: "Toronto Police Service"}
+  date: 2025-12-01
+  url: {value: "https://www.tps.ca/media-centre/news-releases/64697/", date: 2026-12-06}
 toronto-242354-fire-budget-2024:
   type: report
   title: "2024 budget notes: Toronto Fire Services"
@@ -1001,3 +1020,49 @@ toronto-tfs-incidents:
   author: {name: "Toronto Fire Services"}
   date: 2026
   url: {value: "https://open.toronto.ca/dataset/fire-services-emergency-incident-basic-detail/", date: 2026-12-04}
+hellinga-1998-401-od:
+  type: article
+  title: "Estimating dynamic O-D demands for a freeway corridor using loop detector data"
+  author: ["Hellinga, Bruce R.", "Van Aerde, Michel"]
+  date: 1998
+  parent: {type: proceedings, title: "Canadian Society for Civil Engineering Annual Conference"}
+  url: {value: "https://www.civil.uwaterloo.ca/bhellinga/publications/Publications/CSCE-1998-OD.PDF", date: 2026-12-05}
+toronto-98518-revenue-strategy-2016:
+  type: report
+  title: "The City of Toronto's immediate and longer-term revenue strategy direction"
+  serial-number: "Staff report EX20.2"
+  author: {name: "City of Toronto"}
+  date: 2016-11-17
+  url: {value: "https://www.toronto.ca/legdocs/mmis/2016/ex/bgrd/backgroundfile-98518.pdf", date: 2026-12-05}
+toronto-sbei-2023:
+  type: report
+  title: "2023 sector-based emissions inventory"
+  author: {name: "City of Toronto"}
+  date: 2025
+  url: {value: "https://www.toronto.ca/wp-content/uploads/2025/11/99d0-2023-SBEI-Reportfinal-FINAL-ua.pdf", date: 2026-12-05}
+globe-1963-05-24-401:
+  type: article
+  title: "Rebuilt 401 across Metro world's widest highway"
+  date: 1963-05-24
+  page-range: 1
+  parent: {type: newspaper, title: "The Globe and Mail"}
+  url: {value: "https://www.proquest.com/hnpglobeandmail/docview/1282764494", date: 2026-12-05}
+globe-1967-11-17-401:
+  type: article
+  title: "Drivers to get a break by next fall"
+  date: 1967-11-17
+  page-range: 29
+  parent: {type: newspaper, title: "The Globe and Mail"}
+  url: {value: "https://www.proquest.com/hnpglobeandmail/docview/1270333170", date: 2026-12-05}
+statcan-18100096-highway-prices:
+  type: report
+  title: "Highway construction price indexes (table 18-10-0096-01, archived)"
+  author: {name: "Statistics Canada"}
+  date: 2007
+  url: {value: "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810009601", date: 2026-12-05}
+statcan-36100608-infrastructure:
+  type: report
+  title: "Infrastructure Economic Accounts, investment and net stock by asset, industry, and asset function (table 36-10-0608-01)"
+  author: {name: "Statistics Canada"}
+  date: 2026
+  url: {value: "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610060801", date: 2026-12-05}

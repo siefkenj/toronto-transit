@@ -1,12 +1,12 @@
 // The charts of the report's section "Commuter Costs"
-// (@fig-trip-funding and @fig-trip-split). The report imports funding-chart() and split-chart() and adds the
-// captions; compiling this file on its own shows both charts, for editing:
+// (@fig-trip-funding and @fig-trip-funding-road). The report imports funding-panels() and adds the
+// captions; compiling this file on its own shows its charts, for editing:
 //   typst compile --root . --ignore-system-fonts --font-path report/fonts report/graphics/trip-funding-charts.typ
 // (or open it in the Tinymist preview). Reads data-analysis/output/model.json (run data-analysis/model.py).
 #import "../lib.typ": *
 #let d = output("model")
 #let RY = d.rider_year_trips
-#let ptrip(x) = usd(x / RY, dec: 2) // an amount per rider-year, in $ per one-way trip
+#let ptrip(x) = cad(x / RY, dec: 2) // an amount per rider-year, in $ per one-way trip
 
 #let TF = d.trip_funding
 #let FA = d.fares
@@ -18,10 +18,25 @@
 // One rider-year's money, by who pays it and where it goes (all 2026 $ per rider-year, historical basis).
 // dfare: $ per subway trip added to the fares, for the alternative fare counts at the end of this file (the report's
 // "Fares per trip"). The subway's cost is the same; what the fares add, taxes no longer pay.
-#let fund(k, dfare: 0) = {
+// park-k: the roads' parking (costed per trip, a whole space for each one: model.py) times this, with what taxes and
+// the all-in pay for it; fund-avg() sets it to 1 ÷ its journeys factor, so a journey has one space, not one a road.
+#let fund(k, dfare: 0, park-k: 1) = {
   let R = TF.at(k).ry
   if k in ("l1", "l2") and dfare != 0 {
     R = (..R, fares: R.fares + dfare * RY, taxpayers: R.taxpayers - dfare * RY)
+  }
+  if k in ("h401", "gdvp") and park-k != 1 {
+    let g = park-k - 1
+    R = (
+      ..R,
+      taxpayers: R.taxpayers + g * (R.park_from_pub - R.park_fees_pub),
+      allin: R.allin + g * (R.park_from_pub + R.park_fees_priv + R.park_free),
+      park_fees_pub: R.park_fees_pub * park-k,
+      park_from_pub: R.park_from_pub * park-k,
+      park_fees_priv: R.park_fees_priv * park-k,
+      park_free: R.park_free * park-k,
+      park_direct: R.park_direct * park-k,
+    )
   }
   let X = d.at(k)
   let road = k in ("h401", "gdvp")
@@ -81,30 +96,47 @@
     ),
     ext-parts: (([Advertising and rents], R.ads_rents), (["Free" parking], R.park_free)),
     // what the budget buys
+    // Other: policing, fire, the public health care of collisions and injuries, and (roads) the highway authority's
+    // overhead, and (subways) the TTC's commuter lots (model.py; the report's text explains them)
     parts: if road {
-      (([Construction], X.ry.amort_hist), ([Renewal], X.ry.rehab), ([Operations], X.ry.om))
+      (
+        ([Construction], X.ry.amort_hist),
+        ([Renewal], X.ry.rehab),
+        ([Operations], X.ry.om),
+        ([Other], X.ry.other),
+      )
     } else {
       (
         ([Construction], X.ry.amort_hist),
         ([Renewal], X.ry.renewal),
         ([Operations], X.ry.opex),
-        ([Other], X.parking.ry), // the TTC's commuter lots (the report's text explains them)
+        ([Other], X.parking.ry + X.ry.other),
       )
     },
   )
 }
 #let fsh(k, p, dfare: 0) = fund(k, dfare: dfare).at(p) / fund(k, dfare: dfare).allin
 // Two corridors merged into one average rider-year, weighted by rider-years (each corridor's trips ÷ RY), so a
-// corridor counts in proportion to its use.
-#let fund-avg(keys, dfare: 0) = {
+// corridor counts in proportion to its use. journeys: a trip on both corridors counts once (linked_trips.py, central
+// factor), so every amount rises by the pair's journeys factor, except the roads' parking: a journey parks once, so
+// it stays one space a trip. The transfers' share of a whole journey's fare is what is left of that fare after the
+// subway's (larger) share. false: a trip on each corridor, as each corridor's own figures count it (the report's
+// @journeys compares the two).
+#let LJ = output("linked_trips")
+// fi: which of linked_trips.py's (low, central, high) factors.
+#let fund-avg(keys, dfare: 0, journeys: true, fi: 1) = {
   let w = keys.map(k => d.at(k).rider_years_k)
   let tw = w.sum()
-  let Fs = keys.map(k => fund(k, dfare: dfare))
-  let avg(f) = Fs.zip(w).map(((F, x)) => f(F) * x).sum() / tw
-  let out = (road: Fs.first().road, weights: keys.zip(w.map(x => x / tw)).to-dict())
+  let road = keys.first() in ("h401", "gdvp")
+  let f = if not journeys { 1 } else if road { LJ.expressways.factor.at(fi) } else { LJ.subways.factor.at(fi) }
+  let Fs = keys.map(k => fund(k, dfare: dfare, park-k: 1 / f))
+  let avg(g) = Fs.zip(w).map(((F, x)) => g(F) * x).sum() / tw * f
+  let out = (road: road, weights: keys.zip(w.map(x => x / tw)).to-dict(), journey-factor: f)
   for (key, v) in Fs.first() {
     if type(v) in (int, float) { out.insert(key, avg(F => F.at(key))) }
   }
+  // transfers = a whole journey's fare - the subway's fares (fund()); only the subway's fares scale
+  if not road { out.insert("transfers", calc.max(0, FA.per_journey * RY - (FA.per_journey * RY * f - out.transfers))) }
   for key in ("parts", "direct-parts", "ext-parts") {
     out.insert(
       key,
@@ -113,8 +145,12 @@
   }
   out
 }
+// The subway and the expressway averaged, a trip on both lines or both expressways counted once (the report's
+// summary and @fig-trip-funding, @fig-trip-funding-road); -each: a trip on each corridor (@journeys's table).
 #let SUB = fund-avg(("l1", "l2"))
 #let EXP = fund-avg(("h401", "gdvp"))
+#let SUB-each = fund-avg(("l1", "l2"), journeys: false)
+#let EXP-each = fund-avg(("h401", "gdvp"), journeys: false)
 
 // What makes up "Your direct cost" and "Outside money" in one rider-year (or an averaged one), for annotating the
 // charts. Each is a list of (label, $ per rider-year) pairs; zero items are left out.
@@ -157,7 +193,7 @@
   // Gardiner–DVP's included)
   let kk = if narrow { 0.049pt } else if down { 0.07pt } else { 0.036pt }
   // an amount, given per rider-year: as it is, or per trip
-  let money(v) = if per-trip { usd(v / RY, dec: 2) } else { usd(v) }
+  let money(v) = if per-trip { cad(v / RY, dec: 2) } else { cad(v) }
   let what = if per-trip [One commuting trip] else [One year of commuting]
   let unit = if per-trip [2026 \$ per one-way trip] else [2026 \$ per rider-year (#RY one-way
     trips)]
@@ -375,7 +411,7 @@
           val: F.direct + side,
           lines: 2,
           ..jlab(
-            if road [Fuel/Maintenance/Parking + Car ownership] else [Average TTC Fare],
+            if road [Fuel/Maintenance/Parking + Car ownership] else [Journey's fare + lot fees],
             F.direct + side,
           ),
         ),
@@ -389,7 +425,7 @@
               dashed: true,
               detached: true,
               val: F.transfers,
-              ..jlab([Transfers to/from other transit], F.transfers),
+              ..jlab([The journey's other rides], F.transfers),
             ),
           ) // (it ends here: where the rest of the fare goes is the other rides', not the subway's)
         },
@@ -528,7 +564,7 @@
       let sep = if narrow [, ] else [ · ]
       if narrow { linebreak() } else { h(4pt) }
       // a rider-year's amount as a trip's and a year's, the one the chart shows first
-      let both(v) = if per-trip [#usd(v / RY, dec: 2) a trip#sep#usd(v) a year] else [#usd(v) a year#sep#usd(
+      let both(v) = if per-trip [#cad(v / RY, dec: 2) a trip#sep#cad(v) a year] else [#cad(v) a year#sep#cad(
           v / RY,
           dec: 2,
         ) a trip]
@@ -634,7 +670,8 @@
         [Subway],
         [Subway budget],
         ttc,
-        [weighted by use: Line 1 #pct(SUB.weights.l1) · Line 2 #pct(SUB.weights.l2)],
+        [weighted by use: Line 1 #pct(SUB.weights.l1) · Line 2 #pct(SUB.weights.l2) · a trip on both lines
+          counts once],
         ..sub-labels,
       ),
       panel(
@@ -642,7 +679,8 @@
         [Expressway],
         [Road budget],
         hwy,
-        [weighted by use: 401 #pct(EXP.weights.h401) · Gardiner–DVP #pct(EXP.weights.gdvp)],
+        [weighted by use: 401 #pct(EXP.weights.h401) · Gardiner–DVP #pct(EXP.weights.gdvp) · a trip on both
+          counts once],
         ..exp-labels,
       ),
     )
@@ -817,7 +855,7 @@
         font: "Fira Sans",
         6.5pt,
         fill: luma(90),
-        usd(t),
+        cad(t),
       ))))
     }
   })
@@ -878,15 +916,15 @@
     why: [The TTC sells journeys, not boardings: one fare covers a whole journey, with free
       transfers between buses, streetcars and the subway. In 2024 riders made #fmt(FA.n_journeys_M)
       M journeys with #fmt(FA.n_boardings_M) M boardings (#fmt(FA.n_boardings_per_journey, dec: 1)
-      per journey) and paid #usd(FA.per_journey, dec: 2) per journey, or #usd(
+      per journey) and paid #cad(FA.per_journey, dec: 2) per journey, or #cad(
         FA.per_boarding,
         dec: 2,
-      ) per boarding. The charts above give every boarding, on any mode, the same #usd(
+      ) per boarding. The charts above give every boarding, on any mode, the same #cad(
         FA.per_boarding,
         dec: 2,
       ). Counted per journey instead, each journey the TTC assigns to the subway (its "Passengers by
       Vehicle Mode", #pct(FA.subway_journey_share) of journeys) brings the subway its average fare,
-      spread over the subway's boardings: #usd(FA.by_journey, dec: 2) a trip. The subway then gets
+      spread over the subway's boardings: #cad(FA.by_journey, dec: 2) a trip. The subway then gets
       #pct(FA.subway_journey_share) of all fare revenue instead of #pct(FA.subway_boarding_share).],
   ),
   (
@@ -894,7 +932,7 @@
     short: [at the bound],
     fare: FA.full_journey,
     why: [The most the fares could be: every subway boarding credited with a whole journey's average
-      fare, #usd(FA.full_journey, dec: 2). This is not a possible split. It would give the subway
+      fare, #cad(FA.full_journey, dec: 2). This is not a possible split. It would give the subway
       #pct(FA.n_full_journey_revenue_share) of all fare revenue for #pct(FA.subway_boarding_share)
       of the boardings, leaving buses and streetcars #pct(1 - FA.n_full_journey_revenue_share) for
       the other #pct(1 - FA.subway_boarding_share), and it counts a journey with two subway
@@ -921,7 +959,7 @@
       ..cases.map(c => c.label),
     ),
     [Fare per subway trip],
-    ..cases.map(c => usd(c.fare, dec: 2)),
+    ..cases.map(c => cad(c.fare, dec: 2)),
     ..(("Subway (average)", none), ("Line 1", "l1"), ("Line 2", "l2"))
       .map(((name, k)) => {
         let F(c) = if k == none { fund-avg(("l1", "l2"), dfare: c.fare - FA.per_boarding) } else {
@@ -929,9 +967,9 @@
         }
         (
           [*#name*: your fares per rider-year],
-          ..cases.map(c => usd(fares(F(c)))),
+          ..cases.map(c => cad(fares(F(c)))),
           [#indent your taxes per rider-year],
-          ..cases.map(c => usd(F(c).tax)),
+          ..cases.map(c => cad(F(c).tax)),
           [#indent your direct cost ÷ all-in cost],
           ..cases.map(c => pct(F(c).direct / F(c).allin)),
           [#indent your taxes ÷ all-in cost],
@@ -957,7 +995,7 @@ pay. The roads do not change.
   pagebreak()
   text(13pt, weight: "bold", a.title)
   v(2pt)
-  [#a.why Fares per rider-year rise by #usd((a.fare - FA.per_boarding) * RY) on each line (#usd(
+  [#a.why Fares per rider-year rise by #cad((a.fare - FA.per_boarding) * RY) on each line (#cad(
       a.fare - FA.per_boarding,
       dec: 2,
     ) a trip × #RY trips), and taxes fall by as much.]
@@ -974,7 +1012,7 @@ pay. The roads do not change.
 #text(14pt, weight: "bold")[What you pay in full (not in the report)]
 
 A first column for your direct cost in full. On the subway it is the whole journey's fare: the
-report counts #usd(FA.per_boarding, dec: 2) of it per subway boarding, and the rest of the #usd(
+report counts #cad(FA.per_boarding, dec: 2) of it per subway boarding, and the rest of the #cad(
   FA.per_journey,
   dec: 2,
 ) the average journey pays goes to the journey's other rides (buses, streetcars, the other line). On

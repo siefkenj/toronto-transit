@@ -1,0 +1,2690 @@
+          CITY OF TORONTO
+  2023 SECTOR-BASED
+EMISSIONS INVENTORY
+CONTENTS
+Land Acknowledgement ........................................................................................................................................... i
+Glossary............................................................................................................................................................................. ii
+Key findings .....................................................................................................................................................................1
+1 Background ..................................................................................................................................................................3
+  1.1 Toronto’s SBEI .......................................................................................................................................................3
+  1.2 City-led GHG emissions reduction actions in Toronto ......................................................................4
+  1.3 Overarching issue: Increasing electricity generation emissions in Ontario ............................8
+2 City of Toronto corporate emissions .............................................................................................................10
+  2.1 Status of Toronto’s GHG emissions and progress to targets .....................................................10
+  2.2 Population, economic growth, and GHG emissions ........................................................................ 13
+  2.3 Sector-level findings summary .................................................................................................................. 15
+  2.4 Key drivers of community-wide GHG emissions ............................................................................. 19
+  2.5 Details on GHG emissions by sector ..................................................................................................... 22
+       2.5.1 Buildings ................................................................................................................................................... 25
+  2.5.2 Transportation .............................................................................................................................................. 29
+  2.5.3 Waste ................................................................................................................................................................ 33
+3 City of Toronto corporate emissions ............................................................................................................34
+  3.1 Status of corporate emissions and progress to targets................................................................34
+  3.2 Key drivers of corporate GHG emissions ............................................................................................36
+  3.3 Other sources of corporate emissions increases in 2023 ...........................................................42
+Appendix A: Sector-based versus consumption-based emissions inventories ........................44
+  CBEI vs. SBEI: What’s the difference?...........................................................................................................45
+Appendix B: Disclosures ........................................................................................................................................ 47
+  B.1 Global Protocol for Community-Scale GHG Emissions Inventories (GPC Protocol) ...... 47
+  B.2 Toronto’s “A List” score on GHG accounting and action reporting ....................................... 50
+Appendix C: Methodology..................................................................................................................................... 51
+  C.1 Global Warming Potential (GWP) ............................................................................................................ 51
+  C.2 Activity data and emission factors ........................................................................................................ 52
+  C.3 Community-wide buildings sector ......................................................................................................... 52
+  C.4 Community-wide transportation sector .............................................................................................54
+  C.5 Community-wide waste sector................................................................................................................ 56
+  C.6 Corporate emissions ..................................................................................................................................... 58
+Appendix D: Heating and cooling degree days .........................................................................................60
+FIGURES AND TABLES
+Figure 1: Understanding the City’s authority, influence, and advocacy related to GHG emissions sources ........................................................... 7
+Figure 2: Toronto’s GHG emissions and Council-approved GHG emissions targets ..........................................................................................................11
+Figure 3: Energy, GHG emissions, and economic indicators (per cent change from 2008 baseline) ..................................................................... 14
+Figure 4: Toronto’s percentage breakdown of community-wide GHG emissions by sector (2023).........................................................................15
+Figure 5: Toronto’s year-over-year community-wide GHG emissions by sector.................................................................................................................16
+Figure 6: Sankey diagram of Toronto’s community-wide emissions (MtCO2e) by sector and emissions source (2023). ..............................18
+Figure 7: Key drivers of community-wide GHG emissions (2023) expressed in MtCO2e and per cent of total emissions ............................19
+Figure 8: Annual per cent change in emissions by sector relative to 1990 baseline .......................................................................................................23
+Figure 9: Percentage breakdown of GHG emissions by building type (2023) ...................................................................................................................25
+Figure 10: Buildings GHG emissions by energy form from 1990 to 2023 ............................................................................................................................ 26
+Figure 11: Building GHG emissions by energy form (2023) ..........................................................................................................................................................27
+Figure 12: Percentage of GHG emissions by vehicle type (2023) ............................................................................................................................................ 29
+Figure 13: Annual GHG emissions from on-road transportation and associated Vehicle Kilometres Travelled (VKT) ...................................32
+Figure 14: City of Toronto’s percentage breakdown of corporate GHG emissions by sector (2023) .................................................................... 36
+Figure 15: City of Toronto’s year-over-year corporate GHG emissions by sector .............................................................................................................37
+Figure 16: City of Toronto’s corporate GHG emissions by source and sector (2023) .................................................................................................... 39
+Figure 17: City of Toronto corporate GHG emissions by corporate subsector (2023) ....................................................................................................41
+Figure 18: Graphical representation of sector-based versus consumption-based GHG emissions inventory.................................................... 45
+Figure 19: Annual Heating Degree Days (HDD) and Cooling Degree Days (CDD) in Toronto ................................................................................... 62
+
+
+Table 1: Council-adopted community-wide GHG emissions targets and 2023 status .....................................................................................................12
+Table 2: Fossil (natural) gas consumption by building type for 2022 and 2023 .............................................................................................................. 28
+Table 3: Electricity consumption by building type for 2022 and 2023 ................................................................................................................................. 28
+Table 4: Toronto’s BASIC 1990 (baseline year) and 2023 (current reporting year) community-wide GHG emissions.................................. 48
+Table 5: Scope definitions for Toronto’s sector-based emissions inventory ....................................................................................................................... 49
+Table 6: Global Warming Potential (GWP) of major GHGs ...........................................................................................................................................................51
+Table 7: Annual Heating Degree Days (HDD) and Cooling Degree Days (CDD) in Toronto (1997-2023) ..............................................................61
+LAND ACKNOWLEDGEMENT
+
+
+
+
+                                            The City acknowledges that all
+                                            facets of its work are carried out on
+                                            the traditional territories of many
+                                            nations, including the Mississaugas
+                                            of the Credit, the Anishnabeg, the
+                                            Chippewa, the Haudenosaunee, and
+                                            the Wendat peoples and is now home
+                                            to many diverse First Nations, Inuit,
+                                            and Métis peoples. These territories
+                                            are currently covered by Treaty 13 with
+                                            the Mississaugas of the Credit and the
+                                            Williams Treaties signed with multiple
+                                            Mississaugas and Chippewa bands. We
+                                            are eternally grateful for Indigenous
+                                            stewardship of these lands and waters.
+
+                                            Gchi Miigwetch, Niawen, Marsi,
+                                            Nakummesuak, Quannamiik
+
+
+
+
+i   2023 SECTOR-BASED EMISSIONS INVENTORY
+               GLOSSARY
+
+Term                             Definition
+
+    Activity data                 Activity data refers to a quantitative measure of the amount of an activity that leads to greenhouse gas (GHG) emissions.
+
+                                  The reference year against which annual emissions reductions/increases are measured over time. In the case of Toronto’s
+    Baseline
+                                  emission reduction targets, the baseline year is 1990.
+
+    Carbon dioxide                A metric used to aggregate and/or compare the emissions from different greenhouse gases such as carbon dioxide
+    equivalent (CO2e)             (CO2), methane (CH4), and nitrous oxide (N2O) based on their global warming potential (GWP)1.
+
+
+                                  Community-wide emissions are an estimate of all GHG emissions2 that occur within the geographic boundary of Toronto
+                                  for the sectors of stationary energy, transportation, waste, industrial processes and product use. The estimate also
+    Community-wide                includes emissions from certain activities that occur outside Toronto, including emissions from the use of electricity,
+    GHG emissions                 steam, and/or heating/cooling supplied by grids which cross city boundaries, and emissions from fuel use in waste
+                                  collection vehicles travelling to waste disposal sites outside of city boundaries. Community-wide emissions are currently
+                                  estimated using the Global Protocol for Community-Scale Greenhouse Gas Emission Inventories (GPC), version 1.13.
+
+                                  A consumption-based emissions inventory (CBEI) is a calculation of all GHG emissions associated with producing,
+    Consumption-
+                                  transporting, using, and disposing of waste, products, and services consumed by a particular community or entity in
+    based emissions
+                                  a given time (typically one year), including emissions outside the community’s geographic boundaries. Please refer to
+    inventory
+                                  Appendix A for more details.
+
+    Cooling Degree                Cooling Degree Days (CDD) is a quantitative index used to estimate the energy demand needed to cool a home or
+    Days (CDD)                    business in a given time (typically one year).
+
+                                  Corporate-wide emissions account for emissions generated only by local government activities. Corporate emissions are
+    Corporate-wide
+                                  included in the community-wide emissions inventory. Please refer to Appendix C.6 Corporate emissions for more details
+    GHG emissions
+                                  on the scope and boundaries of the corporate inventory.
+
+
+
+1        Eurostat (2025). Glossary: Carbon dioxide equivalent. Available at: https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Carbon_dioxide_equivalent
+2        The GPC requires cities to report, as possible, on the seven sources of GHG emissions currently required for most national GHG inventory reporting under the Kyoto Protocol:
+         carbon dioxide (CO2), methane (CH4), nitrous oxide (N2O), hydrofluorocarbons (HFCs), perfluorocarbons (PFCs), sulfur hexafluoride (SF6), and nitrogen trifluoride (NF3). Toronto
+         currently reports on CO2, CH4 and N2O emissions.
+3        World Resources Institute (2021). Global Protocol for Community-Scale Greenhouse Gas Inventories: An Accounting and Reporting Standard for Cities. Version 1.1. Available at:
+         https://ghgprotocol.org/greenhouse-gas-protocol-accounting-reporting-standard-cities
+
+    ii      2023 SECTOR-BASED EMISSIONS INVENTORY
+Term                       Definition
+
+Emission factor           An emission factor is a measure of the mass of GHG emissions (usually expressed in kgCO2e) relative to a unit of activity.
+
+                           Fossil (natural) gas is a naturally occurring gas comprised primarily of methane and other hydrocarbons. It is used
+ Fossil (natural)          as a source of energy for heating, cooking, and used in the production of electricity4. In Toronto’s sector-based
+ gas                       emissions inventory reports up to 2021, emissions related to fossil (natural) gas were reported as emissions from
+                           “natural gas”.
+
+ Gigawatt hour             A GWh is a unit of energy representing one billion (109) watt hours and is equivalent to one million (106) kilowatt
+ (GWh)                     hours (kWh). Gigawatt hours are often used as a measure of the output of large electric power stations.
+
+                           GWP measures how much a particular GHG contributes to global warming relative to carbon dioxide (CO2), which
+ Global Warming            has a GWP of 1. GWP is used to express the mass of other GHGs, like methane (CH4), as mass of carbon dioxide
+ Potential (GWP)           equivalent (CO2e) to quantify overall emissions using a common unit. For more details, see Appendix C.1 Global
+                           Warming Potential (GWP).
+
+ Greenhouse                Compound gases that trap heat and emit longwave radiation in the atmosphere causing global warming, also
+                           called the greenhouse effect. The three GHGs considered for this inventory are carbon dioxide (CO2), methane
+ gases (GHGs)              (CH4), and nitrous oxide (N2O).
+ Heating Degree            Heating Degree Days (HDD) is a quantitative index used to estimate the energy demand needed to heat a home
+ Days (HDD)                or business in a given time (typically one year).
+                           A megatonne, abbreviated as Mt, is a metric unit equivalent to one million (106) tonnes or one billion (109)
+ Megatonnes (Mt)
+                           kilograms.
+
+ Net zero                  Occurs when the amount of greenhouse gases released is equivalent to the amount taken out of the atmosphere.
+
+                           Sector-based emissions inventories measure GHGs attributable to emissions-generating activities taking place
+ Sector-based              within the geographic boundary of the city, as well as some indirect emissions from waste produced in the city,
+ emissions                 and transmission of electricity into the city boundary in a given time (typically one year). This report presents the
+ inventory                 community-wide (Toronto-wide) and corporate (City of Toronto government operations) sector-based emissions
+                           inventories for 2023.
+
+       The values reported annually in Toronto’s sector-based emissions inventory report may not match those in previously
+       published inventories. Updates to both current and past datasets occur throughout each year, sometimes after the
+       publication of past inventories. The values reported here are the most up to date as of the publication of this 2023 sector-
+       based emissions inventory. Values may not add up to totals due to rounding.
+
+4 Canada Energy Regulator (2024). Energy Information Program – Glossary: Natural Gas. Available at: https://www.cer-rec.gc.ca/en/data-analysis/glossary/index.html
+
+
+ iii    2023 SECTOR-BASED EMISSIONS INVENTORY
+         KEY FINDINGS
+
+             In 2023, Toronto’s community-wide greenhouse gas (GHG) emissions were 16.1 megatonnes (Mt) of carbon dioxide
+             equivalent (CO2e), a one per cent increase over the 15.8 MtCO2e emitted in 2022. Emissions in 2023 were 35 per
+             cent lower than 1990 levels. The sources that contributed the largest percentage of emissions in Toronto were fossil
+             (natural) gas heating in residential buildings and gasoline combustion in passenger vehicles, which represented 26
+             per cent and 22 per cent of Toronto’s community-wide emissions, respectively.
+
+
+
+
+The sector-based emissions inventory is Toronto’s main tool                          reduction in annual emissions would be required to meet the
+for measuring community-wide and corporate-wide progress                             2025 target and Toronto is not moving at this pace. This 2.4
+towards net zero. The 2023 emissions inventory shows that,                           MtCO2e reduction in yearly emissions would be equivalent to
+while overall emissions increased slightly, Toronto reached the                      removing two thirds (around 730,000) of all gasoline-powered
+lowest level of GHG emissions per capita since records began                         cars from the road5. To reach Toronto’s future emissions targets
+in 1990 (excluding 2020, an irregular year due to the COVID-19                       (65 per cent reduction from 1990 levels by 2030, and net zero
+pandemic). Though there is an overall downward trend in                              by 2040), bold action is needed across all levels of government,
+emissions over time by sector (buildings, transportation and                         the private sector, and individuals to further reduce GHG
+waste) since 1990, the pace of emissions reduction will not                          emissions. Whether this action is taken in the near term will
+meet the 2025 or 2030 community-wide targets. A 2.4 MtCO2e                           determine if Toronto can achieve its net zero by 2040 target.
+
+
+
+
+Buildings remained the primary source of GHG emissions in                            accounted for 26 per cent of community-wide emissions in 2023.
+Toronto in 2023 at 8.8 MtCO2e, accounting for 55 per cent of                         Although there was a seven per cent reduction in fossil (natural)
+community-wide emissions—decreasing slightly from 9 MtCO2e                           gas emissions from residential buildings in 2023 compared to
+(57 per cent) in 2022. The largest source of these emissions                         2022, these emissions have remained relatively stable since 1990.
+was fossil (natural) gas heating in residential buildings, which
+
+
+5 See Appendix C.4 Community-wide transportation sector for detailed calculations.
+
+
+ 1    2023 SECTOR-BASED EMISSIONS INVENTORY
+                                                                   In 2023, the City of Toronto’s corporate emissions
+Transportation sector emissions continued to be the second         from City-owned buildings, vehicle fleets and waste
+largest source of GHG emissions in Toronto at 5.7 MtCO2e,          were 0.89 MtCO2e, accounting for about six per cent
+accounting for 36 per cent of community-wide emissions in          of Toronto’s community-wide emissions. Corporate
+2023. This was a slightly higher emissions share than in 2022.     emissions increased four per cent (from 0.85 MtCO2e)
+These emissions were mostly attributable to gasoline used in       since 2022 and were seven per cent below 2008 levels.
+passenger cars and trucks, which accounted for 22 per cent         A concerted effort will be necessary to reach the 2030
+of community-wide emissions in 2023. The total emissions           target of a 65 per cent reduction in GHG emissions
+from passenger vehicles decreased slightly by 0.3 per cent,        from the 2008 baseline while providing services for a
+                                                                   growing population. Corporate emissions were roughly
+even though the total kilometres travelled for these vehicles
+                                                                   equally distributed across sectors in 2023, including:
+increased by 1 per cent. For commercial vehicles, while the
+                                                                   buildings (38 per cent), transportation (31 per cent),
+total kilometres travelled in 2023 rose only one per cent, GHG
+                                                                   wastewater (27 per cent) and waste (four per cent).
+emissions from these vehicle classes increased 16 per cent.
+                                                                   Unlike community-wide emissions, the City has more
+                                                                   control of its own operations and has put into place
+                                                                   policies and processes to catalyze its decarbonization
+                                                                   efforts. Supported by these tools, the City aims to
+                                                                   reduce its use of fossil (natural) gas to heat buildings
+Waste sector emissions, primarily from landfills, were the third   operated by the City and the Toronto Community
+largest source of GHG emissions in Toronto at 1.5 MtCO2e,          Housing Corporation (TCHC), as well as reduce
+accounting for roughly 10 per cent of community-wide               emissions from its vehicle fleet.
+emissions in 2023. This represented an increase of 13 per
+cent compared to 2022 and was due to an increase in GHG
+emissions from Toronto’s landfills.
+
+
+
+
+ 2   2023 SECTOR-BASED EMISSIONS INVENTORY
+1 BACKGROUND
+
+1.1 Toronto’s SBEI
+The City’s TransformTO Net Zero Strategy (NZS)6 aims to                                   and adaptation actions annually to the Carbon Disclosure
+create a future Toronto that is zero-carbon, equitable, healthy,                          Project (CDP) to share Toronto’s progress and benchmark
+prosperous, and resilient. To achieve this, the City of Toronto                           against other cities facing similar challenges. Disclosing GHG
+(the City) set an ambitious target to reduce community-                                   emissions annually enables the City to be transparent about its
+wide greenhouse gas (GHG) emissions to net zero by 2040,                                  progress to reduce GHG emissions. For the sixth year in a row,
+with interim targets shown in Table 1. These targets are set to                           the City of Toronto was recognized on the 2024 CDP Cities
+meet the global, science-based pathways to achieve the Paris                              “A” List for its leadership and transparency on climate action8.
+Agreement 1.5°C goal, as determined by the Intergovernmental                              Toronto was one of 112 cities globally to receive an “A” rating out
+Panel on Climate Change (IPCC).                                                           of approximately 750 participating cities.
+
+The City of Toronto’s 2023 sector-based emissions inventory                               The City relies on Environment and Climate Change Canada
+(SBEI) presents the quantity and sources of Toronto’s GHG                                 (ECCC)’s National Inventory Report (NIR)9 as a primary source
+emissions during the year 2023. It tracks the City’s progress                             for emission factors used to calculate GHG emissions (please
+towards meeting its emission reduction targets. It also informs                           refer to Appendix C: Methodology for more information).
+City-led climate policies, programs and initiatives, such as the                          Typically, Environment Canada releases the NIR two years after
+Toronto’s Carbon Budget7 and TransformTO NZS. The SBEI                                    a given calendar year (for example, the 2023 emission factors
+provides the main benchmark against which the success of                                  were released in 2025). When completing its annual emissions
+these initiatives and other emission reduction activities can be                          inventory, the City updates its previously reported annual
+measured.                                                                                 emissions estimates using the latest (revised) emission factors
+                                                                                          for previous inventory years, as published in the NIR.
+This report also fulfils one of the requirements the City has as
+a Global Covenant of Mayors signatory: the City of Toronto
+discloses its GHG emissions inventory and its climate mitigation
+
+
+
+6
+  City of Toronto (2023). TransformTO 2022 Annual Report: Laying the Foundation for Net Zero. Available at: https://www.toronto.ca/legdocs/mmis/2023/ie/bgrd/
+  backgroundfile-235849.pdf
+7
+  City of Toronto (2023). Carbon Accountability: Institutionalizing governance, a Carbon Budget and an Offset Credits Policy. Available at: https://www.toronto.ca/legdocs/
+  mmis/2023/ie/bgrd/backgroundfile-235864.pdf
+8
+  The 2025 CDP Cities “A” List was not released by the publication date of this inventory.
+9
+  Government of Canada (2025). Canada’s official greenhouse gas inventory. Available at: https://www.canada.ca/en/environment-climate-change/services/climate-change/
+  greenhouse-gas-emissions/inventory.html
+
+
+    3   2023 SECTOR-BASED EMISSIONS INVENTORY
+1.2 City-led GHG emissions reduction actions in Toronto
+
+This SBEI provides opportunities to understand the city-wide impacts of individual and collective actions from citizens, businesses,
+visitors, and all levels of government as we work together in addressing the climate crisis and meeting Toronto’s future emission
+reduction targets, as outlined in the TransformTO NZS. Some of the key drivers of community-wide emissions, with examples of
+activities undertaken by the City to support, enable, or achieve emissions reductions include:
+
+Fossil (natural) gas use in buildings
+Fossil (natural) gas usage for heating buildings is the largest source
+of Toronto’s GHG emissions. The City is working to reduce building
+emissions through the comprehensive Net Zero Existing Buildings
+Strategy10. This strategy outlines nine key policy actions that the
+City is taking to accelerate the uptake of retrofits by home and
+building owners, while maximizing potential benefits and minimizing
+potential harms to building owners and tenants11.
+
+GHG emission intensity of electricity
+Although electricity consumption in Toronto decreased by two
+per cent in 2023 compared to 2022, GHG emissions related to
+electricity use increased by 18 per cent in 2023 as a direct result
+of increased fossil (natural) gas power generation. When fossil
+(natural) gas is burned to generate electricity, GHG emissions from
+electricity use increase. Specifically, the GHG emission intensity of
+electricity in Ontario—that is, the amount of GHG emissions per unit
+of electricity generated—increased by 20 per cent from 2022 to
+2023. The City cannot directly control how electricity is generated,
+as this is under provincial jurisdiction. However, the City actively
+supports, advocates, and partners with the provincial and federal
+governments to decarbonize the provincial electricity grid, promote
+energy conservation, and enable local distributed renewable energy
+generation.
+
+
+
+
+10
+     City of Toronto (2021). Net Zero Existing Buildings Strategy. Available at: https://secure.toronto.ca/council/agenda-item.do?item=2021.IE23.1
+11
+     City of Toronto (2025). Key City Strategies for Net Zero Buildings. Available at: https://www.toronto.ca/services-payments/water-environment/net-zero-homes-buildings/key-
+     city-strategies-for-net-zero-buildings/
+
+     4   2023 SECTOR-BASED EMISSIONS INVENTORY
+Gasoline use in passenger vehicles                                                        Methane emissions from solid waste management
+Gasoline use for transportation is the second largest source                              Methane emissions from both operating and closed landfill sites
+of community-wide GHG emissions. Among other activities,                                  and organics processing facilities (anaerobic digestion facilities)
+the City is working to expand and improve cycling and                                     are a key driver of GHG emissions, and some of the largest
+pedestrian infrastructure12,13, including rolling out new and                             producers of biogas and landfill gas in Ontario. Toronto’s Solid
+upgrading existing cycling routes14, installing bicycle parking,                          Waste Management Services Division (SWMS) is exploring how
+and improving Bike Share Toronto15, the City’s bicycle-                                   to beneficially utilize landfill gas and harnessing the green energy
+sharing system. Toronto’s Vision Zero Road Safety Plan16, a                               potential of biogas by upgrading it to renewable natural gas
+comprehensive action plan focused on eliminating traffic-related                          (RNG)20. RNG produced through biogas upgrading is blended
+fatalities and serious injuries on Toronto’s streets adopted in                           with the fossil (natural) gas that the City buys to create a lower-
+2017 and continually updated17, is related and complementary                              carbon fuel blend used across the organization to power City
+to these initiatives. To further address GHG emissions from                               vehicles and heat City-owned facilities. Two biogas upgrading
+transportation, the City passed a bylaw in 2023 mandating all                             facilities are now online at the Dufferin and Disco Road Organic
+vehicles-for-hire (VFH) operating in the city to be zero-emission                         Processing Facilities, with a combined annual RNG output of 6.2
+by 203118,19.                                                                             million cubic metres of RNG21.
+
+
+
+
+12
+   City of Toronto (2025). Toronto’s Cycling Infrastructure. Available at: https://www.toronto.ca/services-payments/streets-parking-transportation/cycling-in-toronto/torontos-
+   cycling-infrastructure/
+13
+   City of Toronto (2024). Cycling Network Plan Update 2025-2027. Available at: https://www.toronto.ca/legdocs/mmis/2024/ie/bgrd/backgroundfile-245671.pdf
+14
+   City of Toronto (2025). 2024 Toronto Cycling Year In Review. Available at: https://www.toronto.ca/wp-content/uploads/2025/04/97a9-2024-Toronto-Cycling-Year-in-Review-
+   FINAL.pdf
+15
+   Bike Share Toronto (2025). Bike Share Toronto. Available at: https://bikesharetoronto.com/
+16
+   City of Toronto (2025). Vision Zero Road Safety Plan. Available at: https://www.toronto.ca/services-payments/streets-parking-transportation/road-safety/vision-zero/
+17
+   City of Toronto (2025). Updates on Vision Zero Road Safety Initiatives: Improving Crossings for Pedestrians, Updated Road Classification Criteria and Other Matters.
+   Available at: https://secure.toronto.ca/council/agenda-item.do?item=2025.IE22.4
+18
+   City of Toronto (2023). Transitioning the Vehicle-for-Hire Industry to Net Zero Emissions by 2030. Available at: https://www.toronto.ca/legdocs/mmis/2023/ec/bgrd/
+   backgroundfile-239119.pdf
+19
+   There are ongoing policy and emissions modelling efforts at the City of Toronto examining the efficacy of zero-emission vehicle (ZEV) policies on reducing community-wide
+   GHG emissions, including the federal Light-Duty Zero Emission Vehicle Mandate. Modelling efforts will help inform future policy decisions at the municipal level related to
+   ZEVs. Further information on the City’s climate-related modelling is available at: https://www.toronto.ca/services-payments/water-environment/environmentally-friendly-city-
+   initiatives/transformto/local-emissions-for-net-zero-modelling-suite/
+20
+   City of Toronto (2025). Turning Waste into Renewable Natural Gas. Available at: https://www.toronto.ca/services-payments/recycling-organics-garbage/solid-waste-facilities/
+   renewable-natural-gas/
+21
+   The City of Toronto used 157 million cubic metres of fossil (natural) gas in 2023.
+
+
+     5   2023 SECTOR-BASED EMISSIONS INVENTORY
+The City of Toronto, like other municipal governments                                           •    Application of the Toronto Green Standard Version 4 for
+across Ontario, has limited tools to reduce GHG emissions                                            City buildings
+generated within Toronto’s territorial boundary (see Figure 1).                                     o Since 2022, the Toronto Green Standard has mandated
+Approximately six per cent of GHG emissions are the direct                                            that all new City-owned buildings be net zero31.
+result of the City of Toronto government operations (see Section
+3.1 for further details). Corporate emissions include those from                                    o The City’s first net zero community recreation facility,
+City-owned buildings, vehicle fleets, and—to a certain extent—                                        the Rouge Valley Community Recreation & Child Care
+municipal waste and wastewater management22. The City is                                              Centre, opened in October 202530. The building’s
+working to reduce its corporate emissions through established                                         leading-edge design uses innovative strategies to
+programs and major policy achievements23 such as:                                                     eliminate the use of fossil fuels, reduce overall energy
+                                                                                                      consumption, and incorporate on-site renewable
+     •    The Corporate Real Estate Management (CREM) Net Zero                                        energy systems. This building is fully electricity
+          Carbon Plan24 for City-owned buildings                                                      powered through a mix of solar photovoltaic panels on
+                                                                                                      its roof and facade, as well as a parking lot canopy.
+     •    Enhancing sustainable25 and circular26 procurement
+          policies                                                                              •    Implementing the Single-use and Takeaway Items
+                                                                                                     Reduction Strategy, including amendments to the Single-
+     •    Greening City27 and Toronto Transit Commission (TTC)                                       Use and Takeaway Items Bylaw32.
+          fleets28 through the Sustainable City of Toronto Fleets
+          Plan29
+
+
+
+
+22
+   While the City has control over waste and wastewater operations and infrastructure in public facilities, emissions from these sources are also connected to the
+   volume and composition of waste and wastewater produced by the community, which cannot be directly controlled by the City.
+23
+   City of Toronto (2024). Toronto’s Climate Change Readiness: Updates on commitments and a refreshed mandate for coordinating resilience activities. Available
+   at: https://secure.toronto.ca/council/agenda-item.do?item=2024.IE12.3
+24
+   City of Toronto (2021). City of Toronto Real Estate Portfolio Net Zero Carbon Plan. Available at: https://www.toronto.ca/wp-content/uploads/2022/09/9624-City-
+   of-Toronto-Corporate-Real-Estate-Management-Net-Zero-Carbon-Plan-September-2022.pdf
+25
+   City of Toronto (2024). Procurement Policy Updates resulting from amendments to Toronto Municipal Code, Chapter 195, Procurement. Available at: https://
+   secure.toronto.ca/council/agenda-item.do?item=2024.GG12.18
+26
+   City of Toronto (2018). Circular Economy Procurement Implementation Plan and Framework. Available at: https://www.toronto.ca/legdocs/mmis/2018/gm/bgrd/
+   backgroundfile-115664.pdf
+27
+   City of Toronto (2023). The Sustainable City of Toronto Fleets Plan (2023 Update and Status Report). Available at: https://secure.toronto.ca/council/agenda-item.
+   do?item=2023.IE3.5
+28
+   Toronto Transit Commission (2025). TTC Green Initiatives. Available at: https://www.ttc.ca/riding-the-ttc/TTC-Green-Initiatives/
+29
+   City of Toronto (2023). Sustainable City of Toronto Fleets Plan. Available at: https://www.toronto.ca/legdocs/mmis/2023/ie/bgrd/backgroundfile-235807.pdf
+30
+   City of Toronto (2025). Rouge Valley Community Recreation & Child Care Centre. Available at: https://www.toronto.ca/city-government/planning-development/
+   construction-new-facilities/new-parks-facilities/rouge-valley-crc-child-care/
+31
+   City of Toronto (2025). Toronto Green Standard Version 4 - City Agency, Corporation & Division-Owned Facilities. Available at: https://www.toronto.ca/city-
+   government/planning-development/official-plan-guidelines/toronto-green-standard/toronto-green-standard-version-4/city-agency-corporation-division-owned-
+   facilities-version-4/
+32
+   City of Toronto (2024). Update on Stage 2 of the Single-Use and Takeaway Items Reduction Strategy. Available at: https://secure.toronto.ca/council/agenda-item.
+   do?item=2024.IE13.6
+
+
+ 6       2023 SECTOR-BASED EMISSIONS INVENTORY
+            LEAD BY EXAMPLE
+            (CORPORATE)
+            • Municipal services
+            • Municipal owned utilities
+            • Municipal buildings and waste
+            • Landfill and waste management (public,                                     ADVOCATE
+              not private)                                                               • Airport and shipping ports
+            • Public transportation fleets and                                           • Electricity production and distribution
+              infrastructure (TTC)                                                       (Provincial)
+            • Transportation infrastructure (roads,                                      • Other Provincial and Federal programs and
+              bike paths, sidewalks etc)                                                 regulations, e.g.
+            • Greenspace (parks, street trees, etc)                                                   • Building code
+                                                                                                      • Zero-emissions vehicle
+                                                                                                      regulation
+                                                                                                      • Carbon intensity of the grid
+                                                                                                     •Natural gas distribution
+                                                       COMPEL
+                                                       • Residential, commercial and
+                                                         industrial buildings
+                                                                • Developers
+                                                                • Building/Home owners
+                                                                • Landlords
+                                                                · Tenants
+                                                       •Land use
+                                                       • Transportation (mode shift)
+                                                       • lndustrial, commercial and
+                                                         institutional waste
+
+
+
+
+Figure 1: Understanding the City’s authority, influence and advocacy related to GHG emissions sources
+
+
+
+7   2023 SECTOR-BASED EMISSIONS INVENTORY
+1.3 Overarching issue: Increasing electricity generation emissions in Ontario
+Electricity generation is outside of municipal control and is
+under provincial jurisdiction (see Figure 1). Electricity generation
+directly impacts emissions associated with activities that rely
+on electricity use in the city. Ontario’s electricity is supplied
+by nuclear, fossil (natural) gas, hydroelectricity (hydro) and
+renewable (such as solar and wind) sources. Most of the
+electricity produced in Ontario is generated at nuclear and hydro
+plants, which produce low levels of GHG emissions. However,
+since 2021, the amount of fossil (natural) gas used to generate
+electricity has increased considerably due to declining nuclear
+output during refurbishment periods and growing electricity
+demand that cannot yet be fully met by low-carbon sources.
+As a direct result, GHG emissions from electricity usage have
+increased in Toronto. In 2023, fossil (natural) gas accounted for
+12.8 per cent of all electricity generated in Ontario; in contrast,
+fossil (natural) gas accounted for 10.4 and 8.6 per cent in 2022
+and 2021, respectively33. As a result, while annual electricity
+usage in Toronto decreased by two per cent in 2023 compared
+to 2022, GHG emissions from Toronto’s electricity usage
+increased by 18 per cent—an increase explained by the higher
+reliance in fossil (natural) gas for electricity generation34.
+
+An example of increasing fossil (natural) gas electricity
+generation is the Portlands Energy Centre (PEC), the only fossil
+(natural) gas electrical generating station in Toronto. PEC’s
+electricity generation increased from 1,623 GWh in 2022 to 2,156
+GWh in 2023, a 33 per cent year-over-year increase and more
+than double the average yearly output of 1,000 GWh for the
+2010-2019 period35. As a result, the GHG emissions from this
+facility increased 32 per cent year over year, from 613 ktCO2e in
+2022 to 808 ktCO2e in 202336.
+                                                                                                                                        Photo Credit: Ryan Walker & Vid Ingelevics
+
+33
+   Independent Electricity System Operator (2025). IESO Year-End Data. Available at: https://ieso.ca/corporate-ieso/media/year-end-data
+34
+   Environment and Climate Change Canada (2025). Canada’s Official Greenhouse Gas Inventory – Annex 13 - Electricity in Canada: Summary And Intensity Tables. Available
+   at: https://data-donnees.az.ec.gc.ca/data/substances/monitor/canada-s-official-greenhouse-gas-inventory/C-Tables-Electricity-Canada-Provinces-Territories/?lang=en, Table A13-7:
+   Electricity Generation and GHG Emission Details for Ontario
+35
+   Generation output based on data from the Independent Electricity System Operator of Ontario (IESO). Available at: https://ieso.ca/en/Power-Data/Data-Directory
+36
+   GHG emission data for the Portlands Energy Centre (PEC) is available through Canada’s National Pollutant Release Inventory (NPRI) at: https://climate-change.canada.ca/
+   facility-emissions/GHGRP-G10413-2023.html
+
+
+     8   2023 SECTOR-BASED EMISSIONS INVENTORY
+Looking to the future, the GHG emission intensity of electricity                                •   Working with Toronto’s local utility, Toronto Hydro, to
+generated in Ontario is projected to increase further this decade                                   increase the number of and ease of installing solar and
+because of greater fossil (natural) gas use at fossil (natural) gas                                 battery storage projects on City-owned lands40, reducing
+electricity generating stations throughout the province37. It is                                    demand for grid-supplied electricity;
+important that Toronto be aware that since electricity emissions                                •   Encouraging and facilitating larger scale heat exchange
+will likely increase alongside usage (through strategies such                                       projects that harness alternative heating and cooling
+as fuel switching to electricity for space heating and vehicle                                      sources41.
+power) given the increasing GHG emission intensity of
+electricity in Ontario, emission mitigation efforts from reduced                                •   Developing corporate standards for solar and battery
+fossil fuel use may be partially undermined. The Net Zero                                           storage installation on City assets, frameworks to
+Strategy asserts that the backbone of a net zero Toronto must                                       facilitate renewable thermal energy infrastructure under
+be an efficient, emissions-free electricity grid. This will help                                    City land assets, and heat exchange infrastructure on the
+address the demands of an increasing population and increasing                                      Lake Ontario lakebed.
+electricity consumption while remaining a stable, reliable power
+source during extreme weather events38. With this objective in
+mind, Toronto has established direction on municipal renewable
+energy programs39 that will increase local renewable energy
+generation to contribute to a resilient, carbon-free grid,
+including:
+
+
+
+
+37
+   Toronto Atmospheric Fund (2024). Ontario Electricity Emissions Factors and Guidelines. Available at: https://taf.ca/publications/ontario-electricity-emissions-factors-2024/
+38
+    City of Toronto (2025). TransformTO Net Zero Strategy: 2024 Annual Report on Implementation Progress. Available at: https://www.toronto.ca/legdocs/mmis/2025/ie/bgrd/
+    backgroundfile-255754.pdf
+39
+    City of Toronto (2023). Update: City Renewable Energy Programs. Available at: https://secure.toronto.ca/council/agenda-item.do?item=2023.IE9.7
+40
+    See Toronto Hydro Climate Action: 2023 Year-End Status Report, page 11: https://www.torontohydro.com/documents/20143/193303016/climate-action-2023-year-end-status-
+    report.pdf
+41
+   Including the City’s first renewable energy district, the Etobicoke Civic Center Project, in collaboration with Enwave (https://www.toronto.ca/legdocs/mmis/2023/ie/bgrd/
+    backgroundfile-240803.pdf) and first wastewater energy project, in collaboration with Noventa Energy Partners (https://secure.toronto.ca/council/agenda-item.do?item=2022.
+    MM47.61)
+
+
+ 9    2023 SECTOR-BASED EMISSIONS INVENTORY
+2 CITY OF TORONTO CORPORATE EMISSIONS
+
+2.1 Status of Toronto’s GHG emissions and progress to targets
+Figure 2 shows that community-wide emissions
+have decreased since 1990 and that the City
+achieved its 2020 emissions reduction target.
+However, community-wide emissions in Toronto
+have increased every year since 2021 as economic
+activity bounced back following the COVID-19
+pandemic. The City’s 2025 target of a 45 per
+cent emissions reduction from 1990 levels is not
+feasible given the current emissions level and the
+required mitigation trajectory over time. A 2.4
+MtCO2e reduction in annual emissions would be
+required to achieve the 2025 target, which equates
+to removing 66 per cent (around 730,000) of
+gasoline-powered cars from the road. In the context
+of buildings, switching all fossil (natural) gas-heated
+single-family homes in Toronto in 2023 (just over
+500,000) from fossil (natural) gas furnaces to
+electric heat pumps would only partially achieve
+the level of mitigation required to achieve Toronto’s
+2025 target42. The scale of these changes has not
+materialized as of the publication of this report
+in late 2025, putting Toronto’s 2025 emissions
+reduction target out of reach.
+
+
+
+
+42
+     See Appendix C.3 Community-wide buildings sector for detailed calculations.
+
+
+ 10      2023 SECTOR-BASED EMISSIONS INVENTORY
+                                  25
+GHG emissions (megatonnes CO2e)
+
+
+
+
+                                  20
+
+                                                                                     2020 target
+                                                                                          2023 actual
+                                  15
+                                                                                             2025 target
+
+
+                                  10
+                                                                                                        2030 target
+
+
+                                   5
+
+
+
+                                                                                                            2040 target
+                                   0
+                                       1990          2000                 2010    2020             2030               2040
+
+
+
+                                                         TransformTO targets     GHG emissions
+
+
+Figure 2: Toronto’s GHG emissions and Council-approved GHG emissions targets
+
+
+
+
+     11                           2023 SECTOR-BASED EMISSIONS INVENTORY
+Table 1 displays the Council-adopted community-wide GHG emission targets and the City’s emission reduction progress as of 2023.
+Toronto needs to cut its annual community-wide emissions by roughly 7.3 MtCO2e to meet the City’s 2030 target of a 65 per cent
+emissions reduction below 1990 levels.
+
+Table 1: Council-adopted community-wide GHG emissions targets and 2023 status
+
+
+                 Percentage GHG                    Absolute GHG
+     Year        reduction target                 emissions target                                            Progress as of 2023
+               from 1990 baseline                   (MtCO2e)a
+
+
+                                                                               The City achieved its 2020 GHG reduction target. In 2020b, Toronto's community-
+   2020               30 per cent                     17.4 MtCO2e
+                                                                               wide emissions were 14.4 MtCO2e, which is 42 per cent lower than in 1990.
+
+
+                                                                               In 2023, Toronto's community-wide emissions were 16.1 MtCO2e, which is a one
+     2023                  N/A                              N/A                per cent increase from 2022. This remains below the 2020 reduction target and is
+                                                                               35 per cent lower than 1990.
+
+                                                                               To reach this target, annual emissions need to be reduced by 2.4 MtCO2e from
+     2025             45 per cent                     13.7 MtCO2e              2023 levels. This target will not be achieved given the current pace of emissions
+                                                                               reductions as compared to the required trajectory.
+
+                                                                               Toronto must reduce annual emissions by about 7.3 MtCO2e from 2023 levels
+                                                                               to meet its 2030 target. Toronto’s annual emissions must be rapidly reduced
+   2030               65 per cent                      8.7 MtCO2e
+                                                                               to make significant progress towards this target. Based on 2023 emissions, an
+                                                                               average annual reduction of 1 MtCO2e would be needed between 2024-2030.
+
+                                                                               16.1 MtCO2e in annual emissions must be eliminated to meet the 2040 target.
+  2040                  Net zero                         Net zero              Whether action is taken in the near-term will determine if Toronto can achieve this
+                                                                               target.
+
+Notes:
+a Emissions target calculated relative to 1990 baseline emissions of 24.9 MtCO2e.
+b Although 2020 was an irregular year due to the COVID-19 pandemic, note that the City’s 2019 community-wide GHG emissions were 35 per cent lower than 1990 levels, achieving
+  the 30 per cent reduction target set for 2020 one year early.
+
+
+
+
+12     2023 SECTOR-BASED EMISSIONS INVENTORY
+2.2 Population, economic growth, and GHG emissions
+Understanding the relationship between factors such as                                     Figure 3 shows the trends in Toronto’s GHG emissions (total and
+population growth, economic growth, and GHG emissions is                                   per capita), energy use, population, and GDP over time since
+important as these are indicative of a city’s prosperity and                               2008. In 2023, most of these indicators increased, with GDP and
+resilience.                                                                                population growth having the most significant increases, and
+                                                                                           energy use and GHG emissions per capita decreasing compared
+Decoupling is defined by the IPCC as economic growth which                                 to 2022. The increase in population and GDP in 2023 (five and
+is no longer linked to the consumption of fossil fuels43. Starting                         six per cent over 2022 levels, respectively) was higher than the
+in 2016, Toronto’s Gross Domestic Product (GDP, an indicator                               yearly increase in GHG emissions (one per cent), indicating that
+of overall economic activity) and population began to grow                                 Toronto is following a relative decoupling trend. Notably, GHG
+at a faster rate than GHG emissions. This is called relative                               emissions per capita decreased three per cent from 5.3 tCO2e/
+decoupling, where both economic growth and emissions                                       person in 2022 to 5.1 tCO2e/person in 2023. This indicates that,
+increase but at different rates, with GDP rising at a faster                               despite providing more services and infrastructure for a growing
+rate than GHG emissions44. Absolute decoupling is reached                                  population, GHG emission reduction efforts in Toronto are
+when economic growth increases while overall GHG emissions                                 helping to mitigate the growth rate of GHG emissions. Notably,
+decrease, with the two becoming independent of each other45.                               2023 was the year with lowest levels of GHG emissions per
+For Toronto to become an economically prosperous, net zero                                 capita in Toronto for all years where GHG emission estimates are
+city, economic growth must decouple from GHG emissions in                                  available—excluding 2020, an irregular year due to the COVID-19
+absolute terms, as reflected in the City’s net zero targets which                          pandemic—with GHG emissions per capita being 51 per cent
+require overall reductions in emissions regardless of Toronto’s                            lower than 1990 levels (10.5 tCO2e/person).
+economic and population growth.
+
+
+
+
+43
+   IPCC (2018). Annex I: Glossary. In: Global Warming of 1.5°C. An IPCC Special Report on the impacts of global warming of 1.5°C above pre-industrial levels and related global
+   greenhouse gas emission pathways, in the context of strengthening the global response to the threat of climate change, sustainable development, and efforts to eradicate
+   poverty. Available at: https://doi.org/10.1017/9781009157940.008.
+44
+   Ibid.
+45
+   Ibid.
+
+ 13   2023 SECTOR-BASED EMISSIONS INVENTORY
+                             30%
+
+
+                             25%
+
+
+                             20%
+
+
+                             15%
+
+
+                             10%
+ Per cent change from 2008
+
+
+
+
+                              5%
+
+
+                              0%
+                                    2011    2012      2013     2014       2015         2016   2017      2018       2019     2020       2021          2022   2023
+
+                             -5%
+
+
+                             -10%
+
+
+                             -15%
+
+
+                             -20%
+
+
+                             -25%
+
+
+                             -30%
+
+
+                             -35%
+
+
+                             -40%
+                                           GHG Emissions     Energy Use          Population   Gross Domestic Product      GHG Emissions Per Capita
+
+
+
+
+Figure 3: Energy, GHG emissions, and economic indicators (per cent change from 2008 baseline)
+
+
+
+14                           2023 SECTOR-BASED EMISSIONS INVENTORY
+2.3 Sector-level findings summary
+Figure 4 presents the proportion each sector contributed to
+total annual emissions in 2023, while Figure 5 shows the year-
+over-year changes in sectoral emissions from 1990 to 2023.
+
+     •    Buildings: In 2023, buildings sector emissions were
+                                                                                              Toronto's
+                                                                            2
+          8.8 MtCO2e, representing 55 per cent of overall
+                                                                                           Greenhouse Gas
+          community-wide emissions. Most of those emissions
+                                                                                            Emissions by
+          were attributable to fossil (natural) gas used for space           8.8 MtCO2e                      5.7 MtCO2e
+                                                                                                Sector
+          and water heating. This represents a decrease from the 9                              (2023)
+          MtCO2e emissions from buildings in 2022. This reduction                            16.1 MtCO2e
+          in emissions was likely due to lower cooling and heating
+          demands in 2023 compared to 2022 (please refer to
+          Appendix D: Heating and cooling degree days).
+     •    Transportation: Transportation emissions accounted for
+          36 per cent of overall community-wide emissions, with                                   1.5 MtCO2e
+          most of those emissions coming from gasoline used in
+          passenger cars and light trucks.
+     •    Waste: Waste sector emissions, which include emissions
+          from landfills, organics and yard waste processing, and
+          wastewater treatment processes, were just under 10 per
+                                                                          55%                  36%                   10%
+          cent of overall community-wide emissions.                   Buildings           Transportation         Waste
+
+More details on GHG emissions by sector are provided in              Figure 4: Toronto’s percentage breakdown of community-
+Section 2.5.                                                         wide GHG emissions by sector (2023)
+
+
+
+
+15       2023 SECTOR-BASED EMISSIONS INVENTORY
+                                   25
+
+
+
+
+                                   20
+ GHG emissions (megatonnes CO2e)
+
+
+
+
+                                        13.7
+
+                                               14.2
+
+                                   15
+                                                      13.3
+
+                                                             10.5                 9.8    9.1
+                                                                    9.6    9.7                  8.3           9.1    9.0                         8.8
+                                                                                                       8.0                                9.0
+                                                                                                                                   8.4
+                                   10                                                                                       8.4
+
+
+                                        7.0
+
+
+                                               8.0
+                                    5                 5.9                         5.9    5.9    6.0    5.9    5.8    5.6                         5.7
+                                                             6.0    6.1    6.1                                                     5.2    5.4
+                                                                                                                            4.6
+
+                                        4.2
+                                                1.4   1.6                         1.7    1.9    1.7    1.6    1.5     1.5   1.4    1.4    1.4    1.5
+                                                             1.0    0.9    1.0
+                                   0
+                                        1990   2004   2008   2011   2012   2013   2014   2015   2016   2017   2018   2019   2020   2021   2022   2023
+
+
+
+
+                                                             Waste           Transportation              Buildings
+
+Figure 5: Toronto’s year-over-year community-wide GHG emissions by sector
+
+
+
+16                         2023 SECTOR-BASED EMISSIONS INVENTORY
+Figure 6 presents a Sankey diagram, a data visualisation tool      categories are further divided into specific emissions sources;
+that illustrates the proportion of GHG emissions by sector (left   to continue our example for buildings, the emissions sources are
+column of the diagram) and source (middle and right columns).      electricity and fossil (natural) gas. Individually, fossil (natural)
+The thickness of each coloured link shown flowing from left        gas heating in residential buildings (4.18 MtCO2e) and gasoline
+to right is proportional to the quantity of GHG emissions          combustion in passenger vehicles (3.60 MtCO2e) contributed
+represented. Thicker links indicate more emissions, while          the largest percentage of emissions to the community-wide
+thinner links indicate less emissions. Reading the diagram from    emissions total. Residential fossil (natural) gas use represents
+the left side, Toronto’s total community-wide GHG emissions        26 per cent of Toronto’s sector-based emissions, while gasoline
+(16.06 MtCO2e) are divided into the sectors of buildings,          use in passenger vehicles accounts for 22 per cent. The Sankey
+transportation and waste (left column). Moving to the center       diagram (Figure 6) helps visualize the large scale of emissions
+column, each sector’s emissions are then shown by their            associated with two basic daily activities many people carry out,
+component categories; for example, buildings is divided into       heating homes with fossil (natural) gas and getting around the
+commercial, industrial, and residential, the three categories of   city in a gasoline-fueled car.
+buildings included in the inventory. In the right column, these
+
+
+17   2023 SECTOR-BASED EMISSIONS INVENTORY
+                                                                                                      Chilled Water, Renewable
+                                                                                                      Natural Gas (RNG)
+                                                                                                      and Steam 0.01
+
+
+
+                                                                                                      Electricity 1.33
+
+
+
+
+                                                Commercial 3.36
+
+
+                                                                      Industrial 0.97
+
+                                                                                                      Natural Gas 7.48
+
+
+               Buildings 8.79
+
+
+                                                 Residential 4.47
+
+
+
+                                                                Aviation 0.08
+                                                                                                      Aviation Fuels 0.08
+
+ GHG                                                                 Rail 0.10
+16.06
+                                                       Marine and Oﬀ-Road
+                                                               Vehicles 0.01
+                                                                                                      Diesel 1.42
+               Transportation 5.72
+                                                            Commercial Light
+                                                               Vehicles 0.67
+                                                                                                      Biodiesel 0.19
+                                                               Heavy Vehicles
+                                                                         1.27
+
+               Waste 1.55                      Passenger
+                                               Vehicles 3.60
+                                                                                                      Gasoline 4.02
+
+
+
+                                             Landﬁll 1.35
+                                                                                                      Compressed Natural Gas
+                                                                                                      (CNG) and Renewable
+                                                                                                      Natural Gas (RNG) <0.01
+
+                                                                                                      Methane, Carbon Dioxide
+                                     Organics and Yard Waste 0.02                                     and Nitrous Oxide of
+                                                                                                      Waste 1.55
+
+                                              Wastewater Treatment 0.18
+
+
+
+
+Figure 6: Sankey diagram of Toronto’s community-wide emissions (MtCO2e) by sector and emissions source (2023)
+
+18   2023 SECTOR-BASED EMISSIONS INVENTORY
+2.4 Key drivers of community-wide GHG emissions
+Toronto’s community-wide emissions are driven by several main sources, as shown in Figure 7.
+
+
+
+                                                                                 47%                               25%
+                                                                          Fossil (Natural)                  Gasoline
+                                                                          Gas (Buildings)                   (Transportation)
+
+                                          4.0 MtCO2e
+
+
+                       Toronto’s
+                                                                                 10%                               9%
+                                                                          Methane, Carbon Dioxide           Diesel
+                     GHG Emissions                                        and Nitrous Oxide (Waste)         (Transportation)
+                     by Source and
+     7.5 MtCO2e           Sector
+                         (2023)                   1.5 MtCO2e                     8%                                1%
+                      16.1 MtCO2e                                         Electricity (Buildings            Biodiesel
+                                                                          and Transportation)               (Transportation)
+
+
+                                          1.4 MtCO2e
+                                                                                 0.5%
+                              1.3 MtCO2e                                  Other (Aviation, Chilled Water,
+                                                                          RNG, Steam, CNG & Propane)
+
+
+
+
+           0.1 MtCO2e          0.2 MtCO2e
+
+
+Figure 7: Key drivers of community-wide GHG emissions (2023) expressed in MtCO2e and per cent of total emissions
+
+
+
+19    2023 SECTOR-BASED EMISSIONS INVENTORY
+The key drivers of community-wide emissions include:                    closed landfills operate continuous landfill gas collection
+                                                                        and flaring systems that destroy methane, significantly
+     1. Fossil (natural) gas. Fossil (natural) gas consumption          reducing emissions. Wastewater treatment accounted for
+        to heat buildings continued to be the largest source of         176 ktCO2e (11 per cent of all waste-related emissions),
+        community-wide GHG emissions in 2023 at 7.5 MtCO2e,             while organics and yard waste processing accounted
+        accounting for 47 per cent of all emissions. This was           for an additional 20 ktCO2e (one per cent of all waste
+        five per cent lower than 2022. Fluctuations in fossil           emissions). Further discussion of the nature of these
+        (natural) gas and electricity consumption are sensitive to      waste emissions, which are not related to burning fossil
+        weather conditions, with more fossil (natural) gas used         fuels for energy production, is provided in Section 2.5.3.
+        to heat homes and buildings during colder winters and        4. Diesel. Diesel use for transportation accounted for
+        more electricity used to cool these spaces during hotter        1.4 MtCO2e of emissions in 2023, or nine per cent of
+        summers. The decrease in fossil (natural) gas use in 2023       community-wide emissions. The majority (1.3 MtCO2e) of
+        was likely due to a warmer winter than the previous year,       these emissions were from commercial light and heavy
+        translating into less fossil (natural) gas use for heating      diesel-fuelled trucks travelling on Toronto’s roads.
+        and less emissions from this source.
+                                                                     5. Electricity. Emissions from electricity consumption
+     2. Gasoline. Gasoline used for transportation across all           accounted for 1.3 MtCO2e in 2023, increasing by 18 per
+        vehicle types was the second largest source of GHG              cent even though there was a two per cent decrease
+        emissions in Toronto, accounting for 4 MtCO2e (25 per           in electricity usage for buildings in 2023 compared to
+        cent) of GHG emissions community-wide, a slight increase        2022 (see Section 2.5.1, Table 3). This was due to the
+        of 0.3 per cent in GHG emissions from gasoline compared         provincial power grid using more fossil (natural) gas to
+        to 2022. The majority (around 90 per cent) of gasoline-         generate electricity than in 2022, considerably increasing
+        related GHG emissions in Toronto come from passenger            the emissions per unit of electricity delivered to Toronto
+        vehicles and light trucks.                                      customers.
+     3. Methane, carbon dioxide, and nitrous oxide (CH4, CO2         6. Biodiesel from corporate transportation. The City tracks
+        & N2O) from waste. Waste emissions from methane,                biodiesel use in corporate vehicles including TTC buses,
+        carbon dioxide and nitrous oxide were 1.5 MtCO2e in 2023,       on- and off-road vehicles, and marine vessels. Biodiesel
+        making up just under 10 per cent of total community-            use by privately owned vehicles is not included in the
+        wide emissions. Waste emissions increased 13 per cent           emissions inventory. Corporate biodiesel use accounted
+        from 2022 to 2023 due to higher emissions from landfills        for 0.2 MtCO2e (one per cent of community-wide
+        across the city. Most methane emissions not associated          emissions) in 2023. Over 99 per cent of these emissions
+        with fossil (natural) gas consumption originate from City-      came from TTC buses, which have replaced diesel fuel use
+        managed landfills, both closed and operating, where any         with biodiesel as part of TTC’s sustainability initiatives.
+        uncaptured methane gas is released to the atmosphere
+        through the soil landfill cap. The City’s open and largest
+
+
+
+
+20    2023 SECTOR-BASED EMISSIONS INVENTORY
+       7. Other. Other sources of emissions in Toronto, including
+          aviation fuels, chilled water, RNG, steam, compressed
+          natural gas (CNG) and propane, accounted for 0.1 MtCO2e
+          or 0.5 per cent of community-wide emissions. Aviation
+          fuel emissions reported in the inventory are limited
+          to fuel in airplanes filled at Billy Bishop Toronto City
+          Airport on Toronto Island. Note that this amount is an
+          overestimate, as a portion of the fuel used in airplanes
+          leaving the airport is consumed outside the City of
+          Toronto’s municipal boundaries46. Apart from aviation
+          fuels, emissions sources in this category reflect only
+          corporate (City of Toronto government) use, as data on
+          community-wide use of RNG, steam, CNG and propane
+          is not available. Finally, note that this inventory does not
+          currently account for emissions from fossil-fuel powered
+          off-road or small engine equipment. The City is currently
+          developing a strategy to transition towards zero-emission
+          outdoor power equipment47.
+
+Further details on key drivers of Toronto’s GHG emissions,
+described in the context of their respective emissions sectors,
+are provided in Section 2.5.
+
+
+
+
+46
+     Aviation fuel use at Toronto Pearson International Airport is discussed in Section 2.5.2.
+47
+     City of Toronto (2025). Transitioning Towards Zero-Emission Outdoor Power Equipment. Available at: https://secure.toronto.ca/council/agenda-item.do?item=2025.IE21.4
+
+
+
+ 21      2023 SECTOR-BASED EMISSIONS INVENTORY
+2.5 Details on GHG emissions by sector
+
+
+
+
+As shown in Figure 8, overall emissions in Toronto have declined                               cars in Toronto from the road. Given the required rapid pace
+since 1990. In 2023, GHG emissions in the city were 35 per cent                                and scale of change required to meet the 2025 emissions target
+lower than the 1990 baseline. Yearly GHG emissions increased                                   of a 45 per cent reduction, and the knowledge that policy and
+one per cent from 2022, when total emissions were 36 per cent                                  programmatic interventions occurring during the 2024 and
+lower than 1990 levels. Though there is an overall downward                                    2025 years are still in in the process of being implemented,
+trend in emissions over time by sector (buildings, transportation                              Toronto’s emissions reductions will not meet the 2025 goal.
+and waste48) since 1990 (see Figure 8), the pace of emissions                                  Keeping in mind that the 2030 emissions target (65 per cent
+reduction will not meet the 2025 or 2030 community-wide                                        reduction) is only five years beyond the 2025 target, Toronto
+targets. Annual emissions need to be reduced by 2.4 MtCO2e                                     would need to decrease its annual emissions by around 1
+(compared to 2023 levels) to reach the 2025 target of 13.7                                     MtCO2e per year on average between 2024 and 2030 to achieve
+MtCO2e. A 2.4 MtCO2e reduction in yearly emissions equates                                     its 2030 objective.
+to removing 66 per cent (around 730,000) of all gas-powered
+48
+     Annual waste emissions decreased substantially from 1990 to 2004. This was largely because methane emissions from landfill waste naturally decrease over time once
+     landfills close, and three of the City’s four landfills closed during this time period (Brock West, Beare Road and Thackeray Landfills). At the landfill that was open in 1990 and
+     remained open through 2004 (Keele Valley Landfill), methane collection systems were enhanced to increase the methane collection rate from 23 to 73 per cent, reducing its
+     annual emissions by 2004. The City’s current landfill, Green Lane Landfill, was acquired in 2008.
+
+22       2023 SECTOR-BASED EMISSIONS INVENTORY
+                                          20%
+
+                                          10%
+Per cent GHG emissions change from 1990
+
+
+
+
+                                           0%
+                                                 1990   2004   2006               2010                    2015             2020    2023
+                                          -10%
+
+                                          -20%
+
+                                          -30%
+
+                                          -40%
+
+                                          -50%
+
+                                          -60%
+
+                                          -70%
+
+                                          -80%
+
+                                          -90%
+
+                                                                      Buildings          Transportation   Waste   Community Wide
+
+                    Figure 8: Annual per cent change in emissions by sector relative to 1990 baseline
+
+
+
+
+                               23           2023 SECTOR-BASED EMISSIONS INVENTORY
+City of Toronto emissions monitoring
+and action planning through modelling
+
+To monitor and project near-term emissions
+reduction progress in support of its TransformTO
+Net Zero Strategy, the City of Toronto has
+developed LENZ (Local Emissions for Net Zero),
+an open-source suite of energy system and GHG
+emissions modelling tools49. The suite is designed to
+model action plans to support deep decarbonization
+across all sectors and achieving net-zero emissions
+by 2040. LENZ enables the City to test and evaluate
+various climate policies and actions, as well as
+assess their associated financial feasibility. LENZ
+can model net-zero pathways and optimizes the
+cost of energy technologies and fuels for activities
+like building heating and lighting, transportation,
+and waste processing. By using LENZ to simulate
+different actions (such as building retrofit
+implementation, bikeshare program, or electric bus
+adoption) and scenarios (such as business-as-usual,
+or net-zero by 2040), the City can make informed
+decisions about its climate and energy-related
+policies, and adjust its strategies as needed to
+achieve its emissions goals.
+
+
+
+
+49
+     City of Toronto (2023). Local Emissions for Net Zero Modelling Suite. Available at: https://www.toronto.ca/services-payments/water-environment/environmentally-friendly-city-
+     initiatives/transformto/local-emissions-for-net-zero-modelling-suite/
+
+
+
+24       2023 SECTOR-BASED EMISSIONS INVENTORY
+2.5.1 Buildings
+In 2023, GHG emissions from residential, commercial and
+industrial buildings accounted for approximately 8.8 MtCO2e of
+Toronto’s total inventory, making buildings the largest source of
+emissions at roughly 55 per cent of community-wide emissions.
+In 2022, building emissions were 9 MtCO2e and accounted for 57
+per cent of community-wide emissions.
+
+Figure 9 breaks down the emissions contribution of each
+building type for 2023: residential (51 per cent), commercial and                                                   Toronto’s
+institutional (38 per cent), and industrial50 (11 per cent). Figure
+                                                                                                                 Building Sector
+10 shows the proportion of building emissions from the two
+                                                                                               4.5 MtCO2e         Emissions by         3.3 MtCO2e
+main energy forms—electricity and fossil (natural) gas—and how
+this proportion has changed over time, by building type, from                                                     Building Type
+1990 to 2023. While the trend in overall emissions is decreasing                                                     (2023)
+over time, this is largely due to a decrease in commercial and                                                     8.8 MtCO2e
+industrial electricity emissions and fossil (natural) gas usage.
+
+Figure 10 shows that the largest source of emissions, residential
+fossil (natural) gas usage, has remained relatively stable since
+1990.
+                                                                                                                         1.0 MtCO2e
+Figure 11 highlights the large proportion of building GHG
+emissions that come from fossil (natural) gas. Residential fossil
+(natural) gas usage accounted for 26 per cent of community-
+wide emissions. In 2023, emissions from fossil (natural) gas in
+buildings (7.5 MtCO2e) were approximately six times greater
+than emissions from electricity (1.3 MtCO2e). Further, the                                        51%                  38%                     11%
+proportion of fossil (natural) gas emissions from single-family                              Residential          Commercial &          Industrial
+homes was higher than from multi-unit residential buildings
+(MURB), at 56 per cent (single-family) compared to 44 per cent                                                    Institutional
+(multi-unit residential).                                                                    Figure 9: Percentage breakdown of GHG emissions
+                                                                                             by building type (2023)
+
+
+
+50
+     Industrial emissions include emissions from heating and cooling industrial buildings.
+
+
+25       2023 SECTOR-BASED EMISSIONS INVENTORY
+                                  14          0.5
+                                       0.6
+                                                      0.4
+
+                                  12
+                                              4.2
+                                       3.6           3.3                 0.2
+GHG emissions (megatonnes CO2e)
+
+
+
+
+                                                                                      0.3          0.2           0.1
+                                  10                                                                              0.2
+                                                                                                                               0.1                                     0.1           0.1                                      0.1       0.1
+                                                                  1.7                                     0.8                                                           0.1                    0.1
+                                                                                                    0.4                         0.2         0.1          <0.1                         0.1                       0.1
+                                       1.3     1.3    1.2                                    1.2                                                                0.5                                                            0.2
+                                                                                1.7                                     0.8                                                   0.5                                       0.8
+                                                                  0.5                                                                        0.2          0.1                                      0.2           0.2                        0.3
+                                                                                                           1.1                                                                                                                        0.9
+                                  8                                                                                                   0.7          0.3           1.0           1.0           0.6         0.6
+                                               1.4    1.4          1.1         0.5                                       1.0                                                                                            0.9
+                                       1.9                                                   1.0
+                                                                                                                                                   1.0                                       0.9         0.9                         0.9
+                                                                               1.0                                                    1.0
+                                  6
+                                       2.4     2.3    2.7         2.7          2.5          2.6            2.8           2.7          2.4          2.6           2.5           2.5           2.2          2.3           2.5           2.4
+
+
+
+                                  4
+
+
+                                  2    4.0    4.5    4.2          4.2          3.7          4.3           4.8           4.3           3.9          4.0          4.8           4.9            4.5         4.3            4.5           4.2
+
+
+
+
+                                  0
+                                       1990   2004   2008        2011          2012         2013          2014          2015          2016         2017         2018          2019          2020         2021          2022          2023
+
+
+
+                                                            Electricity Industrial                                                    Fossil (Natural) Gas Industrial
+                                                            Electricity Commercial & Institutional                                    Fossil (Natural) Gas Commercial & Institutional
+                                                            Electricity Residential                                                   Fossil (Natural) Gas Residential
+
+
+
+Figure 10: Buildings GHG emissions by energy form from 1990 to 2023
+
+
+
+
+  26                              2023 SECTOR-BASED EMISSIONS INVENTORY
+Relative to 2022, residential buildings’ fossil (natural)                                     8
+gas consumption in 2023 decreased by seven per
+cent, while industrial buildings’ fossil (natural) gas
+usage decreased by one per cent, and commercial                                               7                                                         0.86
+
+
+
+
+                                                            GHG emissions (megatonnes CO2e)
+and institutional fossil (natural) gas usage decreased
+by three per cent (Table 2). This decrease in fossil
+(natural) gas consumption was likely due to warmer                                            6
+winter weather, which decreased the demand for space
+                                                                                                                                                        2.44
+heating. For more information on how weather affects
+fluctuations in fossil (natural) gas consumption, please                                      5
+refer to Appendix D: Heating and cooling degree
+days. Aside from weather conditions, changes in fossil
+                                                                                              4
+(natural) gas consumption may have also been partly
+driven by improved building efficiency, though more
+data would be needed to confirm whether measures
+                                                                                              3
+to enhance building performance affected total fossil
+(natural) gas use in 2023.
+                                                                                              2                                                         4.18
+                                                                                                                        0.11
+
+
+                                                                                               1                                       0.91
+
+                                                                                                                                   0.29
+                                                                                              0
+                                                                                                                   Electricity                Fossil (Natural) Gas
+
+                                                                                              Electricity Industrial                           Fossil (Natural) Gas Industrial
+                                                                                              Electricity Commercial & Institutional           Fossil (Natural) Gas Commercial & Institutional
+                                                                                              Electricity Residential                          Fossil (Natural) Gas Residential
+
+
+
+                                                                            Figure 11: Buildings GHG emissions by energy form (2023)
+
+
+
+
+27   2023 SECTOR-BASED EMISSIONS INVENTORY
+Table 2: Fossil (natural) gas consumption by building type (2022 to 2023)
+
+
+                                                         Fossil (natural) gas (millions m3)           Per cent
+                           Building type
+                                                                                                      change
+                                                            2022                     2023
+                             Residential                    2,336                        2,162          -7.5%
+
+                     Commercial & institutional             1,307                        1,263          -3.4%
+
+                             Industrial                      450                         446            -0.9%
+
+                      Total (all building types)            4,093                        3,871          -5.4%
+
+
+
+Electricity consumption in buildings in Toronto has not changed much in recent years. As shown in Table 3, residential electricity
+usage in 2023 decreased by three per cent from 2022 to 2023. Commercial & institutional and industrial electricity usage decreased
+by one per cent and two per cent, respectively.
+
+Table 3: Electricity consumption by building type (2022 to 2023)
+
+
+                                                                     Electricity (GWh)                Per cent
+                        Building Category
+                                                            2022                     2023             change
+
+                             Residential                    5,536                    5,373              -2.9%
+
+                     Commercial & institutional             17,100                   16,899             -1.2%
+
+                             Industrial                      2,011                       1,971          -2.0%
+
+                      Total (all building types)           24,647                    24,242             -1.6%
+
+
+
+
+28   2023 SECTOR-BASED EMISSIONS INVENTORY
+2.5.2 Transportation
+Transportation emissions in 2023 were
+approximately 5.7 MtCO2e, accounting for 36
+per cent of community-wide GHG emissions. As
+shown in Figure 12, on-road vehicle emissions from
+passenger vehicles, commercial light vehicles and
+heavy vehicles dominated the emissions profile,                                                   3.6 MtCO2e
+accounting for 97 per cent of all transportation
+emissions. Although the GHG emissions from
+passenger vehicles decreased slightly by around
+12 ktCO2e in 2023 (0.3 per cent less compared                                                                       Toronto’s
+to 2022), gasoline-powered passenger vehicles                                                                 Transportation Sector
+remain the largest contributor of transportation                                                             Emissions by Vehicle Type
+                                                                                                                                                 0.7 MtCO2e
+emissions (63 per cent), and account for 22 per                                                                       (2023)
+cent of total community-wide emissions. Included                                                                    5.7 MtCO2e
+in passenger vehicles are vehicles-for-hire (VFH)
+which encompasses taxicabs, limousines, and
+private transportation companies such as Lyft
+and Uber. VFH are estimated to contribute four
+to six per cent of total transportation emissions in
+Toronto51.                                                                                                                   1.3 MtCO2e
+
+From an energy source perspective, gasoline
+consumption for transportation across all vehicle
+                                                                                             0.2 MtCO2e
+types included in the inventory accounted
+for 4 MtCO2e (25 per cent) of community-
+wide emissions. This was followed by diesel
+consumption for transportation, which resulted                                   63%                    12%                        22%                    3%
+in 1.4 MtCO2e (nine per cent) of community-wide
+                                                                          Passenger              Commercial                 Heavy                  Other Vehicles
+GHG emissions.
+                                                                          Vehicles               Light Vehicles             Vehicles               *Includes Waste Trucks,
+                                                                                                                                                   Rail, Marine, Aviation
+
+                                                                         Figure 12: Percentage of GHG emissions by vehicle type (2023)
+
+
+51
+     City of Toronto (2023). Transitioning the Vehicle-for-Hire Industry to Net Zero Emissions by 2030. Available at: https://www.toronto.ca/legdocs/mmis/2023/ec/bgrd/
+     backgroundfile-239119.pdf
+
+
+ 29      2023 SECTOR-BASED EMISSIONS INVENTORY
+Other vehicles
+
+In Figure 12, the “Other Vehicles” category includes
+TTC rail emissions from electricity used to power
+streetcars and subways. TTC rail emissions accounted
+for only 18 ktCO2e, or 0.3 per cent of all transportation
+emissions, making TTC subways and streetcars an
+almost “emissions-free” public transit mode. Also in
+this category are the GO and UP commuter rail diesel
+emissions within the city boundary, which resulted
+in 77 ktCO2e, or 1.4 per cent of total transportation
+emissions. Marine emissions reporting in the inventory
+was limited and captured only the fuel used by the
+City’s marine fleet (such as the Toronto Island Ferry,
+Toronto Police, Emergency Medical Services (EMS),
+and Fire vessels), totalling around 1 ktCO2e, or 0.02
+per cent of all transportation emissions. Similarly,
+emissions from aviation included only aviation fuel
+used to fill aircraft at Billy Bishop Toronto City Airport
+on Toronto Island, which accounted for 77 ktCO2e,
+or 1.4 per cent of total transportation emissions.
+Note that the aviation fuel emissions value is an
+overestimate, as a portion of the fuel in airplanes
+leaving the airport is burned outside municipal
+boundaries.
+
+
+
+
+30   2023 SECTOR-BASED EMISSIONS INVENTORY
+Transportation emissions excluded from inventory                                          from 2013 to 2019, despite increasing VKT. The emission savings
+                                                                                          during that period primarily reflect improvements in vehicle
+Emissions associated with Toronto residents’ extensive air travel                         fuel efficiency and a gradual uptake of electric vehicles (EVs)
+to and from Toronto Pearson International Airport were not                                in Toronto54. Both VKT and passenger vehicle transportation
+captured in this inventory due to constraints in acquiring data.                          emissions decreased substantially in 2020 due to pandemic-
+Note that while this airport is located outside of Toronto’s city                         related travel restrictions and public health measures. Upon the
+boundaries, some of the fuel consumed by airplanes leaving                                COVID-19 restrictions being lifted, VKT and emissions began
+and arriving to Pearson airport is burned within municipal                                to rise in 2021 but remained below 2019 levels. In 2023, VKT
+boundaries. The emissions from marine vessels associated with                             from passenger vehicles increased by 1.4 per cent, while GHG
+cargo transport and personal use were also not captured due to                            emissions from these vehicles decreased slightly by 12 ktCO2e
+data availability limitations.                                                            (0.3 per cent).
+
+                                                                                          Similarly, the VKT and associated emissions from commercial
+Estimating transportation emissions
+                                                                                          and heavy vehicles55 were stable from 2006 to 2019, followed by
+                                                                                          COVID-19 pandemic-related declines in 2020, and subsequent
+The City employs a transportation emissions model, created
+                                                                                          increases beginning in 2021. In 2023, commercial and heavy
+by the University of Toronto, to simulate traffic in the city and
+                                                                                          vehicle VKT rose slightly at 1.4 per cent, but emissions from
+estimate its associated emissions52. As presented in Figure 13,
+                                                                                          these vehicle classes increased considerably by 270 ktCO2e
+the model shows that the amount of Vehicle Kilometres Travelled
+                                                                                          (16 per cent). Note that this increase is partially due to recent
+(VKT) for passenger vehicles53 increased from 2006 until 2019,
+                                                                                          methodological improvements for GHG emission accounting of
+decreased in 2020 due to COVID-19 travel restrictions, and have
+                                                                                          commercial and heavy vehicle use in the University of Toronto’s
+increased every year since. Before the COVID-19 pandemic in
+                                                                                          model.
+2020, passenger vehicle emissions were decreasing, especially
+
+
+
+
+52
+   Note that the model does not estimate vehicle kilometres traveled for electric vehicles (EVs) separately at this time.
+53
+   In Figure 13, “passenger vehicles” includes cars and light trucks fueled by gasoline.
+54
+   The number of registered passenger electric vehicles in Toronto increased from 19,374 vehicles in 2022 to 27,336 vehicles in 2023 (41 per cent increase). However, the
+   total number of registered passenger EVs in Toronto remained quite low (2.5 per cent of registered passenger vehicles) in 2023. Data available through the Ministry of
+   Transportation of Ontario: https://data.ontario.ca/dataset/electric-vehicles-in-ontario-by-forward-sortation-area
+55
+   In Figure 13, “commercial and heavy vehicles” includes a mix of gasoline- and diesel-fueled vehicles.
+
+ 31   2023 SECTOR-BASED EMISSIONS INVENTORY
+                                                                                                                                                                        Vehicle Kilometres Travelled (Billion kilometres)
+                                  5.0                                                                                                                              24
+
+                                  4.5                                                                                                                              22
+GHG emissions (megatonnes CO2e)
+
+
+
+
+                                                                                                                                                                   20
+                                  4.0
+                                                                                                                                                                   18
+                                  3.5
+                                                                                                                                                                   16
+                                  3.0                                                                                                                              14
+
+                                  2.5                                                                                                                              12
+
+                                  2.0                                                                                                                              10
+
+                                                                                                                                                                   8
+                                  1.5
+                                                                                                                                                                   6
+                                  1.0
+                                                                                                                                                                   4
+                                  0.5                                                                                                                              2
+
+                                  0.0                                                                                                                              0
+                                        2006 2007 2008 2009     2010   2011   2012   2013   2014   2015    2016   2017   2018   2019   2020   2021   2022   2023
+
+
+                                                Passenger vehicle emissions                               Commercial and heavy vehicle emissions
+                                                Passenger vehicle activity                                Commercial and heavy vehicle activity
+
+
+
+Figure 13: Annual GHG emissions from on-road transportation and associated Vehicle Kilometres Travelled (VKT)
+
+
+
+
+   32                             2023 SECTOR-BASED EMISSIONS INVENTORY
+2.5.3 Waste
+Community-wide waste emissions account for emissions
+from landfills, organics processing, and yard waste processing
+facilities, as well as wastewater treatment. Waste emissions in
+2023 were approximately 1.5 MtCO2e, or just under 10 per cent
+of community-wide GHG emissions—a considerably smaller
+share than the emissions from the buildings and transportation
+sectors. GHG emissions from waste in 2023 were about 180
+ktCO2e (13 per cent) higher than 2022 due to higher emissions
+from landfills. Community-wide waste emissions in 2023 were
+63 per cent lower than in 1990. Roughly 1.35 MtCO2e (87 per
+cent of emissions from the waste sector) were landfill emissions,
+which include emissions estimated from waste disposal in both
+public and private landfills. The remaining waste emissions are
+composed of 0.18 MtCO2e from wastewater treatment processes
+(11 per cent of waste emissions), and 0.02 MtCO2e from organics
+and yard waste (one per cent of waste emissions)56.
+
+Estimated emissions from landfills are composed of methane,
+nitrous oxide, and carbon dioxide emissions, and capture GHGs
+originating from reported landfills, open and closed, within
+and outside the city’s boundary. Please refer to Appendix C.5
+Community-wide waste sector for more information on how the
+City calculates waste emissions.
+
+
+
+
+56
+     Percentages may not add up to 100 per cent due to rounding.
+
+
+ 33      2023 SECTOR-BASED EMISSIONS INVENTORY
+3 CITY OF TORONTO CORPORATE EMISSIONS
+
+3.1 Status of corporate emissions and progress to targets
+The City of Toronto’s corporate (or local government) emissions are calculated based on
+the following sources:
+    • Energy used in all municipal buildings including offices, community recreation
+        centres, Toronto Community Housing Corporation (TCHC) housing, and city
+        infrastructure such as streetlights,
+      •    Fuel used in vehicle fleets (including TTC public transit vehicles),
+      •    Waste, water supply and wastewater treatment processes.
+
+In 2023, corporate emissions were 0.89 MtCO2e (six per cent of Toronto’s community-wide
+emissions). The City’s corporate emissions increased four per cent from 2022 and remained
+a stable share of community-wide emissions between 2022 and 2023.
+
+The City’s corporate GHG emissions reduction target is a 65 per cent reduction from a
+2008 baseline by 2030, followed by net zero by 204057. In 2023, corporate emissions
+were only seven per cent below 2008 levels and are not trending downward over time.
+To reach its 2030 corporate emissions target, the City is using tools such as a corporate
+carbon budget58,59 to more actively manage its own emissions. Although GHG emissions
+are roughly equal across the buildings, transportation and water & wastewater sectors, the
+City has existing policies and processes enabling immediate action to reduce buildings and
+transportation emissions. Supported by policies such as the Net Zero Carbon Plan60,61 and
+the Sustainable City of Toronto Fleets Plan62, the City is developing more specific plans in
+alignment with the corporate carbon budget process to reduce its use of fossil fuels for
+
+
+57
+   City of Toronto (2021). TransformTO - Critical Steps for Net Zero by 2040. Available at: https://secure.toronto.ca/council/agenda-item.do?item=2021.IE26.16
+58
+   City of Toronto (2023). Carbon Accountability: Institutionalizing Governance, a Carbon Budget and an Offset Credits Policy. Available at: https://secure.toronto.ca/council/agenda-item.
+   do?item=2023.IE3.4
+59
+   City of Toronto (2025). 2025 Capital/Operating Budget Briefing Note – Carbon Budget. Available at: https://www.toronto.ca/legdocs/mmis/2025/bu/bgrd/backgroundfile-252125.pdf
+60
+   City of Toronto (2021). Building Net Zero Emissions City Buildings - Corporate Real Estate Management’s Net Zero Carbon Plan. Available at: https://secure.toronto.ca/council/agenda-
+   item.do?item=2021.IE23.2
+61
+   City of Toronto (2022). City of Toronto Real Estate Portfolio Net Zero Carbon Plan. Available at: https://www.toronto.ca/wp-content/uploads/2022/09/9624-City-of-Toronto-Corporate-
+   Real-Estate-Management-Net-Zero-Carbon-Plan-September-2022.pdf
+62
+   City of Toronto (2023). Sustainable City of Toronto Fleets Plan. Available at: https://www.toronto.ca/wp-content/uploads/2023/05/8f83-Sustainable-City-of-Toronto-Fleets-Plan.pdf
+
+ 34       2023 SECTOR-BASED EMISSIONS INVENTORY
+heating City- or TCHC-owned buildings with fossil (natural) gas                           wastewater emissions, and do not have an equivalent source
+and powering fleet vehicles with diesel and gasoline.                                     in the buildings or transportation sectors. Process emissions
+Though waste and wastewater treatment are significant                                     in these sectors are not driven by fossil fuel use for energy
+emissions sources63, these sectors differ from the buildings                              production as in the buildings and transportation sectors,
+and transportation sectors in that their emissions do not result                          and consequently, measures to mitigate process emissions
+from burning fossil fuels, but as a by-product of waste and                               are likewise different than those to reduce buildings and
+wastewater treatment processes at landfills, organic waste                                transportation emissions.
+processing facilities, and wastewater treatment facilities. These
+emissions are known as “process emissions” (direct greenhouse
+gas emissions resulting from the biological treatment of waste
+and wastewater), they make up the majority of waste and
+
+
+
+
+63
+     Water and wastewater emissions increased since the 2022 inventory for all years after 2019 due to an emissions estimation methodology change at Toronto’s wastewater
+     treatment plants, resulting in an increase in the reported process emissions estimate. Further detail is provided in Section 3.2.1.
+
+
+ 35      2023 SECTOR-BASED EMISSIONS INVENTORY
+3.2 Key drivers of corporate GHG emissions
+Figure 14 shows the breakdown of corporate emissions by                                      since 2020 and have now surpassed pre-pandemic levels, with
+sector in 2023. Buildings, the largest source of corporate                                   corporate emissions in 2023 being two per cent higher than in
+emissions, accounted for 38 per cent, followed by transportation                             2019. However, corporate GHG emissions per capita decreased
+emissions at 31 per cent, water & wastewater emissions64 at 27                               slightly (5 per cent) over the same period, from 0.3 tCO2e/
+per cent, and waste emissions at four per cent. Figure 15 shows                              person in 2019 to 0.28 tCO2e/person in 2023.
+that 2023 corporate emissions have been trending upwards
+
+
+
+
+                                      276 ktCO2e
+
+
+
+
+                              City of Toronto                                                  38%                                                 31%
+                                Corporate                                                                                                   Transportation
+                                                                 32 ktCO2e             Buildings
+                             Greenhouse Gas
+                            Emissions by Sector
+                                  (2023)                                                       27%                                                 4%
+      342 ktCO2e                889 ktCO2e                                             Water and Wastewater                                 Waste
+
+                                                     240 ktCO2e
+
+
+
+
+Figure 14: City of Toronto’s percentage breakdown of corporate GHG emissions by sector (2023)
+
+64
+     Corporate “water and wastewater” sector emissions were reported in the “waste” sector in SBEI reports until 2021. Sectors are defined differently in the corporate versus
+     community emissions report sections and associated figures. Therefore, Figure 14: City of Toronto’s percentage breakdown of corporate GHG emissions by sector (2023)
+     cannot be directly compared to Figure 4 Toronto’s percentage breakdown of community-wide GHG emissions by sector (2023).
+
+36       2023 SECTOR-BASED EMISSIONS INVENTORY
+                                  1000
+
+
+                                  900
+GHG emissions (kilotonnes CO2e)
+
+
+
+                                  800
+
+
+                                           475                                                                                                                                342
+                                  700                                                                                                      360                      326
+                                                                                                 379                                              317     306
+                                                                425                                            354
+                                                                                                        332
+                                                     388                                                              337           355
+                                  600                                      360                                               319
+                                                                                      343
+
+
+                                  500
+
+
+                                  400                                                                                                                                         276
+                                                                                                                                                  254               267
+                                                                                                                                           292            264
+
+
+                                  300      352                                                   340    341    335
+                                                                340                                                   332    317    313
+                                                     325                   335        331
+                                  200
+                                                                                                                                                  226     215       233       240
+                                                                                                                                           184
+                                   100                                                           89      79    102                   84
+                                                                                                                       78     71
+                                           122   6          5   102               8          7
+                                                      85               5   79          77
+                                                                                                 46      54     38     41    47      47     41     38      32                  32
+                                                                                                                                                                     30
+                                     0
+                                          2008       2009       2010       2011       2012       2013   2014   2015   2016   2017   2018   2019   2020   2021      2022      2023
+
+
+
+                                                           Buildings                  Transportation             Waste              Water and Wastewater
+
+
+Figure 15: City of Toronto’s year-over-year corporate GHG emissions by sector65
+
+
+
+65
+           “Water and wastewater” sector emissions were reported in the “waste” sector in SBEI reports until 2021. Wastewater treatment emissions, a component of “water and
+           wastewater” sector emissions, are estimated using two different methods for the periods of 2008-2018 and 2019 onward. This is indicated by the different colours on Figure
+           15 (grey for 2008-2018 and yellow for 2019-2023). The 2019 emissions increase of 99 kt reported in the water and wastewater sector was not due to an actual increase in
+           emissions from wastewater treatment. The larger estimates from 2019 onward were caused by changes to the emissions estimation methodology only. See Section 3.2.1 for
+           further details.
+
+
+ 37                               2 02 3 S E C TO R - B AS E D E M I SS I O N S I N V E N TO RY
+Figure 16 depicts the sources contributing to emissions at the                            Emissions from biodiesel consumption by corporate vehicles
+corporate level in 2023 and demonstrates that the corporation’s                           accounted for 21 per cent of corporate emissions, followed
+use of fossil (natural) gas for space heating and predominantly                           by process emissions from wastewater treatment at 20 per
+fossil fuel-derived vehicle fuels (such as biodiesel) were                                cent. Emissions from electricity use by buildings, water supply
+primary sources of corporate emissions66. Fossil (natural)                                and treatment, and TTC vehicles accounted for 13 per cent
+gas consumption (used primarily for space heating facilities,                             of corporate emissions. Corporate gasoline consumption
+including housing) comprised 34 per cent of all corporate                                 accounted for four per cent of corporate emissions, while
+emissions and was the largest single source of emissions.                                 diesel use accounted for three per cent. Finally, other emissions
+Corporate emissions from fossil (natural) gas remained relatively                         sources (such as chilled water, steam, CNG, RNG, and propane)
+stable in 2023 over 2022, increasing by only 0.6 per cent.                                accounted for one per cent of corporate emissions.
+
+
+
+
+66
+     Process emissions associated with wastewater management are likewise a major source of corporate emissions. As discussed in Section 2.5.3, process emissions are
+     managed differently than fossil fuel-driven emissions sources.
+
+
+38       2023 SECTOR-BASED EMISSIONS INVENTORY
+                                                                                        34%
+                                                                                   Fossil (Natural) Gas (Buildings
+                                                                                   and Water and Wastewater Treatment)
+
+                             191 ktCO2e
+                                                                                        21%
+                                                                                   Biodiesel - B5, B10 & B20
+                                                                                   (Transportation)
+
+
+                                                                                        20%
+                                                       176 ktCO2e                  Wastewater treatment process emissions -
+                           Corporate                                               CH4, N2O & CO2 (Water and Wastewater)
+
+                         GHG Emissions
+                         by Source and                                                   13%
+                                                                                   Electricity (Buildings, Transportation
+                         Sector (2023)                                             and Water and Wastewater)
+
+      302 ktCO2e          889 ktCO2e
+                                                                                        4%
+                                                    112 ktCO2e                     Gasoline (Transportation)
+
+
+
+
+                                                38
+                                              ktCO2e
+                                         32
+                                       ktCO2e                                            3%
+                                                                                   Diesel (Transportation)
+
+                10 ktCO2e             27 ktCO2e
+                                                                                         1%
+                                                                                   Other - Chilled Water, Steam, Propane,
+                                                                                   CNG & RNG (Buildings and Transportation)
+
+Figure 16: City of Toronto’s corporate GHG emissions by source and sector (2023)
+
+
+
+
+39   2023 SECTOR-BASED EMISSIONS INVENTORY
+These emissions are also presented by detailed corporate                                          transportation emissions67. Diesel fuel use (including biodiesel)
+subsector in Figure 17. This figure shows that City of Toronto                                    from the combined fleets of TTC, EMS, Fire, Police Services,
+government facilities and buildings (non-TCHC) accounted for 17                                   and the City’s corporate fleet contributed 25 per cent of all
+per cent of corporate emissions, while TCHC housing accounted                                     corporate emissions.
+for 20 per cent of corporate emissions. Overall, most GHG
+emissions from corporate buildings (89 per cent) come from                                        Nitrous oxide (produced through waste and wastewater
+fossil (natural) gas consumption.                                                                 treatment processes) accounted for 18 per cent of corporate
+                                                                                                  emissions, followed by electricity at 13 per cent, methane
+Within the corporate transportation sector, diesel and biodiesel                                  (produced through landfill waste and wastewater treatment
+consumption accounted for 79 per cent of emissions, while                                         processes) at five per cent, and gasoline at four per cent.
+gasoline emissions represented 14 per cent. Biodiesel emissions
+from TTC buses accounted for 69 per cent of corporate
+
+
+
+
+67
+     Beginning in 2018, the TTC changed its fuel source for all buses from diesel to biodiesel.
+
+
+40       2023 SECTOR-BASED EMISSIONS INVENTORY
+                 Transportation 1
+
+
+
+         Wastewater Treatment
+
+
+
+                  Social Housing
+
+
+
+    City Facilities and Buildings2
+
+
+
+                          Waste 3
+
+
+
+                   Water Supply
+
+
+
+                     Streetlights
+
+
+                                     0               50                       100                       150                     200                    250
+
+                                                               GHG emissions (kilotonnes CO2e)
+
+
+
+
+                   Electricity                       Fossil (Natural) Gas               Chilled Water                         Steam
+                   Gasoline                          Diesel                             Biodiesel - B5/B10/B20                Compressed Natural Gas
+                   Renewable Natural Gas             Methane (CH4)                      Carbon Dioxide (CO2)                  Nitrous Oxide (N2O)
+
+
+
+Notes
+1
+  Compressed Natural Gas and Renewable Natural Gas are included in Transportation but the values are too small to be visible at this scale
+2
+  Chilled Water and Renewable Natural Gas are included in City Facilities and Buildings but the values are too small to be visible at this scale
+3
+  CO2 is included in Waste but the value is too small to be visible at this scale
+
+
+Figure 17: City of Toronto’s corporate GHG emissions by corporate subsector (2023)
+
+
+    41   2023 SECTOR-BASED EMISSIONS INVENTORY
+3.3 Other sources of corporate emissions increases in 2023
+Corporate emissions increased about four per cent in 2023 over 2022. The major sources of corporate emission increases are
+detailed below.
+
+
+Energy use in corporate buildings                                                               fuel blends with higher percentages of biodiesel; in other words,
+                                                                                                emissions are lower per litre of B20 biodiesel used than B10,
+Some corporate buildings, such as those operated by the                                         and even lower than B5. When TTC buses use greater amounts
+Corporate Real Estate Management Division, used more                                            of B20 and B10 biodiesel instead of opting for B5 biodiesel,
+electricity for their operations and fossil (natural) gas during                                emissions are lower per litre of fuel consumed.
+2023 than 2022, resulting in an increase in emissions of
+approximately 7 ktCO2e (17 per cent) year over year. This                                       In 2021, TTC buses began using a combination of B5, B10 and
+increase in emissions was considerably higher than the five per                                 B20 biodiesel, with an increasing share of B10 consumption in
+cent increase in GHG emissions from 2022 to 2023 for corporate                                  2023. While both B10 and B20 biodiesel were used up to 2022,
+buildings overall (which include Transportation Services, Toronto                               no B20 biodiesel was used during the 3 summer months in 2023
+Water, and TTC buildings, among others).                                                        at the single bio-designed fuel bus garage due to tank related
+                                                                                                issues.
+Biodiesel use in TTC buses
+                                                                                                While over 90 per cent of emissions from biodiesel consumption
+Overall emissions from biodiesel consumption in TTC buses                                       in TTC buses come from the use of B5 biodiesel69 (a fuel blend
+remained a considerable source of emissions at 190 ktCO2e (21                                   containing 5 per cent biodiesel and 95 per cent diesel from
+per cent of total corporate emissions), remaining stable in 2023                                fossil sources), there were two per cent less GHG emissions from
+compared to 2022. TTC is targeting an all-electric bus fleet by                                 B5 biodiesel consumption in 2023 compared to 2022. Emissions
+204068, and the use of biodiesel as a lower-emissions fuel option                               from B10 biodiesel (a fuel blend containing 10 per cent biodiesel
+is understood to support this transition in the interim to a zero-                              and 90 per cent diesel from fossil sources) increased by around
+emission passenger fleet.                                                                       10 ktCO2e, tripling in 2023 over 2022. Overall, switching TTC
+                                                                                                buses to biodiesel has led to a reduction in GHG emissions
+The TTC stopped using conventional diesel fuel (100 per cent                                    from diesel consumption of around 40 ktCO2e (17 per cent) in
+diesel from fossil sources) in its buses and switched to using                                  2023 compared to the yearly average emissions from diesel
+B5 biodiesel at the beginning of 2018. Fuel blend emission                                      consumption in TTC buses for the 2008-2017 period.
+intensities (GHG emissions per litre of fuel used) are lower for
+
+
+
+
+68
+     City of Toronto (2023). Sustainable City of Toronto Fleets Plan. Available at: https://www.toronto.ca/legdocs/mmis/2023/ie/bgrd/backgroundfile-235807.pdf
+69
+     Government of Canada (2025). Biodiesel. Available at: https://natural-resources.canada.ca/energy-efficiency/transportation-alternative-fuels/alternative-fuels/biofuels/
+     biodiesel/3509
+
+
+42       2023 SECTOR-BASED EMISSIONS INVENTORY
+TTC subway and streetcar electricity use
+
+Emissions from TTC subway and streetcar electricity use
+increased by 2 ktCO2e (13 per cent) in 2023 over 2022,
+even though electricity use for these transportation modes
+decreased by five per cent. This increase in emissions is
+largely due to greater fossil (natural) gas power generation
+at the provincial level, reflecting the challenge of reaching
+emissions reduction targets while the municipality relies on a
+provincial electricity system that includes fossil fuel-generated
+power. However, TTC subways and streetcars remain almost
+“emissions-free” public transit modes, and their operation
+promotes further indirect reductions in GHG emissions from
+other sources by displacing private vehicle use.
+
+Toronto Water electricity use for water
+treatment and supply
+
+Emissions from electricity used to power water treatment,
+water supply, and wastewater treatment processes increased
+by 5 ktCO2e (21 per cent) in 2023 over 2022, even though
+there was less electricity (one per cent decrease) consumption
+for these activities in 2023. Like other electricity emissions
+increases across the corporation, emissions increased in part
+due to greater fossil (natural) gas power generation at the
+provincial level.
+
+
+
+
+43   2023 SECTOR-BASED EMISSIONS INVENTORY
+APPENDIX A: SECTOR-BASED VERSUS
+CONSUMPTION-BASED EMISSIONS INVENTORIES
+The sector-based emissions inventory (SBEI) measures the
+GHGs attributable to emissions generated from activities
+taking place during one year (2023 in the case of this report)
+within the geographic boundaries of the City of Toronto, as
+well as some indirect emissions from waste produced in the
+city, and transmission of electricity into the city.
+
+Complementary to the SBEI, the consumption-based emissions
+inventory (CBEI)70 estimates the total GHG emissions
+associated with producing, processing, transporting, using, and
+disposing the goods and services consumed by a particular
+community or entity in a given time frame (typically one
+year). The emissions associated with purchases of goods and
+services by Toronto residents, such as food at the grocery
+store, consumer goods purchased at a store or online,
+larger items like personal vehicles, and services like medical
+treatments received, are all captured by a CBEI. Typically,
+the majority of GHG emissions associated to these products
+and services (such as production and transportation to their
+place of consumption) are generated outside of Toronto’s
+geographic boundaries, instead being released wherever
+products or service-related equipment are manufactured or
+delivered from (see Figure 18). But because the consumption
+of these products and services happens in Toronto, these
+emissions occurring outside the city are captured in the CBEI.
+This differs from an SBEI, which accounts for emissions from
+activities occurring within the geographic boundary of Toronto
+regardless of where they are consumed (for example, a good
+produced in Toronto but exported for consumption elsewhere).
+
+
+
+70
+     City of Toronto (2023). Consumption-Based Emissions Inventory. Available at: https://www.toronto.ca/services-payments/water-environment/environmentally-friendly-city-
+     initiatives/transformto/torontos-consumption-based-emissions-inventory/
+
+
+44       2023 SECTOR-BASED EMISSIONS INVENTORY
+CBEI vs. SBEI: What’s the difference?
+Toronto’s CBEI and SBEI are complementary and partially overlapping. The examples below illustrate some of the key differences
+between the two.
+
+
+
+
+                                                                                 Electricity &
+                               Electricity                                       natural gas used
+                               & natural                                         by residents,
+                               gas used by                                       businesses,
+                               residents                                         and visitors in
+     Consumption-based                                                           Toronto              Sector-based
+     Emissions Inventory                                                                              Emissions Inventory
+     (CBEI)                                                                                           (SBEI)
+                                                                                  Goods &
+     The community-wide        All goods &                                                            Toronto's SBEI measures
+                                                                                  services
+     CBEI estimates the        services used                                                          greenhouse gas emissions
+                                                                                  produced in
+     total greenhouse gas      by residents                                                           occuring due to activities
+                                                                                  Toronto
+     emissions associated                                                                             taking place within Toronto
+     with producing,                                                                                  city limits by businesses,
+     transporting, and using                                                                          visitors, and residents. Most
+     everything consumed                                                                              of these emissions occur
+     by Toronto residents.     All food                                           Food                locally, but emissions from
+     These emissions can       consumed by                                        produced in         waste and electricity may
+     occur inside and          residents                                          Toronto             occur elsewhere.
+     outside of city limits.
+
+
+
+
+                                                                                 Driving by
+                                                                                 residents,
+                               All driving by
+                                                                                 businesses,
+                               residents
+                                                                                 and visitors
+                                                                                 in Toronto
+
+
+
+
+Figure 18: Graphical representation of sector-based versus consumption-based GHG emissions inventories
+
+
+
+45   2023 SECTOR-BASED EMISSIONS INVENTORY
+The complementary and overlapping nature of the SBEI and                                        emissions targets while also reducing its consumption-based
+CBEI provide the City with opportunities to identify major                                      emissions footprint. This support can be provided in part
+GHG emission sources driven by local activities. The emissions                                  through municipal policies that enable engagement in non-
+sources can then be targeted for reduction, whether the                                         automobile, low carbon transportation modes (like walking,
+emissions occur locally or globally. For example, in both                                       cycling and taking transit), and that reduce fossil (natural)
+inventories, transportation (specifically gasoline consumption)                                 gas usage by supporting low emissions space heating option
+and fossil (natural) gas use in buildings are the two largest                                   installation (like electric heat pumps). Further detail on
+sources of emissions71. By supporting efforts to reduce and                                     the potential sector-based emissions impacts of reducing
+eventually eliminate emissions from fossil (natural) gas and                                    consumption-based emissions can be found in Toronto’s CBEI.
+gasoline, Toronto would be able to reach its sector-based
+
+
+
+
+71
+     The full results of Toronto’s CBEI are available at: https://www.toronto.ca/services-payments/water-environment/environmentally-friendly-city-initiatives/transformto/torontos-
+     consumption-based-emissions-inventory/
+
+
+ 46      2023 SECTOR-BASED EMISSIONS INVENTORY
+APPENDIX B: DISCLOSURES
+
+B.1 Global Protocol for Community-Scale GHG Emissions Inventories
+(GPC Protocol)
+Toronto’s community-wide emissions are calculated and                                   GPC. BASIC level includes scope 174, 2 and 3 emissions from the
+reported as per the guidance in the Global Protocol for                                 stationary energy and transportation sectors, as well as scope 1
+Community-Scale Greenhouse Gas Emission Inventories                                     and 3 emissions from the waste sector. A summary of Toronto’s
+(GPC), version 1.172. The GPC provides a robust framework for                           2023 GHG emissions aligned with the BASIC reporting sectors
+accounting and reporting community-wide GHG emissions to                                is shown in Table 4, reported in tonnes of carbon dioxide
+support climate action planning. Use of the GPC is also required                        equivalent (tCO2e). Please refer to Table 5 for definitions of
+to uphold Toronto’s commitment as a signatory of the Global                             emissions scopes, as per the GPC.
+Covenant of Mayors for Climate and Energy73.
+
+This sector-based GHG emissions inventory is based on the
+BASIC level of GHG emissions reporting, as defined by the
+
+
+
+
+72
+   World Resources Institute (2021). Global Protocol for Community-Scale Greenhouse Gas Inventories: An Accounting and Reporting Standard for Cities Version 1.1. Available
+   at: https://ghgprotocol.org/greenhouse-gas-protocol-accounting-reporting-standard-cities
+73
+   The Global Covenant of Mayors for Climate and Energy (GCoM) is a group of over 10,000 cities that share a long-term vision to combat climate change, and work towards a
+   low-emission and climate-resilient future. More information can be found at: https://www.globalcovenantofmayors.org/
+74
+   Emissions accounted for in Toronto’s inventory that are labeled as Scope 1 do not include any fugitive emissions from refrigerants.
+
+
+
+ 47   2023 SECTOR-BASED EMISSIONS INVENTORY
+Table 4: Toronto’s BASIC 1990 (baseline year) and 2023 (current reporting year) community-wide GHG emissions
+
+
+                                                                                                                        1990 GHG              2023 GHG
+             Sector                                            Emission sources                                         Emissions             Emissions
+                                                                                                                         (tCO2e)a              (tCO2e)a
+                                  Residential buildings (Scope 1,2, & 3)                                                 5,256,910             4,430,898
+                                  Commercial and institutional buildings and facilities (Scope 1,2, & 3)                 5,958,825             3,336,081
+      Stationary energy
+                                  Manufacturing industries and construction (Scope 1,2, & 3)                             2,488,459              961,516
+                                  Fugitive emissions from oil and natural gas systems (Scope 1)                               0                  65,105
+                                  On-road transportation (Scope 1, 2 & 3)                                                7,008,360             5,542,920
+                                  Railways (Scope 1 & 2)                                                                      0                  95,197
+        Transportation            Waterborne navigation (Scope 1 & 2)                                                         0                   1,189
+                                  Aviation (Scope 3)                                                                          0                  77,440
+                                  Off-road transportation (Scope 1 & 3)                                                       0                  7,200
+                                  Solid waste generated in the city (Scope 1 & 3)                                         4,171,771            1,349,965
+             Waste                Biological waste generated in the city (Scope 1 & 3)                                        0                  20,264
+                                  Wastewater generated in the city (Scope 1)                                                  0                 176,030
+                                              Total GHG emissions                                                       24,884,325            16,063,806
+                         Change in GHG emissions from the baseline year (1990)                                                                -8,820,519
+                                                 Total population                                                        2,362,928             3,130,201
+                              Total per capita GHG emissions (tCO2e / capita)                                               10.53                  5.13
+                   Change in GHG emissions per capita from the baseline year (1990)                                                             -51.27%
+                       Percent change in GHG emissions from baseline year (1990)                                                                -35.45%
+                                                 Energy use (GJ)                                                              0              362,695,009
+                                  Total per capita energy use (GJ / capita)                                                                      115.87
+Notes
+a
+    Emissions noted as zero (0) tCO2e in 1990 were not accounted for in the 1990 baseline estimate for a variety of reasons, such as lack of data availability.
+
+
+
+
+48     2023 SECTOR-BASED EMISSIONS INVENTORY
+Table 5: Scope definitions for Toronto’s sector-based                   In summary, Toronto’s sector-based emissions inventory consists
+emissions inventory                                                     of direct and indirect GHG emissions from three dominant sec-
+                                                                        tors – buildings, transportation, and waste:
+
+  Scope                           Definition                            •   Energy use of buildings is used to calculate the emissions
+                                                                            produced from the consumption of fossil (natural) gas and
+           GHG emissions from sources located within the City of            electricity.
+ Scope 1
+           Toronto’s administrative boundaries
+                                                                        •   Transportation emissions represent emissions from on-
+                                                                            road passenger vehicles, vehicles-for-hire, commercial and
+           GHG emissions resulting from the use of grid-supplied
+ Scope 2   electricity, heat, steam and/or cooling within the City of       heavy trucks, and buses as well as from commuter rail and
+           Toronto’s administrative boundaries                              some marine and aviation navigation. Freight rail emissions
+                                                                            are not accounted for in this inventory, as reliable data for
+                                                                            these emissions sources is currently not available. Identifying
+                                                                            emissions sources from all transportation modes continues
+           All other GHG emissions that occur outside the City
+           of Toronto’s administrative boundaries as a result of            to be a methodological challenge. Due to the number
+ Scope 3                                                                    of different authorities and private businesses that may
+           activities taking place within the City of Toronto’s
+           administrative boundaries                                        contribute to transportation emissions, as well as the varying
+                                                                            levels of voluntary versus regulated reporting, this section of
+                                                                            the inventory presents the best data available at the time of
+                                                                            collection.
+
+                                                                        •   Waste emissions (primarily methane but also nitrous
+                                                                            oxide and carbon dioxide) originating in public landfills
+                                                                            constitute most of Toronto’s waste emissions. In addition,
+                                                                            there is a portion of emissions from organics and yard waste
+                                                                            processing, and wastewater treatment processes. Emissions
+                                                                            from privately managed waste are estimated within the total
+                                                                            waste emissions value.
+
+
+
+
+49   2023 SECTOR-BASED EMISSIONS INVENTORY
+B.2 Toronto’s “A List” score on GHG accounting and action reporting
+As a Global Covenant of Mayors signatory, Toronto discloses                               For the sixth year in a row, the City of Toronto was recognized
+its sector-based GHG emissions inventory and its climate                                  on the 2024 CDP Cities “A” List for its leadership and
+mitigation and adaptation actions annually to the Carbon                                  transparency on climate action76. Toronto was one of 112 cities
+Disclosure Project (CDP)75 to share Toronto’s progress and                                globally to receive an “A” rating.
+benchmark against other cities facing similar challenges.
+
+
+
+
+75
+     Carbon Disclosure Project (2025). About Us. Available at: https://cdp.net/en/about
+76
+     At the time of publication, the 2025 CDP results have not been released.
+
+
+50       2023 SECTOR-BASED EMISSIONS INVENTORY
+APPENDIX C: METHODOLOGY
+
+      Appendix C provides a high-level overview of the City’s methodology to estimate its annual sector-based emissions,
+      in alignment with the Global Protocol for Community-Scale Greenhouse Gas Emission Inventories. For more detailed
+      methodology information, please email City staff using the contact information provided at the end of this document.
+
+
+
+As mentioned at the beginning of this report, the values reported annually in Toronto’s SBEI report do not exactly match those in
+previous inventories because of updates to various datasets that occur over time, including after the publication of past inventories.
+The values reported here are the most up to date as of the publication of this 2023 SBEI.
+
+
+
+C.1 Global Warming Potential (GWP)
+GHGs released into the atmosphere have different warming effects depending on                                            Table 6: Global Warming Potential
+the unique qualities of each gas. To enable comparisons of the global warming                                            (GWP) of major GHGs
+impacts of different GHGs, the concept of Global Warming Potential (GWP) was
+developed77. The GWP measures how much a particular gas contributes to global
+                                                                                                                                        GHG                     GWP
+warming relative to carbon dioxide (CO2). It is used to convert tonnes of GHG to
+tonnes of carbon dioxide equivalent (CO2e) and calculate total emissions across                                              Carbon dioxide (CO2)                  1
+multiple GHGs using a common unit. The larger the GWP, the more a given gas
+                                                                                                                                 Methane (CH4)                    34
+warms the earth’s atmosphere relative to CO2 over a given time period. The time
+period usually used to establish GWPs is 100 years. The GWPs used by the City of                                              Nitrous oxide (N2O)                298
+Toronto are listed in Table 6.
+
+
+
+
+77
+     Government of Canada (2024). Global Warming Potentials. Available at: https://www.canada.ca/en/environment-climate-change/services/climate-change/greenhouse-gas-
+     emissions/quantification-guidance/global-warming-potentials.html
+
+
+ 51      2023 SECTOR-BASED EMISSIONS INVENTORY
+C.2 Activity data and emission factors
+The City uses the following equation, as prescribed by the GPC                              An emission factor is a measure of the mass of GHG emissions
+protocol, to estimate GHG emissions:                                                        relative to a unit of activity. As discussed in Section 1.1, the
+                                                                                            City relies on Environment Canada’s National Inventory Report
+GHG emissions = Activity data x Emission factor                                             (NIR)78 as the primary source for emission factors. Typically,
+                                                                                            Environment Canada releases the NIR two years after a given
+Activity data refers to the data associated with an activity that                           calendar year (for example, the 2023 emission factors were
+leads to GHG emissions. Examples of activity data are:                                      released in 2025). The City also updates its previously reported
+                                                                                            annual emissions estimates when compiling the latest inventory
+       •    Volume of fossil (natural) gas consumption                                      upon revised emission factors becoming available for previous
+       •    GWh of electricity consumption                                                  inventory years.
+       •    Volume of gasoline used
+       •    Kilometres driven (also referred to as vehicle kilometres
+            travelled)
+       •    Tonnes of solid waste sent to landfill
+
+
+
+C.3 Community-wide buildings sector
+Buildings sector emissions result primarily from fossil (natural)                           Fossil (natural) gas consumption data are provided to the City by
+gas and electricity use. For both of these energy forms,                                    Enbridge Gas, while electricity consumption data are provided
+emissions are calculated by multiplying activity data (such as                              by Toronto Hydro.
+fossil (natural) gas and electricity consumption data) by their                             Additional Notes:
+corresponding emission factors, and are broken down into the
+following building type categories (as shown in Figure 9):                                       •   Every year, Enbridge Gas provides the City with a gas
+                                                                                                     distribution fugitive emission factor, which is in tonnes
+       •    Residential buildings (single-family and multi-unit                                      of carbon dioxide equivalent per cubic metre (CO2e per
+            residential buildings)                                                                   m3). The City multiplies this factor by total fossil (natural)
+       •    Commercial and institutional buildings                                                   gas consumption (cubic metres, m3) to generate the total
+                                                                                                     fugitive emissions.
+       •    Industrial buildings
+
+
+
+
+78
+     Environment and Climate Change Canada (2025). National inventory report : greenhouse gas sources and sinks in Canada. Available at: https://publications.gc.ca/site/
+     eng/9.506002/publication.html
+
+
+ 52        2023 SECTOR-BASED EMISSIONS INVENTORY
+     •    Emissions associated with electricity transmission loss         •   The number of single-family homes required to convert
+          are estimated using the electricity generation and GHG              to energy efficient homes either by building envelope
+          emission details for Ontario provided annually in the NIR.          retrofits or fuel switching from fossil (natural) gas heating
+          Specifically, a transmission loss factor is estimated by            to electric heat pumps needed to reduce emissions
+          subtracting the generation intensity (grams of carbon               by 2.4 MtCO2e by 2025 (reduction required to meet
+          dioxide equivalent per kilowatt hour (g CO2e per kWh)               Toronto’s 2025 annual community-wide emissions target)
+          from the consumption intensity (g CO2e per kWh) and                 was calculated by the following:
+          then applying that factor to the total buildings sector
+          electricity consumption activity data.
+
+
+
+                                                                                                                2,323,460 tCO2e
+                                                                       A. 2023 single-family fossil (natural)   Source: Enbridge Gas Residential
+                                                                       gas emissions [tCO2e]                    Consumption x NIR Emission
+                                                                                                                Factor
+
+
+                                                                       B. 2023 single-family fossil (natural)   500,169
+                                                                                                                Source: Enbridge Gas Residential
+                                                                       gas customers                            Customer Counts
+
+                                                                       C. Emissions per single-family           4.65
+                                                                       customer [tCO2e/customer]                (A/B)
+
+                                                                       D. Amount of GHG reduction
+                                                                                                                2,377,427
+                                                                       needed by 2025 [tCO2e]
+
+
+                                                                       E. Number of single-family fossil        511,786 (more than 100 per
+                                                                       (natural) gas customers needed to        cent of existing customers)
+                                                                       reach net zero to achieve overall        (D/C)
+                                                                       2025 emissions target
+
+
+                                                                       F. Mitigation potential from             2,323,460 (98 per cent of
+                                                                       reaching net zero for all single-        2025 emissions reduction
+                                                                       family fossil (natural) gas              target)
+                                                                       customers in 2023 [tCO2e]                (B x C)
+
+
+
+
+53       2023 SECTOR-BASED EMISSIONS INVENTORY
+C.4 Community-wide transportation sector
+Transportation sector emissions in Toronto are classified                                       Emissions from rail are calculated from three main sources:
+primarily into the following sub-categories (as shown in Figure
+12 of the inventory):                                                                               1.   Litres of diesel fuel supplied by Metrolinx for GO Train
+
+       •     Passenger vehicles                                                                     2. Litres of diesel fuel supplied by Metrolinx for UP Express
+
+       •     Commercial light vehicles                                                              3. Estimated electricity consumption used by TTC subway
+                                                                                                       trains and above-ground streetcars
+       •     Heavy vehicles
+       •     Other vehicles (including waste trucks, rail, marine, and                          These activity data are then multiplied by emission factors from
+             aviation)                                                                          the NIR to produce the rail transportation emissions estimate.
+                                                                                                Additional notes:
+Most of Toronto’s transportation sector emissions come from
+on-road transportation. As discussed in Section 2.5.2, most                                          •   Emissions from aviation represent the monthly litres of
+on-road transportation emissions are estimated using a model                                             fuel pumped into aircraft at Billy Bishop Toronto City
+developed by the University of Toronto, the Traffic Emissions                                            Airport during a given year. This fuel consumption is
+Prediction Scheme (TEPs)79. The model has two main modules:                                              then multiplied by the emission factors for energy mobile
+                                                                                                         combustion sources.
+       1.    TEPs – I, designed for traffic volume prediction                                        •   Emissions associated with Toronto Pearson International
+       2. TEPs – II, designed for traffic emissions prediction                                           Airport are not captured in the City’s annual inventory
+                                                                                                         due to current constraints in acquiring data. The
+TEPs – I estimates an Average Annual Daily Traffic (AADT)                                                airport is also located within the municipal boundary of
+value, which is subsequently fed into TEPs – II to estimate traffic                                      Mississauga (outside of Toronto), outside the geographic
+emissions associated with the AADT.                                                                      scope of the SBEI.
+                                                                                                     •   Due to data limitations, emissions from marine
+Emissions from off-road vehicles and equipment in Toronto are                                            transportation only capture City-owned fleet marine
+calculated by multiplying the litres of fuel used (reported by the                                       vehicles. Specifically, emissions from these vehicles are
+City of Toronto Fleet Services Division) by emission factors for                                         estimated by using the litres of fuel (reported by the City
+energy mobile combustion sources (provided annually by the                                               of Toronto Fleet Services Division) multiplied by emission
+NIR).                                                                                                    factors for energy mobile combustion sources.
+
+
+
+
+79
+     University of Toronto (n.d.). Traffic Emission Prediction Scheme (TEPs). Available at: https://teps.ca/
+
+
+54          2023 SECTOR-BASED EMISSIONS INVENTORY
+     •    Using Geographic Information System (GIS) mapping
+          and system route information, the number of kilometres
+          travelled by GO Trains and UP Express trains within                                                   3,603,054
+                                                                        G. 2023 passenger vehicle emissions
+          Toronto territorial boundaries versus the system-wide                                                 Source: TEPs model,
+                                                                        [tCO2e]
+          GO Train and UP Express routes are estimated. These                                                   University of Toronto
+          estimates are used to determine the percentage of
+          system-wide fuel used by GO Trains and UP Express                                                     1,102,668
+                                                                        H. 2023 registered passenger vehicles
+          within Toronto alone. This percentage is multiplied by                                                Source: Ministry of
+                                                                        in Toronto in 2023
+          the total litres of diesel fuel used annually by GO Trains                                            Transportation of Ontario
+          and UP Express trains (fuel data supplied by Metrolinx).      I. Yearly emissions per passenger       3.27
+          Due to data constraints, VIA Rail and CN/CP Rail are not      vehicle [tCO2e/vehicle-year]            (F/G)
+          captured in the City’s inventory.
+                                                                        J. Amount of GHG reduction needed
+     •    Emissions from the TTC Bus Fleet are estimated using                                                  2,377,427
+                                                                        by 2025 [tCO2e]
+          litres of fuel (supplied directly by the TTC) multiplied by
+          the corresponding fuel emission factor, such as those for
+                                                                        K. Number of passenger vehicles         727,581 (66 per cent of
+          heavy-duty B5 biodiesel, B10, B20, or electricity use in
+                                                                        displaced from Toronto’s roads          registered passenger
+          the case of electric buses.
+                                                                        needed to achieve overall 2025          vehicles)
+     •    The City accounts for the emissions from the litres of        emissions target                        (J/I)
+          fuel used by waste trucks to transport publicly-managed
+          waste to landfill sites. This fuel consumption is then
+          multiplied by the emission factors for energy-mobile
+          combustion sources.
+     •    The City also estimates the litres of fuel used by private
+          waste trucks to transport privately-collected waste to
+          unidentified landfills outside the city boundary. This fuel
+          consumption is then multiplied by the emission factors
+          for energy-mobile combustion sources.
+     •    The number of gasoline-powered passenger vehicles
+          removed or displaced from the road necessary to reduce
+          emissions by 2.4 MtCO2e by 2025 (reduction required to
+          meet Toronto’s 2025 annual community-wide emissions
+          target) was calculated by the following:
+
+
+
+
+55       2023 SECTOR-BASED EMISSIONS INVENTORY
+C.5 Community-wide waste sector
+The waste sector accounts for emissions from waste generated               2. For Green Lane, Keele Valley, and Brock West landfill
+inside Toronto’s city boundaries, and waste managed and                       sites, landfill gas generation and flaring data are collected
+treated at City-owned facilities inside and outside of the city               and are used, together with an industry-standard
+boundaries. Emissions from the waste sector are broken down                   model for landfill emissions, by an external consultant
+into three categories:                                                        for the City. The model estimates the amount of gas
+                                                                              generated by the landfill(s); the sites’ operators collect
+     •     City-owned landfill sites                                          gas measurements at the flares. The estimated landfill
+     •     Private landfill sites                                             emissions are calculated by subtracting the gas flared/
+     •     Organic and yard waste processing facilities                       destroyed (measured) from the amount of gas produced
+                                                                              at the landfill (modelled).
+
+The City manages five landfill sites which are accounted                The method to estimate privately managed waste in Toronto’s
+for in Toronto’s sector-based GHG emissions inventory, but              annual sector-based inventory was developed because the
+only two of which (Beare Road and Thackeray) exist within               City does not have access to data on the tonnage of waste
+Toronto’s geographic boundary. Further, of the five sites, only         (or emissions attributable to waste) collected by private firms
+one facility (Green Lane) is an operating landfill. The rest are        and sent to unknown landfill locations. To provide an estimate
+closed, meaning that waste generated in the present inventory           of emissions associated with this privately managed waste,
+reporting year was only transported to Green Lane.                      the City uses Ontario’s provincial estimate of the amount of
+                                                                        waste managed by municipalities as compared to the amount
+Methane emissions from landfills continue for several decades           of waste managed privately. The most recently published ratio
+(or sometimes even centuries) after waste disposal. Waste               (2016) states that 40 per cent of waste is managed municipally,
+generated in a given year thereby contributes to GHG emissions          and 60 per cent is managed privately. As the City does not
+in both that year and subsequent years. Likewise, methane               have information on the composition of this privately managed
+emissions released from an open landfill in any given year              waste, the landfill gas collection efficiency of the receiving
+include emissions from waste disposed of that year, as well             landfills, or these landfills’ locations, the City currently assumes
+as from waste disposed of in prior years. To account for these          the following:
+methane emissions, the City uses two approaches:
+                                                                           •   Privately managed waste has the same composition as
+     1.    For Beare Road and Thackeray landfill sites, emissions are          the waste the City sends to Green Lane landfill.
+           calculated using the Scholl-Canyon First Order of Decay         •   The receiving landfills have the same landfill gas
+           (FOD) model, which is based on the tonnage of waste                 collection efficiency as Green Lane landfill.
+           deposited into the landfill over its lifetime.
+
+
+
+
+56        2023 SECTOR-BASED EMISSIONS INVENTORY
+       •    To estimate emissions from privately managed waste,                         sends this waste by using an emissions estimation formula and
+            the City applies the provincial ratio by assuming the                       emission factors recommended by the GPC Protocol80.
+            emissions from the landfill currently receiving Toronto’s
+            municipally managed waste (Green Lane) are equivalent                       Carbon dioxide emissions from the decomposition of biomass
+            to 40 per cent of the total community-wide waste                            in landfill waste are not reported as they are considered of
+            emissions. The City calculates the remaining 60 per cent                    biogenic origin, which is a type of emissions excluded from the
+            of emissions, which the City assumes to be the emissions                    inventory results per the GPC Protocol.
+            attributable to privately managed waste.
+Emissions from the City’s organics processing facilities are                            Waste collection vehicles’ emissions are captured under
+calculated using the total tonnage of collected green bin                               transportation sector emissions, not waste sector emissions.
+organics from the City’s two facilities and private processing
+facilities located outside the City’s boundary, and applying
+an emissions estimation formula and emission factors
+recommended by the GPC Protocol. Leaf & yard waste
+emissions are estimated for private facilities where the City
+
+
+
+
+80
+     See Appendix B.1 Global Protocol for Community-Scale GHG Emissions Inventories (GPC Protocol).
+
+
+57         2023 SECTOR-BASED EMISSIONS INVENTORY
+C.6 Corporate emissions
+Generally, the City follows the same principle described                 •   The City’s Fleet Services Division (FSD) manages
+previously in calculating community-wide emissions (as per the               the City’s corporate marine, off-road and on-road
+GPC Protocol), with some additional notes below:                             transportation fuel consumption. The FSD receives
+                                                                             fuel consumption activity data from the following
+     •    Most of the City’s corporate activity data, specifically           City agencies: Toronto Police Service, Toronto Fire
+          energy consumption, is managed by the Corporate Real               Services, Toronto Paramedic Services, TCHC, Exhibition
+          Estate Management (CREM) Division. CREM monitors                   Place, Toronto Zoo, Toronto Parking Authority and
+          the utility bills of all City-owned buildings, facilities,         Toronto Public Library. Lastly, the TTC reported
+          yards, etc. through an energy management software                  its fuel consumption and electricity use for transit
+          called EnergyCAP. EnergyCAP also includes utility bill             vehicles directly. This activity data is multiplied by the
+          information from Toronto Community Housing (TCHC),                 corresponding NIR emission factors based on the vehicle
+          the largest social housing provider in Canada and the              types.
+          second largest in North America. TCHC is owned by the
+          City of Toronto.                                               •   The City estimates corporate waste emissions based on
+                                                                             the percentage of total waste transported to Green Lane
+     •    To calculate fossil (natural) gas and electricity emissions,       that is attributable to corporate operations, as measured
+          the City applies the same emission factors used in the             by annual corporate waste tonnage received at Green
+          community-wide inventory, obtained from the NIR. For               Lane. This percentage is applied to the total emissions
+          steam and chilled water, the City uses emission factors            from annual waste transported to Green Lane.
+          from Enwave (the City’s district energy supplier).
+                                                                         •   To estimate transportation-related emissions for
+     •    Electricity emissions are handled slightly differently for         corporate waste sent to Green Lane, the City applies this
+          corporate and community emissions. Specifically, the               same percentage to the litres of fuel consumed by all
+          electricity consumption data provided by CREM already              long-haul trucks travelling to Green Lane. This provides
+          incorporates transmission losses. The City uses this value         an estimate of corporate waste-related transportation
+          directly, multiplies it with the appropriate NIR emission          emissions outside the City boundary.
+          factor, and does not perform a separate transmission loss
+          emissions calculation step (as is done for community-
+          wide electricity emissions).
+     •    The electricity use of Bike Path (lighting), Signal
+          (traffic signals) and Streetlights are also managed and
+          monitored in EnergyCAP.
+
+
+
+
+58       2023 SECTOR-BASED EMISSIONS INVENTORY
+       •    Electricity and fossil (natural) gas use by City water
+            supply and treatment and wastewater treatment facilities
+            is reported in the corporate water and wastewater
+            treatment sector81.
+       •    Municipal wastewater is treated anaerobically at the
+            City’s four wastewater treatment plants. The City’s water
+            engineers calculate the annual carbon dioxide, methane
+            and nitrous oxide emissions attributed to the wastewater
+            treatment at these plants. Wastewater treatment process
+            emissions are reported in the corporate water and
+            wastewater treatment sector.
+       •    For details on estimating corporate emissions associated
+            with the City’s waste and organics processing facilities,
+            please see Appendix C.5 Community-wide waste sector.
+
+
+
+
+81
+     A small amount of electricity and fossil (natural) gas use emissions at water and wastewater treatment buildings resulting from building heating, cooling, and electricity use
+     that are not associated with industrial processes are reported in the corporate buildings sector. However, the remaining (majority of) emissions reported for electricity and
+     fossil (natural) gas use at water and wastewater treatment buildings is a combination of building function- and industrial process-related emissions, and it is not currently
+     possible to separate and report these emissions in each the buildings and water and wastewater sectors.
+
+
+ 59        2023 SECTOR-BASED EMISSIONS INVENTORY
+APPENDIX D: HEATING AND COOLING
+DEGREE DAYS
+Fluctuations in fossil (natural) gas and electricity consumption                        A high number of degree days (HDD and/or CDD) generally
+are sensitive to weather conditions, specifically expressed in                          results in higher levels of energy use for space heating or
+terms of Heating Degree Days (HDD) or Cooling Degree Days                               cooling.
+(CDD)82. HDD is a quantitative index used to estimate the
+energy demand needed to heat a home or business, while CDD                              Table 783 shows that Toronto’s winter was warmer in 2023 than
+is a quantitative index used to estimate the energy demand                              in 2022, while the summer was cooler in 2023 than in 2022.
+needed to cool a home or business.                                                      Figure 19 further shows that Toronto’s 2023 HDD was 12 per
+                                                                                        cent lower than the city’s 25-year HDD average, which means
+HDD is equal to the number of degrees Celsius (°C) a given                              building heating needs were below average in 2023. As for
+day’s mean temperature is below 18°C. For example, if the daily                         cooling needs, Toronto’s 2023 CDD was nine per cent lower
+mean temperature is 12°C, the HDD value for that day is 6 HDD.                          than the city’s 25-year CDD average and 20 per cent lower than
+If the daily mean temperature is above 18°C, the HDD value for                          in 2022, which means air conditioning needs were considerably
+that day is set to zero. When this exercise is performed every                          lower in 2023 than the previous year. This implies that Toronto
+day of the year and aggregated, it provides a total value of HDD                        experienced a relatively warm winter and a cool summer in 2023
+for a given year.                                                                       compared to recent years.
+
+CDD follows a similar calculation process as HDD, except
+it refers to the number of degrees Celsius a given day’s
+mean temperature is above (instead of below) 18°C. At this
+temperature, people inside a building no longer want the
+building heated, but instead begin to consider cooling the
+building.
+
+
+
+
+82
+   Datasets gathered from Environment and Climate Change Canada, see: https://toronto.weatherstats.ca/charts/hdd-yearly.html
+   and https://toronto.weatherstats.ca/charts/cdd-yearly.html
+83
+   Ibid.
+
+
+
+60    2023 SECTOR-BASED EMISSIONS INVENTORY
+Table 7: Annual Heating Degree Days (HDD) and Cooling Degree Days (CDD) in Toronto (1997 to 2023)
+
+
+                            Heating         Cooling       Heating difference from Cooling difference from
+                Year
+                          Degree Days     Degree Days       the previous year       the previous year
+                1997          4,036            236
+                1998          3,225            373                -20.09%                    58.05%
+                1999          3,541            438                  9.80%                     17.43%
+               2000           3,829            263                   8.13%                   -39.95%
+                2001          3,422            389                 -10.63%                    47.91%
+                2002          3,633            515                   6.17%                   32.39%
+                2003          3,984            324                  9.66%                    -37.09%
+               2004           3,801            226                 -4.59%                    -30.25%
+                2005          3,797            533                  -0.11%                   135.84%
+               2006           3,383            380                 -10.90%                   -28.71%
+                2007           3,721           433                  9.99%                     13.95%
+                2008          3,839            273                   3.17%                   -36.95%
+                2009          3,838            197                 -0.03%                    -27.84%
+                2010          3,504            437                 -8.70%                    121.83%
+                2011          3,649            425                   4.14%                    -2.75%
+                2012          3,219            480                  -11.78%                   12.94%
+                2013          3,797            337                  17.96%                   -29.79%
+                2014          4,106            262                   8.14%                   -22.26%
+                2015          3,769            349                  -8.21%                    33.21%
+                2016          3,464            564                 -8.09%                     61.60%
+                2017          3,518            345                   1.56%                   -38.83%
+                2018          3,765            516                   7.02%                   49.57%
+                2019          3,929            340                  4.36%                     -34.11%
+                2020          3,516            495                 -10.51%                   45.59%
+                2021          3,340            464                  -5.01%                    -6.26%
+                2022          3,676            434                 10.06%                     -6.47%
+               2023           3,226            348                -12.24%                    -19.82%
+
+
+61   2023 SECTOR-BASED EMISSIONS INVENTORY
+                   4,500
+
+
+                   4,000
+
+
+                   3,500
+
+
+                   3,000
+
+
+                   2,500
+     Degree Days
+
+
+
+
+                   2,000
+
+
+                   1,500
+
+
+                   1,000
+
+
+                    500
+
+
+                      0
+                                         1999
+                                  1998
+
+
+
+
+                                                                                                                                                   2014
+
+
+
+
+                                                                                                                                                                               2018
+                                                                                                                                     2012
+                           1997
+
+
+
+
+                                                                                                                              2011
+
+
+
+
+                                                                                                                                                                        2017
+                                                                     2003
+
+
+
+
+                                                                                                                                            2013
+
+
+
+
+                                                                                                                                                                 2016
+                                                                                   2005
+
+                                                                                          2006
+
+
+
+
+                                                                                                               2009
+
+
+
+
+                                                                                                                                                          2015
+
+
+
+
+                                                                                                                                                                                      2019
+                                                2000
+
+
+
+
+                                                                                                                      2010
+                                                                            2004
+
+
+
+
+                                                                                                        2008
+                                                              2002
+
+
+
+
+                                                                                                                                                                                                           2022
+                                                                                                 2007
+                                                       2001
+
+
+
+
+                                                                                                                                                                                                    2021
+
+
+
+
+                                                                                                                                                                                                                  2023
+                                                                                                                                                                                             2020
+                                                  Heating Degree Days                                                        Cooling Degree Days
+                                                  Heating Degree Days 25 year average                                        Cooling Degree Days 25 year average
+
+
+Figure 19: Annual Heating Degree Days (HDD) and Cooling Degree Days (CDD) in Toronto
+
+
+
+
+62            2023 SECTOR-BASED EMISSIONS INVENTORY
+    Stay Involved                      Contact Information
+    Stay informed about what the       TransformTO
+    City of Toronto and its partners   Environment, Climate and Forestry Division
+    are doing to reduce greenhouse     Union Station, 2nd Floor
+    gas emissions in the city.         c/o Metro Hall mailroom
+                                       55 John Street
+    Subscribe for e-updates at         Toronto, ON M5V 3C6
+    Toronto.ca/transformto             Email: transform@toronto.ca
+
+
+
+
+D    2023 SECTOR-BASED EMISSIONS INVENTORY
+

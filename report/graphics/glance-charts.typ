@@ -15,6 +15,7 @@
 #let MC = BT.mc
 #let HRG = output("hourly")
 #let TR = output("trips") // trips per hour (@fig-hourly-total, @fig-hourly)
+#let LJ = output("linked_trips") // a trip on both lines or both expressways counted once (@journeys)
 #let RH = output("ridehail")
 #let TM = d.time
 #let tt(t) = t.ride + t.wait
@@ -293,7 +294,8 @@
 // A chart's panels as a table (under @fig-glance-pair and @fig-glance): one row per panel, its title (with a * when it
 // has a footnote), and one column per bar: the bar's value and its range (the chart's whisker)
 // where it has one, as one percentage of the value: ±, its larger side (so ± covers the whole range; many ranges are
-// lopsided), in grey after the value. The footnotes follow, once each.
+// lopsided), in grey after the value (in red from ±30%). The footnotes follow, once each, then a key to the red.
+#let wide-col = rgb("#b3261e")
 #let glance-table(secs, header, columns: auto) = {
   let n = secs.first().pos().at(2).len() + 1
   let row(s) = {
@@ -310,7 +312,8 @@
         let lab = if tu == none { r.lab } else { f(r.v) }
         if lo == none or hi == none or lo == hi { [#lab] } else {
           let p = calc.round(calc.max(r.v - lo, hi - r.v) / r.v * 100)
-          [#lab #text(fill: luma(120))[±#p%]]
+          // the wide ranges (±30% or more) stand out
+          if p >= 30 [#lab #text(fill: wide-col)[±#p%]] else [#lab #text(fill: luma(120))[±#p%]]
         }
       }),
     )
@@ -322,11 +325,11 @@
     align: (left,) + (right,) * (n - 1),
     std.table.header(..header),
     ..secs.map(row).flatten(),
-    ..foots.map(ft => std.table.cell(colspan: n, stroke: none, text(
-      size: 7.5pt,
-      fill: luma(110),
-      ft,
-    ))),
+    ..(..foots, [#text(fill: wide-col)[Red]: a large possible error, ±30% or more.]).map(ft => std.table.cell(
+      colspan: n,
+      stroke: none,
+      text(size: 7.5pt, fill: luma(110), ft),
+    )),
   ))
 }
 
@@ -351,7 +354,7 @@
     ),
     // one-way trips on an average weekday (trips.py; @fig-hourly adds them up hour by hour)
     day: section(
-      [Trips per day],
+      [Trips per weekday],
       [Millions of one-way trips on an average weekday],
       (("l1", l1r, L1.boardings_M), ("l2", l2r, L.boardings_M), ("h401", hr, H.car_trips_M), ("gdvp", gr, G.car_trips_M))
         .map(((k, r, y)) => {
@@ -497,7 +500,7 @@
       u: " km²",
     ),
     lpk: section(
-      [Land usage per rider per km],
+      [Land per passenger-km],
       lpk-unit,
       // (row, corridor, passenger-km in billions, key of its usage range)
       (
@@ -506,10 +509,12 @@
         (hr, H, H.car_pkm_B, "h401"),
         (gr, G, G.car_pkm_B, "gdvp"),
       ).map(((r, x, pkm, k)) => {
-        let q = land-pkm(x.land_km2, ltot(x), pkm, urng(k, "pkm_B"))
+        // roads: the car occupants' share of the land (as their share of the cost; trucks' left out)
+        let cs = x.at("car_cost_share", default: 1.0)
+        let q = land-pkm(x.land_km2 * cs, (lo: ltot(x).lo * cs, hi: ltot(x).hi * cs), pkm, urng(k, "pkm_B"))
         (..r, ..q, lab: sig(q.v) + " cm²")
       }),
-      // note: [Roads: the whole road's land, all traffic's, over its car occupants' passenger-km.],
+      // note: [Roads: the car occupants' share of the road's land over their passenger-km.],
       f: x => sig(x),
       u: " cm²",
     ),
@@ -528,16 +533,23 @@
 #let glance-pair-chart(table: false, header: (), columns: auto) = {
   let ptile = tile.with(lw: 64pt)
   let psection = section.with(lw: 64pt)
-  // average trip (km) and CO2 per rider-year (kg), from the totals
+  // average trip (km) and CO2 per rider-year (kg), from the totals, per trip with a trip on both of the pair's
+  // corridors counted once (as the summary's costs are)
   let more(x) = (..x, trip: x.pkm * 1000 / x.trips, co2ry: x.co2 * 1000 / (x.trips * 1e6 / RY))
+  // Each pair together: a trip on both of its corridors is counted once (linked_trips.py), though it is a ride or a
+  // corridor trip on each. The ranges (backtest.py, per ride) scale by the same share.
+  let PB = LJ.subways.share.at(1)
+  let EB = LJ.expressways.share.at(1)
   let sw = more((
-    trips: L1.boardings_M + L.boardings_M,
+    rides: L1.boardings_M + L.boardings_M,
+    trips: (L1.boardings_M + L.boardings_M) * PB,
     pkm: (L1.pkm_M + L.pkm_M) / 1000,
     co2: L1.co2_t + L.co2_t,
     land: L1.land_km2 + L.land_km2,
   ))
   let ex = more((
-    trips: H.car_trips_M + G.car_trips_M,
+    rides: H.car_trips_M + G.car_trips_M,
+    trips: (H.car_trips_M + G.car_trips_M) * EB,
     pkm: H.car_pkm_B + G.car_pkm_B,
     co2: H.co2_cars_t + G.co2_cars_t,
     land: H.land_km2 + G.land_km2,
@@ -550,17 +562,28 @@
   // Each tile's note: the larger of the two as a percentage more than the smaller (always positive), so the
   // sentence follows the data in every usage year. say(big, small, p) writes it, with "subway" or "expressway".
   let sw-lpk = land-pkm(sw.land, land-rng((L1, L)), sw.pkm, urng("subways", "pkm_B"))
-  let ex-lpk = land-pkm(ex.land, land-rng((H, G)), ex.pkm, urng("expressways", "pkm_B"))
+  // roads: the car occupants' share of the land, as for each corridor
+  let ex-car-land = H.land_km2 * H.car_cost_share + G.land_km2 * G.car_cost_share
+  let ex-lr = land-rng((H, G))
+  let ex-lpk = land-pkm(
+    ex-car-land,
+    (lo: ex-lr.lo * ex-car-land / ex.land, hi: ex-lr.hi * ex-car-land / ex.land),
+    ex.pkm,
+    urng("expressways", "pkm_B"),
+  )
   let sw = (..sw, lpk: sw-lpk.v, day: TR.subways.day / 1e6)
   let ex = (..ex, lpk: ex-lpk.v, day: TR.expressways.day / 1e6)
+  // how much more, in words: "21%" below twice as much, "about 55 times" from there (as the style guide asks)
+  let more-by(r) = if r < 2 { fmt((r - 1) * 100) + "%" } else {
+    "about " + (if r < 10 { fmt(r, dec: 1) } else { sig(r) }) + " times"
+  }
   let compare(q, say) = {
     let (big, small, r) = if sw.at(q) >= ex.at(q) {
       ("subway", "expressway", sw.at(q) / ex.at(q))
     } else {
       ("expressway", "subway", ex.at(q) / sw.at(q))
     }
-    let p = (r - 1) * 100
-    say(big, small, (if p < 100 { fmt(p) } else { sig(p) }) + "%")
+    say(big, small, more-by(r))
   }
   // Peak trips per hour: the highest point of the two corridors' curve added hour by hour (@fig-hourly-total; trips.py),
   // with its range; and, for the table, the corridors' maximum capacities at their busiest points, both directions,
@@ -586,8 +609,8 @@
       [Trips per year],
       [Millions of one-way trips],
       (
-        (..sr, v: sw.trips, ..urng("subways", "trips_M"), lab: fmt(sw.trips) + " M"),
-        (..er, v: ex.trips, ..urng("expressways", "trips_M"), lab: fmt(ex.trips) + " M"),
+        (..sr, v: sw.trips, ..urng("subways", "trips_M", k: PB), lab: fmt(sw.trips) + " M"),
+        (..er, v: ex.trips, ..urng("expressways", "trips_M", k: EB), lab: fmt(ex.trips) + " M"),
       ),
       note: compare("trips", (b, s, p) => [#Users(b) make #p more one-way trips than #users(
           s,
@@ -596,11 +619,11 @@
     ),
     // one-way trips on an average weekday, as @fig-hourly-total adds them up hour by hour
     day: psection(
-      [Trips per day],
+      [Trips per weekday],
       [Millions of one-way trips on an average weekday],
       (
-        (..sr, v: sw.day, ..day-rng("subways", sw.trips, sw.day), lab: fmt(sw.day, dec: 2) + " M"),
-        (..er, v: ex.day, ..day-rng("expressways", ex.trips, ex.day), lab: fmt(ex.day, dec: 2) + " M"),
+        (..sr, v: sw.day, ..day-rng("subways", sw.rides, sw.day), lab: fmt(sw.day, dec: 2) + " M"),
+        (..er, v: ex.day, ..day-rng("expressways", ex.rides, ex.day), lab: fmt(ex.day, dec: 2) + " M"),
       ),
       note: compare("day", (b, s, p) => [On an average weekday, #users(b) make #p more one-way trips than
         #users(s).]),
@@ -628,7 +651,7 @@
           ("expressway", "subway", pk.ex.use / pk.sw.use)
         }
         let p = (r - 1) * 100
-        [At its busiest, the #b carries #(if p < 100 { fmt(p) } else { sig(p) })% more trips an hour than
+        [At its busiest, the #b carries #more-by(r) more trips an hour than
           the #o at its busiest.]
       },
       f: x => r100(x),
@@ -664,11 +687,11 @@
       [Average trip],
       [km per one-way trip],
       (
-        (..sr, v: sw.trip, ..urng("subways", "trip_km"), lab: fmt(sw.trip, dec: 1) + " km"),
-        (..er, v: ex.trip, ..urng("expressways", "trip_km"), lab: fmt(ex.trip, dec: 1) + " km"),
+        (..sr, v: sw.trip, ..urng("subways", "trip_km", k: 1 / PB), lab: fmt(sw.trip, dec: 1) + " km"),
+        (..er, v: ex.trip, ..urng("expressways", "trip_km", k: 1 / EB), lab: fmt(ex.trip, dec: 1) + " km"),
       ),
       note: compare("trip", (b, s, p) => [#An(b) #b trip is #p longer than #an(s) #s trip, though
-        trip length is estimated and has a lot of uncertainty.]),
+        trip length is estimated and only includes the portion of the journey spent on the subway or expressway.]),
       f: x => fmt(x, dec: 1),
       u: " km",
     ),
@@ -699,8 +722,8 @@
       [kg of CO#sub[2]e (#RY one-way trips)#super[\*]],
       foot: [#super[\*]Excludes emissions due to trucks and construction.],
       (
-        (..sr, v: sw.co2ry, ..urng("subways", "co2_kg_ry"), lab: fmt(sw.co2ry) + " kg"),
-        (..er, v: ex.co2ry, ..urng("expressways", "co2_kg_ry"), lab: fmt(ex.co2ry) + " kg"),
+        (..sr, v: sw.co2ry, ..urng("subways", "co2_kg_ry", k: 1 / PB), lab: fmt(sw.co2ry) + " kg"),
+        (..er, v: ex.co2ry, ..urng("expressways", "co2_kg_ry", k: 1 / EB), lab: fmt(ex.co2ry) + " kg"),
       ),
       note: compare("co2ry", (b, s, p) => [#Users(b) each emit #p more CO#sub[2] than #users(
           s,
@@ -719,7 +742,7 @@
       u: " km²",
     ),
     lpk: psection(
-      [Land usage per rider per km],
+      [Land per passenger-km],
       lpk-unit,
       (
         (..sr, ..sw-lpk, lab: sig(sw-lpk.v) + " cm²"),
@@ -753,7 +776,7 @@
           ext: L1.per_trip_hist,
           lo: MC.l1.hist.p10 / RY,
           hi: MC.l1.hist.p90 / RY,
-          lab: usd(L1.per_trip_hist, dec: 2),
+          lab: cad(L1.per_trip_hist, dec: 2),
         ),
         (
           ..l2r,
@@ -761,32 +784,32 @@
           ext: L.per_trip_hist,
           lo: MC.l2.hist.p10 / RY,
           hi: MC.l2.hist.p90 / RY,
-          lab: usd(L.per_trip_hist, dec: 2),
+          lab: cad(L.per_trip_hist, dec: 2),
         ),
         (
           ..hr,
           v: H.per_trip_hist,
           lo: MC.h401.hist.p10 / RY,
           hi: MC.h401.hist.p90 / RY,
-          lab: usd(H.per_trip_hist, dec: 2),
+          lab: cad(H.per_trip_hist, dec: 2),
         ),
         (
           ..gr,
           v: G.per_trip_hist,
           lo: MC.gdvp.hist.p10 / RY,
           hi: MC.gdvp.hist.p90 / RY,
-          lab: usd(G.per_trip_hist, dec: 2),
+          lab: cad(G.per_trip_hist, dec: 2),
         ),
       ),
       note: [Total cost per one-way trip. Public money per subway trip:
-        #usd(L1.net_public_trip.hist, dec: 2) / #usd(L.net_public_trip.hist, dec: 2). Fares: #usd(
+        #cad(L1.net_public_trip.hist, dec: 2) / #cad(L.net_public_trip.hist, dec: 2). Fares: #cad(
           d.fares.per_boarding,
           dec: 2,
         ) a subway trip, under the adult fare, as one fare covers #fmt(
           d.fares.n_boardings_per_journey,
           dec: 1,
         ) boardings and passes and discounts lower it. Drivers supply their own cars (next tile).],
-      f: x => usd(x, dec: 2),
+      f: x => cad(x, dec: 2),
       gr: ("C", "C", "D", "B"),
     ),
     tile(
@@ -798,14 +821,14 @@
           v: L1.per_trip_hist + L1.parking.trip,
           lo: MC.allin_trip.l1.lo.p10,
           hi: MC.allin_trip.l1.lo.p90,
-          lab: usd(L1.per_trip_hist + L1.parking.trip, dec: 2),
+          lab: cad(L1.per_trip_hist + L1.parking.trip, dec: 2),
         ),
         (
           ..l2r,
           v: L.per_trip_hist + L.parking.trip,
           lo: MC.allin_trip.l2.lo.p10,
           hi: MC.allin_trip.l2.lo.p90,
-          lab: usd(L.per_trip_hist + L.parking.trip, dec: 2),
+          lab: cad(L.per_trip_hist + L.parking.trip, dec: 2),
         ),
         (
           ..hr,
@@ -813,9 +836,9 @@
           ext: (H.ry.total_hist + H.private_ry.full + H.parking.ry) / RY,
           lo: MC.allin_trip.h401.lo.p10,
           hi: MC.allin_trip.h401.hi.p90,
-          lab: usd((H.ry.total_hist + H.private_ry.marginal + H.parking.ry) / RY, dec: 2)
+          lab: cad((H.ry.total_hist + H.private_ry.marginal + H.parking.ry) / RY, dec: 2)
             + "–"
-            + usd((H.ry.total_hist + H.private_ry.full + H.parking.ry) / RY, dec: 2),
+            + cad((H.ry.total_hist + H.private_ry.full + H.parking.ry) / RY, dec: 2),
         ),
         (
           ..gr,
@@ -823,20 +846,20 @@
           ext: (G.ry.total_hist + G.private_ry.full + G.parking.ry) / RY,
           lo: MC.allin_trip.gdvp.lo.p10,
           hi: MC.allin_trip.gdvp.hi.p90,
-          lab: usd((G.ry.total_hist + G.private_ry.marginal + G.parking.ry) / RY, dec: 2)
+          lab: cad((G.ry.total_hist + G.private_ry.marginal + G.parking.ry) / RY, dec: 2)
             + "–"
-            + usd((G.ry.total_hist + G.private_ry.full + G.parking.ry) / RY, dec: 2),
+            + cad((G.ry.total_hist + G.private_ry.full + G.parking.ry) / RY, dec: 2),
         ),
       ),
-      note: [Parking: a space at the destination for drivers (#usd(H.parking.trip, dec: 2) / #usd(
+      note: [Parking: a space at the destination for drivers (#cad(H.parking.trip, dec: 2) / #cad(
           G.parking.trip,
           dec: 2,
-        ) a trip), TTC commuter lots for subway riders (#usd(L.parking.trip, dec: 2)). Dashed: full
-        car ownership. By Uber or Lyft: #usd(RH.l1.all.fare, dec: 2) / #usd(
+        ) a trip), TTC commuter lots for subway riders (#cad(L.parking.trip, dec: 2)). Dashed: full
+        car ownership. By Uber or Lyft: #cad(RH.l1.all.fare, dec: 2) / #cad(
           RH.l2.all.fare,
           dec: 2,
-        ) / #usd(RH.h401.all.fare, dec: 2) / #usd(RH.gdvp.all.fare, dec: 2) (@ridehail).],
-      f: x => usd(x, dec: 2),
+        ) / #cad(RH.h401.all.fare, dec: 2) / #cad(RH.gdvp.all.fare, dec: 2) (@ridehail).],
+      f: x => cad(x, dec: 2),
       gr: ("C", "C", "D", "D"),
     ),
     tile(
@@ -870,7 +893,7 @@
           lab: fmt(avg-peak(TM.gdvp), dec: 1) + " min",
         ),
       ),
-      note: [Trips are #L1.trip_km / #L.trip_km / #H.trip_km / #G.trip_km km. Hours per rider-year:
+      note: [Trips are #fmt(L1.trip_km, dec: 1) / #fmt(L.trip_km, dec: 1) / #fmt(H.trip_km, dec: 1) / #fmt(G.trip_km, dec: 1) km. Hours per rider-year:
         #fmt(TM.hours_ry.l1_rush) / #fmt(TM.hours_ry.l2_rush) / #fmt(
           TM.hours_ry.h401_rush,
         ) / #fmt(TM.hours_ry.gdvp_rush).],

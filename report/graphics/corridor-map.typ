@@ -5,7 +5,7 @@
 //   typst compile --root . --ignore-system-fonts --font-path report/fonts report/graphics/corridor-map.typ
 // (or open it in the Tinymist preview). Reads data-analysis/output/map.json (run data-analysis/map.py), whose
 // coordinates are km from the map's lower-left corner, north up, and output/model.json (the corridors' lengths).
-// corridor-map(density: true) adds the City's population density (2021 Census, by neighbourhood) as a heatmap.
+// corridor-map(density: true) adds the City's population density (2021 Census, by dissemination area) as a heatmap.
 #import "../lib.typ": *
 #let MAP = output("map")
 #let d = output("model")

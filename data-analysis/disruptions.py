@@ -17,7 +17,7 @@ How the estimate is built:
   3. Closures. blogTO's announcements (2017-2026) and each year's TTC Board forecast give where closures fell; each
      year's TTC review gives how many of each type took place. Where blogTO covered a year well, its closures set
      the sections; the TTC's counts set how many where it published them (see sections 3 and 4).
-  4. Slow zones. The TTC's Reduced Speed Zones page, archived by the Wayback Machine (79 snapshots, Jan 2024 -
+  4. Slow zones. The TTC's Reduced Speed Zones page, archived by the Wayback Machine (78 files, Jan 2024 -
      Oct 2026), lists each zone by the two stations it lies between and the direction. Each snapshot's zones are
      taken to hold for half the time to the snapshot before and half to the one after.
 """
@@ -29,7 +29,7 @@ import json
 import math
 import re
 
-from common import write_output
+from common import read_output, write_output
 
 M = 1e6
 
@@ -183,9 +183,10 @@ LATE_SHARE = 0.03   # weekday trips after 11 p.m., the start of an early (weekni
 LO_SHARE = 0.15     # Sunday trips before noon, the end of a late opening (Sunday service starts at 8 a.m.)
 
 # ---------------------------------------------------------------- the trip table on each line
-# Average trip length on the line, as assumed in model.py (not published): 9.0 km on Line 1 (38.4 km, 37 links) and
-# 7.5 km on Line 2 (26.2 km, 30 links). Lines 3 and 4 are short and get no distance decay.
-TRIP_LINKS = {1: 9.0 / (38.4 / 37), 2: 7.5 / (26.2 / 30)}
+# Average trip length on the line, as in model.py (not published; fitted to the 2016 cordon counts, subway_trips.py),
+# in links: Line 1 38.4 km, 37 links; Line 2 26.2 km, 30 links. Lines 3 and 4 are short and get no distance decay.
+TRIP_KM = {1: read_output("subway_trips")["l1"]["trip_km"], 2: read_output("subway_trips")["l2"]["trip_km"]}
+TRIP_LINKS = {1: TRIP_KM[1] / (38.4 / 37), 2: TRIP_KM[2] / (26.2 / 30)}
 _tables = {}
 
 def trip_table(line, year):
@@ -468,7 +469,8 @@ for year in YEARS:
                       "n": n, "hours": {k: n[k] * CLOSURE_HOURS[k] for k in CLOSURE_HOURS} | {"MD": md_hours}}
 
 # ---------------------------------------------------------------- 5. reduced speed zones
-# The page has had three layouts: "Northbound from Bloor to Rosedale" under a line heading (to Sep 2024); a two-column
+# The page has had these layouts: "Northbound from Bloor to Rosedale" under a line heading (to Sep 2024), with
+# "Both ways from X to Y" and "Northbound between X and Y stations" rows from January 2024; a two-column
 # list of "St Clair and Davisville" / "Both ways" (Oct 2024 - Jul 2025); and a table per line and direction starting
 # "Southbound Eglinton to Davisville" with the defect's length and speeds (from 31 Jul 2025). The page's own count
 # ("There are currently 12 ...") counts each direction of a both-ways zone, as the zones below do.
@@ -511,6 +513,31 @@ def zones(path):
         mult = re.search(r"\(x(\d)\)\s*$", x)
         x = re.sub(r"\s*\(x\d\)\s*$", "", x)
         n = int(mult.group(1)) if mult else 1
+        # spellings the station list does not know
+        x = re.sub(r"\s+stations?$", "", x).replace("Center", "Centre").replace("Woodbine Street", "Woodbine")
+        x = re.sub(r"^Victoria and", "Victoria Park and", x.replace("Sumerhill", "Summerhill"))
+        # Jan-Oct 2024: "Both ways from Bloor to Rosedale", "Northbound between Eglinton and Davisville stations"
+        mb = re.match(r"(Both ways|" + DIRS + r") (?:from|between) (.+?) (?:to|and) (.+)$", x)
+        if mb:
+            a, b = station(mb.group(3)), station(mb.group(4))
+            w = mb.group(1).lower()
+            line = line_of(a, b, "" if w.startswith("both") else w) if a and b else None
+            if line:
+                if w.startswith("both"):
+                    found += [(directed(line, a, b, "s" if line == 1 else "e"), n),
+                              (directed(line, a, b, "n" if line == 1 else "w"), n)]
+                else:
+                    found.append((directed(line, a, b, w[0]), n))
+            continue
+        # "Sheppard-Yonge to York Mills" with its direction on the next line
+        mt = re.match(r"(.+?) to (.+)$", x)
+        if mt and not re.match(DIRS, x) and k + 1 < len(t) and re.match(DIRS + "$", t[k + 1]):
+            a, b = station(mt.group(1)), station(mt.group(2))
+            w = t[k + 1].lower()
+            line = line_of(a, b, w) if a and b else None
+            if line:
+                found.append((directed(line, a, b, w[0]), n))
+                continue
         m = re.match(DIRS + r"(?: from)? (.+?) to (.+)$", x)
         if m:
             a, b = station(m.group(2)), station(m.group(3))
@@ -610,8 +637,9 @@ for y in YEARS:
 out["blogto_closures"] = [{"type": k, "line": l, "from": LINES[l][i], "to": LINES[l][j], "date": d.isoformat(), "url": u}
                           for k, l, i, j, d, u in BLOGTO]
 out["snapshots"] = [{"date": s["date"].isoformat(), "zones": s["zone_count"], "stated": s["stated"]} for s in snaps]
+out["trip_km"] = {"l1": TRIP_KM[1], "l2": TRIP_KM[2]}
 out["unplaced_closures"] = [f'{r["year"]} {r["type"]} {r["from"]} - {r["to"]}' for r in unplaced]
-write_output("disruptions", out, doc=__doc__, reads=["sources/disruptions/", "sources/text/"])
+write_output("disruptions", out, doc=__doc__, reads=["subway_trips", "sources/disruptions/", "sources/text/"])
 
 if __name__ == "__main__":
     print(f"{'year':>6}{'weekend':>9}{'1-day':>7}{'late':>6}{'early':>7}{'multi':>7}{'slow':>7}{'all trips':>10}")

@@ -29,7 +29,8 @@ def read_rows(path):
     for name in sorted(n for n in z.namelist() if n.startswith("xl/worksheets/sheet")):
         for row in re.findall(r"<row[^>]*>(.*?)</row>", z.read(name).decode(), re.S):
             cells = {}
-            for ref, attrs, body in re.findall(r'<c r="([A-Z]+)\d+"([^>]*)>(.*?)</c>', row, re.S):
+            # (a cell may be empty and self-closing, <c r="H5" s="4"/>, so the body is optional)
+            for ref, attrs, body in re.findall(r'<c r="([A-Z]+)\d+"([^>]*?)(?:/>|>(.*?)</c>)', row, re.S):
                 v = re.search(r"<v>(.*?)</v>", body)
                 if v:
                     cells[ref] = strs[int(v.group(1))] if 't="s"' in attrs else v.group(1)

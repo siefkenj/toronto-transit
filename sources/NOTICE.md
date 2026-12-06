@@ -8,8 +8,7 @@ document it came from, as it read when the report was written.
 **These files are not licensed under CC BY 4.0 or MIT.** Each remains under its original
 copyright and licence, as set by its author or publisher (for example: Wikipedia text under
 CC BY-SA 4.0; U.S. federal data such as the National Transit Database and FHWA statistics in the
-public domain; Statistics Canada data under the Statistics Canada Open Licence, here via the BC Data
-Catalogue; City of Toronto and Ontario documents under their own terms of use; news articles,
+public domain; Statistics Canada data under the Statistics Canada Open Licence; City of Toronto and Ontario documents under their own terms of use; news articles,
 papers and reports under their publishers' copyright). Nothing in this repository grants any
 right to them beyond what their own licences and applicable law (such as fair dealing for research
 and criticism) allow. Where to find each original is listed in the report's References.
@@ -19,14 +18,16 @@ Information Returns) are used under the Open Government Licence – Toronto and 
 recompressed (images at lower resolution) to keep the repository small; the text is unchanged.
 
 `opendata/` holds clipped extracts of City of Toronto open datasets (Property Boundaries, Toronto Centreline,
-Neighbourhoods and Neighbourhood Profiles (2021 population),
+Neighbourhoods,
 Traffic Volumes – Midblock Vehicle Speed, Volume and Classification Counts, TTC Subway Delay Data 2019, Private
 Transportation Companies trip data 2024, summarized, and the Toronto Police Service's Motor Vehicle Collisions involving
 Killed or Seriously Injured Persons, the Gardiner and DVP records only, and Toronto Fire Services' Basic Incident
 Details, the expressway collision and subway calls of 2023–2025 only), used under the Open Government Licence –
 Toronto, of the Ontario Ministry of Transportation's Traffic Volumes (AADT of the provincial highways in Toronto,
 2015–2019), used under the Open Government Licence – Ontario, of the Toronto Police Service's Major Crime Indicators
-(counts by premises and location type, 2019 and 2024), used under the terms of its Public Safety Data Portal, and of OpenStreetMap data (TTC track, yards, stations and bus terminals, and for the report's map Lake Ontario's
+(counts by premises and location type, 2019 and 2024), used under the terms of its Public Safety Data Portal, of Statistics Canada's
+2021 Geographic Attribute File (the 2021 Census populations of Ontario, Toronto and the GTA's regions, and of Toronto's
+dissemination areas), used under the Statistics Canada Open Licence, and of OpenStreetMap data (TTC track, yards, stations and bus terminals, and for the report's map Lake Ontario's
 shore, the motorways and the City of Toronto's boundary; © OpenStreetMap contributors,
 available under the Open Database License, <https://www.openstreetmap.org/copyright>).
 `data-analysis/fetch_open_data.py` makes them from the full downloads.
@@ -59,9 +60,21 @@ are extracts of the City of Toronto's Traffic Volumes raw counts (Open Governmen
 `data-analysis/fetch_open_data.py svc`.
 
 `hourly/ccdrs-*-subway-15min.csv` (the Toronto cordon counts of 1998 and 2016 by 15 minutes) and
-`hourly/tts2016-start-time-by-n-subway.csv` (a cross-tabulation of the 2016 Transportation Tomorrow Survey) were
+`hourly/tts2016-start-time-by-n-subway.csv` and `hourly/tts2016-sub-on-by-sub-off*.csv` (cross-tabulations of the
+2016 Transportation Tomorrow Survey; the latter for the whole day and by trip start time) were
 retrieved from the Data Management Group's data retrieval system (<https://drs.dmg.utoronto.ca>, free registration).
 Their copyright belongs to the Data Management Group, University of Toronto, and its funding agencies, whose terms
 of use ask that data derived from them be credited to the Data Management Group. `hourly/ccdrs_manual.pdf` and `hourly/corcnt2022.pdf` are that system's user
 manual and the list of what each cordon count covered. `text/dmg-tts-2022-data-guide.txt` is the text of the 2022 TTS
 data guide (variable definitions and codes, with tabulations back to 1986), kept without the 8 MB PDF.
+
+`text/globe-1963-05-24-401.txt` and `text/globe-1967-11-17-401.txt` are not copies of the articles. They hold only the
+sentences the report relies on, quoted for research and criticism under fair dealing (Copyright Act, s. 29), each with
+its headline, newspaper, date and page. The articles are © The Globe and Mail and were read in ProQuest Historical
+Newspapers: The Globe and Mail.
+
+`construction-prices/` holds extracts of two Statistics Canada tables, used under the Statistics Canada Open Licence:
+Ontario's rows of table 18-10-0096-01 (highway construction price indexes, total of all types of construction,
+contract work and materials, 1956–1993), and Ontario's investment in transportation engineering infrastructure, in
+current and constant dollars, from table 36-10-0608-01 (Infrastructure Economic Accounts, 1981–2025). Only those
+rows are kept; the full tables are on Statistics Canada's site. Source: Statistics Canada.

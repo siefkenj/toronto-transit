@@ -730,5 +730,35 @@
    ]
   ]
  },
- "count_sigma": 0.1
+ "count_sigma": 0.1,
+ "road_trip": {
+  "mean_km": 13.084524018736056,
+  "cases": {
+   "dvp": {
+    "label": "Don Valley Parkway, Gardiner to Hwy 401 (City ramp counts, 2005\u20132019)",
+    "window_km": 15.0,
+    "trip_km": 6.886511535671007,
+    "fitted_mean_km": 12.603538968691737,
+    "rule_407_km": 9.127271329894386,
+    "predicted_km": 7.175330845793137
+   },
+   "h401_1992": {
+    "label": "401 eastbound, Hwy 427 to Morningside Ave (MTO loop counts, a.m. 1992)",
+    "window_km": 35.0,
+    "trip_km": 9.8,
+    "fitted_mean_km": 13.583864755936247,
+    "rule_407_km": 13.942215935783315,
+    "predicted_km": 9.279336511045562
+   }
+  },
+  "trip_407": 23.176210531823056,
+  "trip_km": {
+   "h401": 8.818321606487537,
+   "gdvp": 9.384098058223135
+  },
+  "rule_407_km": {
+   "h401": 12.474091271977802,
+   "gdvp": 13.607844737811181
+  }
+ }
 }

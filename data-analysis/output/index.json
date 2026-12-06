@@ -1,4 +1,23 @@
 {
+ "construction_prices": {
+  "name": "construction_prices",
+  "script": "data-analysis/construction_prices.py",
+  "description": "Construction prices in Ontario since 1954: the index that brings past construction spending to 2024 prices.",
+  "reads": [
+   "sources/construction-prices/"
+  ],
+  "file": "data-analysis/output/construction_prices.json",
+  "keys": [
+   "index_2024",
+   "factor_2024",
+   "cpi_factor_2024",
+   "splice_years",
+   "splice_agreement",
+   "highway_link",
+   "first_year",
+   "last_year"
+  ]
+ },
  "congestion": {
   "name": "congestion",
   "script": "data-analysis/congestion.py",
@@ -36,7 +55,34 @@
    "d_list",
    "cell_m",
    "map_error",
-   "surface_width_m"
+   "subway_cell_m",
+   "own_rule",
+   "median_half_m",
+   "bridge_width_m",
+   "strip_width_m",
+   "terminal_share",
+   "terminal_shares"
+  ]
+ },
+ "subway_trips": {
+  "name": "subway_trips",
+  "script": "data-analysis/subway_trips.py",
+  "description": "Each subway line's average trip, fitted to the riders the TTC counted crossing the Central Area cordon.",
+  "reads": [
+   "sources/hourly/",
+   "sources/station-usage/",
+   "sources/opendata/"
+  ],
+  "file": "data-analysis/output/subway_trips.json",
+  "keys": [
+   "length_km",
+   "screens",
+   "peaks",
+   "tts_scaled",
+   "l1",
+   "l2",
+   "tts",
+   "transfers"
   ]
  },
  "ramps": {
@@ -61,7 +107,8 @@
    "n_counted",
    "n_imputed",
    "profile",
-   "count_sigma"
+   "count_sigma",
+   "road_trip"
   ]
  },
  "subway_delays": {
@@ -85,6 +132,9 @@
   "description": "Cost model: TTC Lines 1 and 2 vs. Highway 401 (Hwy 427 - Kennedy Rd) and the Gardiner-DVP, in 2026 CAD.",
   "reads": [
    "congestion",
+   "land",
+   "subway_trips",
+   "ramps",
    "sources/"
   ],
   "file": "data-analysis/output/model.json",
@@ -93,6 +143,7 @@
    "workdays",
    "trips_per_day",
    "cpi_2024",
+   "construction_2024",
    "l2",
    "l1",
    "subway_boardings_base_M",
@@ -101,6 +152,7 @@
    "usage_year",
    "conv_net_city",
    "subway_sogr",
+   "trains_per_car_M",
    "city_own_operating",
    "fuel_speed",
    "car",
@@ -109,6 +161,7 @@
    "gdvp",
    "grades_M",
    "grid_g_per_kwh",
+   "subway_kwh",
    "land",
    "parking",
    "trip_funding",
@@ -125,6 +178,8 @@
   "description": "Back-testing the estimates: run each B/C/D estimating method on cases where the answer is published,",
   "reads": [
    "model",
+   "subway_trips",
+   "ramps",
    "sources/backtest/"
   ],
   "file": "data-analysis/output/backtest.json",
@@ -185,6 +240,22 @@
    "n_counts"
   ]
  },
+ "linked_trips": {
+  "name": "linked_trips",
+  "script": "data-analysis/linked_trips.py",
+  "description": "Journeys instead of trips: a ride that uses both subway lines, or both expressway corridors, counted once.",
+  "reads": [
+   "model",
+   "flow401",
+   "subway_trips",
+   "sources/hourly/"
+  ],
+  "file": "data-analysis/output/linked_trips.json",
+  "keys": [
+   "subways",
+   "expressways"
+  ]
+ },
  "hourly": {
   "name": "hourly",
   "script": "data-analysis/hourly.py",
@@ -218,6 +289,8 @@
   "description": "Trips per hour on each corridor, by hour of an average weekday: every one-way trip counted once, whatever its length.",
   "reads": [
    "model",
+   "linked_trips",
+   "subway_trips",
    "hourly",
    "flow401",
    "sources/station-usage/",
@@ -242,7 +315,9 @@
   "description": "Who pays for transportation in Ontario, how much of it is spent in the GTA, and on what: the money stream of the",
   "reads": [
    "model",
-   "sources/funding/"
+   "linked_trips",
+   "sources/funding/",
+   "sources/opendata/"
   ],
   "file": "data-analysis/output/gta_flows.json",
   "keys": [
@@ -300,15 +375,15 @@
    "per_1000_vkm_407",
    "collision_factor",
    "fire_per_incident",
-   "fire_calls",
-   "seg_401_share",
    "mci_subway_share",
    "mci_subway",
    "mci_all",
    "h401",
    "gdvp",
+   "seg_401_share",
    "l1",
    "l2",
+   "fire_calls",
    "subway"
   ]
  },
@@ -317,6 +392,7 @@
   "script": "data-analysis/disruptions.py",
   "description": "Subway trips affected by planned closures and reduced speed zones (slow zones), TTC Lines 1-4, 2016-2026.",
   "reads": [
+   "subway_trips",
    "sources/disruptions/",
    "sources/text/"
   ],
@@ -336,6 +412,7 @@
    "by_year",
    "blogto_closures",
    "snapshots",
+   "trip_km",
    "unplaced_closures"
   ]
  },

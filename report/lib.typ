@@ -37,9 +37,9 @@
   }
   if neg { "−" + out } else { out }
 }
-#let usd(x, dec: 0) = "$" + fmt(x, dec: dec)
+#let cad(x, dec: 0) = "$" + fmt(x, dec: dec)
 #let r10(x) = calc.round(x / 10) * 10
-#let usd10(x) = usd(r10(x))
+#let cad10(x) = cad(r10(x))
 #let pct(x) = fmt(x * 100) + "%"
 // A hairline space (U+200A) between "≈" and the value it qualifies: "≈ 17 M kg", "≈ $1.3 B", "≈ ±10%". Not where "≈"
 // stands alone ("(≈)") or between spaces as an operator ("ours ≈ 1.2× the truth"). Apply with #show: approx-space.
@@ -83,7 +83,7 @@
   let es = str(e).clusters().map(c => sup.at(c)).join()
   if e == 0 { fmt(m, dec: dec) } else { fmt(m, dec: dec) + " × 10" + es }
 }
-#let pm(lo, hi) = "−" + usd(calc.abs(lo)) + " / +" + usd(hi)
+#let pm(lo, hi) = "−" + cad(calc.abs(lo)) + " / +" + cad(hi)
 
 // ---------- colours ----------
 #let ttc = rgb("#00853f") // Line 2 green

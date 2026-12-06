@@ -4,6 +4,7 @@
   "script": "data-analysis/disruptions.py",
   "description": "Subway trips affected by planned closures and reduced speed zones (slow zones), TTC Lines 1-4, 2016-2026.",
   "reads": [
+   "subway_trips",
    "sources/disruptions/",
    "sources/text/"
   ]
@@ -69,7 +70,7 @@
  },
  "by_year": {
   "2016": {
-   "full_weekend_M": 7.065886932808509,
+   "full_weekend_M": 6.160572393497857,
    "single_day_M": 0.0,
    "late_opening_M": 0.0,
    "early_closure_M": 0.0,
@@ -103,7 +104,7 @@
    "days_counted": 366
   },
   "2017": {
-   "full_weekend_M": 5.106314299411607,
+   "full_weekend_M": 4.0427519878937535,
    "single_day_M": 0.0,
    "late_opening_M": 0.0,
    "early_closure_M": 0.0,
@@ -137,9 +138,9 @@
    "days_counted": 365
   },
   "2018": {
-   "full_weekend_M": 4.960315643066088,
-   "single_day_M": 0.22222247294978956,
-   "late_opening_M": 0.13352922979499002,
+   "full_weekend_M": 3.7646712519876586,
+   "single_day_M": 0.19140193302036676,
+   "late_opening_M": 0.12886246403351653,
    "early_closure_M": 0.0,
    "multi_day_M": 0.0,
    "slow_zone_M": 0.0,
@@ -172,10 +173,10 @@
    "days_counted": 365
   },
   "2019": {
-   "full_weekend_M": 8.66310917260051,
-   "single_day_M": 0.5395958167770317,
-   "late_opening_M": 0.18653114464822051,
-   "early_closure_M": 1.1357832395175895,
+   "full_weekend_M": 7.069034970229085,
+   "single_day_M": 0.42402820229876004,
+   "late_opening_M": 0.17493176201537322,
+   "early_closure_M": 0.9408962549440961,
    "multi_day_M": 0.0,
    "slow_zone_M": 0.0,
    "slow_zone_estimated": false,
@@ -212,11 +213,11 @@
    "days_counted": 365
   },
   "2020": {
-   "full_weekend_M": 3.1541384036428726,
-   "single_day_M": 1.1768916282759205,
-   "late_opening_M": 0.07172673113892505,
-   "early_closure_M": 0.39298339028760304,
-   "multi_day_M": 1.3639993037963594,
+   "full_weekend_M": 2.5189374363838253,
+   "single_day_M": 1.018505386205572,
+   "late_opening_M": 0.06921992529891934,
+   "early_closure_M": 0.2986361037694942,
+   "multi_day_M": 0.9478128903945834,
    "slow_zone_M": 0.0,
    "slow_zone_estimated": false,
    "slow_zone_observed_days": 0,
@@ -251,11 +252,11 @@
    "days_counted": 366
   },
   "2021": {
-   "full_weekend_M": 2.2164240315165413,
-   "single_day_M": 0.19992004284051587,
-   "late_opening_M": 0.10808393642914765,
-   "early_closure_M": 0.3450999170417908,
-   "multi_day_M": 3.3589979838684627,
+   "full_weekend_M": 1.7971145977683232,
+   "single_day_M": 0.16538109806204956,
+   "late_opening_M": 0.10430646826979979,
+   "early_closure_M": 0.2852848537756783,
+   "multi_day_M": 2.334093264607165,
    "slow_zone_M": 0.0,
    "slow_zone_estimated": false,
    "slow_zone_observed_days": 0,
@@ -290,10 +291,10 @@
    "days_counted": 365
   },
   "2022": {
-   "full_weekend_M": 3.888227321586349,
-   "single_day_M": 0.48378821195446203,
-   "late_opening_M": 0.11278134074152438,
-   "early_closure_M": 0.5359950765120856,
+   "full_weekend_M": 3.051525324283497,
+   "single_day_M": 0.3675050936532897,
+   "late_opening_M": 0.1081418505703742,
+   "early_closure_M": 0.457892063896089,
    "multi_day_M": 0.0,
    "slow_zone_M": 0.0,
    "slow_zone_estimated": false,
@@ -327,16 +328,16 @@
    "days_counted": 365
   },
   "2023": {
-   "full_weekend_M": 2.880580900436683,
-   "single_day_M": 0.49843960878969457,
-   "late_opening_M": 0.183290212607422,
-   "early_closure_M": 0.6417196142434825,
+   "full_weekend_M": 2.2639689656560114,
+   "single_day_M": 0.38706610815558645,
+   "late_opening_M": 0.17575019637540118,
+   "early_closure_M": 0.5136078670463533,
    "multi_day_M": 0.0,
-   "slow_zone_M": 127.86550406083543,
+   "slow_zone_M": 141.40141595109958,
    "slow_zone_estimated": true,
    "slow_zone_observed_days": 0,
-   "slow_zone_days": 3632.0491803278687,
-   "slow_zone_delay_hours_M": 7.020476204830253,
+   "slow_zone_days": 5916.789617486339,
+   "slow_zone_delay_hours_M": 7.723411453284086,
    "line_trips_M": 331.36421815766454,
    "closure_counts": {
     "EA_line1": 76.2,
@@ -363,16 +364,16 @@
    "days_counted": 365
   },
   "2024": {
-   "full_weekend_M": 5.4091443821516565,
-   "single_day_M": 0.23362209747453946,
-   "late_opening_M": 0.11882157285849348,
-   "early_closure_M": 0.8686760736484052,
+   "full_weekend_M": 4.303167340243317,
+   "single_day_M": 0.17413484366397727,
+   "late_opening_M": 0.11393360543610749,
+   "early_closure_M": 0.6964934032014143,
    "multi_day_M": 0.0,
-   "slow_zone_M": 138.15231494287778,
+   "slow_zone_M": 152.77719423489626,
    "slow_zone_estimated": false,
    "slow_zone_observed_days": 366,
-   "slow_zone_days": 3642.0,
-   "slow_zone_delay_hours_M": 7.585275221980393,
+   "slow_zone_days": 5933.0,
+   "slow_zone_delay_hours_M": 8.344761782035249,
    "line_trips_M": 349.04502384217017,
    "closure_counts": {
     "EA_line1": 102.9,
@@ -399,16 +400,16 @@
    "days_counted": 366
   },
   "2025": {
-   "full_weekend_M": 6.512450345069912,
-   "single_day_M": 0.15734745864890867,
-   "late_opening_M": 0.2026909687624774,
-   "early_closure_M": 1.1740773106869136,
+   "full_weekend_M": 5.312370520213167,
+   "single_day_M": 0.1118234047579042,
+   "late_opening_M": 0.1943528629094036,
+   "early_closure_M": 0.9866280204060902,
    "multi_day_M": 0.0,
-   "slow_zone_M": 148.97649924125173,
+   "slow_zone_M": 114.56532485847487,
    "slow_zone_estimated": false,
    "slow_zone_observed_days": 365,
-   "slow_zone_days": 4717.0,
-   "slow_zone_delay_hours_M": 8.804513844832469,
+   "slow_zone_days": 4951.0,
+   "slow_zone_delay_hours_M": 6.078182351453709,
    "line_trips_M": 357.24964241239303,
    "closure_counts": {
     "EA_line1": 110.7,
@@ -435,16 +436,16 @@
    "days_counted": 365
   },
   "2026": {
-   "full_weekend_M": 4.390175734297023,
-   "single_day_M": 0.681700551713513,
-   "late_opening_M": 0.18492080163809585,
-   "early_closure_M": 1.0711445053664166,
+   "full_weekend_M": 3.6003884061268634,
+   "single_day_M": 0.570923224415573,
+   "late_opening_M": 0.17731370780501754,
+   "early_closure_M": 0.900129125466378,
    "multi_day_M": 0.0,
-   "slow_zone_M": 135.6087662945398,
+   "slow_zone_M": 107.53213171110728,
    "slow_zone_estimated": false,
    "slow_zone_observed_days": 303,
    "slow_zone_days": 3958.0,
-   "slow_zone_delay_hours_M": 8.375974965171462,
+   "slow_zone_delay_hours_M": 5.5384549976298,
    "line_trips_M": 357.24964241239303,
    "closure_counts": {
     "EA_line1": 101.0,
@@ -2901,23 +2902,28 @@
  ],
  "snapshots": [
   {
+   "date": "2024-01-23",
+   "zones": 15,
+   "stated": null
+  },
+  {
    "date": "2024-02-05",
-   "zones": 5,
+   "zones": 17,
    "stated": null
   },
   {
    "date": "2024-02-13",
-   "zones": 9,
+   "zones": 17,
    "stated": null
   },
   {
    "date": "2024-02-16",
-   "zones": 8,
+   "zones": 17,
    "stated": null
   },
   {
    "date": "2024-02-17",
-   "zones": 9,
+   "zones": 14,
    "stated": null
   },
   {
@@ -2927,7 +2933,7 @@
   },
   {
    "date": "2024-04-30",
-   "zones": 5,
+   "zones": 9,
    "stated": null
   },
   {
@@ -2937,52 +2943,52 @@
   },
   {
    "date": "2024-05-16",
-   "zones": 9,
+   "zones": 10,
    "stated": null
   },
   {
    "date": "2024-06-15",
-   "zones": 9,
+   "zones": 11,
    "stated": null
   },
   {
    "date": "2024-08-04",
-   "zones": 9,
+   "zones": 29,
    "stated": null
   },
   {
    "date": "2024-08-04",
-   "zones": 9,
+   "zones": 29,
    "stated": null
   },
   {
    "date": "2024-08-05",
-   "zones": 9,
+   "zones": 29,
    "stated": null
   },
   {
    "date": "2024-08-06",
-   "zones": 9,
+   "zones": 25,
    "stated": null
   },
   {
    "date": "2024-08-09",
-   "zones": 9,
+   "zones": 25,
    "stated": null
   },
   {
    "date": "2024-09-07",
-   "zones": 9,
+   "zones": 27,
    "stated": null
   },
   {
    "date": "2024-09-22",
-   "zones": 8,
+   "zones": 24,
    "stated": null
   },
   {
    "date": "2024-10-04",
-   "zones": 7,
+   "zones": 23,
    "stated": null
   },
   {
@@ -3077,7 +3083,7 @@
   },
   {
    "date": "2025-06-15",
-   "zones": 10,
+   "zones": 13,
    "stated": 13
   },
   {
@@ -3246,6 +3252,10 @@
    "stated": 12
   }
  ],
+ "trip_km": {
+  "l1": 5.754163098078655,
+  "l2": 6.577950482335984
+ },
  "unplaced_closures": [
   "2021 FW Greenwood Wye - Greenwood"
  ]

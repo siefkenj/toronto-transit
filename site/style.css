@@ -182,6 +182,39 @@ tbody tr:last-child td {
   cursor: pointer;
 }
 
+/* ---------- footnotes (the report's footnote show rule in layout.typ) ---------- */
+.fn-ref {
+  line-height: 0;
+}
+.fn-ref a {
+  padding: 0 0.1em;
+  font-family: var(--sans);
+  text-decoration: none;
+}
+/* a section's notes, at its end */
+.footnotes {
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+}
+/* a short rule above them, as under a printed page's text */
+.footnotes::before {
+  content: "";
+  display: block;
+  width: 8rem;
+  margin-bottom: 0.4rem;
+  border-top: 1px solid var(--rule);
+}
+.footnotes ol {
+  margin: 0;
+}
+.footnotes a[role="doc-backlink"] {
+  text-decoration: none;
+}
+/* the note being read */
+.footnotes li:target {
+  background: color-mix(in srgb, var(--muted) 12%, transparent);
+}
+
 /* ---------- footer ---------- */
 .footer {
   font-family: var(--sans);

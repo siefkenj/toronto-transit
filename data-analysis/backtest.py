@@ -9,22 +9,19 @@ Every test compares   ratio = (what our method predicts) / (the published value)
 Error size is measured as the root-mean-square of ln(ratio) over a test's cases ("sigma"):
 sigma 0.10 means a typical miss of about 10%; sigma 0.69 means a typical miss of a factor of 2.
 """
-import csv
 import json
 import math
 import random
 
-from common import DOLLAR_YEAR, F, TRIPS_PER_RIDER_YEAR, read_output, to_base, write_output
+from common import CPI_ANNUAL, DOLLAR_YEAR, F, TRIPS_PER_RIDER_YEAR, read_output, to_base, write_output
 
 M = 1e6
 d = read_output("model")
-CPI = {}
-for row in csv.reader(open("sources/cpi-annual-statcan-via-bc.csv", encoding="utf-8-sig")):
-    try:
-        CPI[int(row[0].strip())] = float(row[2])
-    except (ValueError, IndexError):
-        pass
+CPI = CPI_ANNUAL  # Statistics Canada's annual all-items CPI, Canada (common.py)
 to24 = to_base  # factor from that year's dollars to the report's (2026)
+from construction_prices import to2024 as _con2024
+def cto(year):  # construction spending: Ontario's construction price index to 2024, then the CPI to the report's year
+    return _con2024(year) * F
 
 def sigma(ratios):
     return math.sqrt(sum(math.log(r) ** 2 for r in ratios) / len(ratios))
@@ -99,59 +96,61 @@ for e in eng:
         continue
     kwh_cases.append({"label": HR_CITY.get(e["ntd_id"], e["agency"][:30]), "est": 3.0,
                       "act": kwh / car_km, "where": "other", "note": f"{kwh / car_km:.2f} kWh/car-km"})
-test("kwh", "C", "Subway traction energy per car-km", "3.0 kWh per car-km (used for the subway CO2 estimate)",
-     kwh_cases, "Subway CO2 (not a cost)")
+KWH = d["subway_kwh"]
+test("kwh", "C", "Subway traction energy per car-km",
+     f"{KWH['per_car_km']:.1f} kWh per car-km, from the City's 2023 emissions inventory (the subway CO2 estimate)",
+     [dict(c, est=KWH["per_car_km"]) for c in kwh_cases], "Cross-check of the subway CO2 (its range comes from the inventory)")
+# The error used for the subway's energy: the inventory's figure (the A floor, for its unstated method and rounding)
+# and the streetcars taken out of it (their range in model.py, read as an 80% range).
+KWH_SIGMA = math.sqrt(0.10 ** 2 + (math.log(KWH["range"][1] / KWH["range"][0]) / (2 * 1.2816)) ** 2)
 
-# T4 (D): average trip length on a subway line, from line length.
-# Single-line US heavy-rail systems: route length = directional route miles / 2.
+# T4 (C): average trip on a subway line, fitted to the cordon count (subway_trips.py). Each case is one of the TTC's
+# counts of a line's busiest hour: the trip length at which the same model matches that count, against the fitted
+# trip. The model misses the transfer flow into St George and matches that count only at an implausibly long trip
+# (about 9 km), so that case is a large miss. Two more cases: on each line,
+# the two count-based estimates whose average is the trip used (subway_trips.py), one against the other: the gravity
+# model fitted to the cordon, and the TTS 2016's trips scaled to it period by period.
+ST = read_output("subway_trips")
+test("trip_len", "C", "Subway trip fitted to the cordon count",
+     "The average of two estimates that put as many riders across the Central Area cordon as were counted in 2016: a "
+     "model of trips between the line's stations (their usage and distances), and the TTS 2016's trips scaled to the "
+     "counts",
+     [{"label": o["label"], "est": ST[o["line"]]["trip_km"], "act": o["implied_trip_km"], "where": "toronto",
+       "note": f"TTC count {o['counted']:,} an hour; the model gives {o['modelled']:,.0f} at the fitted trip"}
+      for o in ST["peaks"].values()]
+     + [{"label": f"Line {k[1]}, the model of trips between stations against the TTS 2016's trips scaled to the counts",
+         "est": ST[k]["fit_km"], "act": ST[k]["survey_km"], "where": "toronto",
+         "note": "the two count-based estimates whose average is used, one against the other"} for k in ("l1", "l2")],
+     "Subway trip length (per passenger-km figures only)")
+# What single-line US subways would imply instead: their average trip as a share of line length (NTD 2024), for the
+# report's comparison. Route length = directional route miles / 2.
 SINGLE = {"90002": "Honolulu", "40094": "San Juan", "40034": "Miami", "30034": "Baltimore", "20075": "PATCO (Philadelphia–NJ)",
           "20099": "Staten Island", "50015": "Cleveland"}
 pts = []
-for (i, y), s in svc.items():
+for (i, y), s_ in svc.items():
     if y == "2024" and i in SINGLE:
-        L = float(s["directional_route_miles"]) / 2 * 1.609344
-        t = float(s["average_passenger_trip_length_aptl_"]) * 1.609344
+        L = float(s_["directional_route_miles"]) / 2 * 1.609344
+        t = float(s_["average_passenger_trip_length_aptl_"]) * 1.609344
         pts.append((SINGLE[i], L, t))
-ratio_ours = {"l2": d["l2"]["trip_km"] / d["l2"]["length_km"], "l1": d["l1"]["trip_km"] / d["l1"]["length_km"]}
-# Method under test: trip = (our ratio, ~0.26 of line length) x line length
-r_mean = (ratio_ours["l1"] + ratio_ours["l2"]) / 2
-test("trip_len", "D", "Trip length from line length",
-     f"Trip ≈ {r_mean:.2f} × line length (the ratio implied by our Line 1 and Line 2 assumptions)",
-     [{"label": n, "est": r_mean * L, "act": t, "where": "other", "note": f"{L:.0f} km line, {t:.1f} km trips"} for n, L, t in pts],
-     "Subway trip length (per passenger-km figures only)")
-# what the US systems imply for Toronto (geometric-mean ratio)
 r_us = math.exp(sum(math.log(t / L) for _, L, t in pts) / len(pts))
 trip_implied = {k: r_us * d[k]["length_km"] for k in ("l1", "l2")}
 
-# ---------------------------------------------------------------- the window model for road trips
-# If trips on a long road average 23.2 km (407 ETR 2024: 2,657.9 M vkm / 114.7 M trips), what is the
-# average distance driven inside a 27-km window of it? Exponential trip lengths, uniform entry points.
-def window_mean(mean_km, window, road=400.0, n=200000, seed=1):
-    rnd = random.Random(seed)
-    tot, cnt = 0.0, 0
-    a0 = (road - window) / 2
-    a1 = a0 + window
-    for _ in range(n):
-        s = rnd.uniform(0, road)
-        e = s + rnd.expovariate(1 / mean_km)
-        ov = min(e, a1) - max(s, a0)
-        if ov > 0:
-            tot += ov
-            cnt += 1
-    return tot / cnt
-trip407 = 2657.871e6 / 114.681e6
-
-# T4r (D): average trip on a stretch of expressway. Our rule (it gives the 401's 12 km): trips on a long road
-# average what the 407 ETR's do (23.2 km: 2,657.9 M vkm / 114.7 M trips, 2024), and a stretch W km long sees the part
-# of each trip inside it (window_mean). Tested on the one urban expressway whose trips can be measured: the DVP, from
-# the City's counts of all its ramps (ramps.py).
+# T4r (C): average trip on a stretch of expressway. The rule (ramps.py, road_trip): trips on a long road have
+# exponential lengths and start anywhere, and a stretch W km long sees the part of each trip inside it; the mean
+# length is fitted to Toronto's two measured cases, the DVP (City ramp counts) and the 401 eastbound in the 1992 a.m.
+# (MTO loop counts). Each case is predicted from the other case's fit (leave-one-out). The 407 ETR's trips, which the
+# rule used before, are kept for the report's comparison (xcheck).
 RAMPS = read_output("ramps")
-test("trip_len_road", "D", "Average trip on a stretch of expressway",
-     f"The part inside the stretch of trips as long as the 407's ({trip407:.1f} km on average)",
-     [{"label": "Don Valley Parkway, Gardiner to Hwy 401 (City ramp counts, 2005–2011)",
-       "est": window_mean(trip407, RAMPS["length_km"]), "act": RAMPS["trip_km"], "where": "toronto",
-       "note": f"{RAMPS['length_km']:.0f} km road; {RAMPS['n_counted']} ramps counted, {RAMPS['n_imputed']} imputed"}],
+RT = RAMPS["road_trip"]
+test("trip_len_road", "C", "Average trip on a stretch of expressway",
+     f"The part inside the stretch of trips fitted to Toronto's measured trips ({RT['mean_km']:.1f} km on average; "
+     f"predicted for each case from the other)",
+     [{"label": c["label"], "est": c["predicted_km"], "act": c["trip_km"], "where": "toronto",
+       "note": f"{c['window_km']:.0f} km road; the 407's trips would give {c['rule_407_km']:.1f} km"}
+      for c in RT["cases"].values()],
      "Road trips and everything per rider-year")
+# Two cases, one of them a single morning: the error used is at least TRIP_FLOOR.
+TRIP_FLOOR = 0.10
 
 # T4t (B): road travel times. Our 2016 speeds (City Bluetooth, inbound in the a.m., outbound in the p.m.) against
 # Geotab's Jan-Mar 2024 times for the Gardiner, Hwy 427 to Cherry St (16.5 km), before the 2024 construction.
@@ -220,20 +219,21 @@ test("om_rule", "C", "Road upkeep (O&M) per lane-km",
        "note": "includes management and finance"}],
      "401 O&M; the DVP part of Gardiner–DVP O&M")
 
-# T10 (B): pricing a whole train fleet from one funding announcement. The model used this rule for Line 1's trains
-# until it was replaced by the contract values themselves (model.py); the test is kept as one of the B-grade rules.
+# T10 (B): pricing a whole train fleet from one order. The model prices Line 1's 456 cars at the per-car cost of Line
+# 2's current order (model.py); the test: the per-car cost of the 2010 Toronto Rocket funding announcement (78 cars)
+# against the contracts for all 420 cars.
 tr_announce = 236.7e6 / 78  # 2010, all-in announced cost per car (canada.ca H114/10)
 tr_contract = (473e6 * CPI[2010] / CPI[2006] + 378e6) / 420  # 2006 base order 234 cars + 2010 option 186 cars (Bombardier / Metro Magazine)
 test("fleet", "B", "Pricing a fleet from one order",
      "Per-car cost of the 2010 funding announcement (78 cars) × fleet size",
      [{"label": "Toronto Rocket: all 420 contracted cars", "est": tr_announce * 420, "act": tr_contract * 420, "where": "toronto",
        "note": "contract value excludes the TTC's own costs"}],
-     "Used for no figure: Line 1's trains are priced from the contracts. Kept as a test of B-grade rules")
+     "Line 1's trains (Line 2's current order, per car)")
 
 # T11 (D): 1950s-60s Toronto expressway construction costs, leave-one-out
-hist = [("Gardiner, Humber–Don (1965, mostly elevated)", 103e6 * to24(1965), 13.5 * 6),
-        ("Don Valley Parkway (1966)", 40e6 * to24(1966), 15.0 * 6),
-        ("401 Toronto Bypass (1956)", 17e6 * to24(1956), 37 * 4)]
+hist = [("Gardiner, Humber–Don (1965, mostly elevated)", 103e6 * cto(1965), 13.5 * 6),
+        ("Don Valley Parkway (1966)", 40e6 * cto(1966), 15.0 * 6),
+        ("401 Toronto Bypass (1956)", 17e6 * cto(1956), 37 * 4)]
 cases = []
 for j, (lab, cost, lk) in enumerate(hist):
     others = [c / l for k, (_, c, l) in enumerate(hist) if k != j]
@@ -242,18 +242,18 @@ for j, (lab, cost, lk) in enumerate(hist):
                   "note": f"actual ${cost / lk / M:.1f} M per lane-km ({DOLLAR_YEAR} $)"})
 test("hist_road", "D", "Old road cost from other roads",
      "Predict each road's cost from the other two roads' average cost per lane-km (leave-one-out)",
-     cases, "401 original construction (its 1960s widening cost is unpublished)")
+     cases, "Nothing now (the 401's 1960s widening was priced this way until its reported costs were found)")
 
 # T12 (D): road replacement cost per lane-km vs. built or contracted projects (report dollars)
 PPP = 1.22
 road_ours = d["optimal"]["bench"]["road_per_lane_km"]["h401_repl"]
 road_cmp = [
-    ("Hwy 427 extension, Vaughan (2017 contract)", 616e6 * to24(2017) / (4.5 * 8 + 2.1 * 6 + 1.5 * 2 + 2.5 * 4), "toronto",
+    ("Hwy 427 extension, Vaughan (2017 contract)", 616e6 * cto(2017) / (4.5 * 8 + 2.1 * 6 + 1.5 * 2 + 2.5 * 4), "toronto",
      "new lanes; contract includes 30 years of maintenance"),
-    ("Hwy 401 widening, Mississauga–Milton (2018 contract)", 639.8e6 * to24(2018) / (18 * 5), "toronto", "per added lane-km"),
+    ("Hwy 401 widening, Mississauga–Milton (2018 contract)", 639.8e6 * cto(2018) / (18 * 5), "toronto", "per added lane-km"),
     ("US urban freeway, normal cost (FHWA)", d["optimal"]["bench"]["road_per_lane_km"]["fhwa_urban_normal"], "other", "added lane"),
     ("US urban freeway, high cost (FHWA)", d["optimal"]["bench"]["road_per_lane_km"]["fhwa_urban_high"], "other", "added lane"),
-    ("Gardiner elevated rehabilitation (City, 2015 estimate)", 2.6e9 * to24(2015) / (7 * 6), "toronto", "≈7 km × 6 lanes"),
+    ("Gardiner elevated rehabilitation (City, 2015 estimate)", 2.6e9 * cto(2015) / (7 * 6), "toronto", "≈7 km × 6 lanes"),
 ]
 test("repl_road", "D", "Road rebuild cost per lane-km", f"${road_ours / M:.1f} M per lane-km all-in (our 401 replacement cost)",
      [{"label": n, "est": road_ours, "act": v, "where": w, "note": f"${v / M:.1f} M per lane-km. {nt}"} for n, v, w, nt in road_cmp],
@@ -262,12 +262,12 @@ test("repl_road", "D", "Road rebuild cost per lane-km", f"${road_ours / M:.1f} M
 # T13 (C): subway replacement cost per km vs. Canadian projects (report dollars per km)
 sub_ours = 1.15e9 * F  # model.py's $1.15 B/km (2024 $)
 sub_cmp = [
-    ("Toronto–York Spadina extension (built, 2017)", 3.2e9 * to24(2017) / 8.6, "toronto"),
-    ("Sheppard subway (built, 2002)", 0.98e9 * to24(2002) / 5.5, "toronto"),
-    ("Vancouver Broadway subway (2018 budget)", 2.83e9 * to24(2018) / 5.7, "canada"),
-    ("Yonge North extension (2019 estimate)", 5.6e9 * to24(2019) / 8.0, "toronto"),
-    ("Scarborough extension (2025 estimate)", 10.2e9 * to24(2025) / 7.8, "toronto"),
-    ("Ontario Line (2026 estimate)", 34e9 * to24(2025) / 15.6, "toronto"),
+    ("Toronto–York Spadina extension (built, 2017)", 3.2e9 * cto(2017) / 8.6, "toronto"),
+    ("Sheppard subway (built, 2002)", 0.98e9 * cto(2002) / 5.5, "toronto"),
+    ("Vancouver Broadway subway (2018 budget)", 2.83e9 * cto(2018) / 5.7, "canada"),
+    ("Yonge North extension (2019 estimate)", 5.6e9 * cto(2019) / 8.0, "toronto"),
+    ("Scarborough extension (2025 estimate)", 10.2e9 * cto(2025) / 7.8, "toronto"),
+    ("Ontario Line (2026 estimate)", 34e9 * cto(2025) / 15.6, "toronto"),
 ]
 test("repl_sub", "C", "Subway rebuild cost per km", f"${sub_ours / 1e9:.2f} B per km (our Line 1 and Line 2 replacement cost)",
      [{"label": n, "est": sub_ours, "act": v, "where": w, "note": f"${v / 1e9:.2f} B per km"} for n, v, w in sub_cmp],
@@ -275,9 +275,9 @@ test("repl_sub", "C", "Subway rebuild cost per km", f"${sub_ours / 1e9:.2f} B pe
 
 # T14 (C/D, forecasting): how far early estimates of Toronto projects sat below the later figure (real terms)
 grow = [
-    ("Toronto–York Spadina: 2006 estimate → 2016 final", 2.09e9 * to24(2006), 3.2e9 * to24(2016)),
-    ("Scarborough extension: 2019 → 2025 estimate", 5.5e9 * to24(2019), 10.2e9 * to24(2025)),
-    ("Ontario Line: 2019 → 2026 estimate", 10.9e9 * to24(2019), 34e9 * to24(2025)),
+    ("Toronto–York Spadina: 2006 estimate → 2016 final", 2.09e9 * cto(2006), 3.2e9 * cto(2016)),
+    ("Scarborough extension: 2019 → 2025 estimate", 5.5e9 * cto(2019), 10.2e9 * cto(2025)),
+    ("Ontario Line: 2019 → 2026 estimate", 10.9e9 * cto(2019), 34e9 * cto(2025)),
 ]
 test("overrun", "C", "Early estimates vs. later figures", "Use the project's early published estimate",
      [{"label": n, "est": a, "act": b, "where": "toronto", "note": f"+{b / a - 1:.0%} in real terms"} for n, a, b in grow],
@@ -305,8 +305,8 @@ POOL["A"] = max(POOL["A"], 0.10)  # floor: CPI conversion and scope differences
 _c = [t["sigma"] for t in TESTS if t["grade"] == "C" and t["key"] not in ("overrun", "om_rule")]
 POOL_C_EX_OM = math.sqrt(sum(x * x for x in _c) / len(_c))
 
-xcheck = {"trip_407": trip407, "h401_window": window_mean(trip407, 27), "gdvp_window": window_mean(trip407, 33),
-          "h401_window_15": window_mean(15, 27), "gdvp_window_15": window_mean(15, 33)}
+xcheck = {"trip_407": RT["trip_407"], "h401_window": RT["rule_407_km"]["h401"], "gdvp_window": RT["rule_407_km"]["gdvp"],
+          "fitted_mean": RT["mean_km"]}
 
 # ---------------------------------------------------------------- Monte Carlo on the totals
 # Each uncertain input gets a log-normal error with the sigma of its own back-test where one exists,
@@ -317,14 +317,14 @@ S = {
     "repl_sub": math.sqrt(T["repl_sub"]["sigma"] ** 2), "repl_road": T["repl_road"]["sigma"],
     "om_rule": T["om_rule"]["sigma"], "occupancy": T["occupancy"]["sigma"], "trucks": T["trucks"]["sigma"],
     "weekday": T["weekday"]["sigma"], "trip_len": T["trip_len"]["sigma"], "hist_road": T["hist_road"]["sigma"],
-    "trip_len_road": T["trip_len_road"]["sigma"], "road_time": T["road_time"]["sigma"], "kwh": T["kwh"]["sigma"],
+    "trip_len_road": max(T["trip_len_road"]["sigma"], TRIP_FLOOR), "road_time": T["road_time"]["sigma"], "kwh": T["kwh"]["sigma"], "kwh_city": KWH_SIGMA,
     "fuel": T["fuel"]["sigma"],
 }
 # what each line item uses (key into S)
 USE = {
     "l1": {"amort_hist": "A", "amort_repl": "repl_sub", "trains": "B", "atc": "A", "other_sogr": "C", "opex": "mode_share", "boardings": None},
     "l2": {"amort_hist": "B", "amort_repl": "repl_sub", "trains": "A", "atc": "C", "other_sogr": "C", "opex": "mode_share", "boardings": None},
-    "h401": {"amort_hist": "hist_road", "amort_repl": "repl_road", "rehab": "C", "om": "om_rule",
+    "h401": {"amort_hist": "B", "amort_hist_ends": "D", "amort_repl": "repl_road", "rehab": "C", "om": "om_rule",
              "trip": "trip_len_road", "occ": "occupancy", "trucks": "trucks", "vkm": "A"},
     "gdvp": {"amort_hist": "B", "amort_repl": "repl_road", "rehab": "A", "om_gardiner": "B", "om_dvp": "om_rule",
              "trip": "trip_len_road", "occ": "occupancy", "trucks": "trucks", "vkm": "weekday"},
@@ -358,14 +358,23 @@ for _ in range(N):
         f["opex"] *= ln(rnd, LINE_SHARE_SIGMA)
         fb = ln(rnd, BOARD_SIGMA)
         common = sum(a[x] * f[x] for x in ("trains", "atc", "other_sogr", "opex"))
-        hist = (common + a["amort_hist"] * f["amort_hist"]) * k / fb
-        repl = (common + a["amort_repl"] * f["amort_repl"]) * k / fb
+        # "other", per rider-year, each part at its grade (model.py grades_M): the Special Constables are in the TTC's
+        # budget (B), health care and fire partly estimated (C), the Toronto Police's share estimated (D)
+        o = L["other_ry"]
+        sc = L["special_constables_M"] * M * TRIPS_PER_RIDER_YEAR / (L["boardings_M"] * M)
+        oth = (sc * ln(rnd, S["B"]) + (o["health"] + o["fire"]) * ln(rnd, S["C"])
+               + (o["police"] - sc) * ln(rnd, S["D"])) / fb
+        hist = (common + a["amort_hist"] * f["amort_hist"]) * k / fb + oth
+        repl = (common + a["amort_repl"] * f["amort_repl"]) * k / fb + oth
         res[key] = (hist, repl)
     for key in ("h401", "gdvp"):
         R = d[key]
         u = USE[key]
         a = {x: R["annual_M"][x] * M for x in ("amort_hist", "amort_repl", "rehab", "om")}
         f = {x: ln(rnd, S[u[x]]) for x in ("amort_hist", "amort_repl", "rehab")}
+        if "amort_hist_ends" in u:  # the 401: the widening's reported sections (B) and its two estimated ends (D)
+            ends = R["hist_items"][-1]["real_M"] * M / (R["hist_cost_M"] * M) * a["amort_hist"]
+            f["amort_hist"] = ((a["amort_hist"] - ends) * f["amort_hist"] + ends * ln(rnd, S[u["amort_hist_ends"]])) / a["amort_hist"]
         if key == "gdvp":
             om = (a["om"] - dvp_om) * ln(rnd, S[u["om_gardiner"]]) + dvp_om * ln(rnd, S[u["om_dvp"]])
         else:
@@ -378,7 +387,11 @@ for _ in range(N):
         scale = (trip / R["trip_km"]) / (ln(rnd, S[u["occ"]]) * ln(rnd, S[u["vkm"]])) * (1 + 1.5 * ts0) / (1 + 1.5 * ts)
         k = R["k"]  # $/rider-year per $ of annual cost, at central inputs
         cur = a["rehab"] * f["rehab"] + om
-        res[key] = ((cur + a["amort_hist"] * f["amort_hist"]) * k * scale, (cur + a["amort_repl"] * f["amort_repl"]) * k * scale)
+        # "other", each part at its grade (model.py grades_M): health care and fire C, police and overhead D
+        o = R["other_ry"]
+        oth = ((o["health"] + o["fire"]) * ln(rnd, S["C"]) + (o["police"] + o["overhead"]) * ln(rnd, S["D"])) * scale
+        res[key] = ((cur + a["amort_hist"] * f["amort_hist"]) * k * scale + oth,
+                    (cur + a["amort_repl"] * f["amort_repl"]) * k * scale + oth)
     for key in res:
         sims[key]["hist"].append(res[key][0])
         sims[key]["repl"].append(res[key][1])
@@ -403,8 +416,8 @@ for key in ("l1", "l2", "h401", "gdvp"):
     mc[key]["net_hist"]["central"] = d[key]["net_public_ry"]["hist"]
     mc[key]["net_repl"]["central"] = d[key]["net_public_ry"]["repl"]
 # Use and footprint (the "at a glance" tiles), from the same input errors. Own random stream, so the cost simulation
-# above is unchanged. Subways: boardings are counted (BOARD_SIGMA); passenger-km add the trip length; CO2 is the
-# average of a bottom-up estimate (kWh per car-km, back-tested) and the TTC's reported emissions split by us (B).
+# above is unchanged. Subways: boardings are counted (BOARD_SIGMA); passenger-km add the trip length; CO2 takes the
+# error of the subway's energy per car-km from the City's inventory (KWH_SIGMA).
 # Roads: passenger-km are counted vehicle-km x occupancy; trips add the trip length; CO2 is car-km x fuel use
 # (back-tested) x 2.31 kg/L. Per rider-year = per year / (trips / TRIPS_PER_RIDER_YEAR).
 urnd = random.Random(2025)
@@ -414,7 +427,7 @@ for _ in range(N):
     for key in ("l1", "l2"):
         L = d[key]
         trips = L["boardings_M"] * ln(urnd, BOARD_SIGMA)
-        co2 = (L["co2_bu_t"] * ln(urnd, S["kwh"]) + L["co2_sc_t"] * ln(urnd, S["B"])) / 2
+        co2 = L["co2_t"] * ln(urnd, S["kwh_city"])
         for q, v in zip(GLANCE, (trips, trips * L["trip_km"] * ln(urnd, S["trip_len"]) / 1000, co2, co2 * 1e3 / (trips * M / TRIPS_PER_RIDER_YEAR))):
             usage_sims[key][q].append(v)
     for key in ("h401", "gdvp"):
@@ -491,7 +504,7 @@ z80 = 1.2816
 factors = {"road_time": math.exp(z80 * S["road_time"]), "occupancy": math.exp(z80 * S["occupancy"]), "queue_discharge": 0.90}
 out = {"factors": factors, "tests": TESTS, "pool": POOL, "pool_c_ex_om": POOL_C_EX_OM, "sigma_used": S, "use": USE, "mc": mc, "N": N, "xcheck": xcheck, "hints": hints,
        "flyvbjerg": FLYV, "line_share_sigma": LINE_SHARE_SIGMA, "board_sigma": BOARD_SIGMA}
-write_output("backtest", out, doc=__doc__, reads=["model", "sources/backtest/"])
+write_output("backtest", out, doc=__doc__, reads=["model", "subway_trips", "ramps", "sources/backtest/"])
 
 # ---------------------------------------------------------------- console summary
 for t in TESTS:

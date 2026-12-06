@@ -11,7 +11,13 @@ svc-counts-expressways.csv; ramp names, positions and IDs from the Toronto Centr
 mean of its weekday counts from 2005–2019. Three ramps have no count and are imputed (IMPUTED). A Monte Carlo
 varies each count (year-to-year and day-to-day, COUNT_SIGMA), the imputations and the mainline volume.
 
-This is a test of how we set the roads' average trips (backtest.py), which nothing else measures.
+It also sets the average trip on the report's two expressway corridors (road_trip). Trips on a long road are taken to
+have exponentially distributed lengths and to start anywhere along it, and a stretch W km long sees the part of each
+trip inside it (window_mean). The mean of those lengths is fitted to Toronto's two measured cases: the DVP (above) and
+the 401 eastbound from Hwy 427 to Morningside Ave (35 km), 9.7–9.9 km from MTO's COMPASS loop counts of its ramps and
+lanes, 5–11 a.m. on June 8, 1992 (hellinga-1998-401-od). The 407 ETR's 2024 trips (23.2 km on a 108 km road) were
+used before; they predict both Toronto cases about a third too long. Each case predicted from the other's fit
+(leave-one-out) is the test of the rule (backtest.py).
 """
 import csv
 import gzip
@@ -154,10 +160,66 @@ def main():
     out = {"trip_km": trip, "p10": q(0.10), "p50": q(0.50), "p90": q(0.90), "vkm_weekday": vkm, "entries_weekday": entries,
            "two_way_avg_volume": vkm / DVP_KM, "length_km": DVP_KM, "mainline": MAINLINE, "ramps": ramps,
            "n_counted": sum(1 for r in ramps if r["n_counts"]), "n_imputed": sum(1 for r in ramps if not r["n_counts"]),
-           "profile": prof, "count_sigma": COUNT_SIGMA}
+           "profile": prof, "count_sigma": COUNT_SIGMA, "road_trip": road_trips(trip)}
     print(f"DVP average trip {trip:.1f} km (80%: {q(0.1):.1f}–{q(0.9):.1f}); {entries:,.0f} entries and "
           f"{vkm / DVP_KM:,.0f} average two-way volume a weekday; {out['n_counted']} ramps counted, {out['n_imputed']} imputed")
+    rt = out["road_trip"]
+    print(f"road trips: fitted mean {rt['mean_km']:.1f} km (407: {rt['trip_407']:.1f}); "
+          + "; ".join(f"{k} {c['trip_km']:.1f} km measured, {c['predicted_km']:.1f} from the other case, "
+                      f"{c['rule_407_km']:.1f} by the 407 rule" for k, c in rt["cases"].items())
+          + "; corridors " + ", ".join(f"{k} {v:.1f} km" for k, v in rt["trip_km"].items()))
     write_output("ramps", out, doc=__doc__, reads=["sources/opendata/"])
+
+
+# ---------------------------------------------------------------- the corridors' average trips
+# The 401's measured case (hellinga-1998-401-od): eastbound, Hwy 427 to Morningside Ave, 5-11 a.m., June 8, 1992; the
+# two O-D estimates from the same counts give 9.9 and 9.7 km (vehicle-km / entries is fixed by the counts).
+H401_1992 = {"window_km": 35.0, "trip_km": 9.8, "range": (9.7, 9.9)}
+ETR407_TRIP = 2657.871e6 / 114.681e6  # 407 ETR 2024: vehicle-km / trips (etr407-2024-results)
+CORRIDOR_KM = {"h401": 27.0, "gdvp": 33.0}  # model.py
+_RND = random.Random(1)
+_ROAD = 400.0
+_DRAWS = [(_RND.uniform(0, _ROAD), _RND.expovariate(1.0)) for _ in range(200000)]
+
+
+def window_mean(mean_km, window):
+    """Average distance driven inside a window W km long (centred on a long road) by the trips that use it, when trip
+    lengths are exponential with the given mean and trips start anywhere. The same draws every call, so it rises
+    smoothly with mean_km."""
+    a0 = (_ROAD - window) / 2
+    a1 = a0 + window
+    tot = cnt = 0
+    for s, e1 in _DRAWS:
+        ov = min(s + e1 * mean_km, a1) - max(s, a0)
+        if ov > 0:
+            tot += ov
+            cnt += 1
+    return tot / cnt
+
+
+def fit_mean(trip_km, window):
+    lo, hi = 1.0, 80.0
+    for _ in range(40):
+        m = (lo + hi) / 2
+        lo, hi = (m, hi) if window_mean(m, window) < trip_km else (lo, m)
+    return (lo + hi) / 2
+
+
+def road_trips(dvp_trip):
+    cases = {"dvp": {"label": "Don Valley Parkway, Gardiner to Hwy 401 (City ramp counts, 2005–2019)",
+                     "window_km": DVP_KM, "trip_km": dvp_trip},
+             "h401_1992": {"label": "401 eastbound, Hwy 427 to Morningside Ave (MTO loop counts, a.m. 1992)",
+                           "window_km": H401_1992["window_km"], "trip_km": H401_1992["trip_km"]}}
+    for c in cases.values():
+        c["fitted_mean_km"] = fit_mean(c["trip_km"], c["window_km"])
+        c["rule_407_km"] = window_mean(ETR407_TRIP, c["window_km"])
+    for k, c in cases.items():  # leave-one-out: predicted from the other case's fit
+        other = next(o for kk, o in cases.items() if kk != k)
+        c["predicted_km"] = window_mean(other["fitted_mean_km"], c["window_km"])
+    mean = math.exp(sum(math.log(c["fitted_mean_km"]) for c in cases.values()) / len(cases))
+    return {"mean_km": mean, "cases": cases, "trip_407": ETR407_TRIP,
+            "trip_km": {k: window_mean(mean, w) for k, w in CORRIDOR_KM.items()},
+            "rule_407_km": {k: window_mean(ETR407_TRIP, w) for k, w in CORRIDOR_KM.items()}}
 
 
 if __name__ == "__main__":

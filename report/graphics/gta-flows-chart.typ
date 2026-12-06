@@ -18,8 +18,8 @@
     charttitle(
       [Transportation money and people: Ontario → the GTA → mode → the four corridors],
       [public money spent in 2024 (municipalities: calendar 2024; Province and Metrolinx: 2024–25),
-        in 2026 \$ per year · population: 2021 Census · corridor users: full-time-commuter
-        equivalents],
+        in 2026 \$ per year · population: 2021 Census · corridor users: people on an average
+        weekday (one-way trips ÷ 2)],
     )
     set align(left)
     // Column positions, laid out for a 322 pt wide stream and stretched to the chart's width.
@@ -27,7 +27,7 @@
     let xs = (60pt, 133pt, 199pt, 242pt).map(x => x * (W / 322pt))
     let (HM, HP) = (186pt, 112pt)
     let C = GM.corridors
-    let U = GP.users
+    let U = GP.people
     // A stream: node spec (id, col, fill, name, lines) and links (from, to, fill); `lv` gives each link's size.
     // A node's size is the larger of what flows in and what flows out.
     let build(spec, links, lv) = {
@@ -115,8 +115,8 @@
     let p-in-people = (
       "on>gta": GP.gta,
       "on>rest": GP.rest,
-      "gta>hwys": U.h401 + U.gdvp,
-      "gta>subs": U.l1 + U.l2,
+      "gta>hwys": U.hwys,
+      "gta>subs": U.subs,
       "gta>other": GP.other_gta,
     )
 

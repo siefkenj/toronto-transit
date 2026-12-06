@@ -14,7 +14,8 @@ Sources (sources/funding/, text in sources/text/):
   contributions by source.
 - Ontario Budget 2025, Table 3.11 (provincial highways capital, 2024-25 interim) and Table 3.9 (federal infrastructure
   program transfers to Ontario, 2024-25 interim); MTO Expenditure Estimates 2024-25 (mto-estimates-2024-25; Operations).
-- Statistics Canada, 2021 Census of Population (population).
+- Statistics Canada, 2021 Census of Population, from its Geographic Attribute File (population;
+  sources/opendata/statcan-2021-population-gta.csv).
 """
 import csv
 import json
@@ -89,9 +90,10 @@ mx_total = MX_PROV_OPER + MX_PROV_CAP + MX_OTHER
 # the GTA subways, LRTs and GO Expansion, with the Hamilton LRT and the outer ends of GO lines outside. ASSUMPTION 90%, D.
 MX_GTA = 0.90
 # Provincial highways: capital 2024-25 interim $3,387 M (Ontario Budget 2025, Table 3.11); operations (maintenance,
-# winter control, traffic management) $652 M (MTO Estimates 2024-25, vote 2707). Share in the GTA: the region has ≈5% of
+# winter control, traffic management) $635 M (MTO Estimates 2024-25, vote 2707, its Operations and Maintenance
+# sub-item; the vote's $652 M also has Remote Aviation, as model.py). Share in the GTA: the region has ≈5% of
 # provincial lane-km but much of the expansion (401, 427, QEW, 413) and the costliest urban maintenance. ASSUMPTION 30%, D.
-HWY = 3_387 * M + 652 * M
+HWY = 3_387 * M + 634.9843 * M
 HWY_GTA = 0.30
 # Ontario Northland (rail and bus in the north), MTO Estimates 2024-25: operating $73.8 M + capital $266.6 M; outside the GTA.
 ONTC = (73.848 + 266.600) * M
@@ -106,7 +108,8 @@ def line_public(key):
     fares_2024 = L["y2024"]["fare_per_trip"] * L["y2024"]["boardings_M"]
     # the TTC's own revenue is a fixed share of the operating subsidy (opex - fares); recompute it at 2024 fares
     anc_2024 = (a["opex"] - fares_2024) * L["pay_detail_M"]["op_ancillary"] / (a["opex"] - a["fares"])
-    return (a["opex"] + a["renewal"] - fares_2024 - anc_2024) * M / F  # the model is in report dollars; back to 2024 $
+    # (+ the Special Constables, TTC spending that model.py counts with policing instead of operations)
+    return (a["opex"] + L["special_constables_M"] + a["renewal"] - fares_2024 - anc_2024) * M / F  # report $ -> 2024 $
 corr = {
     "l1": line_public("l1"), "l2": line_public("l2"),
     "h401": (d["h401"]["annual_M"]["rehab"] + d["h401"]["annual_M"]["om"]) * M / F,
@@ -131,12 +134,21 @@ gta_total = ont_gta + can_gta + mun_gta
 assert abs(gta_total - gta_roads - gta_transit) < 1e3, (gta_total, gta_roads + gta_transit)
 
 # ---------------------------------------------------------------- population (2021 Census of Population)
-POP = {"ontario": 14_223_942, "toronto": 2_794_356, "durham": 696_992, "york": 1_173_334, "peel": 1_451_022, "halton": 596_637}
+# Ontario, the City of Toronto and the four regions, from Statistics Canada's Geographic Attribute File
+# (sources/opendata/statcan-2021-population-gta.csv, made by fetch_open_data.py census).
+POP = {r["key"]: int(r["population_2021"])
+       for r in csv.DictReader(open("sources/opendata/statcan-2021-population-gta.csv", encoding="utf-8"))}
 POP["gta"] = sum(POP[k] for k in ("toronto", "durham", "york", "peel", "halton"))
 # Corridor users as full-time-commuter equivalents (rider-years, as in model.py) from the model at its usage year
-# (the default: pre-pandemic). They overlap (a rider who changes trains counts on both lines) and some 401 users live outside
-# the GTA, so they are equivalents, not distinct residents.
+# (the default: pre-pandemic), each line on its own: for money per trip.
 users = {k: d[k]["rider_years_k"] * 1e3 for k in ("l1", "l2", "h401", "gdvp")}
+# People who use each corridor pair on an average weekday (the population stream): its one-way trips that day ÷ 2, as
+# each makes a trip there and back. A trip that changes between Line 1 and Line 2 counts once, and so does a trip on
+# both the 401 and the Gardiner-DVP (linked_trips.py). Some 401 users live outside the GTA.
+LJ = read_output("linked_trips")
+pb, eb = LJ["subways"]["share"][1], LJ["expressways"]["share"][1]
+people = {"subs": (d["l1"]["weekday_trips"] + d["l2"]["weekday_trips"]) * pb / 2,
+          "hwys": (d["h401"]["weekday_trips"] + d["gdvp"]["weekday_trips"]) * eb / 2}
 
 out = {
     "M": {
@@ -153,17 +165,17 @@ out = {
         "fed_via_ontario_to_metrolinx": fed_via_ontario_to_mx, "fed_infra_to_ontario": FED_INFRA_TO_ONTARIO,
         "muni": {f"{g}_{m}": x for (g, m), x in muni.items()}, "ccbf": dict(ccbf), "pgt_cap": dict(pgt_cap),
     },
-    "pop": {**POP, "rest": POP["ontario"] - POP["gta"], "users": users,
-            "other_gta": POP["gta"] - sum(users.values())},
+    "pop": {**POP, "rest": POP["ontario"] - POP["gta"], "users": users, "people": people,
+            "other_gta": POP["gta"] - sum(people.values())},
 }
 # ---------------------------------------------------------------- the same streams, scaled
 # Money per person affected, for each node of the money stream: provincial and federal money per Ontarian, the GTA
 # municipalities' own money and everything spent in the GTA (by mode, and on the other roads and transit) per GTA
-# resident, the rest of Ontario's per resident there, and each corridor pair's money per user (full-time equivalent).
+# resident, the rest of Ontario's per resident there, and each corridor pair's money per person using it on a weekday.
 # And the reverse for the population stream: people per $1 M of the public money that reaches them.
 mm, pp, uu = out["M"], out["pop"], out["pop"]["users"]
 hw_m, sb_m = corr["h401"] + corr["gdvp"], corr["l1"] + corr["l2"]
-hw_u, sb_u = uu["h401"] + uu["gdvp"], uu["l1"] + uu["l2"]
+hw_u, sb_u = people["hwys"], people["subs"]  # people on an average weekday
 rest_muni_own = rest_m["roads"]["own"] + rest_m["transit"]["own"]
 out["per_person"] = {
     "ont": mm["ontario"] / pp["ontario"], "can": mm["canada"] / pp["ontario"], "mun": mm["mun_gta"] / pp["gta"],
@@ -215,7 +227,7 @@ def _money(p):
 out = to_dollar_year(out, money=_money)
 out["people_per_M"] = {k: v / F for k, v in out["people_per_M"].items()}
 out["dollars"] = {"year": DOLLAR_YEAR, "from_2024": F}
-write_output("gta_flows", out, doc=__doc__, reads=["model", "sources/funding/"])
+write_output("gta_flows", out, doc=__doc__, reads=["model", "linked_trips", "sources/funding/", "sources/opendata/"])
 
 B = 1e9
 m = out["M"]

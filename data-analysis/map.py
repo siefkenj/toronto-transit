@@ -7,11 +7,13 @@ Reads the clipped open-data extracts in sources/opendata/ (made by fetch_open_da
     from OpenStreetMap (the ways of the TTC's Line 1 and Line 2 route relations);
   - the backdrop, from OpenStreetMap: Lake Ontario's shore and islands, the other motorways and the City of Toronto's
     boundary;
-  - population density (an optional layer): each of the City's 158 neighbourhoods' 2021 Census population, on a
-    DENSITY_CELL km grid inside the city, spread over the neighbourhood's lived-on land only: cells on land where no
-    one lives (OpenStreetMap's airports, parks, woods, industrial and rail land, ...; osm-uninhabited.json.gz), in
-    the lake, or on its islands outside their homes (OSM's residential land) get none (dasymetric mapping). Then smoothed (Gaussian, DENSITY_SIGMA km) so that it reads as a surface rather than as
-    neighbourhood outlines.
+  - population density (an optional layer): the 2021 Census population (the 100% count) of each of the City's
+    3,743 dissemination areas (DAs; Statistics Canada's Geographic Attribute File), on a DENSITY_CELL km grid inside
+    the city (the union of its 158 neighbourhoods). Each cell belongs to the DA whose representative point is nearest,
+    and a DA's people are spread over its lived-on cells only: cells on land where no one lives (OpenStreetMap's
+    airports, parks, woods, industrial and rail land, ...; osm-uninhabited.json.gz), in the lake, or on its islands
+    outside their homes (OSM's residential land) get none (dasymetric mapping). Then smoothed (Gaussian,
+    DENSITY_SIGMA km) so that it reads as a surface rather than as cells.
 Lines are simplified (Douglas-Peucker, SIMPLIFY m) to keep the drawing light. The map's frame is the corridors'
 extent plus a margin.
 """
@@ -128,37 +130,65 @@ def area_cells(feats, x0, y0, nx, ny, h):
 
 
 def density_grid(x0, y0, w, h, lake, islands):
-    """People per km² on a grid over the map's frame (rows from the top); -1 away from the city. Each neighbourhood's
-    people are spread over its cells that are lived on (dasymetric mapping); the others get none. Not lived on: OSM's
+    """People per km² on a grid over the map's frame (rows from the top); -1 away from the city. The city is the union
+    of its 158 neighbourhoods. Each cell inside it belongs to the dissemination area (DA) whose representative point is
+    nearest, and each DA's people are spread over its cells that are lived on (dasymetric mapping); the others get
+    none. A DA left with no cell of its own puts its people in the cell its point is in. Not lived on: OSM's
     uninhabited land (osm-uninhabited.json.gz), the lake (lake, less its islands; in unshifted km), as some lakeshore
-    neighbourhoods take it in (St Lawrence-East Bayfront-The Islands takes in the whole Inner Harbour), and the lake's
-    islands except their residential land (the Ward's and Algonquin Island homes): the Toronto Islands are otherwise
-    park and airport, and OSM's outline of the park leaves gaps."""
-    pop = {int(r["neighbourhood_number"]): int(r["population_2021"])
-           for r in csv.DictReader(open(SRC / "neighbourhood-population-2021.csv", encoding="utf-8"))}
+    DAs take it in, and the lake's islands except their residential land (the Ward's and Algonquin Island homes): the
+    Toronto Islands are otherwise park and airport, and OSM's outline of the park leaves gaps."""
     nb = json.load(gzip.open(SRC / "neighbourhoods-158.geojson.gz", "rt", encoding="utf-8"))["features"]
+    # Work on a grid over the whole city (the frame's grid, extended), so that a DA cut by the frame's edge spreads
+    # its people over all its cells; the frame is cut out at the end.
+    edge = [project(*q) for f in nb for poly in (f["geometry"]["coordinates"] if f["geometry"]["type"] == "MultiPolygon"
+                                                 else [f["geometry"]["coordinates"]]) for q in poly[0]]
+    fnx, fny = math.ceil(w / DENSITY_CELL), math.ceil(h / DENSITY_CELL)
+    pad_l = max(0, math.ceil((x0 - min(x for x, _ in edge)) / DENSITY_CELL))
+    pad_t = max(0, math.ceil((max(y for _, y in edge) - (y0 + h)) / DENSITY_CELL))
+    top = y0 + h + pad_t * DENSITY_CELL
+    x0 -= pad_l * DENSITY_CELL
+    w = max(x0 + w + pad_l * DENSITY_CELL, max(x for x, _ in edge)) - x0
+    y0 = min(y0, min(y for _, y in edge))
+    h = top - y0
     hoods = []
     for f in nb:
         g = f["geometry"]
         polys = g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]
         polys = [[[(x - x0, y - y0) for x, y in (project(*q) for q in ring)] for ring in poly] for poly in polys]
-        area = sum(ring_area(p[0]) - sum(ring_area(hole) for hole in p[1:]) for p in polys)
         xs = [x for p in polys for x, _ in p[0]]
         ys = [y for p in polys for _, y in p[0]]
-        hoods.append((pop[int(f["properties"]["AREA_SHORT_CODE"])] / area, polys, (min(xs), max(xs), min(ys), max(ys))))
+        hoods.append((polys, (min(xs), max(xs), min(ys), max(ys))))
     nx, ny = math.ceil(w / DENSITY_CELL), math.ceil(h / DENSITY_CELL)
-    hood = [[None] * nx for _ in range(ny)]  # each cell's neighbourhood (its index in hoods)
-    for j in range(ny):
-        y = h - (j + 0.5) * DENSITY_CELL
-        for i in range(nx):
-            x = (i + 0.5) * DENSITY_CELL
-            for n, (dens, polys, (a, b, c, d)) in enumerate(hoods):
-                if a <= x <= b and c <= y <= d and any(
-                        point_in(x, y, p[0]) and not any(point_in(x, y, hole) for hole in p[1:]) for p in polys):
-                    hood[j][i] = n
-                    break
-    # A neighbourhood's density over its lived-on land: its density over its whole area, scaled up by the share of its
-    # cells (on this grid) that are lived on. A neighbourhood with no lived-on cell keeps its whole-area density.
+    inside = [[any(a <= x <= b and c <= y <= d and any(
+                   point_in(x, y, p[0]) and not any(point_in(x, y, hole) for hole in p[1:]) for p in polys)
+                   for polys, (a, b, c, d) in hoods)
+               for x in ((i + 0.5) * DENSITY_CELL for i in range(nx))]
+              for y in (h - (j + 0.5) * DENSITY_CELL for j in range(ny))]
+    das = [(*project(float(r["lon"]), float(r["lat"])), int(r["population_2021"]), float(r["land_km2"]))
+           for r in csv.DictReader(open(SRC / "statcan-2021-da-toronto.csv", encoding="utf-8"))]
+    das = [(x - x0, y - y0, p, a) for x, y, p, a in das]
+    # Nearest DA point to each cell inside the city, searched ring by ring over buckets of BUCKET km.
+    BUCKET = 0.5
+    buckets = {}
+    for n, (x, y, _, _) in enumerate(das):
+        buckets.setdefault((math.floor(x / BUCKET), math.floor(y / BUCKET)), []).append(n)
+    def nearest(x, y):
+        bx, by = math.floor(x / BUCKET), math.floor(y / BUCKET)
+        best, bn, r = float("inf"), None, 0
+        while bn is None or best > (r - 1) * BUCKET:
+            for u in range(bx - r, bx + r + 1):
+                for v in range(by - r, by + r + 1):
+                    if max(abs(u - bx), abs(v - by)) != r:
+                        continue
+                    for n in buckets.get((u, v), ()):
+                        dd = (das[n][0] - x) ** 2 + (das[n][1] - y) ** 2
+                        if dd < best * best:
+                            best, bn = math.sqrt(dd), n
+            r += 1
+        return bn
+    hood = [[nearest((i + 0.5) * DENSITY_CELL, h - (j + 0.5) * DENSITY_CELL) if inside[j][i] else None
+             for i in range(nx)] for j in range(ny)]  # each cell's DA (its index in das)
+    # Each DA's people over its lived-on cells (all its cells if none is lived on); a DA with no cell, in its point's.
     osm = json.load(gzip.open(SRC / "osm-uninhabited.json.gz", "rt", encoding="utf-8"))
     empty = area_cells(osm["features"], x0, y0, nx, ny, h)
     homes = area_cells(osm["island_homes"], x0, y0, nx, ny, h)
@@ -172,15 +202,23 @@ def density_grid(x0, y0, w, h, lake, islands):
                 elif (j, i) not in homes:
                     offshore.add((j, i))  # on an island, but not in its homes
     empty |= water | offshore
-    cells, lived = [0] * len(hoods), [0] * len(hoods)
+    cells, lived = [0] * len(das), [0] * len(das)
     for j in range(ny):
         for i in range(nx):
             if hood[j][i] is not None:
                 cells[hood[j][i]] += 1
                 lived[hood[j][i]] += (j, i) not in empty
-    scale = [c / l if l else 1.0 for c, l in zip(cells, lived)]
-    raw = [[None if n is None else 0.0 if (j, i) in empty and lived[n] else hoods[n][0] * scale[n]
-            for i, n in enumerate(row)] for j, row in enumerate(hood)]
+    cell_km2 = DENSITY_CELL ** 2
+    raw = [[None if n is None else 0.0 if (j, i) in empty and lived[n] else
+            das[n][2] / (lived[n] or cells[n]) / cell_km2 for i, n in enumerate(row)] for j, row in enumerate(hood)]
+    homeless = 0
+    for n, (x, y, p, _) in enumerate(das):
+        if cells[n] == 0 and p:
+            j, i = math.floor((h - y) / DENSITY_CELL), math.floor(x / DENSITY_CELL)
+            if 0 <= j < ny and 0 <= i < nx and raw[j][i] is not None:
+                raw[j][i] += p / cell_km2
+            else:
+                homeless += p
     # Smooth inside the city only (normalized by how much of the kernel falls inside it), so the edges stay true.
     r = math.ceil(3 * DENSITY_SIGMA / DENSITY_CELL)
     k = [math.exp(-0.5 * (t * DENSITY_CELL / DENSITY_SIGMA) ** 2) for t in range(-r, r + 1)]
@@ -197,12 +235,13 @@ def density_grid(x0, y0, w, h, lake, islands):
     # does the water next to it, which the map's smooth scaling would otherwise blend into the islands' edges.
     for j, i in offshore | {(j + dj, i + di) for j, i in offshore for dj in (-1, 0, 1) for di in (-1, 0, 1)} & water:
         out[j][i] = 0
-    dens = sorted(h_[0] for h_ in hoods)
+    out = [row[pad_l:pad_l + fnx] for row in out[pad_t:pad_t + fny]]
+    dens = sorted(v for row in out for v in row if v > 0)  # the smoothed surface inside the frame
     on_land = sum(cells) - len(water)
-    return {"cell_km": DENSITY_CELL, "sigma_km": DENSITY_SIGMA, "nx": nx, "ny": ny,
-            "people": sum(pop.values()), "neighbourhoods": len(hoods),
+    return {"cell_km": DENSITY_CELL, "sigma_km": DENSITY_SIGMA, "nx": fnx, "ny": fny,
+            "people": sum(p for _, _, p, _ in das), "people_off_grid": homeless, "das": len(das),
             "uninhabited": {"osm_areas": len(osm["features"]), "share_of_city_land": round((on_land - sum(lived)) / on_land, 3)},
-            "neighbourhood_density": {"min": round(dens[0]), "median": round(dens[len(dens) // 2]), "max": round(dens[-1])},
+            "cell_density": {"median": dens[len(dens) // 2], "p99": dens[len(dens) * 99 // 100], "max": dens[-1]},
             "values": [v for row in out for v in row]}
 
 

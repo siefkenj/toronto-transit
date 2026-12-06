@@ -38,7 +38,7 @@ def output_path(name):
 # ---------------------------------------------------------------- dollars
 # The report is in 2026 dollars. The analysis works in 2024 dollars (the year of most of its budgets and actuals) and
 # converts its results at the end (to_dollar_year). CPI: Statistics Canada's annual all-items index, Canada
-# (sources/cpi-annual-statcan-via-bc.csv, to 2025); 2026 is the average of the months published so far (Bank of
+# (table 18-10-0005-01, sources/statcan-18100005-cpi-annual.csv, to 2025); 2026 is the average of the months published so far (Bank of
 # Canada Valet, series V41690973, sources/cpi-monthly-boc.json).
 DOLLAR_YEAR = 2026
 # A rider-year: one person commuting on a corridor for a year, out and back on each workday. Costs and times per
@@ -46,17 +46,21 @@ DOLLAR_YEAR = 2026
 WORKDAYS = 240
 TRIPS_PER_DAY = 2
 TRIPS_PER_RIDER_YEAR = TRIPS_PER_DAY * WORKDAYS
-CPI = {}
-for _row in csv.reader(open(ROOT / "sources" / "cpi-annual-statcan-via-bc.csv", encoding="utf-8-sig")):
-    try:
-        CPI[int(_row[0].strip())] = float(_row[2])
-    except (ValueError, IndexError):
-        pass
+CPI_ANNUAL = {int(_r["REF_DATE"]): float(_r["VALUE"])  # the published years only
+              for _r in csv.DictReader(open(ROOT / "sources" / "statcan-18100005-cpi-annual.csv", encoding="utf-8"))}
+CPI = dict(CPI_ANNUAL)
 _boc = json.load(open(ROOT / "sources" / "cpi-monthly-boc.json", encoding="utf-8"))["observations"]
 _months = [float(o["V41690973"]["v"]) for o in _boc if o["d"].startswith(str(DOLLAR_YEAR))]
 CPI[DOLLAR_YEAR] = sum(_months) / len(_months)
 CPI_MONTHS = len(_months)  # months of DOLLAR_YEAR in its average
 F = CPI[DOLLAR_YEAR] / CPI[2024]  # 2024 $ -> report dollars
+
+# TTC Special Constable Service, 2024 (ttc-254416-special-constable-2024, ttc-254417-special-constable-report-2024):
+# its operating budget (2024 $) and its calls, those on the subway and in all. Policing is left out of all four
+# corridors' totals and counted together in policing.py, so model.py takes the subway's share out of TTC operating cost.
+SC_BUDGET = 27_400_000
+SC_CALLS = {"subway": 30_355, "total": 35_484}
+SC_SUBWAY = SC_BUDGET * SC_CALLS["subway"] / SC_CALLS["total"]
 
 
 def to_base(year):
@@ -74,10 +78,11 @@ NOT_MONEY_KEYS = {
     "rider_years_k", "rider_year_trips", "workdays", "trips_per_day", "k", "veh_per_lane_hr", "grid_g_per_kwh", "interval", "speed", "ride", "wait",
     "ridership_gain", "vehicles", "line_share", "subway_share", "time", "land", "segments_km", "periods", "mix", "paid",
     "public", "current_split", "split", "op_share", "hist_payers_share", "ridership_2019", "opt_speed",
+    "aadt", "weekday", "mto_km", "people_per_boarding", "tts_trips", "tts_links", "trips_M", "overhead_rate",
     "end_km", "fare_share_actual", "fare_share_opt", "hours_off", "hours_rush", "users", "population", "people",
     "people_per_M", "per_person_people", "weekday_trips", "half_width_km", "km", "trips", "periods",
     "usage_year", "load_per_car", "peak_riders", "capacity_trains", "trains_per_hour", "capital_factor", "life_years", "capital_rate", "km_year", "fuel_price_pretax_L", "nominal", "rise",
-    "fuel_speed", "car_L_per_100km", "peak_riders_range",
+    "fuel_speed", "car_L_per_100km", "peak_riders_range", "subway_kwh", "trip_stress_km",
 }
 NOT_MONEY_RE = re.compile(r"^(co2|share_of_|hours|pop_|n_)|_ha$|_km2|_m2_|_share$|_k_people$")
 

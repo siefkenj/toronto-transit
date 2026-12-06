@@ -9,9 +9,18 @@ Licence – Toronto; OpenStreetMap, ODbL):
   - Property Boundaries: every property parcel in the city. Roads, highways and most rail lines are not parcels,
     so a highway's land is a gap between parcels.
   - Toronto Centreline (TCL) v2: every street, expressway, ramp, railway, river and hydro line as a line.
+    Both are clipped twice: near the 401, the Gardiner and the DVP, and near the subways' track outside tunnels and
+    the bus terminals (SUBWAY_BUFFER), for the subways' land. `python3 data-analysis/fetch_open_data.py subway`
+    makes only the subway clips (from the OSM extract already in sources/opendata/).
   - Traffic Volumes – Midblock Vehicle Speed, Volume and Classification Counts: summary of every count since 1993.
-  - Neighbourhoods (the 158) and Neighbourhood Profiles (2021 Census): each neighbourhood's outline and population,
-    for the map's optional population density (map.py). Fetched with the map backdrop.
+  - Neighbourhoods (the 158): their outlines, which together are the city's, for the map's optional population
+    density (map.py). Fetched with the map backdrop.
+  - Statistics Canada's 2021 Geographic Attribute File (92-151-X; Statistics Canada Open Licence): every
+    dissemination block's 2021 Census population (the 100% count) and land area, with the representative point of
+    its dissemination area (DA). Kept: the populations of Ontario, the City of Toronto and the four GTA regions
+    (gta_flows.py), and each of Toronto's DAs, its blocks summed, for the map's population density (map.py).
+    Statistics Canada refuses scripted downloads, so the zip is fetched in a browser from GAF_URL and put in
+    .cache/open-data/. `python3 data-analysis/fetch_open_data.py census` makes only these extracts.
   - Private Transportation Companies (Uber, Lyft) trip data, 2024: completed trips by pick-up and drop-off ward and
     hour, with average fare (City fees and HST included, tips excluded) and distance. Kept as weekday totals by time
     of day and trip distance (0.5 km bins).
@@ -60,11 +69,9 @@ URLS = {
     "ptc-trips-2024.zip": "https://opendata.toronto.ca/transportation.services/private-transportation-company-dev/trips/trips_2024.zip",
     "ptc-trips-readme.pdf": CKAN + "/dataset/fbac8e59-4883-4252-b73c-4a5caf19126d/resource/6c7e183b-9df4-4179-b2d0-4929afd8e8d4"
                                    "/download/trips_and_summary_readme.pdf",
-    # the map's population density: the 158 neighbourhoods and their 2021 Census profile
+    # the map's population density: the 158 neighbourhoods, whose union is the city
     "neighbourhoods-158-4326.geojson": CKAN + "/dataset/fc443770-ef0a-4025-9c2c-2cb558bfab00/resource/0719053b-28b7-48ea-b863-068823a93aaa"
                                               "/download/neighbourhoods-4326.geojson",
-    "neighbourhood-profiles-2021-158.xlsx": CKAN + "/dataset/6e19a90f-971c-46b3-852c-0c48c436d1fc/resource/19d4a806-7385-4889-acf2-256f1e079060"
-                                                   "/download/nbhd_2021_census_profile_full_158model.xlsx",
     "ttc-subway-delay-2019.xlsx": CKAN + "/dataset/996cfe8d-fb35-40ce-b569-698d51fc683b/resource/1df6aace-fa16-40e9-a0d3-416a912bfaf1"
                                          "/download/ttc-subway-delay-data-2019.xlsx",
     "mto-traffic-volumes.csv": "https://www.library.mto.gov.on.ca/SydneyPLUS/TechPubs/Theme.aspx?r=702797"
@@ -134,6 +141,97 @@ def fetch(name, url, data=None):
     return path
 
 
+GAF_URL = ("https://www12.statcan.gc.ca/census-recensement/2021/geo/aip-pia/attribute-attribs/files-fichiers/"
+           "2021_92-151_X.zip")
+# 2021 Census geographic codes: Ontario, the City of Toronto (a census subdivision) and the four regions around it
+# (census divisions). Together, Toronto and the four regions are the GTA.
+GTA_GEOS = {"35": ("ontario", "PRUID_PRIDU"), "3520005": ("toronto", "CSDUID_SDRIDU"), "3518": ("durham", "CDUID_DRIDU"),
+            "3519": ("york", "CDUID_DRIDU"), "3521": ("peel", "CDUID_DRIDU"), "3524": ("halton", "CDUID_DRIDU")}
+
+
+SUBWAY_BUFFER = 300.0  # m around Line 1 and 2 track outside tunnels, and around the TTC's bus terminals
+
+
+def subway_extract():
+    """Parcels and centreline lines near the subways' open track and terminals (land.py), from the OSM extract."""
+    csv.field_size_limit(10 ** 9)
+    E = json.load(open(OUT / "osm-ttc-subway.json", encoding="utf-8"))["elements"]
+    lines = {w["ref"] for r in E if r["type"] == "relation" and r.get("tags", {}).get("route") == "subway"
+             and r["tags"].get("ref") in ("1", "2") for w in r.get("members", []) if w["type"] == "way"}
+    pts = []
+    for e in E:
+        t = e.get("tags", {})
+        if e["type"] == "way" and e["id"] in lines and t.get("tunnel") not in ("yes", "building_passage"):
+            pts += [to_m(p["lon"], p["lat"]) for p in e["geometry"]]
+        elif t.get("amenity") == "bus_station":
+            pts += [to_m(p["lon"], p["lat"]) for p in e["geometry"]] if e["type"] == "way" else [to_m(e["lon"], e["lat"])]
+    G = SUBWAY_BUFFER
+    near = {(int(x // G) + dx, int(y // G) + dy) for x, y in pts for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
+
+    def is_near(xy):
+        return any((int(x // G), int(y // G)) in near for x, y in xy)
+
+    with zipfile.ZipFile(fetch("parcels.zip", URLS["parcels.zip"])) as z:
+        data = json.load(z.open(z.namelist()[0]))
+    kept = []
+    for f in data["features"]:
+        g = f["geometry"]
+        polys = g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]
+        if is_near([to_m(*q[:2]) for poly in polys for ring in poly for q in ring]):
+            kept.append({"type": "Feature", "properties": {"F_TYPE": f["properties"]["F_TYPE"]},
+                         "geometry": {"type": "MultiPolygon",
+                                      "coordinates": [[[[round(x, 7), round(y, 7)] for x, y in ring] for ring in poly] for poly in polys]}})
+    with gzip.open(OUT / "parcels-near-subway.geojson.gz", "wt", encoding="utf-8") as f:
+        json.dump({"type": "FeatureCollection", "features": kept}, f, separators=(",", ":"))
+    print("subway parcels kept:", len(kept))
+    keep = ("CENTRELINE_ID", "LINEAR_NAME_FULL", "FEATURE_CODE_DESC")
+    feats = []
+    for r in csv.DictReader(open(fetch("centreline.csv", URLS["centreline.csv"]), encoding="utf-8")):
+        g = json.loads(r["geometry"])
+        parts = g["coordinates"] if g["type"] == "MultiLineString" else [g["coordinates"]]
+        if is_near([to_m(*q[:2]) for l in parts for q in l]):
+            feats.append({"type": "Feature", "properties": {k: r[k] for k in keep},
+                          "geometry": {"type": "MultiLineString",
+                                       "coordinates": [[[round(x, 7), round(y, 7)] for x, y in l] for l in parts]}})
+    with gzip.open(OUT / "centreline-near-subway.geojson.gz", "wt", encoding="utf-8") as f:
+        json.dump({"type": "FeatureCollection", "features": feats}, f, separators=(",", ":"))
+    print("subway centreline lines kept:", len(feats))
+
+
+def census_extract():
+    """The 2021 Census populations from the Geographic Attribute File: the GTA's regions, and Toronto's DAs."""
+    path = CACHE / "2021_92-151_X.zip"
+    if not path.exists():
+        raise SystemExit(f"Download {GAF_URL} in a browser and put it in {CACHE}/ (Statistics Canada refuses scripts).")
+    z = zipfile.ZipFile(path)
+    rows = csv.DictReader(io.TextIOWrapper(z.open("2021_92-151_X.csv"), encoding="latin-1"))
+    pop = {k: 0 for k, _ in GTA_GEOS.values()}
+    da = {}
+    for r in rows:
+        if r["PRUID_PRIDU"] != "35":
+            continue
+        p = int(r["DBPOP2021_IDPOP2021"] or 0)
+        for code, (key, col) in GTA_GEOS.items():
+            if r[col] == code:
+                pop[key] += p
+        if r["CSDUID_SDRIDU"] == "3520005":
+            d = da.setdefault(r["DAUID_ADIDU"], [r["DARPLONG_ADLONG"], r["DARPLAT_ADLAT"], 0, 0.0])
+            d[2] += p
+            d[3] += float(r["DBAREA2021_IDSUP2021"] or 0)
+    with open(OUT / "statcan-2021-population-gta.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["key", "geo_code", "population_2021"])
+        for code, (key, _) in GTA_GEOS.items():
+            w.writerow([key, code, pop[key]])
+    with open(OUT / "statcan-2021-da-toronto.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["dauid", "lon", "lat", "population_2021", "land_km2"])
+        for k in sorted(da):
+            lon, lat, p, a = da[k]
+            w.writerow([k, lon, lat, p, round(a, 4)])
+    print("census:", pop, "Toronto DAs:", len(da), "people in them:", sum(d[2] for d in da.values()))
+
+
 def map_backdrop():
     """OpenStreetMap shoreline, motorways and city boundary for the report's map: geometry and a few tags only."""
     OUT.mkdir(parents=True, exist_ok=True)
@@ -156,9 +254,7 @@ def map_backdrop():
         json.dump({"elements": [slim(e) for e in osm["elements"]]}, f, separators=(",", ":"))
     print("OSM map elements:", len(osm["elements"]))
 
-    # Population density: the City's 158 neighbourhoods (boundaries, rounded to ~1 m) and each one's 2021 Census
-    # population (the profile's "Total - Age groups of the population" row; its "Neighbourhood Number" row matches the
-    # boundaries' AREA_SHORT_CODE).
+    # Population density: the City's 158 neighbourhoods (boundaries, rounded to ~1 m), whose union is the city.
     nb = json.load(open(fetch("neighbourhoods-158-4326.geojson", URLS["neighbourhoods-158-4326.geojson"]), encoding="utf-8"))
     def rnd(c):
         return [rnd(x) for x in c] if isinstance(c[0], list) else [round(c[0], 5), round(c[1], 5)]
@@ -168,25 +264,7 @@ def map_backdrop():
              for f in nb["features"]]
     with gzip.open(OUT / "neighbourhoods-158.geojson.gz", "wt", encoding="utf-8") as f:
         json.dump({"type": "FeatureCollection", "features": feats}, f, separators=(",", ":"))
-    z = zipfile.ZipFile(fetch("neighbourhood-profiles-2021-158.xlsx", URLS["neighbourhood-profiles-2021-158.xlsx"]))
-    strs = [re.sub(r"<[^>]+>", "", si) for si in re.findall(r"<si>(.*?)</si>", z.read("xl/sharedStrings.xml").decode(), re.S)]
-    rows = {}
-    for row in re.findall(r"<row[^>]*>(.*?)</row>", z.read("xl/worksheets/sheet1.xml").decode(), re.S):
-        cells = {}
-        for ref, attrs, body in re.findall(r'<c r="([A-Z]+)\d+"([^>]*)>(.*?)</c>', row, re.S):
-            v = re.search(r"<v>(.*?)</v>", body)
-            if v:
-                cells[ref] = strs[int(v.group(1))] if 't="s"' in attrs else v.group(1)
-        if cells.get("A") in ("Neighbourhood Name", "Neighbourhood Number", "Total - Age groups of the population - 25% sample data"):
-            rows.setdefault(cells["A"], cells)
-    names, nums, pops = (rows[k] for k in ("Neighbourhood Name", "Neighbourhood Number",
-                                            "Total - Age groups of the population - 25% sample data"))
-    with open(OUT / "neighbourhood-population-2021.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
-        w.writerow(["neighbourhood_number", "neighbourhood_name", "population_2021"])
-        for col in sorted((c for c in nums if c != "A"), key=lambda c: int(nums[c])):
-            w.writerow([nums[col], names[col], pops[col]])
-    print("neighbourhoods:", len(feats), "population rows:", len(nums) - 1)
+    print("neighbourhoods:", len(feats))
     uninhabited_land()
 
 
@@ -458,7 +536,9 @@ def main():
     with open(OUT / "osm-ttc-subway.json", "w", encoding="utf-8") as f:
         json.dump(osm, f, separators=(",", ":"))
     print("OSM elements:", len(osm["elements"]))
+    subway_extract()
     map_backdrop()
+    census_extract()
     ksi_extract()
     policing_extract()
     svc_raw_extract()
@@ -474,5 +554,9 @@ if __name__ == "__main__":
         policing_extract()
     elif sys.argv[1:] == ["svc"]:
         svc_raw_extract()
+    elif sys.argv[1:] == ["census"]:
+        census_extract()
+    elif sys.argv[1:] == ["subway"]:
+        subway_extract()
     else:
         main()
