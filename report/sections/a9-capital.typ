@@ -9,7 +9,7 @@
 
 #let CP(X) = X.capital
 #let cf(X) = fmt(CP(X).capital_factor, dec: 1)
-Every construction cost in this report, whether a subway tunnel, an expressway or a parking garage,
+Every construction cost in this report, whether a subway tunnel, an expressway, or a parking garage,
 is spread evenly over its life with no interest. This is how public accounts treat an asset that is
 already paid for, and it treats the four corridors and the parking alike, but it leaves out what the
 money could have earned elsewhere. Charging a real return of #pct(d.capital_rate) a year over the
@@ -45,7 +45,7 @@ part of their cost. A subway line that would cost tens of billions to rebuild ti
 capital per rider than a road does.
 
 For the subways, the return is charged on the trains and signalling as well as the tunnels. For
-drivers, it is charged on the parking space but not on the car, whose ownership cost (@own-costs)
+drivers, it is charged on the parking space but not on the car, since the cost of owning a car (@own-costs)
 already includes depreciation. Green P's spaces are left as they are in the City's own accounts.
 
 ]

@@ -25,12 +25,12 @@ one-way trips (commuting twice a day for #WD workdays).
     #figure(
       glance-pair-chart(),
       caption: [Usage and environmental footprint of the subways (Lines 1 + 2) and the expressways
-        (401 + Gardiner–DVP). #gl-whiskers
+        (401 + Gardiner–DVP). Uncertainty ranges are shown with each estimate (@whiskers).
 
         Note: a single trip that uses both subway lines or both expressways, is counted only once
         (@journeys).
 
-        Sources: TTC boardings, schedules and capacity reports @ttc-2024-boardings
+        Sources: TTC boardings, schedules, and capacity reports @ttc-2024-boardings
         @ttc-2024-conventional @ttc-service-summary-2024-10-06 @ttc-2019-line1-capacity
         @ttc-line2-modernization-2024; the Data Management Group, University of Toronto (cordon counts
         and the Transportation Tomorrow Survey) @dmg-ccdrs @dmg-tts-2016; Ontario and City of Toronto
@@ -89,13 +89,13 @@ one-way trips (commuting twice a day for #WD workdays).
     #figure(
       glance-use-chart(),
       caption: [Usage and environmental footprint of each subway (Line 1, Line 2) and each
-        expressway (401, Gardiner–DVP). #gl-whiskers Peak trips per hour are at the busiest time of
+        expressway (401, Gardiner–DVP). Uncertainty ranges are shown with each estimate (@whiskers). Peak trips per hour are at the busiest time of
         an average weekday, both directions added (@fig-hourly).
 
         Note: a single trip that uses both subway lines or both expressways, contributes to each
         subway/expressway's totals (@journeys).
 
-        Sources: TTC boardings, schedules and capacity reports @ttc-2024-boardings
+        Sources: TTC boardings, schedules, and capacity reports @ttc-2024-boardings
         @ttc-2024-conventional @ttc-service-summary-2024-10-06 @ttc-2019-line1-capacity
         @ttc-line2-modernization-2024; the Data Management Group, University of Toronto (cordon counts
         and the Transportation Tomorrow Survey) @dmg-ccdrs @dmg-tts-2016; Ontario and City of Toronto
@@ -126,15 +126,6 @@ one-way trips (commuting twice a day for #WD workdays).
 
 == Trips and Traffic <usage-hourly>
 
-// The sources of both hourly figures (the totals and the corridors one by one)
-#let hourly-sources = [Sources: TTC (station usage and schedules) @ttc-subway-ridership-2019
-  @ttc-service-summary-2024-10-06; the Data Management Group, University of Toronto (subway cordon
-  counts by hour and the Transportation Tomorrow Survey) @dmg-ccdrs @dmg-tts-2016; Ontario (cordon
-  count totals, highway volumes, the 401’s hourly pattern and speeds) @ontario-cordon-2016
-  @mto-traffic-volumes @mto-cvs-traffic-counts @mto-car-speeds-2016 and the City of Toronto (traffic
-  counts, Gardiner–DVP volumes and speeds) @toronto-traffic-volumes @toronto-83671-road-pricing-2015
-  @toronto-bluetooth-2016, Open Government Licences – Ontario and Toronto.]
-
 // The totals (Lines 1 + 2 against 401 + Gardiner–DVP) and the corridors one by one, as in @usage-agg.
 #toggle-section(
   "hourly",
@@ -151,7 +142,13 @@ one-way trips (commuting twice a day for #WD workdays).
         Subway counts are only available from 6 a.m. to 8 p.m., so later hours are estimated. See
         @hourly for details.
 
-        #hourly-sources],
+        Sources: TTC (station usage and schedules) @ttc-subway-ridership-2019
+        @ttc-service-summary-2024-10-06; the Data Management Group, University of Toronto (subway cordon
+        counts by hour and the Transportation Tomorrow Survey) @dmg-ccdrs @dmg-tts-2016; Ontario (cordon
+        count totals, highway volumes, the 401’s hourly pattern, and speeds) @ontario-cordon-2016
+        @mto-traffic-volumes @mto-cvs-traffic-counts @mto-car-speeds-2016 and the City of Toronto (traffic
+        counts, Gardiner–DVP volumes, and speeds) @toronto-traffic-volumes @toronto-83671-road-pricing-2015
+        @toronto-bluetooth-2016, Open Government Licences – Ontario and Toronto.],
     ) <fig-hourly-total>
   ],
   [
@@ -165,29 +162,45 @@ one-way trips (commuting twice a day for #WD workdays).
         Subway counts are only available from 6 a.m. to 8 p.m., so later hours are estimated. See
         @hourly for details.
 
-        #hourly-sources],
+        Sources: TTC (station usage and schedules) @ttc-subway-ridership-2019
+        @ttc-service-summary-2024-10-06; the Data Management Group, University of Toronto (subway cordon
+        counts by hour and the Transportation Tomorrow Survey) @dmg-ccdrs @dmg-tts-2016; Ontario (cordon
+        count totals, highway volumes, the 401’s hourly pattern, and speeds) @ontario-cordon-2016
+        @mto-traffic-volumes @mto-cvs-traffic-counts @mto-car-speeds-2016 and the City of Toronto (traffic
+        counts, Gardiner–DVP volumes, and speeds) @toronto-traffic-volumes @toronto-83671-road-pricing-2015
+        @toronto-bluetooth-2016, Open Government Licences – Ontario and Toronto.],
     ) <fig-hourly>
   ],
   detail-title: [By Corridor],
 )
 
-// each mode's share of its day in the six counted rush hours (6-9 a.m., 3-6 p.m.), and the day in millions
+// hours congested on either expressway, as shaded in the hourly charts
+#let slow-hours = range(24).filter(h => CG.slow_hours.h401.at(h) or CG.slow_hours.g427.at(h)).len()
+// each mode's share of its day in the six counted rush hours (6-9 a.m., 3-6 p.m.)
 #let rush-share(k) = (6, 7, 8, 15, 16, 17).map(h => TR.at(k).trips.at(h)).sum() / TR.at(k).day
-#let day-M(k) = fmt(TR.at(k).day / 1e6, dec: 1)
 // REVIEW on re-run: the expressways carry more trips than the subways (TR.expressways.day > TR.subways.day;
 // 1.45 times as many as of this writing, so not "slightly" more).
-On an average weekday, the expressways carry more trips than the subways, about #day-M("expressways")
-million against #day-M("subways") million. The subways' trips are concentrated in the rush hours,
+On an average weekday, the expressways carry more trips than the subways, about #fmt(TR.expressways.day / 1e6, dec: 1)
+million against #fmt(TR.subways.day / 1e6, dec: 1) million. The subways' trips are concentrated in the rush hours,
 with about #pct(rush-share("subways")) of the day's trips in the six hours from 6 to 9 a.m. and 3 to
 6 p.m., against about #pct(rush-share("expressways")) on the expressways. At their busiest, the
 subways carry about #k1000(TR.subways.peak) trips an hour and the expressways about #k1000(
   TR.expressways.peak,
 ), while the expressways carry more from mid-morning to mid-afternoon and from the end of the
-evening rush until the next morning's. #{
-  // hours congested on either expressway, as shaded in the hourly charts
-  let slow = range(24).filter(h => CG.slow_hours.h401.at(h) or CG.slow_hours.g427.at(h))
-  [The expressways are congested for #slow.len() of a weekday's 24 hours (#pct(slow.len() / 24)).]
-}
+evening rush until the next morning's. The expressways are congested for #slow-hours of a weekday's 24 hours (#pct(slow-hours / 24)).
+
+@fig-trip-time compares how long a typical trip takes on each corridor, at rush hour and off-peak.
+
+#figure(
+  glance-time-chart(),
+  caption: [Time per trip on each subway and expressway, at rush hour and off-peak. Subway times
+    include the average wait for a train (dashed), and expressway times are based on average speed
+    data. Uncertainty ranges are shown with each estimate (@whiskers). See @travel-time for details.
+
+    Sources: TTC schedules @ttc-service-summary-2024-10-06; Ontario's and the City of Toronto's 2016
+    speed data @mto-car-speeds-2016 @toronto-bluetooth-2016, Open Government Licences – Ontario and
+    Toronto.],
+) <fig-trip-time>
 
 ]
 

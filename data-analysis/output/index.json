@@ -172,33 +172,6 @@
    "dollars"
   ]
  },
- "backtest": {
-  "name": "backtest",
-  "script": "data-analysis/backtest.py",
-  "description": "Back-testing the estimates: run each B/C/D estimating method on cases where the answer is published,",
-  "reads": [
-   "model",
-   "subway_trips",
-   "ramps",
-   "sources/backtest/"
-  ],
-  "file": "data-analysis/output/backtest.json",
-  "keys": [
-   "factors",
-   "tests",
-   "pool",
-   "pool_c_ex_om",
-   "sigma_used",
-   "use",
-   "mc",
-   "N",
-   "xcheck",
-   "hints",
-   "flyvbjerg",
-   "line_share_sigma",
-   "board_sigma"
-  ]
- },
  "ridehail": {
   "name": "ridehail",
   "script": "data-analysis/ridehail.py",
@@ -254,6 +227,33 @@
   "keys": [
    "subways",
    "expressways"
+  ]
+ },
+ "backtest": {
+  "name": "backtest",
+  "script": "data-analysis/backtest.py",
+  "description": "Back-testing the estimates: run each B/C/D estimating method on cases where the answer is published,",
+  "reads": [
+   "model",
+   "subway_trips",
+   "ramps",
+   "sources/backtest/"
+  ],
+  "file": "data-analysis/output/backtest.json",
+  "keys": [
+   "factors",
+   "tests",
+   "pool",
+   "pool_c_ex_om",
+   "sigma_used",
+   "use",
+   "mc",
+   "N",
+   "xcheck",
+   "hints",
+   "flyvbjerg",
+   "line_share_sigma",
+   "board_sigma"
   ]
  },
  "hourly": {

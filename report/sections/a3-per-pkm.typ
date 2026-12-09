@@ -62,7 +62,7 @@ kilometre than either line with running costs only (#cad(
   (H.ry.total_hist + H.private_ry.marginal + H.parking.ry) / H.ry_pkm * 1000,
 ) per 1,000 km, against #cad((L1.per_pkm_hist + L1.parking.trip / L1.trip_km) * 1000) and #cad(
   (L.per_pkm_hist + L.parking.trip / L.trip_km) * 1000,
-)), and more than either with full car ownership. The Gardiner–DVP costs more than either line in
+)), and more than either with the full cost of owning a car. The Gardiner–DVP costs more than either line in
 both cases. The parking figure is the least certain of these (#g("D")).
 
 The bigger difference is who pays. Transit costs are pooled through taxes, while driving costs are

@@ -1,9 +1,10 @@
 """Back-testing the estimates: run each B/C/D estimating method on cases where the answer is published,
 then use the errors to put error bars on the totals.
 
-Reads the model's output and the downloaded data in sources/backtest/; writes data-analysis/output/backtest.json,
-which report/toronto-transit-report.typ reads for the "How good are the estimates?" section.
-Run after model.py (data-analysis/run_all.py runs both in order).
+Reads the model's output, the journeys factors (linked_trips.py) and the downloaded data in sources/backtest/; writes
+data-analysis/output/backtest.json, which report/toronto-transit-report.typ reads for the "How good are the estimates?"
+section and the ranges in the cost breakdown tables (mc.breakdown).
+Run after model.py and linked_trips.py (data-analysis/run_all.py runs them in order).
 
 Every test compares   ratio = (what our method predicts) / (the published value).
 Error size is measured as the root-mean-square of ln(ratio) over a test's cases ("sigma"):
@@ -343,11 +344,26 @@ def pct(xs, p):
 
 N = 20000
 rnd = random.Random(2024)
+# What subway riders and businesses pay the TTC, as a share of its central value, one draw for both lines (one TTC
+# revenue): fares and the commuter lots' fees at the published figures' error (grade A: the TTC's revenue, in 2026
+# dollars); advertising and rents at grade B (the TTC's, split between the lines by boardings, an estimate). Its own
+# stream, so the draws below are those they were before. Used by the net public costs and the breakdowns below.
+trnd = random.Random(2027)
+ttc_f = {q: [ln(trnd, S[g]) for _ in range(N)] for q, g in (("fares", "A"), ("lots", "A"), ("ads", "B"))}
+def nonpub(key, i):
+    """What riders pay (fares, and Line 1's 1950s construction paid from them) and the TTC's own revenue, drawn."""
+    X = d[key]
+    if key not in ("l1", "l2"):
+        return X["nonpublic_ry"]
+    anc = X["pay_detail_ry"]["op_ancillary"]
+    return (X["nonpublic_ry"] - anc) * ttc_f["fares"][i] + anc * ttc_f["ads"][i]
 sims = {k: {"hist": [], "repl": [], "net_hist": [], "net_repl": []} for k in USE}
 ratio_sims = {"l2_h401_hist": [], "l2_h401_repl": [], "l1_h401_hist": [], "gdvp_h401_hist": [], "l2_h401_net": [], "l1_h401_net": []}
 dvp_om = 15.0 * 6 * mto * 2
 tripf = {"h401": [], "gdvp": []}
-for _ in range(N):
+# each draw's budget by part, $ per rider-year (the report's breakdown tables: construction, renewal, operations, other)
+part_sims = {k: {"con": [], "ren": [], "ops": [], "oth": []} for k in USE}
+for i in range(N):
     res = {}
     for key in ("l1", "l2"):
         L = d[key]
@@ -367,6 +383,10 @@ for _ in range(N):
         hist = (common + a["amort_hist"] * f["amort_hist"]) * k / fb + oth
         repl = (common + a["amort_repl"] * f["amort_repl"]) * k / fb + oth
         res[key] = (hist, repl)
+        for q, v in (("con", a["amort_hist"] * f["amort_hist"]), ("ren", sum(a[x] * f[x] for x in ("trains", "atc", "other_sogr"))),
+                     ("ops", a["opex"] * f["opex"])):
+            part_sims[key][q].append(v * k / fb)
+        part_sims[key]["oth"].append(oth)
     for key in ("h401", "gdvp"):
         R = d[key]
         u = USE[key]
@@ -392,14 +412,17 @@ for _ in range(N):
         oth = ((o["health"] + o["fire"]) * ln(rnd, S["C"]) + (o["police"] + o["overhead"]) * ln(rnd, S["D"])) * scale
         res[key] = ((cur + a["amort_hist"] * f["amort_hist"]) * k * scale + oth,
                     (cur + a["amort_repl"] * f["amort_repl"]) * k * scale + oth)
+        for q, v in (("con", a["amort_hist"] * f["amort_hist"]), ("ren", a["rehab"] * f["rehab"]), ("ops", om)):
+            part_sims[key][q].append(v * k * scale)
+        part_sims[key]["oth"].append(oth)
     for key in res:
         sims[key]["hist"].append(res[key][0])
         sims[key]["repl"].append(res[key][1])
-        nonpub = d[key]["nonpublic_ry"]  # fares and TTC revenue are published (A); held fixed
-        sims[key]["net_hist"].append(res[key][0] - nonpub)
-        sims[key]["net_repl"].append(res[key][1] - nonpub)
-    ratio_sims["l2_h401_net"].append((res["l2"][0] - d["l2"]["nonpublic_ry"]) / res["h401"][0])
-    ratio_sims["l1_h401_net"].append((res["l1"][0] - d["l1"]["nonpublic_ry"]) / res["h401"][0])
+        np_ = nonpub(key, i)
+        sims[key]["net_hist"].append(res[key][0] - np_)
+        sims[key]["net_repl"].append(res[key][1] - np_)
+    ratio_sims["l2_h401_net"].append((res["l2"][0] - nonpub("l2", i)) / res["h401"][0])
+    ratio_sims["l1_h401_net"].append((res["l1"][0] - nonpub("l1", i)) / res["h401"][0])
     ratio_sims["l2_h401_hist"].append(res["l2"][0] / res["h401"][0])
     ratio_sims["l2_h401_repl"].append(res["l2"][1] / res["h401"][1])
     ratio_sims["l1_h401_hist"].append(res["l1"][0] / res["h401"][0])
@@ -458,9 +481,42 @@ mc["usage"] = {k: {q: summ(v) for q, v in qs.items()} for k, qs in usage_sims.it
 
 # All-in cost per trip: the simulated total, plus the traveller's own vehicle and parking. Drivers' car costs
 # (model.py: CAA's Ontario figures for four cars, Toronto fuel prices and the GTA's average insurance premium) are
-# grade C; parking is grade D; TTC commuter lots C.
-# A driver's own costs scale with the trip length drawn in the cost simulation.
+# grade C; TTC commuter lots C. A driver's own costs scale with the trip length drawn in the cost simulation.
+# A driver's parking space is drawn from the inputs model.py builds it from, each at its own error, rather than as one
+# grade-D factor on the total (which allowed costs no mix of spaces can reach): where drivers park (PARK_MIX, an
+# assumption: each type's share times a grade-D factor, then rescaled to add to one), what each type of space costs
+# (VTPI's US figures grade C, the Altus Group's Toronto figure for downtown underground grade B), the share of each
+# type's cost drivers pay (PARK_PAID) and the share of the spaces that are the City's (PARK_PUBLIC), both assumptions,
+# drawn at grade D's error on their log-odds, so that a share stays between 0 and 1 (for a small share, about the same
+# as grade D's error on the share itself). Green P's cost and fee per space are published and held fixed.
+PK = d["parking"]
+PARK_GRADE = {"suburban_surface": "C", "urban_surface": "C", "urban_structure": "C", "cbd_underground": "B"}
+park_rnd = random.Random(2028)  # (its own stream)
+
+def share_draw(rnd, p, s):
+    """A share p (0-1) with error s on its log-odds."""
+    if p <= 0 or p >= 1:
+        return p
+    return 1 / (1 + math.exp(-(math.log(p / (1 - p)) + rnd.gauss(0, s))))
+
+def park_draw(key):
+    """One draw of a road's destination parking, as factors on model.py's central values: the City's spaces (their
+    cost and fees, both in proportion to their share), the private spaces' cost, and the fees drivers pay for them."""
+    mix, sy, paid, pub0 = d[key]["parking"]["mix"], PK["space_year"], PK["paid"], PK["public"][key]
+    w = {t: v * ln(park_rnd, S["D"]) for t, v in mix.items()}
+    w = {t: v / sum(w.values()) for t, v in w.items()}
+    c = {t: sy[t] * ln(park_rnd, S[PARK_GRADE[t]]) for t in mix}
+    p = {t: share_draw(park_rnd, paid[t], S["D"]) for t in mix}
+    pub = share_draw(park_rnd, pub0, S["D"])
+    cost0, paid0 = sum(mix[t] * sy[t] for t in mix), sum(mix[t] * sy[t] * paid[t] for t in mix)
+    return {"pub": pub / pub0, "priv": (1 - pub) * sum(w[t] * c[t] for t in mix) / ((1 - pub0) * cost0),
+            "fees": (1 - pub) * sum(w[t] * c[t] * p[t] for t in mix) / ((1 - pub0) * paid0)}
+
+PARK_CENTRAL = {"pub": 1.0, "priv": 1.0, "fees": 1.0}
 allin = {}
+# each draw's parking (subways: a factor on the commuter lots; roads: park_draw()'s factors) and factor on the car's
+# costs (car: trip length x its grade), for the breakdowns below
+own_f = {k: {"park": [], "car": []} for k in ("l1", "l2", "h401", "gdvp")}
 for key in ("l1", "l2", "h401", "gdvp"):
     P = d[key]["parking"]["ry"]
     lo, hi = [], []
@@ -468,16 +524,115 @@ for key in ("l1", "l2", "h401", "gdvp"):
         if key in tripf:
             f = tripf[key][i]
             own = d[key]["private_ry"]
-            park = P * ln(urnd, S["D"])
+            R = d["trip_funding"][key]["ry"]
+            pf = park_draw(key)
+            park = R["park_from_pub"] * pf["pub"] + (R["park_fees_priv"] + R["park_free"]) * pf["priv"]
             g = ln(urnd, S["C"])
+            own_f[key]["park"].append(pf)
+            own_f[key]["car"].append(f * g)
             lo.append((pub + own["marginal"] * f * g + park) / TRIPS_PER_RIDER_YEAR)
             hi.append((pub + own["full"] * f * g + park) / TRIPS_PER_RIDER_YEAR)
         else:
-            v = (pub + P * ln(urnd, S["C"])) / TRIPS_PER_RIDER_YEAR
+            gp = ln(urnd, S["C"])
+            own_f[key]["park"].append(gp)
+            v = (pub + P * gp) / TRIPS_PER_RIDER_YEAR
             lo.append(v)
             hi.append(v)
     allin[key] = {"lo": summ(lo), "hi": summ(hi)}
 mc["allin_trip"] = allin
+
+# The breakdowns of the report's trip-funding charts and tables (trip-funding-charts.typ fund()), draw by draw, $ per
+# rider-year. Drawn: the subway's fares, commuter lot fees, advertising and rents (ttc_f, as in the net public costs),
+# the transfers' share of the fare with the fares (the same revenue); the budget by part (as simulated above); parking and the car's costs (as in the all-in
+# cost above, so the all-in ranges are the same); the drivers' fuel taxes with the car's costs (the rates are
+# published, the fuel a trip burns is not); and the roads' parking fees, from the same parking draw (park_draw()): the
+# City's fees move with its share of the spaces, the private fees with the private spaces' cost and the shares drivers
+# pay. Taxes are what is left of the public costs after the money that goes back into
+# the corridor (model.py trip_funding); the drivers' fuel taxes and Green P's surplus go to general revenue ("gen"); the
+# roads' "free" parking is what is left of the private spaces' cost after their fees. The pairs (Lines 1 + 2, the 401 + the
+# Gardiner-DVP) are each draw's rider-year-weighted average, a road journey's parking counted once (fund-avg()); the
+# journeys factor itself is held at its central value (its own range is in the report's @journeys table).
+LJ = read_output("linked_trips")
+PJ = d["fares"]["per_journey"] * TRIPS_PER_RIDER_YEAR  # a whole journey's average fare, per rider-year
+def breakdown(key, i):
+    R = d["trip_funding"][key]["ry"]
+    X = d[key]
+    p = {q: (part_sims[key][q][i] if i is not None else X["ry"][c])
+         for q, c in (("con", "amort_hist"), ("ren", "renewal" if key in ("l1", "l2") else "rehab"),
+                      ("ops", "opex" if key in ("l1", "l2") else "om"), ("oth", "other"))}
+    corridor = p["con"] + p["ren"] + p["ops"] + p["oth"]
+    b = {"p0": p["con"], "p1": p["ren"], "p2": p["ops"], "p3": p["oth"]}
+    if key in ("l1", "l2"):
+        pub = R["park_from_pub"] * (own_f[key]["park"][i] if i is not None else 1.0)
+        fa, la, aa = (ttc_f[q][i] if i is not None else 1.0 for q in ("fares", "lots", "ads"))
+        fares, lots, ads = R["fares"] * fa, R["park_fees_pub"] * la, R["ads_rents"] * aa
+        b["p3"] += pub  # (the TTC's commuter lots, in "other" as in fund())
+        b.update({
+            "fare": fares, "lots": lots, "direct": fares + lots, "ext": ads,
+            "tax": corridor + pub - fares - lots - ads, "budget": corridor + pub, "allin": corridor + pub,
+            "transfers": (PJ - R["fares"]) * fa,
+            "_fa": fa,  # (for the pair's transfers)
+        })
+        return b
+    gc = own_f[key]["car"][i] if i is not None else 1.0
+    pf = own_f[key]["park"][i] if i is not None else PARK_CENTRAL
+    run = R["running"] * gc
+    fuel_tax = R["fuel_taxes"] * gc
+    pub = R["park_from_pub"] * pf["pub"]
+    fees_pub = R["park_fees_pub"] * pf["pub"]
+    priv = (R["park_fees_priv"] + R["park_free"]) * pf["priv"]  # the private spaces' cost
+    fees_priv = min(priv, R["park_fees_priv"] * pf["fees"])  # (a share of it: never more, but kept safe)
+    fuel_share = X["fuel_per_km"] / X["running_per_km"]
+    # the public parking fees pay for the public spaces; their surplus, and the fuel taxes, go to general revenue
+    # (model.py trip_funding: not spent on the corridor, so not counted against it)
+    fee_park = min(fees_pub, pub)
+    b.update({
+        "tax": corridor + pub - fee_park,
+        "budget": corridor, "fuel": run * fuel_share, "upkeep": run * (1 - fuel_share),
+        "fees": fee_park + fees_priv, "direct": run + fee_park + fees_priv, "ext": priv - fees_priv,
+        "car": run, "park": pub + priv, "allin": corridor + pub + run + priv,
+        "own": (X["private_ry"]["full"] - X["private_ry"]["marginal"]) * gc,
+        # the all-in with the rest of owning a car (the report's cost charts: the dashed extension's range)
+        "allin_own": corridor + pub + run + priv + (X["private_ry"]["full"] - X["private_ry"]["marginal"]) * gc,
+        "gen": fuel_tax + fees_pub - fee_park,
+        # (for the pairs' averages)
+        "_short": pub - fee_park, "_surplus": fees_pub - fee_park,
+    })
+    return b
+
+def bsumm(xs, central):
+    return {**summ(xs), "central": central}
+
+mc["breakdown"] = {}
+for key in ("l1", "l2", "h401", "gdvp"):
+    draws = [breakdown(key, i) for i in range(N)]
+    c = breakdown(key, None)
+    mc["breakdown"][key] = {q: bsumm([b[q] for b in draws], c[q]) for q in c if not q.startswith("_")}
+for pair, keys in (("subways", ("l1", "l2")), ("expressways", ("h401", "gdvp"))):
+    w = [d[k]["rider_years_k"] for k in keys]
+    road = pair == "expressways"
+    fj = LJ[pair]["factor"][1]
+    # a road journey parks once: its parking (the spaces, their fees, "free" parking) is 1/fj of each corridor's, as
+    # in fund(park-k: 1/fj)
+    def avg(bs, q):
+        # the transfers: what is left of a whole journey's fare after the subway's (fund-avg()), all of it the same
+        # revenue's
+        if q == "transfers":
+            fares = sum(wk * d["trip_funding"][k]["ry"]["fares"] for wk, k in zip(w, keys)) / sum(w)
+            return max(0.0, PJ - fares * fj) * bs[0]["_fa"]
+        def v(b):
+            x = b[q]
+            if road and q in ("park", "ext", "fees"):
+                x /= fj
+            if road and q in ("tax", "allin", "allin_own", "direct", "gen"):
+                x -= (1 - 1 / fj) * {"tax": b["_short"], "direct": b["fees"], "allin": b["park"], "allin_own": b["park"],
+                                     "gen": b["_surplus"]}[q]
+            return x
+        return sum(wk * v(bk) for wk, bk in zip(w, bs)) / sum(w) * fj
+    c = [breakdown(k, None) for k in keys]
+    qs = [q for q in c[0] if not q.startswith("_")]
+    draws = [[breakdown(k, i) for k in keys] for i in range(N)]
+    mc["breakdown"][pair] = {q: bsumm([avg(bs, q) for bs in draws], avg(c, q)) for q in qs}
 mc["ratios"] = {k: summ(v) for k, v in ratio_sims.items()}
 mc["ratios"]["l2_h401_net"]["central"] = d["l2"]["net_public_ry"]["hist"] / d["h401"]["ry"]["total_hist"]
 mc["ratios"]["l1_h401_net"]["central"] = d["l1"]["net_public_ry"]["hist"] / d["h401"]["ry"]["total_hist"]

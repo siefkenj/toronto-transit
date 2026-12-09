@@ -15,6 +15,12 @@
 #let c-direct = rgb("#a8640f") // what you pay yourself
 #let c-tax = rgb("#6a4fb3") // what you pay indirectly, through taxes
 #let c-ext = rgb("#00809a") // outside money: advertisers, employers, landlords, shops
+// The narrow charts' (funding-panels(narrow: true)) bars below the payers, also the names in funding-table(): the
+// budget, what it buys, and parking (more about each where funding-panels() uses them).
+#let c-budget = rgb("#2b3a55")
+#let c-buys = (rgb("#b8456a"), rgb("#b97c12"), rgb("#2878a8"), luma(155))
+#let c-buys-ink = (rgb("#b8456a"), rgb("#8a5c0d"), rgb("#2878a8"), rgb("#6e6e6e"))
+#let (c-park, c-space) = (rgb("#1d6a31"), rgb("#2c8541"))
 // One rider-year's money, by who pays it and where it goes (all 2026 $ per rider-year, historical basis).
 // dfare: $ per subway trip added to the fares, for the alternative fare counts at the end of this file (the report's
 // "Fares per trip"). The subway's cost is the same; what the fares add, taxes no longer pay.
@@ -29,7 +35,8 @@
     let g = park-k - 1
     R = (
       ..R,
-      taxpayers: R.taxpayers + g * (R.park_from_pub - R.park_fees_pub),
+      // (taxes pay for the public spaces only where their fees fall short)
+      taxpayers: R.taxpayers + g * calc.max(0, R.park_from_pub - R.park_fees_pub),
       allin: R.allin + g * (R.park_from_pub + R.park_fees_priv + R.park_free),
       park_fees_pub: R.park_fees_pub * park-k,
       park_from_pub: R.park_from_pub * park-k,
@@ -40,26 +47,27 @@
   }
   let X = d.at(k)
   let road = k in ("h401", "gdvp")
-  // Fees at public parking pay first for the public spaces; anything left over reduces what taxes must pay
-  // for the corridor, and any shortfall is paid from taxes.
+  // Fees at public parking pay for the public spaces; anything left over is the City's (general revenue, as are
+  // the drivers' fuel taxes: not spent on the corridor, so not in the totals), and any shortfall is paid from taxes.
   let fee-park = calc.min(R.park_fees_pub, R.park_from_pub)
   let fee-surplus = R.park_fees_pub - fee-park
   let tax-park = R.park_from_pub - fee-park
   (
-    direct: R.fares + R.park_fees_pub + R.fuel_taxes + R.running + R.park_fees_priv,
+    direct: R.fares + fee-park + R.running + R.park_fees_priv,
     tax: R.taxpayers,
     ext: R.ads_rents + R.park_free,
     allin: R.allin,
     road: road,
     // into the corridor's budget (subways: with the TTC's commuter lots)
     budget: if road { R.corridor } else { R.corridor + R.park_from_pub },
-    budget-direct: if road { R.fuel_taxes + fee-surplus } else { R.fares + R.park_fees_pub },
+    budget-direct: if road { 0 } else { R.fares + R.park_fees_pub },
     budget-tax: if road { R.taxpayers - tax-park } else { R.taxpayers },
     budget-ext: R.ads_rents,
-    // your direct cost on the roads, by what it is: fuel taxes and the parking fees above what public spaces cost go
-    // into the road budget (counted against it, as in the report's "On the 401" note)
+    // what drivers pay that goes into general revenue, not their corridor: fuel taxes and the City's surplus on its
+    // parking (a dashed add-on, not in the totals: funding-panels(front: true))
     fuel-tax: R.fuel_taxes,
     fee-surplus: fee-surplus,
+    gen-rev: R.fuel_taxes + fee-surplus,
     // running the car: fuel before tax, and maintenance and tires, in the road's ratio (its fuel use depends on its
     // speeds: model.py CAR_L_PER_KM)
     fuel-pre: if road { R.running * X.fuel_per_km / X.running_per_km } else { 0 },
@@ -70,18 +78,26 @@
     park-tax: tax-park,
     park-ext: R.park_free,
     car: R.running,
-    // the rest of owning the car (purchase, financing, insurance, registration): a dashed add-on, not in the totals
+    // the rest of owning a car (purchase, financing, insurance, registration): a dashed add-on, not in the totals
     own: if road { X.private_ry.full - X.private_ry.marginal } else { 0 },
     // what it is made of: depreciation and insurance, each spread over the same km a year (model.py CAR), so split
     // in the ratio of their yearly costs
     own-dep: if road {
-      (X.private_ry.full - X.private_ry.marginal) * d.car.depreciation_year / (
-        d.car.depreciation_year + d.car.insurance_year
+      (
+        (X.private_ry.full - X.private_ry.marginal)
+          * d.car.depreciation_year
+          / (
+            d.car.depreciation_year + d.car.insurance_year
+          )
       )
     } else { 0 },
     own-ins: if road {
-      (X.private_ry.full - X.private_ry.marginal) * d.car.insurance_year / (
-        d.car.depreciation_year + d.car.insurance_year
+      (
+        (X.private_ry.full - X.private_ry.marginal)
+          * d.car.insurance_year
+          / (
+            d.car.depreciation_year + d.car.insurance_year
+          )
       )
     } else { 0 },
     // the rest of a whole journey's average fare, which the per-boarding count gives the journey's other boardings
@@ -90,8 +106,7 @@
     // what "Your direct cost" and "Outside money" are made of
     direct-parts: (
       ([Fares], R.fares),
-      ([Parking fees], R.park_fees_pub + R.park_fees_priv),
-      ([Fuel taxes], R.fuel_taxes),
+      ([Parking fees], fee-park + R.park_fees_priv),
       ([Car running costs], R.running),
     ),
     ext-parts: (([Advertising and rents], R.ads_rents), (["Free" parking], R.park_free)),
@@ -128,7 +143,9 @@
   let w = keys.map(k => d.at(k).rider_years_k)
   let tw = w.sum()
   let road = keys.first() in ("h401", "gdvp")
-  let f = if not journeys { 1 } else if road { LJ.expressways.factor.at(fi) } else { LJ.subways.factor.at(fi) }
+  let f = if not journeys { 1 } else if road { LJ.expressways.factor.at(fi) } else {
+    LJ.subways.factor.at(fi)
+  }
   let Fs = keys.map(k => fund(k, dfare: dfare, park-k: 1 / f))
   let avg(g) = Fs.zip(w).map(((F, x)) => g(F) * x).sum() / tw * f
   let out = (road: road, weights: keys.zip(w.map(x => x / tw)).to-dict(), journey-factor: f)
@@ -136,7 +153,12 @@
     if type(v) in (int, float) { out.insert(key, avg(F => F.at(key))) }
   }
   // transfers = a whole journey's fare - the subway's fares (fund()); only the subway's fares scale
-  if not road { out.insert("transfers", calc.max(0, FA.per_journey * RY - (FA.per_journey * RY * f - out.transfers))) }
+  if not road {
+    out.insert("transfers", calc.max(
+      0,
+      FA.per_journey * RY - (FA.per_journey * RY * f - out.transfers),
+    ))
+  }
   for key in ("parts", "direct-parts", "ext-parts") {
     out.insert(
       key,
@@ -157,6 +179,243 @@
 #let direct-parts(F) = F.direct-parts.filter(((n, v)) => v > 0.5)
 #let ext-parts(F) = F.ext-parts.filter(((n, v)) => v > 0.5)
 
+// The breakdowns of @fig-trip-funding and @fig-trip-funding-road as a table, $ per one-way trip: the mode's average
+// (a trip on both of its corridors counted once, as in the charts) and each corridor. mode: "subway" or "road".
+// Each row looks like its bar in the charts: the whole row filled in the bar's colour with white text (the dashed
+// streams not in the totals: their light fill and dark name), the rows touching.
+// Each amount has its uncertainty, from its likely (80%) range (backtest.py mc.breakdown): a narrow range as ± its
+// larger side, a percentage of the amount, in grey (white on the dark rows); a wide one (±30% or more), which a ± would
+// misstate (the errors multiply: a range of ÷2 to ×3 is lopsided, and a percentage past 100% means little), as the
+// range itself, in red (a light pink on the dark rows, where red would not read).
+// Each amount and its uncertainty are two columns, the amounts right-aligned in tabular figures so that their decimal points
+// line up. The web page's export drops table fills and alignment, so there the table is built as HTML.
+#let BD = output("backtest").mc.breakdown
+#let funding-table(mode) = {
+  let road = mode == "road"
+  let keys = if road { ("h401", "gdvp") } else { ("l1", "l2") }
+  let Fs = (if road { EXP } else { SUB },) + keys.map(k => fund(k))
+  let Bs = (if road { "expressways" } else { "subways" },) + keys
+  let m(v) = if v < 0 { "−" + cad(-v / RY, dec: 2) } else { cad(v / RY, dec: 2) }
+  // the streams not in the totals, as in the charts: a light fill, named in a darker brown
+  let (light, light-ink) = (c-direct.lighten(70%), c-direct.darken(18%))
+  let pink = rgb("#ffd6d6")
+  // a row: its name, its fill and text colour (fill none: plain), and per column the amount and its ± (none: published)
+  // with the ±'s colour; q names the range in BD; the ± is the range's larger side as a share of its central value
+  // (so the parts of owning a car can share its range)
+  let row(name, g, fill, ink: white, q: none, bold: false) = (
+    kind: "row",
+    name: name,
+    fill: fill,
+    ink: ink,
+    bold: bold,
+    vals: Fs
+      .zip(Bs)
+      .map(((F, b)) => {
+        let amt = m(g(F))
+        if q == none { return (amt, none, none) }
+        let r = BD.at(b).at(q)
+        let (p, as-range) = unc-pct(r.central, r.p10, r.p90)
+        let dark = fill not in (none, light)
+        // (the range as shares of its central value, times the amount: the parts of owning a car share its range)
+        let k = g(F) / r.central
+        let ink = if p < 30 { if dark { white } else { luma(120) } } else { if dark { pink } else { wide-col } }
+        if as-range { (amt, [#m(r.p10 * k)–#m(r.p90 * k)], ink) } else { (amt, [±#p%], ink) }
+      }),
+  )
+  // a group's heading row; unc: also "(uncertainty)" over each uncertainty column (the first group's, under the header)
+  let group(name, unc: false) = (kind: "group", name: name, unc: unc)
+  let unc-head = text(size: 0.85em, fill: luma(110))[(uncertainty)]
+  // a blank band before a group (not the first): the groups apart, the rows within each touching
+  let gap = (kind: "gap")
+  let fare(F) = F.direct-parts.first().at(1)
+  let rows = (
+    group([Who pays], unc: true),
+    row([Direct cost], F => F.direct, c-direct, q: "direct", bold: true),
+    ..if road {
+      (
+        row([Fuel (before its taxes)], F => F.fuel-pre, c-direct, q: "fuel"),
+        row([Maintenance and tires], F => F.upkeep, c-direct, q: "upkeep"),
+        row([Parking fees], F => F.park-direct, c-direct, q: "fees"),
+      )
+    } else {
+      (
+        row([Fare#super[†]], fare, c-direct, q: "fare"),
+        row([Commuter lot fees], F => F.direct - fare(F), c-direct, q: "lots"),
+      )
+    },
+    row([Indirect cost (taxes)], F => F.tax, c-tax, q: "tax", bold: true),
+    row(
+      if road [Outside money ("free" parking)] else [Outside money (advertising and rents)],
+      F => F.ext,
+      c-ext,
+      q: "ext",
+      bold: true,
+    ),
+    row([All-in cost], F => F.allin, none, ink: black, q: "allin", bold: true),
+    gap,
+    group[Where it goes],
+    row(
+      if road [Road budget] else [Subway budget],
+      F => F.budget,
+      c-budget,
+      q: "budget",
+      bold: true,
+    ),
+    // (other's grey, darkened as for its name in the charts, so that white reads on it)
+    ..range(4).map(i => row(
+      Fs.first().parts.at(i).at(0),
+      F => F.parts.at(i).at(1),
+      if i == 3 { c-buys-ink.at(3) } else { c-buys.at(i) },
+      q: "p" + str(i),
+    )),
+    ..if road {
+      (
+        row(
+          [Running the car (fuel, tires, maintenance)],
+          F => F.car,
+          luma(80),
+          q: "car",
+          bold: true,
+        ),
+        row([Parking space], F => F.park, c-space, q: "park", bold: true),
+      )
+    },
+    gap,
+    group[Not in the totals],
+    ..if road {
+      (
+        row([Owning a car], F => F.own, light, ink: light-ink, q: "own", bold: true),
+        row([Purchase cost (depreciation)], F => F.own-dep, luma(115), q: "own"),
+        row([Insurance], F => F.own-ins, luma(115), q: "own"),
+        row(
+          [General revenue (fuel taxes, Green P's surplus)],
+          F => F.gen-rev,
+          light,
+          ink: light-ink,
+          q: "gen",
+          bold: true,
+        ),
+      )
+    } else {
+      (row([Transfers], F => F.transfers, light, ink: light-ink, q: "transfers", bold: true),)
+    },
+  )
+  let heads = (
+    [Per trip, 2026 \$#if road [, per car occupant]],
+    [Average],
+    ..if road { (text(fill: hwy)[401], text(fill: gdc)[Gardiner–DVP]) } else {
+      (text(fill: l1c)[Line 1], text(fill: ttc)[Line 2])
+    },
+  )
+  // the key to the ±, as under the at-a-glance tables
+  let key = [
+    #if not road [#super[†]Only the portion of the fare spent on the subway is included. \ ]
+    #unc-key
+  ]
+  let bold(r, body) = if r.bold { strong(body) } else { body }
+  context if target() == "html" {
+    let css(c) = c.to-hex()
+    let td(body, style: "", ..attrs) = html.elem(
+      "td",
+      attrs: (style: "vertical-align: baseline; border: none; " + style, ..attrs.named()),
+      body,
+    )
+    html.elem("table", {
+      html.elem("thead", html.elem("tr", {
+        // (ruled in black under the header, as in the PDF)
+        let rule = "border-bottom: 1.5px solid #000; "
+        html.elem("th", attrs: (style: rule), heads.first())
+        for h in heads.slice(1) {
+          html.elem("th", attrs: (colspan: "2", style: rule + "text-align: center"), h)
+        }
+      }))
+      html.elem("tbody", {
+        for r in rows {
+          if r.kind == "gap" {
+            html.elem("tr", td(colspan: "7", style: "height: 0.6rem; padding: 0; border: none", []))
+          } else if r.kind == "group" {
+            let g = "background: #f0f0f0; border: 1px solid #f0f0f0; "
+            html.elem("tr", if r.unc {
+              td(style: g, strong(r.name))
+              for _ in range(3) {
+                td(style: g, [])
+                td(style: g + "white-space: nowrap", unc-head)
+              }
+            } else { td(colspan: "7", style: g, strong(r.name)) })
+          } else {
+            // (the whole row painted, its rule in its own colour, so that the rows touch as in the PDF)
+            let paint = if r.fill == none { "" } else {
+              let c = css(r.fill)
+              "background: " + c + "; color: " + css(r.ink) + "; border: 1px solid " + c + "; "
+            }
+            html.elem("tr", {
+              td(style: paint, bold(r, if r.bold { r.name } else [#indent#r.name]))
+              for (amt, pm, pm-ink) in r.vals {
+                td(
+                  style: paint
+                    + "text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums",
+                  bold(r, amt),
+                )
+                td(
+                  style: paint
+                    + "white-space: nowrap; font-size: 0.85em"
+                    + if pm-ink != none {
+                      "; color: " + css(pm-ink)
+                    } else { "" },
+                  if pm == none { [] } else { pm },
+                )
+              }
+            })
+          }
+        }
+        html.elem("tr", td(colspan: "7", style: "font-size: 0.8em; color: #6e6e6e", key))
+      })
+    })
+  } else {
+    set text(number-width: "tabular")
+    // every cell of a row filled, the ± too, and outlined in its own fill (but for its top, which the row above, or the
+    // header's rule, draws), so that no viewer shows a hairline seam between neighbouring cells
+    let seal(fill) = if fill == none { none } else { (x: 0.6pt + fill, bottom: 0.6pt + fill) }
+    let cell(r, body) = table.cell(fill: r.fill, stroke: seal(r.fill), text(fill: r.ink, bold(
+      r,
+      body,
+    )))
+    table(
+      columns: (2.6fr,) + (0.55fr, 0.8fr) * 3,
+      align: (left,) + (right, left) * 3,
+      // only the header ruled; the rows touch
+      stroke: (x, y) => if y == 0 { (bottom: 0.8pt) },
+      table.header(
+        heads.first(), ..heads.slice(1).map(h => table.cell(colspan: 2, align: center, h))
+      ),
+      ..rows
+        .map(r => if r.kind == "gap" {
+          (table.cell(colspan: 7, inset: 0pt, v(6pt)),)
+        } else if r.kind == "group" {
+          let g(body, ..a) = table.cell(fill: luma(240), stroke: seal(luma(240)), ..a, body)
+          if r.unc { (g(strong(r.name)), ..((g[], g(unc-head)),) * 3).flatten() } else {
+            (g(colspan: 7, strong(r.name)),)
+          }
+        } else {
+          (
+            cell(r, if r.bold { r.name } else [#indent#r.name]),
+            ..r
+              .vals
+              .map(((amt, pm, pm-ink)) => (
+                cell(r, amt),
+                table.cell(fill: r.fill, stroke: seal(r.fill), if pm == none { [] } else {
+                  text(size: 0.85em, fill: pm-ink, pm)
+                }),
+              ))
+              .flatten(),
+          )
+        })
+        .flatten(),
+      table.cell(colspan: 7, text(size: 7.5pt, fill: luma(110), key)),
+    )
+  }
+}
+
 // One year of commuting, by subway and by expressway: who pays, the budget it goes into and what it buys. With
 // by-corridor, the four corridors one by one (Line 1, Line 2, the 401, the Gardiner–DVP) instead of the two averages,
 // on the same scale. A chart of panels (lib.typ panels()): side by side in the PDF, one under another on a phone.
@@ -165,7 +424,7 @@
 // and 2 averaged) as used (left, labelled old) and with dfare more per trip in fares (right, labelled new).
 // front: a column in front of the payers, for what you pay yourself in full: on the subway the whole journey's fare,
 // which splits into the subway's share (your direct cost) and the transfers' share (the rest of the journey); on the
-// expressway your direct cost and owning the car, which splits off into its own stream. The panels are wider, one
+// expressway your direct cost and owning a car, which splits off into its own stream. The panels are wider, one
 // under another (stacked-chart()).
 // down: flowing down the page instead of across (lib.typ alluvial-down()), each panel the text's width, one under
 // another (stacked-chart()).
@@ -286,7 +545,7 @@
       },
       ..if road {
         (
-          // the rest of owning the car: a separate, detached stream, not in the totals
+          // the rest of owning a car: a separate, detached stream, not in the totals
           (
             id: "own-src",
             col: 0,
@@ -294,8 +553,8 @@
             dashed: true,
             detached: true,
             val: F.own,
-            lab: [*Owning the car* \ #money(F.own) · also yours, \ not in the totals],
-            name: [*Owning the car* \ also yours, \ not in the totals],
+            lab: [*Owning a car* \ #money(F.own) · also yours, \ not in the totals],
+            name: [*Owning a car* \ also yours, \ not in the totals],
             amt: money(F.own),
             lines: 3,
           ),
@@ -306,7 +565,7 @@
             dashed: true,
             detached: true,
             val: F.own,
-            ..jlab([Your car: owning it], F.own),
+            ..jlab([Owning a car], F.own),
           ),
           (
             id: "own-dep",
@@ -370,7 +629,7 @@
       },
     ).filter(l => l.val > 0.5)
     if front {
-      // the streams not in the totals (transfers, owning the car), faded well back
+      // the streams not in the totals (transfers, owning a car), faded well back
       let tert = c-direct.lighten(70%).transparentize(65%)
       // the subway: the fare apart from the commuter lots' fees, so that the top bar is the average fare alone and the
       // lots' fees are a sliver of their own beside your direct cost
@@ -389,9 +648,10 @@
           let short = (
             tax: [Indirect cost (taxes)],
             // (a no-break space keeps "(free parking)" on one line)
-            ext: if road [Outside money \ (free~parking)] else [Outside money \ (advertising \ + rents)],
+            ext: if road [Outside money \ (free~parking)] else [Outside money \ (advertising \ +
+              rents)],
             direct: [Direct cost],
-            own-car: [Car: owning it],
+            own-car: [Owning a car],
           )
           if n.id in short { n += jlab(short.at(n.id), n.val) }
           // taxes named outside their bar, in the taxes' purple
@@ -414,17 +674,40 @@
           lab-whole: true, // its name is the whole bar's
           mark: false, // solid: what you pay, all of it
           shares-all: true, // its split into what you pay is labelled, dashed streams and all
-          val: if road { F.direct + side } else { fare + side },
+          val: if road { F.direct + side + F.gen-rev } else { fare + side },
           lines: 2,
           ..jlab(
-            if road [Fuel/Maintenance/Parking + Car ownership] else [Average fare],
-            if road { F.direct + side } else { fare + side },
+            if road [Fuel/Maintenance/Parking + Owning a car + Fuel taxes] else [Average fare],
+            if road { F.direct + side + F.gen-rev } else { fare + side },
           ),
         ),
+        ..if road {
+          (
+            // what drivers pay into general revenue (fuel taxes, Green P's surplus): not spent on their corridor, so
+            // a dashed stream that ends here, like the subway's transfers
+            (
+              id: "gen",
+              lab-ink: c-direct.darken(18%),
+              col: 1,
+              fill: c-direct,
+              dashed: true,
+              detached: true,
+              val: F.gen-rev,
+              ..jlab([General revenue], F.gen-rev),
+            ),
+          )
+        },
         ..if not road {
           (
             // the commuter lots' fees: a direct cost too, but not part of the fare (unlabelled: too thin to name)
-            (id: "lots", col: 1, fill: c-direct, val: lots, lab-hide: true, ..jlab([Lot fees], lots)),
+            (
+              id: "lots",
+              col: 1,
+              fill: c-direct,
+              val: lots,
+              lab-hide: true,
+              ..jlab([Lot fees], lots),
+            ),
             (
               id: "transfers",
               lab-ink: c-direct.darken(18%), // its name in the fares' brown, darkened for text (6.4:1)
@@ -440,15 +723,18 @@
       )
       let order = (
         (if narrow and not road { ("pay", "ext", "tax") } else { ("pay", "tax", "ext") })
-          + ("direct", "lots", "transfers", "own-src", "budget", "park", "car", "own-car")
+          + ("direct", "lots", "transfers", "own-src", "gen", "budget", "park", "car", "own-car")
           + F.parts.enumerate().map(((i, _)) => "p" + str(i))
           + ("space", "run", "own-dep", "own-ins")
       )
       // (the subway: your direct cost reaches the budget as the fare's share, and the lots' fees beside it)
       if not road {
-        links = links.map(l => if l.from == "direct" and l.to == "budget" { (..l, val: l.val - lots) } else { l })
+        links = links.map(l => if l.from == "direct" and l.to == "budget" {
+          (..l, val: l.val - lots)
+        } else { l })
         links.push((from: "lots", to: "budget", val: lots, fill: band(c-direct)))
       }
+      if road { links.push((from: "pay", to: "gen", val: F.gen-rev, fill: tert, dashed: true)) }
       links += (
         (from: "pay", to: "direct", val: if road { F.direct } else { fare }, fill: band(c-direct)),
         (
@@ -459,28 +745,45 @@
           dashed: true,
         ),
       )
-      // narrow, on the roads: your direct cost by what it is, each its own bar, so that the chart says what reaches
-      // the road budget (fuel taxes and the parking fees above what public spaces cost), the parking and the car
+      // narrow, on the roads: your direct cost by what it is, each its own bar, so that the chart says what pays for
+      // the parking and the car (fuel before its taxes: they go to general revenue)
       if narrow and road {
-        let part(id, name, v, ..more) = (id: id, col: 1, fill: c-direct, val: v, ..more.named(), ..jlab(name, v))
-        nodes = nodes.filter(n => n.id != "direct") + (
-          // (unlabelled where too narrow for its name, as on the 401: a name below it would sit among the streams)
-          part("fees", [Parking fees], F.park-direct + F.fee-surplus, lab-hide: true),
-          // fuel at the pump: its taxes split off into the road budget, the rest is the car's
-          part("fuel", [Fuel], F.fuel-tax + F.fuel-pre),
-          // (named from its left edge, rightward, in a darker brown)
-          part("upkeep", [Maintenance], F.upkeep, lab-start: true, lab-ink: c-direct.darken(40%)),
+        let part(id, name, v, ..more) = (
+          id: id,
+          col: 1,
+          fill: c-direct,
+          val: v,
+          ..more.named(),
+          ..jlab(name, v),
+        )
+        nodes = (
+          nodes.filter(n => n.id != "direct")
+            + (
+              // (unlabelled where too narrow for its name, as on the 401: a name below it would sit among the streams)
+              part("fees", [Parking fees], F.park-direct, lab-hide: true),
+              // fuel before its taxes (they go to general revenue, a stream of their own)
+              part("fuel", [Fuel], F.fuel-pre),
+              // (named from its left edge, rightward, in a darker brown)
+              part(
+                "upkeep",
+                [Maintenance],
+                F.upkeep,
+                lab-start: true,
+                lab-ink: c-direct.darken(40%),
+              ),
+            )
         )
         nodes = nodes.map(n => if n.id == "pay" { (..n, align-to: "fees") } else { n })
-        links = links.filter(l => "direct" not in (l.from, l.to)) + (
-          (from: "pay", to: "fees", val: F.park-direct + F.fee-surplus, fill: band(c-direct)),
-          (from: "pay", to: "fuel", val: F.fuel-tax + F.fuel-pre, fill: band(c-direct)),
-          (from: "pay", to: "upkeep", val: F.upkeep, fill: band(c-direct)),
-          (from: "fees", to: "budget", val: F.fee-surplus, fill: band(c-direct)),
-          (from: "fees", to: "park", val: F.park-direct, fill: band(c-direct)),
-          (from: "fuel", to: "budget", val: F.fuel-tax, fill: band(c-direct)),
-          (from: "fuel", to: "car", val: F.fuel-pre, fill: band(c-direct)),
-          (from: "upkeep", to: "car", val: F.upkeep, fill: band(c-direct)),
+        links = (
+          links.filter(l => "direct" not in (l.from, l.to))
+            + (
+              (from: "pay", to: "fees", val: F.park-direct, fill: band(c-direct)),
+              (from: "pay", to: "fuel", val: F.fuel-pre, fill: band(c-direct)),
+              (from: "pay", to: "upkeep", val: F.upkeep, fill: band(c-direct)),
+              (from: "fees", to: "park", val: F.park-direct, fill: band(c-direct)),
+              (from: "fuel", to: "car", val: F.fuel-pre, fill: band(c-direct)),
+              (from: "upkeep", to: "car", val: F.upkeep, fill: band(c-direct)),
+            )
         )
       }
       // what the budget buys, each its own colour, the same in both panels: construction raspberry, renewal amber,
@@ -488,44 +791,67 @@
       // Renewal and operations carry white names on their bars: operations' blue is dark enough (4.8:1); the amber
       // is as deep as it can go (3.5:1) before it reads as the direct cost's brown. Names outside their bars take
       // their bar's colour (other's, darker, for text: 5.1:1).
-      let buys = (rgb("#b8456a"), rgb("#b97c12"), rgb("#2878a8"), luma(155))
+      let buys = c-buys
       // (names outside their bars: the bar's colour, darkened where needed for text: amber 6.0:1, other 5.1:1)
-      let buys-ink = (rgb("#b8456a"), rgb("#8a5c0d"), rgb("#2878a8"), rgb("#6e6e6e"))
+      let buys-ink = c-buys-ink
       let bought = F.parts.enumerate().map(((i, _)) => "p" + str(i))
       nodes = nodes.map(n => if n.id in bought {
         let i = bought.position(x => x == n.id)
         (..n, fill: buys.at(i), lab-ink: buys-ink.at(i), ..if i in (1, 2) { (bar-ink: white) })
       } else { n })
-      links = links.map(l => if l.to in bought { (..l, fill: band(buys.at(bought.position(x => x == l.to)))) } else { l })
+      links = links.map(l => if l.to in bought {
+        (..l, fill: band(buys.at(bought.position(x => x == l.to))))
+      } else { l })
       // the budgets, one solid colour in both panels: a deep navy ink that sits quietly above what they buy
-      nodes = nodes.map(n => if n.id == "budget" { (..n, fill: rgb("#2b3a55")) } else { n })
+      nodes = nodes.map(n => if n.id == "budget" { (..n, fill: c-budget) } else { n })
       // parking in a Green P green: the parking, and (lighter) the space it buys, with a white name (4.6:1)
-      let (park-c, space-c) = (rgb("#1d6a31"), rgb("#2c8541"))
+      let (park-c, space-c) = (c-park, c-space)
       nodes = nodes.map(n => if n.id == "park" { (..n, fill: park-c) } else if n.id == "space" {
         (..n, fill: space-c, bar-ink: white)
       } else { n })
-      links = links.map(l => if l.from == "park" and l.to == "space" { (..l, fill: band(space-c)) } else { l })
-      // owning the car splits straight into depreciation and insurance, which end in the middle bar's place
+      links = links.map(l => if l.from == "park" and l.to == "space" {
+        (..l, fill: band(space-c))
+      } else { l })
+      // owning a car splits straight into depreciation and insurance, which end in the middle bar's place
       if road {
-        // (depreciation lines up under owning the car, so the stream's left edge runs straight; insurance follows)
+        // (depreciation lines up under owning a car, so the stream's left edge runs straight; insurance follows)
         nodes = nodes
           .filter(n => n.id != "own-car")
           .map(n => if n.id in ("own-dep", "own-ins") { (..n, col: 2) } else { n })
           .map(n => if n.id == "own-dep" { (..n, align-to: "own-src") } else { n })
           // purchase cost and insurance: solid mid-grey (still dashed round), so that their names are white (5.1:1)
-          .map(n => if n.id in ("own-dep", "own-ins") { (..n, fill: luma(110), solid: true) } else { n })
-        links = links.filter(l => "own-car" not in (l.from, l.to)) + (("own-dep", F.own-dep), ("own-ins", F.own-ins)).map(((
-            to,
-            v,
-          )) => (from: "own-src", to: to, val: v, fill: tert, dashed: true))
+          .map(n => if n.id in ("own-dep", "own-ins") { (..n, fill: luma(110), solid: true) } else {
+            n
+          })
+        links = (
+          links.filter(l => "own-car" not in (l.from, l.to))
+            + (("own-dep", F.own-dep), ("own-ins", F.own-ins)).map((
+              (
+                to,
+                v,
+              ),
+            ) => (from: "own-src", to: to, val: v, fill: tert, dashed: true))
+        )
       }
-      let order = order.slice(0, order.position(x => x == "direct")) + ("fees", "fuel", "upkeep") + order.slice(
-        order.position(x => x == "direct"),
+      let order = (
+        order.slice(0, order.position(x => x == "direct"))
+          + ("fees", "fuel", "upkeep")
+          + order.slice(
+            order.position(x => x == "direct"),
+          )
       )
       nodes = nodes.filter(n => n.val > 0.5).sorted(key: n => order.position(x => x == n.id))
       // listed so that bands leave and enter each bar top to bottom
       let lorder = (
-        ("pay>direct", "pay>fees", "pay>fuel", "pay>upkeep", "pay>own-src", "pay>transfers")
+        (
+          "pay>direct",
+          "pay>fees",
+          "pay>fuel",
+          "pay>upkeep",
+          "pay>own-src",
+          "pay>gen",
+          "pay>transfers",
+        )
           + if narrow {
             (
               if road { ("tax>budget", "ext>budget") } else { ("ext>budget", "tax>budget") }
@@ -561,7 +887,9 @@
           (
             col.map(hh).sum(default: 0pt)
               + gaps.at(cc) * calc.max(col.len() - 1, 0)
-              + if det.len() > 0 { dgap + det.map(hh).sum() + gaps.at(cc) * (det.len() - 1) } else { 0pt }
+              + if det.len() > 0 { dgap + det.map(hh).sum() + gaps.at(cc) * (det.len() - 1) } else {
+                0pt
+              }
           )
         }),
       )
@@ -576,7 +904,8 @@
       // a rider-year's amount as a trip's and a year's, the one the chart shows first (`lead`: that one alone), the
       // other after it in parentheses
       let lead(v) = if per-trip { cad(v / RY, dec: 2) } else { cad(v) }
-      let tail(v) = if per-trip [ a trip (#cad(v) a year)] else [ a year (#cad(v / RY, dec: 2) a trip)]
+      let tail(v) = if per-trip [ a trip (#cad(v) a year)] else [
+        a year (#cad(v / RY, dec: 2) a trip)]
       let both(v) = [#lead(v)#tail(v)]
       // the name and the amounts (narrow: on their own lines below the name), the all-in amount in bold
       let name = text(font: "Fira Sans", size: 8.5pt, weight: "bold", cname(c, title))
@@ -586,7 +915,7 @@
       // after it, which are indented clear of it
       let boxed = narrow and front
       let rest(indent) = text(font: "Fira Sans", size: 7.5pt)[#if road [
-          \ #h(indent)with car ownership: #both(F.allin + F.own)]#if weights != none [
+          \ #h(indent)with owning a car: #both(F.allin + F.own)]#if weights != none [
           \ #h(indent)#text(fill: luma(90), weights)]]
       if not boxed {
         name
@@ -602,7 +931,9 @@
           links,
           // (narrow: rows a little closer, so that two panels fit on a page; more room above the second row, for
           // the box's label)
-          if narrow { (10pt, 70pt, 126pt, 176pt).slice(0, xs.len()) } else { range(xs.len()).map(i => 34pt + i * 70pt) },
+          if narrow { (10pt, 70pt, 126pt, 176pt).slice(0, xs.len()) } else {
+            range(xs.len()).map(i => 34pt + i * 70pt)
+          },
           kk,
           H - 18pt,
           gap: gap,
@@ -626,7 +957,9 @@
                 (
                   (
                     row: 1,
-                    ids: if road { ("tax", "ext", "fees", "fuel", "upkeep") } else { ("ext", "tax", "direct", "lots") },
+                    ids: if road { ("tax", "ext", "fees", "fuel", "upkeep") } else {
+                      ("ext", "tax", "direct", "lots")
+                    },
                     label: [*Money spent on \ your trip*],
                   ),
                 )
@@ -638,7 +971,11 @@
                 let bottom = measure(block(spacing: 0pt)[#name \ #first]).height
                 (
                   head: block(spacing: 0pt)[#name \ #first#rest(indent)],
-                  head-from: (measure(amount).width / 2, bottom - measure(amount).height / 2, bottom + 3.5pt),
+                  head-from: (
+                    measure(amount).width / 2,
+                    bottom - measure(amount).height / 2,
+                    bottom + 3.5pt,
+                  ),
                 )
               },
             )
@@ -730,8 +1067,8 @@
     foot: if narrow { none } else {
       v(2pt)
       // narrow: without "your", as on its bars
-      align(center, text(font: "Fira Sans", size: 7.5pt)[#swatch(c-direct, if narrow [Direct cost] else [Your
-          direct cost])
+      align(center, text(font: "Fira Sans", size: 7.5pt)[#swatch(c-direct, if narrow [Direct
+          cost] else [Your direct cost])
         #swatch(
           c-tax,
           if narrow [Indirect cost (taxes)] else [Your indirect cost (taxes)],
@@ -750,7 +1087,14 @@
 // The chart with the front column, or flowing down (funding-panels(front: true) or (down: true)): its panels are too
 // wide to sit side by side.
 #let stacked-chart(title, subtitle, front: false, down: false, per-trip: false, narrow: false) = {
-  let P = funding-panels(title, subtitle, front: front, down: down, per-trip: per-trip, narrow: narrow)
+  let P = funding-panels(
+    title,
+    subtitle,
+    front: front,
+    down: down,
+    per-trip: per-trip,
+    narrow: narrow,
+  )
   charttitle(P.title, P.unit)
   set align(left)
   stack(spacing: 30pt, ..P.tiles)
@@ -798,7 +1142,7 @@
       *#ptrip(F.allin)* a trip \
       #text(fill: luma(90))[#(
         small.map(((p, n)) => n + " " + ptrip(F.at(p)))
-          + if F.road { ("+ " + ptrip(F.own) + " ownership",) } else { () }
+          + if F.road { ("+ " + ptrip(F.own) + " owning a car",) } else { () }
       ).join(" · ")]
     ])
   }
@@ -816,12 +1160,12 @@
 
 // Who pays for one commuting trip, by subway and by expressway (each the use-weighted average of its two
 // corridors, as in funding-chart()), on one dollar scale so the bars compare directly. Bars are drawn from the
-// rider-year amounts; labels and axis are per trip. The rest of owning the car
+// rider-year amounts; labels and axis are per trip. The rest of owning a car
 // is a dotted box at the end of the expressway bar: also yours, but not in the totals.
 #let dollar-chart(dfare: 0) = {
   let SUB = fund-avg(("l1", "l2"), dfare: dfare)
   charttitle([One commuting trip, in dollars], [2026 \$ per one-way trip, historical basis · both
-    bars drawn to the same scale · dotted = the rest of owning the car, not in the totals])
+    bars drawn to the same scale · dotted = the rest of owning a car, not in the totals])
   set align(left)
   let lw = 64pt // row labels
   let ew = 126pt // room after the longest bar for its total
@@ -845,7 +1189,7 @@
             stroke: c-direct,
             thickness: 1pt,
             tc: c-direct.darken(30%),
-            name: "Owning the car",
+            name: "Owning a car",
             val: ptrip(F.own),
           ),
         )
@@ -856,7 +1200,7 @@
   let endl(F) = box(baseline: 30%, text(font: "Fira Sans", size: 7.5pt)[
     *#ptrip(F.allin)* a trip#if F.road [
       \
-      #text(fill: luma(90))[with the car: #ptrip(F.allin + F.own)]]
+      #text(fill: luma(90))[with owning a car: #ptrip(F.allin + F.own)]]
   ])
   // a dollar axis under the bars, a tick for each dollar a trip
   let axis = box(width: W, height: 12pt, {
@@ -901,7 +1245,7 @@
           thickness: 1pt,
           dash: "dotted",
         ),
-      )#h(2pt)Owning the car (not in the totals)]])
+      )#h(2pt)Owning a car (not in the totals)]])
 }
 
 // ---- shown only when this file is compiled on its own (an import takes the definitions, not this content)
@@ -910,14 +1254,14 @@
 #show table: set text(font: "Fira Sans", size: 8.6pt)
 #funding-chart(
   [One year of commuting: who pays, and what it pays for],
-  [2026 \$ per rider-year (#RY one-way trips), historical basis · all panels drawn to the same scale · roads:
-    per car occupant · dashed = the rest of owning the car, not in the totals],
+  [2026 \$ per rider-year (#RY one-way trips), historical basis · all panels drawn to the same scale
+    · roads: per car occupant · dashed = the rest of owning a car, not in the totals],
 )
 #v(24pt)
 #funding-chart(
   [One year of commuting, corridor by corridor: who pays, and what it pays for],
-  [2026 \$ per rider-year (#RY one-way trips), historical basis · all panels drawn to the same scale · roads:
-    per car occupant · dashed = the rest of owning the car, not in the totals],
+  [2026 \$ per rider-year (#RY one-way trips), historical basis · all panels drawn to the same scale
+    · roads: per car occupant · dashed = the rest of owning a car, not in the totals],
   by-corridor: true,
 )
 #v(24pt)
@@ -934,7 +1278,7 @@
     short: [per journey],
     fare: FA.by_journey,
     why: [The TTC sells journeys, not boardings: one fare covers a whole journey, with free
-      transfers between buses, streetcars and the subway. In 2024 riders made #fmt(FA.n_journeys_M)
+      transfers between buses, streetcars, and the subway. In 2024 riders made #fmt(FA.n_journeys_M)
       M journeys with #fmt(FA.n_boardings_M) M boardings (#fmt(FA.n_boardings_per_journey, dec: 1)
       per journey) and paid #cad(FA.per_journey, dec: 2) per journey, or #cad(
         FA.per_boarding,
@@ -1022,12 +1366,14 @@ pay. The roads do not change.
   v(10pt)
   panels-pdf(funding-panels(
     [One year of commuting by subway: fares counted per boarding (left) and #a.short (right)],
-    [2026 \$ per rider-year (#RY one-way trips), historical basis · both panels drawn to the same scale],
+    [2026 \$ per rider-year (#RY one-way trips), historical basis · both panels drawn to the same
+      scale],
     compare: (
-    dfare: a.fare - FA.per_boarding,
-    old: [per boarding],
-    new: a.short,
-  )))
+      dfare: a.fare - FA.per_boarding,
+      old: [per boarding],
+      new: a.short,
+    ),
+  ))
 }
 
 // ---- the chart with a front column for what you pay in full: shown only when this file is compiled on its own
@@ -1039,15 +1385,15 @@ report counts #cad(FA.per_boarding, dec: 2) of it per subway boarding, and the r
   FA.per_journey,
   dec: 2,
 ) the average journey pays goes to the journey's other rides (buses, streetcars, the other line). On
-the expressway it is your driving costs and owning the car; the ownership splits off into its own
+the expressway it is your driving costs and owning a car; the ownership splits off into its own
 stream, as in the report's chart. Neither the transfers nor the ownership is in the totals.
 
 #v(6pt)
 #stacked-chart(
   [One year of commuting, from what you pay in full: who pays, and what it pays for],
-  [2026 \$ per rider-year (#RY one-way trips), historical basis · both panels drawn to the same scale · roads:
-    per car occupant · dashed = not in the totals: the transfers' share of the fares, and the rest of owning the
-    car],
+  [2026 \$ per rider-year (#RY one-way trips), historical basis · both panels drawn to the same
+    scale · roads: per car occupant · dashed = not in the totals: the transfers' share of the fares,
+    and the rest of owning a car],
   front: true,
 )
 
@@ -1060,15 +1406,16 @@ The report's chart, and the one with the front column, flowing down the page ins
 #v(6pt)
 #stacked-chart(
   [One year of commuting: who pays, and what it pays for],
-  [2026 \$ per rider-year (#RY one-way trips), historical basis · all panels drawn to the same scale · roads:
-    per car occupant · dashed = the rest of owning the car, not in the totals],
+  [2026 \$ per rider-year (#RY one-way trips), historical basis · all panels drawn to the same scale
+    · roads: per car occupant · dashed = the rest of owning a car, not in the totals],
   down: true,
 )
 #pagebreak()
 #stacked-chart(
   [One commuting trip, from what you pay in full: who pays, and what it pays for],
-  [2026 \$ per one-way trip, historical basis · both panels drawn to the same scale · roads: per car occupant ·
-    dashed = not in the totals: the transfers' share of the fares, and the rest of owning the car],
+  [2026 \$ per one-way trip, historical basis · both panels drawn to the same scale · roads: per car
+    occupant · dashed = not in the totals: the transfers' share of the fares, and the rest of owning
+    a car],
   front: true,
   per-trip: true,
   narrow: true,

@@ -1027,11 +1027,13 @@ out["parking"] = {"space_year": SPACE_YEAR, "space_build": SPACE_BUILD, "life_ye
 
 # ---------------------------------------------------------------- who funds each trip: public and private money
 # Each corridor's all-in cost per rider-year (historical basis: corridor + parking at one end + the car's running
-# costs), followed from who pays it to what it buys. Travellers' and businesses' payments to public bodies (fares,
-# public parking fees, car-specific fuel taxes, the TTC's advertising and rents) flow back into the public funds
-# that pay for the corridor; what is left of the public spending is paid by taxpayers. Fuel taxes go into general
-# revenue, not to the road, but they are payments by these drivers to the governments that pay for it, like fares.
-# Roads: car occupants only (trucks' share of the road and their diesel taxes are left out).
+# costs), followed from who pays it to what it buys. Only money that goes back into the corridor reduces what
+# taxpayers pay for it: fares, the TTC's commuter lot fees, advertising and rents (all the TTC's, which runs the
+# subway), and the fees at City-run (Green P) parking up to what those spaces cost. What is left of the public
+# spending is paid by taxpayers. Drivers' fuel taxes go into Ontario's and Ottawa's general revenue (Ontario's
+# dedicated share and Ottawa's gas-tax transfer to the City go to transit, not roads), and Green P's surplus over
+# its spaces' cost into the City's: paid by these drivers, but not spent on their corridor, so not in the totals
+# (general_revenue). Roads: car occupants only (trucks' share of the road and their diesel taxes are left out).
 FUND = {}
 for key in ("l1", "l2", "h401", "gdvp"):
     X = out[key]
@@ -1049,7 +1051,8 @@ for key in ("l1", "l2", "h401", "gdvp"):
         park_fees_pub, park_cost_pub = P_["fees_city_ry"], P_["city_cost_ry"]
         park_fees_priv, park_free = P_["fees_private_ry"], P_["by_ry"]["bundled"]
     corridor = X["ry"]["total_hist"]
-    via_pub = fares + park_fees_pub + fuel + ads
+    fee_park = min(park_fees_pub, park_cost_pub)  # the public parking fees that pay for the public spaces
+    via_pub = fares + fee_park + ads
     taxpayers = corridor + park_cost_pub - via_pub
     F_ = {
         # who pays → how
@@ -1057,11 +1060,13 @@ for key in ("l1", "l2", "h401", "gdvp"):
         "running": vehicle, "park_fees_priv": park_fees_priv, "park_free": park_free,
         # what it buys, and from which pool
         "corridor": corridor, "park_from_pub": park_cost_pub, "park_direct": park_fees_priv + park_free, "vehicle": vehicle,
+        # paid by these travellers but not spent on their corridor: fuel taxes and Green P's surplus (not in the totals)
+        "general_revenue": fuel + park_fees_pub - fee_park,
     }
     F_["pub_funds"] = corridor + park_cost_pub
     F_["direct"] = vehicle + park_fees_priv + park_free
     F_["allin"] = F_["pub_funds"] + F_["direct"]
-    F_["by_payer"] = {"taxpayers": taxpayers, "travellers_via_pub": fares + park_fees_pub + fuel,
+    F_["by_payer"] = {"taxpayers": taxpayers, "travellers_via_pub": fares + fee_park,
                       "travellers_direct": vehicle + park_fees_priv, "businesses": ads + park_free}
     assert abs(sum(F_["by_payer"].values()) - F_["allin"]) < 1e-6
     FUND[key] = {"ry": F_, "annual_M": {k: (v / M * X["rider_years_k"] * 1e3 if not isinstance(v, dict) else

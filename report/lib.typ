@@ -89,6 +89,19 @@
 #let ttc = rgb("#00853f") // Line 2 green
 #let l1c = rgb("#b58900") // Line 1 (dark gold for legibility)
 #let gdc = rgb("#8b4513") // Gardiner–DVP
+// a large possible error (±30% or more), in the tables that give each value its uncertainty (glance-charts.typ,
+// trip-funding-charts.typ)
+#let wide-col = rgb("#b3261e")
+// How such a table gives a range (lo–hi) around a value c: p, its larger side as a percentage of c (the ± that covers
+// the whole range), and whether to give the range itself instead: where it is wide (±30% or more) and lopsided, its two
+// sides more than 10 percentage points apart, which a ± would misstate.
+#let unc-pct(c, lo, hi) = {
+  let (dn, up) = ((c - lo) / calc.abs(c) * 100, (hi - c) / calc.abs(c) * 100)
+  let p = calc.round(calc.max(dn, up))
+  (p: p, as-range: p >= 30 and calc.abs(up - dn) > 10)
+}
+// The key to such a table's uncertainties (the @fig-trip-funding tables and those beside @fig-cost-pair, @fig-cost).
+#let unc-key = [Error is specified as ±, or as a range where it is large and lopsided. See @whiskers.]
 #let hwy = rgb("#1f5aa6")
 
 // ---------- corridor icons ----------

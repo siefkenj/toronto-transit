@@ -27,7 +27,7 @@ cheaper. The subways' cost per trip would fall by about #pct(1 - O.l2.total_ry /
 the 401's by about #pct(1 - O.h401.total_ry / O.h401.steps.actual) and the Gardiner–DVP's by about
 #pct(1 - O.gdvp.total_ry / O.gdvp.steps.actual) (@fig-opt-cost). The corridor is almost the whole
 cost of a subway trip, but only a small part of a trip by car. Nothing in the scenario changes the
-price of a car, its insurance or a parking space, so a 401 trip would cost only about #pct(
+price of a car, its insurance, or a parking space, so a 401 trip would cost only about #pct(
   1 - (O.h401.total_ry + opt-car(H)) / (O.h401.steps.actual + opt-car(H)),
 ) less and a Gardiner–DVP trip about #pct(
   1 - (O.gdvp.total_ry + opt-car(G)) / (O.gdvp.steps.actual + opt-car(G)),
@@ -230,7 +230,7 @@ pay for each road in full.
 
 The low-cost examples are real, but they depend on conditions Toronto does not currently meet.
 Low-cost metro builders have in-house engineering staff, standardized shallow stations,
-design-bid-build contracts with itemized prices and fast approvals @transitcosts-final-report
+design-bid-build contracts with itemized prices, and fast approvals @transitcosts-final-report
 @uoft-transit-costs-canada-2025. The low road upkeep assumes maintenance is never deferred, and
 congestion pricing needs provincial permission that was refused in 2017. Some levers are within
 reach. Line 1 already has automatic train control, Line 2 is getting it, and the 407 shows that

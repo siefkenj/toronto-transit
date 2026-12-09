@@ -33,14 +33,14 @@
     L1.net_public_ry.hist / H.ry.total_hist,
     L.net_public_ry.hist / H.ry.total_hist,
   ) times as much in public money once fares are taken off. The TTC's costs include the trains,
-  electricity and drivers, while 401 users buy and run their own cars. Once car costs and a parking
+  electricity, and drivers, while 401 users buy and run their own cars. Once car costs and a parking
   space at the destination are added, a 401 trip costs #ptrip(
     H.ry.total_hist + H.private_ry.marginal + H.parking.ry,
   )–#ptrip(H.ry.total_hist + H.private_ry.full + H.parking.ry), more than the subways' #ptrip(
     sub-lo + L.parking.ry,
   )–#ptrip(sub-hi + L.parking.ry) (@headline). Parking alone costs #cad(H.parking.trip, dec: 2) a
   trip, #pct(H.parking.trip / L.per_trip_hist) of the full cost of a Line 2 trip, and is mostly paid
-  by employers, landlords and shops rather than the driver.
+  by employers, landlords, and shops rather than the driver.
 + *Line 1 and Line 2 cost almost the same per trip* (#ptrip(L1.ry.total_hist) and #ptrip(
     L.ry.total_hist,
   )). Line 1 is longer and older and includes the 2017 extension to Vaughan (\$3.2 B then, about
@@ -55,7 +55,7 @@
   )%, Ontario #span(share(L1, "prov") * 100, share(L, "prov") * 100)% and Ottawa #span(
     share(L1, "fed") * 100,
     share(L, "fed") * 100,
-  )% (@fig-payers).
+  )%.
 + *Ontario pays almost all of the 401’s cost, and Ottawa pays none of it.* Drivers pay #ptrip(
     H.tax_ry.car_prov + H.tax_ry.car_fed,
   ) per trip in car-specific taxes, about #pct(
@@ -78,10 +78,10 @@
   the road is a small part of the trip's cost, and the car and parking would not get any cheaper.
   Tolls of 3–7¢/km would then pay for each road in full.
 + *Transparency runs in opposite directions.* The TTC publishes detailed finances, including fares,
-  subsidies and every capital funding source, but mostly for the agency as a whole, rarely by line.
+  subsidies, and every capital funding source, but mostly for the agency as a whole, rarely by line.
   MTO publishes excellent traffic counts and provincewide budgets, but no cost for this stretch of
   the 401 beyond individual tender notices. The City is the most open of the three, having published
-  the Gardiner–DVP's capital budget, rehabilitation contracts and a full-cost tolling study
+  the Gardiner–DVP's capital budget, rehabilitation contracts, and a full-cost tolling study
   (@transparency).
 + *The 401 numbers are much less certain than the others, but the ranking is not.* When each
   estimating method is tested against published values (@backtest), the likely range for a 401 trip

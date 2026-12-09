@@ -141,23 +141,23 @@ passenger-km* on a historical basis, and #cad(L1.per_trip_repl, dec: 2) and #cad
 - *Fares* come to #cad(L1.annual_M.fares) M a year, or #cad(L1.fare_per_trip, dec: 2) per boarding,
   allocated by Line 1’s #pct(L1.share_of_all_boardings) share of all TTC boardings. This uses 2024’s
   fares scaled to #UY.year ridership (@usage-year) and the systemwide average fare, which is spread
-  across every bus, streetcar and subway leg of a trip (@fare-allocation). An adult paying full fare
+  across every bus, streetcar, and subway leg of a trip (@fare-allocation). An adult paying full fare
   pays more than this per trip.
 - *The operating subsidy* of #cad(L1.annual_M.opex - L1.annual_M.fares) M is split using
   the TTC's 2024 actual non-fare funding @ttc-2024-yearend-254429. The TTC's own non-fare revenue
-  (advertising, station concessions and cost recoveries, less the commuter lots', which are counted
+  (advertising, station concessions, and cost recoveries, less the commuter lots', which are counted
   separately) is allocated by boardings, as fares are: #cad(L1.pay_detail_M.op_ancillary) M. Of the
   rest, the City pays #pct(L1.op_share.city), the provincial gas tax #pct(L1.op_share.prov_pgt), the
   provincial "New Deal" #pct(L1.op_share.prov_new_deal) and TTC reserves #pct(L1.op_share.reserve).
 - *Renewal* is split by the TTC's 2024–2033 capital funding table, with the City paying 64.8%,
-  Canada 21.2%, Ontario 11.6% and others 2.4% @ttc-2024-budget-capital-plan. The trains are split as
+  Canada 21.2%, Ontario 11.6%, and others 2.4% @ttc-2024-budget-capital-plan. The trains are split as
   the 2010 Toronto Rocket order was (Canada #fmt(92.3 / 236.7 * 100)%, Ontario #fmt(
     83.7 / 236.7 * 100,
   )%, City #fmt(60.7 / 236.7 * 100)%) @canada-toronto-rocket-2010. Metrolinx (provincial) paid \$424
   M of the \$562 M signalling cost @wiki-line1.
 - *Original construction* is split by who paid for each section. Overall, riders paid #fmt(
     L1.hist_payers_share.riders,
-  )%, municipalities #fmt(L1.hist_payers_share.city)%, Ontario #fmt(L1.hist_payers_share.prov)% and
+  )%, municipalities #fmt(L1.hist_payers_share.city)%, Ontario #fmt(L1.hist_payers_share.prov)%, and
   Canada #fmt(L1.hist_payers_share.fed)%.
 
 #table(
@@ -372,7 +372,7 @@ passenger-km* on a historical basis, and #cad(L.per_trip_repl, dec: 2) and #cad(
 
 === Who Pays, and From Which Pool of Money <l2-pay>
 
-Fares, the operating subsidy and renewal are split as for Line 1 (@l1-pay), except for the new
+Fares, the operating subsidy, and renewal are split as for Line 1 (@l1-pay), except for the new
 trains, which the three governments split equally @cbc-line2-trains. Line 2’s fares come to #cad(
   L.annual_M.fares,
 ) M a year, or #cad(L.fare_per_trip, dec: 2) per boarding, allocated by its #pct(
@@ -1061,7 +1061,7 @@ estimate), are included in maintenance and construction, but the City roads that
   - *From fall 2027:* Ontario will own both roads and pay for them from its general revenue, like
     the 401. The City has reallocated the roughly \$1.9 B it no longer has to spend, including \$500
     M for TTC base-system improvements @toronto-247388-upload-reallocation @ctv-upload-fall-2027.
-  - *Transparency:* the City published the capital plan, the rehabilitation contracts and the
+  - *Transparency:* the City published the capital plan, the rehabilitation contracts, and the
     tolling study, so this corridor's costs are better documented than the 401’s. It is not yet
     known whether MTO will keep reporting them at that level after the upload.
 ]
@@ -1069,10 +1069,10 @@ estimate), are included in maintenance and construction, but the City roads that
 == GTA Transportation Money <gta-data>
 
 The municipal figures in @fig-gta-flows come from the Financial Information Returns that
-municipalities file with the Province (schedules 40, 51, 12 and 10) @fir2024. They are operating
+municipalities file with the Province (schedules 40, 51, 12, and 10) @fir2024. They are operating
 spending (expenses less amortization) plus new capital assets, for roads and transit, less user fees
 and grants from other municipalities, and split by the grants received from Ontario and Canada. The
-GTA is the City of Toronto and the regions of Durham, Halton, Peel and York with their lower-tier
+GTA is the City of Toronto and the regions of Durham, Halton, Peel, and York with their lower-tier
 municipalities. Toronto puts all of its Canada Community-Building Fund money into the TTC.
 Elsewhere, half is assumed to go to roads (#g("D")).
 - *Metrolinx* #g("A"): #bn(GF.parts.metrolinx_total) in 2026 \$ (\$9.0 B as reported) from the
@@ -1113,7 +1113,7 @@ systemwide cost by vehicle-km, assuming 1.15 people per car, pricing a road per 
 is tested by running it on cases where the answer is published and comparing the two. The cases come
 from Toronto and the rest of Canada where possible. Where neither has a published answer, the cases
 come from 2024 data from US transit agencies @ntd-2024 and US highways @fhwa-vm1-2024, German,
-Austrian and Swiss motorway accounts, and a world sample of cost overruns on 258 projects
+Austrian, and Swiss motorway accounts, and a world sample of cost overruns on 258 projects
 @flyvbjerg-2013-policy-planning.
 
 #block(breakable: false, callout([How to Read the Tests], color: luma(70))[
@@ -1219,7 +1219,7 @@ Austrian and Swiss motorway accounts, and a world sample of cost overruns on 258
     beyond ÷8 or ×8 are drawn at the edge. See @bt-cases for the cases.
 
     Sources: each case's published outcome (@bt-cases), including the US National Transit Database
-    @ntd-2024, US highway statistics @fhwa-vm1-2024 and the TTC's capital spending
+    @ntd-2024, US highway statistics @fhwa-vm1-2024, and the TTC's capital spending
     @ttc-2024-yearend-254429.],
 ) <fig-backtest>
 
@@ -1586,11 +1586,15 @@ listed above (@bt-findings), and it cannot test the costs left out of every corr
 
 === How the Uncertainty Ranges Are Built <whiskers>
 
-The uncertainty ranges (whiskers) in @fig-glance and @fig-glance2 are built as follows.
+The uncertainty ranges (whiskers) in @fig-glance, @fig-cost, and @fig-trip-time are built as follows.
 
-/ Trips, distance, CO#sub[2] and costs: 80% ranges from simulations that give every input its
+/ Trips, distance, CO#sub[2], and costs: 80% ranges from simulations that give every input its
   back-tested error (@bt-totals). Trips per day take the range of the trips per year, as a share of
   their value.
+/ Parking: A driver's parking space is drawn from what its cost is built from: where drivers park,
+  what each type of space costs, the share of that cost drivers pay, and the share of spaces that
+  are the City's (@parking), each with the error of its grade. The shares are drawn so that they
+  stay between 0 and 100%.
 / Land: The measurement's own range (@glance-methods).
 / Travel times: Road times use the one travel-time test, 2016 Bluetooth times against Geotab's 2024
   Gardiner times @geotab-gardiner-follow-up, applied to both roads (@bt-cases). Subway times run
@@ -1727,11 +1731,12 @@ stress test cuts it by 40%.
             .flatten()
       ))
       .flatten(),
+    // the table's key, inside its frame so that it reads as the table's
+    table.cell(colspan: 3, stroke: (x: none, bottom: none), text(fill: luma(110))[° Outside Canada.
+      Ratio is the rule's prediction divided by the published value. Data files are in
+      `sources/backtest/` and the calculation in `data-analysis/backtest.py`.]),
   )
 }
-#text(size: 8pt, fill: luma(80))[° Outside Canada. Ratio is the rule's prediction divided by the
-  published value. Data files are in `sources/backtest/` and the calculation in
-  `data-analysis/backtest.py`.]
 
 ]
 

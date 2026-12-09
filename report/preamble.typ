@@ -6,23 +6,12 @@
 #import "layout.typ": * // the PDF's and web page's look, and the pieces the text uses
 #import "graphics/hourly-charts.typ": hourly-corridor-chart, hourly-total-chart
 #import "graphics/trip-funding-charts.typ": (
-  EXP, EXP-each, SUB, SUB-each, TF, c-direct, c-ext, c-tax, fsh, fund, fund-avg, funding-panels,
+  EXP, EXP-each, SUB, SUB-each, TF, c-direct, c-ext, c-tax, fsh, fund, fund-avg, funding-panels, funding-table,
 )
 
 
 // ---------- shared definitions (used by several sections) ----------
-#import "graphics/glance-charts.typ": co2r, glance-cost-chart, glance-pair-chart, glance-use-chart
-// the captions of @fig-glance (use) and @fig-glance2 (cost and time), which share their first sentence
-// Subway fares, as the charts that show them count them (@fare-allocation).
-#let fare-note = [Subway fares are the TTC's average revenue per boarding, #cad(
-    FA.per_boarding,
-    dec: 2,
-  ): one fare covers a whole journey (#fmt(FA.n_boardings_per_journey, dec: 1) boardings on
-  average), and passes and discounts lower it (@fare-allocation).]
-#let gl-whiskers = [Uncertainty ranges are shown with each estimate (@whiskers).]
-#let gl-cost-caption = [#gl-whiskers Road figures are for car occupants (2024 costs in 2026 \$ at
-  #usage-adj usage, and pre-pandemic road speeds; @usage-year). Methods: costs in @totals, fares in
-  @fare-allocation, travel time in @travel-time.]
+#import "graphics/glance-charts.typ": co2r, glance-pair-chart, glance-pay-chart, glance-time-chart, glance-use-chart
 #import "graphics/gta-flows-chart.typ": gta-flows-chart
 
 // ---------- the report's title, names and date: written once here, used by the PDF and the web page ----------
@@ -44,7 +33,7 @@
 #let doc-full-title = doc-title + ": " + doc-subtitle-text // the PDF's metadata and the browser tab
 #let doc-short-title = "Subways vs. Expressways" // the PDF's page header and the web page's top bar
 // The abstract: the report's main finding, from the averaged subway and expressway rider-years of @fig-trip-funding
-// and @fig-trip-funding-road (trip-funding-charts.typ, SUB and EXP; historical basis, car ownership left out),
+// and @fig-trip-funding-road (trip-funding-charts.typ, SUB and EXP; historical basis, owning a car left out),
 // counted by journey: a ride on both subway lines or both expressways counts once (@journeys, central factors).
 #let doc-abstract = [This report compares the direct costs (fares, etc.) and indirect costs (taxes,
   government-funded construction, etc.) of commuting via Toronto's Line 1 and Line 2 subway or via
@@ -53,7 +42,7 @@
   #fmt(
     L1.route_km + L.route_km,
   ) km of subway), though the average expressway trip is longer (#fmt(exp-trip-km, dec: 1) km,
-  against #fmt(sub-trip-km, dec: 1) km on the subway). When excluding the cost of car ownership
+  against #fmt(sub-trip-km, dec: 1) km on the subway). When excluding the cost of owning a car
   (purchase, financing, and insurance), commuting by expressway has a similar all-in cost compared
   with commuting by subway: #cad(
     EXP.allin / RY,

@@ -58,7 +58,7 @@ quantified in this report or because they are not caused by the commute.
       CL.gdvp.per_trip.insurers.at(1) * 100,
     )–#fmt(
       CL.h401.per_trip.insurers.at(1) * 100,
-    )¢ per trip, are inside the insurance premium, counted with owning the car (@collisions).
+    )¢ per trip, are inside the insurance premium, counted with owning a car (@collisions).
     Property damage and lost work are not costed],
 
   [Emissions, noise, air quality],

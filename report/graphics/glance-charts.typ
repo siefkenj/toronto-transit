@@ -1,10 +1,11 @@
-// Three figures of the report, and the tiles they are made of: in "Usage", use and footprint of the subways and the
-// expressways together (@fig-glance-pair) and of the four corridors (@fig-glance); in "Commuter Costs", cost and time
-// (@fig-glance2). The report imports glance-pair-chart(), glance-use-chart() and glance-cost-chart() and adds the
-// captions; compiling this file on its own shows all three, for editing:
+// Figures of the report, and the tiles they are made of: in "Usage", use and footprint of the subways and the
+// expressways together (@fig-glance-pair) and of the four corridors (@fig-glance), and time per trip (@fig-trip-time);
+// in "Commuter Costs", cost per trip and who pays it, the same two ways (@fig-cost-pair, @fig-cost). The report imports
+// glance-pair-chart(), glance-use-chart(), glance-time-chart() and glance-pay-chart() and adds the captions; compiling this file on its own shows them all, for editing:
 //   typst compile --root . --ignore-system-fonts --font-path report/fonts report/graphics/glance-charts.typ
 // (or open it in the Tinymist preview). Reads data-analysis/output/ (run data-analysis/run_all.py).
 #import "../lib.typ": *
+#import "trip-funding-charts.typ": EXP, SUB, c-direct, c-ext, c-tax, fund
 #let d = output("model")
 #let L1 = d.l1
 #let L = d.l2
@@ -42,6 +43,7 @@
   lo2: none,
   hi2: none,
   ext-dash: "dashed",
+  dash2: "dotted", // the second whisker's line
   u: none,
 ) = {
   let x(t) = t / vmax * w
@@ -63,16 +65,21 @@
   )
   let val = text(weight: "semibold")[≈#lab]
   let end = x(calc.max(v, if ext != none { ext } else { v }))
-  let below = has-w and fits // whisker under the bar, ends labelled; else on the bar
-  if has-w and not fits { end = calc.max(end, x(hi)) }
+  // whisker under the bar, ends labelled; on the bar only when it is too short to read there (a sliver, which no labels
+  // fit around), with the range in brackets
+  let tiny = has-w and x(hi) - x(lo) < 6pt
+  let below = has-w and (fits or not tiny)
+  if has-w and not below { end = calc.max(end, x(hi)) }
   if below { wy = bh + 3.5pt } else { wy = bh / 2 }
   let wy2 = wy + 6.5pt
   // A labelled whisker under the bar, in the bar's colour (so it is clear which bar it belongs to), with its two
-  // ends' values beside the caps.
+  // ends' values beside the caps. Where the low end's value does not fit left of its cap, both ends' go after the high
+  // cap ("lo–hi"); the "(uncertainty)" tag is left out where it would run into them.
   let under(lo, hi, y, dash, tag: true) = {
     let st = (paint: c, thickness: 0.7pt, dash: dash)
     let ll = small(f(lo))
-    let hl = small(f(hi))
+    let lo-left = x(lo) - 1.5pt - measure(ll).width >= 0pt
+    let rl = if lo-left { small(f(hi)) } else { small[#f(lo)–#f(hi)] }
     place(dx: x(lo), dy: y, line(length: x(hi) - x(lo), stroke: st))
     for t in (lo, hi) {
       place(dx: x(t), dy: y - 2pt, line(angle: 90deg, length: 4pt, stroke: (
@@ -80,9 +87,16 @@
         thickness: 0.7pt,
       )))
     }
-    place(dx: x(lo) - 1.5pt - measure(ll).width, dy: y - 3pt, box(height: 6pt, align(horizon, ll)))
-    place(dx: x(hi) + 1.5pt, dy: y - 3pt, box(height: 6pt, align(horizon, hl)))
-    if tag { place(dx: W - uw, dy: y - 3pt, box(height: 6pt, align(horizon, ulab))) }
+    if lo-left {
+      place(dx: x(lo) - 1.5pt - measure(ll).width, dy: y - 3pt, box(height: 6pt, align(
+        horizon,
+        ll,
+      )))
+    }
+    place(dx: x(hi) + 1.5pt, dy: y - 3pt, box(height: 6pt, align(horizon, rl)))
+    if tag and x(hi) + 1.5pt + measure(rl).width + 4pt + uw <= W {
+      place(dx: W - uw, dy: y - 3pt, box(height: 6pt, align(horizon, ulab)))
+    }
   }
   box(
     width: W,
@@ -105,7 +119,7 @@
       let iw = measure(inline).width
       let level = end + 3pt + measure(val).width + 4pt + iw <= W
       place(dx: end + 3pt, box(height: bh, align(horizon, val)))
-      if has-w and not fits {
+      if has-w and not below {
         place(
           dx: W - iw,
           dy: if level { 0pt } else { bh + 0.5pt },
@@ -123,8 +137,8 @@
           place(dx: x(t), dy: wy - 2.5pt, line(angle: 90deg, length: 5pt, stroke: ink))
         }
       }
-      // the second whisker (a capacity's range) is tagged only when the row has no other
-      if has-w2 { under(lo2, hi2, wy2, "dotted", tag: not has-w) }
+      // the second whisker (a capacity's range, or the dashed extension's) is tagged only when the row has no other
+      if has-w2 { under(lo2, hi2, wy2, dash2, tag: not has-w) }
     },
   )
 }
@@ -214,6 +228,7 @@
             lo2: r.at("lo2", default: none),
             hi2: r.at("hi2", default: none),
             ext-dash: r.at("dash", default: "dashed"),
+            dash2: r.at("dash2", default: "dotted"),
             u: u,
           ),
         ))
@@ -275,11 +290,16 @@
 // section(..) takes tile's arguments. The box spans two rows of the tile grid (tilegrid in lib.typ) and is as tall as
 // its content.
 #let section(..args) = args
-#let stacked(..secs) = grid.cell(rowspan: 2, tile-box(secs.pos().map(s => tile-content(..s)).join({
-  v(5pt)
-  line(length: 100%, stroke: 0.5pt + luma(200))
-  v(5pt)
-})))
+#let stacked(..secs) = grid.cell(rowspan: 2, tile-box(
+  secs
+    .pos()
+    .map(s => tile-content(..s))
+    .join({
+      v(5pt)
+      line(length: 100%, stroke: 0.5pt + luma(200))
+      v(5pt)
+    }),
+))
 
 // ---------- the four corridors' rows
 #let l1r = (name: "Line 1", c: l1c)
@@ -295,42 +315,153 @@
 // has a footnote), and one column per bar: the bar's value and its range (the chart's whisker)
 // where it has one, as one percentage of the value: ±, its larger side (so ± covers the whole range; many ranges are
 // lopsided), in grey after the value (in red from ±30%). The footnotes follow, once each, then a key to the red.
-#let wide-col = rgb("#b3261e")
-#let glance-table(secs, header, columns: auto) = {
+// A panel (section) may also carry row-fill and row-ink (table only: tile() takes neither): its row filled in that colour,
+// bold, as the rows of the @fig-trip-funding tables (trip-funding-charts.typ funding-table()). On a dark fill the ranges
+// are white, or a light pink where wide; on a light one, grey or red as on a plain row. A table with any filled row
+// has its rows touching, only the header ruled, and on the web page is built as HTML (whose export drops table fills).
+#let glance-table(secs, header, columns: auto, key: auto) = {
   let n = secs.first().pos().at(2).len() + 1
+  let pink = rgb("#ffd6d6")
+  // a row: its name, fill (none: plain), ink, and per bar the value and its range (none: no range) with the range's ink
   let row(s) = {
     let (title, _, rows) = s.pos()
     let a = s.named()
+    let fill = a.at("row-fill", default: none)
+    let dark = fill != none and a.at("row-dark", default: true)
     let mark = if a.at("foot", default: none) != none { super[\*] }
     // a unit too long for the cells goes after the title instead, and the values are given bare
     let tu = a.at("table-unit", default: none)
     let f = a.at("f", default: x => fmt(x))
     (
-      if tu == none [#title#mark] else [#title (#tu)#mark],
-      ..rows.map(r => {
+      name: if tu == none [#title#mark] else [#title (#tu)#mark],
+      fill: fill,
+      ink: a.at("row-ink", default: if fill == none { black } else { white }),
+      bold: a.at("row-bold", default: fill != none),
+      gap: a.at("gap-before", default: false), // a blank band before the row, setting it apart
+      vals: rows.map(r => {
         let (lo, hi) = (r.at("lo", default: none), r.at("hi", default: none))
         let lab = if tu == none { r.lab } else { f(r.v) }
-        if lo == none or hi == none or lo == hi { [#lab] } else {
-          let p = calc.round(calc.max(r.v - lo, hi - r.v) / r.v * 100)
-          // the wide ranges (±30% or more) stand out
-          if p >= 30 [#lab #text(fill: wide-col)[±#p%]] else [#lab #text(fill: luma(120))[±#p%]]
+        if lo == none or hi == none or lo == hi { return (lab, none, none) }
+        let (p, as-range) = unc-pct(r.v, lo, hi)
+        // the wide ranges (±30% or more) stand out; the wide and lopsided ones are given as the range itself
+        let ink = if p >= 30 { if dark { pink } else { wide-col } } else {
+          if dark { white } else { luma(120) }
         }
+        let u = a.at("u", default: none)
+        (lab, if as-range [#f(lo)–#f(hi)#u] else [±#p%], ink)
       }),
     )
   }
+  let rs = secs.map(row)
+  let painted = rs.any(r => r.fill != none)
   let foots = secs.map(s => s.named().at("foot", default: none)).filter(x => x != none).dedup()
-  // kept on one page: a short table split across two reads badly
-  block(breakable: false, std.table(
-    columns: columns,
-    align: (left,) + (right,) * (n - 1),
-    std.table.header(..header),
-    ..secs.map(row).flatten(),
-    ..(..foots, [#text(fill: wide-col)[Red]: a large possible error, ±30% or more.]).map(ft => std.table.cell(
-      colspan: n,
-      stroke: none,
-      text(size: 7.5pt, fill: luma(110), ft),
-    )),
-  ))
+  // key: the key to the uncertainties (auto: what the red means)
+  let keys = (
+    ..foots,
+    if key == auto [#text(fill: wide-col)[Red]: a large possible error, ±30% or more, given as a
+      range where it is lopsided.] else { key },
+  )
+  let bold(r, body) = if r.bold { strong(body) } else { body }
+  // each value and its uncertainty in two columns, the values right-aligned in tabular figures so that their decimal
+  // points line up, each pair under one heading (as the @fig-trip-funding tables). Both as wide as their widest entry,
+  // so that none wraps; the names take the rest (columns, the callers' widths for the panels' columns, is not used).
+  // A wider gap after each uncertainty keeps it apart from the next corridor's value.
+  let m = 2 * n - 1
+  let cols = (1fr,) + (auto, auto) * (n - 1)
+  let unc(pm, pm-ink) = if pm == none { [] } else { text(size: 0.85em, fill: pm-ink, pm) }
+  context if target() == "html" {
+    let css(c) = c.to-hex()
+    // (a painted table's cells unruled, so that its rows touch as in the PDF; a plain one keeps the page's rules)
+    let td(body, style: "", ..attrs) = html.elem(
+      "td",
+      attrs: (
+        style: "vertical-align: baseline; " + (if painted { "border: none; " } else { "" }) + style,
+        ..attrs.named(),
+      ),
+      body,
+    )
+    html.elem("table", {
+      html.elem("thead", html.elem("tr", {
+        let rule = "border-bottom: 1.5px solid #000; "
+        html.elem("th", attrs: (style: rule), header.first())
+        for h in header.slice(1) {
+          html.elem("th", attrs: (colspan: "2", style: rule + "text-align: center"), h)
+        }
+      }))
+      html.elem("tbody", {
+        for r in rs {
+          if r.gap {
+            html.elem("tr", td(
+              colspan: str(m),
+              style: "height: 0.6rem; padding: 0; border: none",
+              [],
+            ))
+          }
+          // (the whole row painted, its rule in its own colour, so that the rows touch as in the PDF)
+          let paint = if r.fill == none { "" } else {
+            let c = css(r.fill)
+            "background: " + c + "; color: " + css(r.ink) + "; border: 1px solid " + c + "; "
+          }
+          html.elem("tr", {
+            td(style: paint, bold(r, r.name))
+            for (lab, pm, pm-ink) in r.vals {
+              td(
+                style: paint
+                  + "text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums",
+                bold(r, lab),
+              )
+              td(
+                style: paint
+                  + "white-space: nowrap; font-size: 0.85em"
+                  + if pm-ink != none { "; color: " + css(pm-ink) } else { "" },
+                if pm == none { [] } else { pm },
+              )
+            }
+          })
+        }
+        for k in keys {
+          html.elem("tr", td(colspan: str(m), style: "font-size: 0.8em; color: #6e6e6e", k))
+        }
+      })
+    })
+  } else {
+    set text(number-width: "tabular")
+    // every cell of a filled row outlined in its own fill (but for its top, which the row above, or the header's rule,
+    // draws), so that no viewer shows a hairline seam between neighbouring cells
+    let seal(fill) = if fill == none { none } else { (x: 0.6pt + fill, bottom: 0.6pt + fill) }
+    let cell(r, body, ..a) = std.table.cell(fill: r.fill, stroke: seal(r.fill), ..a, text(
+      fill: r.ink,
+      body,
+    ))
+    // kept on one page: a short table split across two reads badly
+    block(breakable: false, std.table(
+      columns: cols,
+      align: (left,) + (right, left) * (n - 1),
+      ..if painted { (stroke: (x, y) => if y == 0 { (bottom: 0.8pt) }) },
+      std.table.header(
+        header.first(),
+        ..header.slice(1).map(h => std.table.cell(colspan: 2, align: center, h)),
+      ),
+      ..rs
+        .map(r => (
+          ..if r.gap { (std.table.cell(colspan: m, inset: 0pt, stroke: none, v(6pt)),) },
+          cell(r, bold(r, r.name)),
+          ..r
+            .vals
+            .map(((lab, pm, pm-ink)) => (
+              cell(r, bold(r, lab), inset: (left: 12pt, right: 3pt, y: 4pt)),
+              cell(r, unc(pm, pm-ink), inset: (left: 3pt, right: 5pt, y: 4pt)),
+            ))
+            .flatten(),
+        ))
+        .flatten(),
+      ..keys.map(ft => std.table.cell(colspan: m, stroke: none, text(
+        size: 7.5pt,
+        fill: luma(110),
+        ft,
+      ))),
+    ))
+  }
 }
 
 // Use and environmental footprint of the four corridors (@fig-glance).
@@ -356,11 +487,15 @@
     day: section(
       [Trips per weekday],
       [Millions of one-way trips on an average weekday],
-      (("l1", l1r, L1.boardings_M), ("l2", l2r, L.boardings_M), ("h401", hr, H.car_trips_M), ("gdvp", gr, G.car_trips_M))
-        .map(((k, r, y)) => {
-          let v = TR.at(k).day / 1e6
-          (..r, v: v, ..day-rng(k, y, v), lab: fmt(v, dec: 2) + " M")
-        }),
+      (
+        ("l1", l1r, L1.boardings_M),
+        ("l2", l2r, L.boardings_M),
+        ("h401", hr, H.car_trips_M),
+        ("gdvp", gr, G.car_trips_M),
+      ).map(((k, r, y)) => {
+        let v = TR.at(k).day / 1e6
+        (..r, v: v, ..day-rng(k, y, v), lab: fmt(v, dec: 2) + " M")
+      }),
       f: x => fmt(x, dec: 2),
       u: " M",
     ),
@@ -372,7 +507,13 @@
       table-unit: [trips/hour],
       (("l1", l1r), ("l2", l2r), ("h401", hr), ("gdvp", gr)).map(((k, r)) => {
         let x = TR.at(k)
-        (..r, v: x.peak, lo: x.peak_range.at(0), hi: x.peak_range.at(1), lab: r100(x.peak) + " trips/hour")
+        (
+          ..r,
+          v: x.peak,
+          lo: x.peak_range.at(0),
+          hi: x.peak_range.at(1),
+          lab: r100(x.peak) + " trips/hour",
+        )
       }),
       f: x => r100(x),
     ),
@@ -511,7 +652,10 @@
       ).map(((r, x, pkm, k)) => {
         // roads: the car occupants' share of the land (as their share of the cost; trucks' left out)
         let cs = x.at("car_cost_share", default: 1.0)
-        let q = land-pkm(x.land_km2 * cs, (lo: ltot(x).lo * cs, hi: ltot(x).hi * cs), pkm, urng(k, "pkm_B"))
+        let q = land-pkm(x.land_km2 * cs, (lo: ltot(x).lo * cs, hi: ltot(x).hi * cs), pkm, urng(
+          k,
+          "pkm_B",
+        ))
         (..r, ..q, lab: sig(q.v) + " cm²")
       }),
       // note: [Roads: the car occupants' share of the road's land over their passenger-km.],
@@ -559,8 +703,6 @@
     let r(i) = xs.map(x => x.land_km2_per_km_range.at(i) * x.land_km2 / x.land_km2_per_km).sum()
     (lo: r(0), hi: r(1))
   }
-  // Each tile's note: the larger of the two as a percentage more than the smaller (always positive), so the
-  // sentence follows the data in every usage year. say(big, small, p) writes it, with "subway" or "expressway".
   let sw-lpk = land-pkm(sw.land, land-rng((L1, L)), sw.pkm, urng("subways", "pkm_B"))
   // roads: the car occupants' share of the land, as for each corridor
   let ex-car-land = H.land_km2 * H.car_cost_share + G.land_km2 * G.car_cost_share
@@ -573,18 +715,6 @@
   )
   let sw = (..sw, lpk: sw-lpk.v, day: TR.subways.day / 1e6)
   let ex = (..ex, lpk: ex-lpk.v, day: TR.expressways.day / 1e6)
-  // how much more, in words: "21%" below twice as much, "about 55 times" from there (as the style guide asks)
-  let more-by(r) = if r < 2 { fmt((r - 1) * 100) + "%" } else {
-    "about " + (if r < 10 { fmt(r, dec: 1) } else { sig(r) }) + " times"
-  }
-  let compare(q, say) = {
-    let (big, small, r) = if sw.at(q) >= ex.at(q) {
-      ("subway", "expressway", sw.at(q) / ex.at(q))
-    } else {
-      ("expressway", "subway", ex.at(q) / sw.at(q))
-    }
-    say(big, small, more-by(r))
-  }
   // Peak trips per hour: the highest point of the two corridors' curve added hour by hour (@fig-hourly-total; trips.py),
   // with its range; and, for the table, the corridors' maximum capacities at their busiest points, both directions,
   // added.
@@ -598,12 +728,10 @@
     cap-hi: ks.map(k => HRG.at(k).capacity_both_range.at(1)).sum(),
   )
   let pk = (sw: both(TR.subways, ("l1", "l2")), ex: both(TR.expressways, ("h401", "g427")))
-  let users(m) = if m == "subway" [subway riders] else [expressway users]
-  let Users(m) = if m == "subway" [Subway riders] else [Expressway users]
-  let an(m) = if m == "subway" [a] else [an]
-  let An(m) = if m == "subway" [A] else [An]
   // by column, so that Distance travelled comes right after Trips per year and peak use (on a phone too)
   // the panels, each once: the chart arranges them, the table (glance-table) lists them
+  // REVIEW on re-run: the notes' directions. As of this writing the expressways have more trips (per year and per
+  // weekday), passenger-km, trip length, CO2 and land, and the subways the higher peak.
   let secs = (
     trips: psection(
       [Trips per year],
@@ -612,9 +740,8 @@
         (..sr, v: sw.trips, ..urng("subways", "trips_M", k: PB), lab: fmt(sw.trips) + " M"),
         (..er, v: ex.trips, ..urng("expressways", "trips_M", k: EB), lab: fmt(ex.trips) + " M"),
       ),
-      note: compare("trips", (b, s, p) => [#Users(b) make #p more one-way trips than #users(
-          s,
-        ).]),
+      note: [Expressway users make #pct(ex.trips / sw.trips - 1) more one-way trips than subway
+        riders.],
       u: " M",
     ),
     // one-way trips on an average weekday, as @fig-hourly-total adds them up hour by hour
@@ -623,10 +750,15 @@
       [Millions of one-way trips on an average weekday],
       (
         (..sr, v: sw.day, ..day-rng("subways", sw.rides, sw.day), lab: fmt(sw.day, dec: 2) + " M"),
-        (..er, v: ex.day, ..day-rng("expressways", ex.rides, ex.day), lab: fmt(ex.day, dec: 2) + " M"),
+        (
+          ..er,
+          v: ex.day,
+          ..day-rng("expressways", ex.rides, ex.day),
+          lab: fmt(ex.day, dec: 2) + " M",
+        ),
       ),
-      note: compare("day", (b, s, p) => [On an average weekday, #users(b) make #p more one-way trips than
-        #users(s).]),
+      note: [On an average weekday, expressway users make #pct(ex.day / sw.day - 1) more one-way
+        trips than subway riders.],
       f: x => fmt(x, dec: 2),
       u: " M",
     ),
@@ -634,7 +766,8 @@
     // them one by one)
     peak: psection(
       [Peak trips per hour],
-      [One-way trips per hour (both directions combined) at the busiest time of an average weekday.],
+      [One-way trips per hour (both directions combined) at the busiest time of an average
+        weekday.],
       table-unit: [trips/hour],
       ((sr, pk.sw), (er, pk.ex)).map(((r, x)) => (
         ..r,
@@ -643,17 +776,8 @@
         hi: x.hi,
         lab: r100(x.use) + " trips/hour",
       )),
-      // the busier of the two as a percentage more than the other, as compare() writes the other notes
-      note: {
-        let (b, o, r) = if pk.sw.use >= pk.ex.use {
-          ("subway", "expressway", pk.sw.use / pk.ex.use)
-        } else {
-          ("expressway", "subway", pk.ex.use / pk.sw.use)
-        }
-        let p = (r - 1) * 100
-        [At its busiest, the #b carries #more-by(r) more trips an hour than
-          the #o at its busiest.]
-      },
+      note: [At its busiest, the subway carries #pct(pk.sw.use / pk.ex.use - 1) more trips an hour
+        than the expressway at its busiest.],
       f: x => r100(x),
     ),
     // table only, as in @fig-glance's: the two corridors' capacities at their busiest points, both directions, added
@@ -677,9 +801,8 @@
         (..sr, v: sw.pkm, ..urng("subways", "pkm_B"), lab: fmt(sw.pkm, dec: 2) + " B"),
         (..er, v: ex.pkm, ..urng("expressways", "pkm_B"), lab: fmt(ex.pkm, dec: 2) + " B"),
       ),
-      note: compare("pkm", (b, s, p) => [#Users(b) travel #p more passenger-km than #users(
-          s,
-        ).]),
+      note: [Expressway users travel about #fmt(ex.pkm / sw.pkm, dec: 1) times more passenger-km
+        than subway riders.],
       f: x => fmt(x, dec: 2),
       u: " B",
     ),
@@ -687,11 +810,22 @@
       [Average trip],
       [km per one-way trip],
       (
-        (..sr, v: sw.trip, ..urng("subways", "trip_km", k: 1 / PB), lab: fmt(sw.trip, dec: 1) + " km"),
-        (..er, v: ex.trip, ..urng("expressways", "trip_km", k: 1 / EB), lab: fmt(ex.trip, dec: 1) + " km"),
+        (
+          ..sr,
+          v: sw.trip,
+          ..urng("subways", "trip_km", k: 1 / PB),
+          lab: fmt(sw.trip, dec: 1) + " km",
+        ),
+        (
+          ..er,
+          v: ex.trip,
+          ..urng("expressways", "trip_km", k: 1 / EB),
+          lab: fmt(ex.trip, dec: 1) + " km",
+        ),
       ),
-      note: compare("trip", (b, s, p) => [#An(b) #b trip is #p longer than #an(s) #s trip, though
-        trip length is estimated and only includes the portion of the journey spent on the subway or expressway.]),
+      note: [An expressway trip is #pct(ex.trip / sw.trip - 1) longer than a subway trip, though
+        trip length is estimated and only includes the portion of the journey spent on the subway or
+        expressway.],
       f: x => fmt(x, dec: 1),
       u: " km",
     ),
@@ -713,7 +847,8 @@
           lab: sig(ex.co2 / 1000) + " M kg",
         ),
       ),
-      note: compare("co2", (b, s, p) => [The #b emits #p more CO#sub[2] than the #s.]),
+      note: [The expressway emits about #sig(ex.co2 / sw.co2) times more CO#sub[2] than the
+        subway.],
       f: x => sig(x),
       u: " M kg",
     ),
@@ -723,11 +858,15 @@
       foot: [#super[\*]Excludes emissions due to trucks and construction.],
       (
         (..sr, v: sw.co2ry, ..urng("subways", "co2_kg_ry", k: 1 / PB), lab: fmt(sw.co2ry) + " kg"),
-        (..er, v: ex.co2ry, ..urng("expressways", "co2_kg_ry", k: 1 / EB), lab: fmt(ex.co2ry) + " kg"),
+        (
+          ..er,
+          v: ex.co2ry,
+          ..urng("expressways", "co2_kg_ry", k: 1 / EB),
+          lab: fmt(ex.co2ry) + " kg",
+        ),
       ),
-      note: compare("co2ry", (b, s, p) => [#Users(b) each emit #p more CO#sub[2] than #users(
-          s,
-        ).]),
+      note: [Expressway users each emit about #sig(ex.co2ry / sw.co2ry) times more CO#sub[2] than
+        subway riders.],
       u: " kg",
     ),
     land: psection(
@@ -737,7 +876,8 @@
         (..sr, v: sw.land, ..land-rng((L1, L)), lab: fmt(sw.land, dec: 2) + " km²"),
         (..er, v: ex.land, ..land-rng((H, G)), lab: fmt(ex.land, dec: 1) + " km²"),
       ),
-      note: compare("land", (b, s, p) => [The #(b)s take up #p more land than the #(s)s.]),
+      note: [The expressways take up about #fmt(ex.land / sw.land, dec: 1) times more land than the
+        subways.],
       f: x => fmt(x, dec: 1),
       u: " km²",
     ),
@@ -748,9 +888,8 @@
         (..sr, ..sw-lpk, lab: sig(sw-lpk.v) + " cm²"),
         (..er, ..ex-lpk, lab: sig(ex-lpk.v) + " cm²"),
       ),
-      note: compare("lpk", (b, s, p) => [#Users(b) use #p more land per km travelled than #users(
-          s,
-        ).]),
+      note: [Expressway users use about #fmt(ex.lpk / sw.lpk, dec: 1) times more land per km
+        travelled than subway riders.],
       f: x => sig(x),
       u: " cm²",
     ),
@@ -762,106 +901,129 @@
   )
 }
 
-// Cost and travel time of the four corridors (@fig-glance2).
-#let glance-cost-chart() = {
+// Cost per trip and who pays it (@fig-cost-pair, @fig-cost), as @fig-trip-funding and @fig-trip-funding-road count it:
+// the all-in cost and its three parts, the direct cost, the indirect cost (taxes) and outside money. On the roads the
+// all-in bar has the rest of owning a car (purchase, financing, insurance) as a dashed extension, which the totals
+// leave out. pair: the subways and the expressways, a trip on both of a pair's corridors counted once (SUB, EXP); else
+// the four corridors, a trip on each (fund()). Ranges: 80%, from the simulations (backtest.py mc.breakdown). The table
+// adds owning a car as a row of its own, and gives the all-in without it.
+#let glance-pay-chart(pair: false, table: false, header: (), columns: auto) = {
+  let BD = MC.breakdown
+  let cors = if pair { ((sr, SUB, "subways"), (er, EXP, "expressways")) } else {
+    (
+      (l1r, fund("l1"), "l1"),
+      (l2r, fund("l2"), "l2"),
+      (hr, fund("h401"), "h401"),
+      (gr, fund("gdvp"), "gdvp"),
+    )
+  }
+  let money(x) = cad(x, dec: 2)
+  // one bar per corridor: amount q per trip, with its 80% range
+  let rows(q) = cors.map(((r, F, b)) => (
+    ..r,
+    v: F.at(q) / RY,
+    lo: BD.at(b).at(q).p10 / RY,
+    hi: BD.at(b).at(q).p90 / RY,
+    lab: money(F.at(q) / RY),
+  ))
+  // the rows about owning a car (table only): a dash for the subways
+  let car(q, v) = cors.map(((r, F, b)) => if F.own == 0 { (..r, v: 0, lab: "—") } else {
+    (..r, v: v(F), lo: BD.at(b).at(q).p10 / RY, hi: BD.at(b).at(q).p90 / RY, lab: money(v(F)))
+  })
+
+  if table {
+    return glance-table(
+      (
+        section([All-in cost], [], rows("allin"), f: money, row-ink: black, row-bold: true),
+        section([Direct cost], [], rows("direct"), f: money, row-fill: c-direct),
+        section([Indirect cost (taxes)], [], rows("tax"), f: money, row-fill: c-tax),
+        section([Outside money], [], rows("ext"), f: money, row-fill: c-ext),
+        section(
+          [All-in cost with owning a car],
+          [],
+          car("allin_own", F => (F.allin + F.own) / RY),
+          f: money,
+          row-ink: black,
+          row-bold: true,
+          gap-before: true,
+        ),
+        section(
+          [Owning a car],
+          [],
+          car("own", F => F.own / RY),
+          f: money,
+          row-fill: c-direct.lighten(70%),
+          row-ink: c-direct.darken(18%),
+          row-dark: false,
+        ),
+      ),
+      header,
+      columns: columns,
+      key: unc-key,
+    )
+  }
+
+  let lw = if pair { 64pt } else { 40pt }
   tilegrid(
     tile(
-      [Cost per trip],
-      [2026 \$ per one-way trip, as built · solid = public money, dashed = paid by riders and TTC
-        revenue],
-      (
-        (
-          ..l1r,
-          v: L1.net_public_trip.hist,
-          ext: L1.per_trip_hist,
-          lo: MC.l1.hist.p10 / RY,
-          hi: MC.l1.hist.p90 / RY,
-          lab: cad(L1.per_trip_hist, dec: 2),
-        ),
-        (
-          ..l2r,
-          v: L.net_public_trip.hist,
-          ext: L.per_trip_hist,
-          lo: MC.l2.hist.p10 / RY,
-          hi: MC.l2.hist.p90 / RY,
-          lab: cad(L.per_trip_hist, dec: 2),
-        ),
-        (
-          ..hr,
-          v: H.per_trip_hist,
-          lo: MC.h401.hist.p10 / RY,
-          hi: MC.h401.hist.p90 / RY,
-          lab: cad(H.per_trip_hist, dec: 2),
-        ),
-        (
-          ..gr,
-          v: G.per_trip_hist,
-          lo: MC.gdvp.hist.p10 / RY,
-          hi: MC.gdvp.hist.p90 / RY,
-          lab: cad(G.per_trip_hist, dec: 2),
-        ),
-      ),
-      note: [Total cost per one-way trip. Public money per subway trip:
-        #cad(L1.net_public_trip.hist, dec: 2) / #cad(L.net_public_trip.hist, dec: 2). Fares: #cad(
-          d.fares.per_boarding,
-          dec: 2,
-        ) a subway trip, under the adult fare, as one fare covers #fmt(
-          d.fares.n_boardings_per_journey,
-          dec: 1,
-        ) boardings and passes and discounts lower it. Drivers supply their own cars (next tile).],
-      f: x => cad(x, dec: 2),
-      gr: ("C", "C", "D", "B"),
+      [All-in cost per trip],
+      [Dashed = cost of owning a car],
+      // the roads' bars run on, dashed, to the all-in with owning a car, with that total's own range
+      rows("allin")
+        .zip(cors)
+        .map(((row, (r, F, b))) => if F.own == 0 { row } else {
+          (
+            ..row,
+            ext: (F.allin + F.own) / RY,
+            lab: money(F.allin / RY) + " (+" + money(F.own / RY) + ")",
+            lo2: BD.at(b).allin_own.p10 / RY,
+            hi2: BD.at(b).allin_own.p90 / RY,
+            dash2: "dashed",
+          )
+        }),
+      // REVIEW on re-run: the expressways' all-in is about the subways' ($4.69 against $4.51 as of this writing).
+      note: if pair [Expressway trips cost about the same as subway trips, all in. Owning a car
+        would add another #money(EXP.own / RY) to an expressway trip.],
+      f: money,
+      lw: lw,
     ),
     tile(
-      [All-in cost per trip],
-      [2026 \$ per one-way trip: total cost + own vehicle + parking at one end],
-      (
-        (
-          ..l1r,
-          v: L1.per_trip_hist + L1.parking.trip,
-          lo: MC.allin_trip.l1.lo.p10,
-          hi: MC.allin_trip.l1.lo.p90,
-          lab: cad(L1.per_trip_hist + L1.parking.trip, dec: 2),
-        ),
-        (
-          ..l2r,
-          v: L.per_trip_hist + L.parking.trip,
-          lo: MC.allin_trip.l2.lo.p10,
-          hi: MC.allin_trip.l2.lo.p90,
-          lab: cad(L.per_trip_hist + L.parking.trip, dec: 2),
-        ),
-        (
-          ..hr,
-          v: (H.ry.total_hist + H.private_ry.marginal + H.parking.ry) / RY,
-          ext: (H.ry.total_hist + H.private_ry.full + H.parking.ry) / RY,
-          lo: MC.allin_trip.h401.lo.p10,
-          hi: MC.allin_trip.h401.hi.p90,
-          lab: cad((H.ry.total_hist + H.private_ry.marginal + H.parking.ry) / RY, dec: 2)
-            + "–"
-            + cad((H.ry.total_hist + H.private_ry.full + H.parking.ry) / RY, dec: 2),
-        ),
-        (
-          ..gr,
-          v: (G.ry.total_hist + G.private_ry.marginal + G.parking.ry) / RY,
-          ext: (G.ry.total_hist + G.private_ry.full + G.parking.ry) / RY,
-          lo: MC.allin_trip.gdvp.lo.p10,
-          hi: MC.allin_trip.gdvp.hi.p90,
-          lab: cad((G.ry.total_hist + G.private_ry.marginal + G.parking.ry) / RY, dec: 2)
-            + "–"
-            + cad((G.ry.total_hist + G.private_ry.full + G.parking.ry) / RY, dec: 2),
-        ),
-      ),
-      note: [Parking: a space at the destination for drivers (#cad(H.parking.trip, dec: 2) / #cad(
-          G.parking.trip,
-          dec: 2,
-        ) a trip), TTC commuter lots for subway riders (#cad(L.parking.trip, dec: 2)). Dashed: full
-        car ownership. By Uber or Lyft: #cad(RH.l1.all.fare, dec: 2) / #cad(
-          RH.l2.all.fare,
-          dec: 2,
-        ) / #cad(RH.h401.all.fare, dec: 2) / #cad(RH.gdvp.all.fare, dec: 2) (@ridehail).],
-      f: x => cad(x, dec: 2),
-      gr: ("C", "C", "D", "D"),
+      text(fill: c-direct)[Direct cost per trip],
+      [Fares, fuel, upkeep, and parking],
+      rows("direct"),
+      // REVIEW on re-run: drivers pay more than subway riders ($2.28 against $1.72 as of this writing).
+      note: if pair [Drivers pay #pct(EXP.direct / SUB.direct - 1) more than subway riders do, out
+        of their own pocket.],
+      f: money,
+      lw: lw,
     ),
+    tile(
+      text(fill: c-tax)[Indirect cost (taxes) per trip],
+      [Taxes covering construction, renewal, and running the corridor],
+      rows("tax"),
+      // REVIEW on re-run: taxes pay more for a subway trip ($2.61 against $0.61 as of this writing).
+      note: if pair [Taxes pay about #fmt(SUB.tax / EXP.tax, dec: 1) times as much for a subway trip
+        as for an expressway trip.],
+      f: money,
+      lw: lw,
+    ),
+    tile(
+      text(fill: c-ext)[Outside money per trip],
+      [Advertising and rents, or "free" parking from employers and shops],
+      rows("ext"),
+      // REVIEW on re-run: businesses pay more for an expressway trip ($1.79 against $0.18 as of this writing).
+      note: if pair [Businesses pay about #fmt(EXP.ext / SUB.ext, dec: 1) times as much for an
+        expressway trip as for a subway trip.],
+      f: money,
+      lw: lw,
+    ),
+  )
+}
+
+// Time per trip on the four corridors (@fig-trip-time): rush hour and off-peak, the subways' riding time solid and their
+// waiting time a dashed extension.
+#let glance-time-chart() = {
+  tilegrid(
     tile(
       [Time per trip: rush hour],
       [minutes per typical trip, weekday peaks, peak direction; dashed = waiting],
@@ -893,8 +1055,12 @@
           lab: fmt(avg-peak(TM.gdvp), dec: 1) + " min",
         ),
       ),
-      note: [Trips are #fmt(L1.trip_km, dec: 1) / #fmt(L.trip_km, dec: 1) / #fmt(H.trip_km, dec: 1) / #fmt(G.trip_km, dec: 1) km. Hours per rider-year:
-        #fmt(TM.hours_ry.l1_rush) / #fmt(TM.hours_ry.l2_rush) / #fmt(
+      note: [Trips are #fmt(L1.trip_km, dec: 1) / #fmt(L.trip_km, dec: 1) / #fmt(
+          H.trip_km,
+          dec: 1,
+        ) / #fmt(G.trip_km, dec: 1) km. Hours per rider-year: #fmt(TM.hours_ry.l1_rush) / #fmt(
+          TM.hours_ry.l2_rush,
+        ) / #fmt(
           TM.hours_ry.h401_rush,
         ) / #fmt(TM.hours_ry.gdvp_rush).],
       f: x => fmt(x, dec: 1),
@@ -952,4 +1118,8 @@
 #v(24pt)
 #glance-use-chart()
 #v(24pt)
-#glance-cost-chart()
+#glance-pay-chart(pair: true)
+#v(24pt)
+#glance-pay-chart()
+#v(24pt)
+#glance-time-chart()

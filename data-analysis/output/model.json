@@ -1639,6 +1639,7 @@
     "park_from_pub": 14.933999115005737,
     "park_direct": 0.0,
     "vehicle": 0.0,
+    "general_revenue": 0.0,
     "pub_funds": 1727.0968107262652,
     "direct": 0.0,
     "allin": 1727.0968107262652,
@@ -1662,6 +1663,7 @@
     "park_from_pub": 7.689509466567632,
     "park_direct": 0.0,
     "vehicle": 0.0,
+    "general_revenue": 0.0,
     "pub_funds": 889.2813755703293,
     "direct": 0.0,
     "allin": 889.2813755703293,
@@ -1687,6 +1689,7 @@
     "park_from_pub": 14.933999115005737,
     "park_direct": 0.0,
     "vehicle": 0.0,
+    "general_revenue": 0.0,
     "pub_funds": 1726.2922681441873,
     "direct": 0.0,
     "allin": 1726.2922681441873,
@@ -1710,6 +1713,7 @@
     "park_from_pub": 5.034387363761766,
     "park_direct": 0.0,
     "vehicle": 0.0,
+    "general_revenue": 0.0,
     "pub_funds": 581.9488747774308,
     "direct": 0.0,
     "allin": 581.9488747774308,
@@ -1723,7 +1727,7 @@
   },
   "h401": {
    "ry": {
-    "taxpayers": 18.808774659111947,
+    "taxpayers": 114.48740651403692,
     "fares": 0.0,
     "park_fees_pub": 117.71122609944864,
     "fuel_taxes": 57.08845817489015,
@@ -1735,18 +1739,19 @@
     "park_from_pub": 79.1210524194138,
     "park_direct": 1129.2101326908942,
     "vehicle": 502.7273859325779,
+    "general_revenue": 95.67863185492497,
     "pub_funds": 193.60845893345072,
     "direct": 1631.9375186234718,
     "allin": 1825.5459775569225,
     "by_payer": {
-     "taxpayers": 18.808774659111947,
-     "travellers_via_pub": 174.79968427433877,
+     "taxpayers": 114.48740651403692,
+     "travellers_via_pub": 79.1210524194138,
      "travellers_direct": 747.3696068375491,
      "businesses": 884.5679117859227
     }
    },
    "annual_M": {
-    "taxpayers": 16.544208055171218,
+    "taxpayers": 100.70318281725966,
     "fares": 0.0,
     "park_fees_pub": 103.53885621544931,
     "fuel_taxes": 50.21503775296526,
@@ -1758,12 +1763,13 @@
     "park_from_pub": 69.5949192063261,
     "park_direct": 993.2538249744608,
     "vehicle": 442.199272341839,
+    "general_revenue": 84.15897476208845,
     "pub_funds": 170.29810202358576,
     "direct": 1435.4530973162996,
     "allin": 1605.7511993398853,
     "by_payer": {
-     "taxpayers": 16.544208055171218,
-     "travellers_via_pub": 153.7538939684146,
+     "taxpayers": 100.70318281725966,
+     "travellers_via_pub": 69.5949192063261,
      "travellers_direct": 657.3866981622778,
      "businesses": 778.0663991540217
     }
@@ -1771,7 +1777,7 @@
   },
   "gdvp": {
    "ry": {
-    "taxpayers": 514.2484791732917,
+    "taxpayers": 692.0237754448785,
     "fares": 0.0,
     "park_fees_pub": 353.1336782983459,
     "fuel_taxes": 62.00477523148225,
@@ -1783,18 +1789,19 @@
     "park_from_pub": 237.36315725824136,
     "park_direct": 1687.7636844770716,
     "vehicle": 543.8347966231463,
+    "general_revenue": 177.7752962715868,
     "pub_funds": 929.3869327031199,
     "direct": 2231.598481100218,
     "allin": 3160.985413803338,
     "by_payer": {
-     "taxpayers": 514.2484791732917,
-     "travellers_via_pub": 415.13845352982815,
+     "taxpayers": 692.0237754448785,
+     "travellers_via_pub": 237.36315725824136,
      "travellers_direct": 1432.9727258453263,
      "businesses": 798.6257552548916
     }
    },
    "annual_M": {
-    "taxpayers": 169.68152771101452,
+    "taxpayers": 228.3402988738088,
     "fares": 0.0,
     "park_fees_pub": 116.52005683361739,
     "fuel_taxes": 20.45910763522275,
@@ -1806,12 +1813,13 @@
     "park_from_pub": 78.32039330604594,
     "park_direct": 556.8948319645589,
     "vehicle": 179.4438347426366,
+    "general_revenue": 58.658771162794224,
     "pub_funds": 306.66069217985466,
     "direct": 736.3386667071956,
     "allin": 1042.9993588870502,
     "by_payer": {
-     "taxpayers": 169.68152771101452,
-     "travellers_via_pub": 136.97916446884017,
+     "taxpayers": 228.3402988738088,
+     "travellers_via_pub": 78.32039330604594,
      "travellers_direct": 472.82395794449263,
      "businesses": 263.51470876270275
     }

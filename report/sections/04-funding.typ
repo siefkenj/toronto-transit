@@ -17,7 +17,7 @@ and the expressways on an average weekday.
 #let gta-fig = [#figure(
   placement: auto,
   gta-flows-chart(),
-  caption: [Public money for transportation by payer, place, mode and corridor (top), and Ontario's
+  caption: [Public money for transportation by payer, place, mode, and corridor (top), and Ontario's
     population down to the people who use the corridors (bottom). Percentages are shares of the
     GTA's total. Corridor users are each pair's one-way trips on an average weekday ÷ 2, as each
     person makes a trip there and back. A trip that uses both subway lines, or both expressways, is
@@ -26,7 +26,7 @@ and the expressways on an average weekday.
 
     Sources: Municipal spending from Ontario's Financial Information Returns @fir2024, Open
     Government Licence – Ontario. Provincial and federal spending from the Ontario budget
-    @ontario-budget-2025-ch3, the Ministry of Transportation's estimates @mto-estimates-2024-25 and
+    @ontario-budget-2025-ch3, the Ministry of Transportation's estimates @mto-estimates-2024-25, and
     Metrolinx's financial statements @metrolinx-fs-2024-25. Population from Statistics Canada's 2021
     Census @statcan-census-2021 @statcan-2021-gaf, Statistics Canada Open Licence.],
 ) <fig-gta-flows>]
@@ -48,7 +48,7 @@ and the expressways on an average weekday.
 - *Transit gets #pct(GM.gta_transit / GM.gta) of the GTA's public transportation money,* but most of
   that is Metrolinx building new lines. Metrolinx spends #bn(GF.parts.metrolinx_gta) in the GTA,
   mainly capital for the Ontario Line, the Scarborough and Yonge North subway extensions, the
-  Eglinton and Finch West LRTs and GO Expansion. Running and renewing Lines 1 and 2 takes #pct(
+  Eglinton and Finch West LRTs, and GO Expansion. Running and renewing Lines 1 and 2 takes #pct(
     (GM.corridors.l1 + GM.corridors.l2) / GM.gta_transit,
   ) of the transit money.
 - *The GTA's municipalities pay #pct(GM.mun_gta / GM.gta) of this money* from their own revenue,

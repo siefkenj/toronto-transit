@@ -87,8 +87,8 @@
     )
   },
   caption: [Time spent on each corridor for a typical weekday trip, by time of day. Waiting time is
-    included for subway trips. Walking, feeder buses, ramps and parking are not included. Trips
-    differ in length (#fmt(L1.trip_km, dec: 1), #fmt(L.trip_km, dec: 1), #fmt(H.trip_km, dec: 1) and
+    included for subway trips. Walking, feeder buses, ramps, and parking are not included. Trips
+    differ in length (#fmt(L1.trip_km, dec: 1), #fmt(L.trip_km, dec: 1), #fmt(H.trip_km, dec: 1), and
     #fmt(G.trip_km, dec: 1) km), so the tables below also give full-length and same-distance
     comparisons.
 
@@ -221,7 +221,7 @@
   collector lanes combined (@road-capacity). The 401 has no single inbound direction, so its peak
   direction is taken as the slower of its two commutes, westbound in the a.m. peak and eastbound // REVIEW on re-run: the slower 401 commute is westbound then eastbound (TM.h401_commute == "wb_eb").
   back in the p.m., matching the Gardiner–DVP's inbound-then-outbound commuter. Midday and late
-  evening speeds cover both directions. The periods are 6–9 a.m., 9 a.m.–3 p.m., 3–7 p.m. and 10
+  evening speeds cover both directions. The periods are 6–9 a.m., 9 a.m.–3 p.m., 3–7 p.m., and 10
   p.m.–1:30 a.m., and each period's speed is its distance over its average time. On the Gardiner and
   DVP, this source reads lower than the City's Bluetooth medians at midday, so the 401’s midday
   speed may be an underestimate. For comparison, MTO's GPS data obtained by Global News put the
@@ -233,8 +233,8 @@
   York Mills Road on the DVP. Trips are inbound in the a.m. peak (Gardiner eastbound, DVP
   southbound), outbound in the p.m. peak and in both directions otherwise. The two roads are
   combined by length (18 and 15 km). For comparison, Geotab's 2024 data for Highway 427 to Cherry
-  Street (16.5 km) gave 23 minutes in the a.m. peak, 25 in the p.m. peak and 11 at midday before the
-  rebuild began, and 33, 35 and 18–21 minutes during it @geotab-gardiner-follow-up.
+  Street (16.5 km) gave 23 minutes in the a.m. peak, 25 in the p.m. peak, and 11 at midday before the
+  rebuild began, and 33, 35, and 18–21 minutes during it @geotab-gardiner-follow-up.
 
 ]
 

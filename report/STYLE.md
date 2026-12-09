@@ -22,8 +22,10 @@ Drawn from the author's own edits to the Introduction, Usage (2.1–2.2) and the
   "while …, it …", "with …", "resulting in …": "While the subway has about 1.8 times the maximum
   capacity of the expressways, it is near capacity for less of the day, resulting in the expressways
   carrying more people overall."
-- **Few colons, semicolons and parentheticals.** Prefer commas and a second sentence. Parentheses are
-  kept for abbreviations, short examples ("(e.g., fares, fuel, parking)") and cross-references.
+- **Few colons, semicolons, and parentheticals.** Prefer commas and a second sentence. Parentheses are
+  kept for abbreviations, short examples ("(e.g., fares, fuel, parking)"), and cross-references.
+- **Oxford comma** before the "and" or "or" ending a list of three or more: "employers, landlords, and
+  shops", "the 401, the Gardiner, or the DVP". Tables are left as they are.
 - **Short paragraphs**, one idea each; end a section with a pointer rather than a recap: "See
   @glance-methods for details about how these figures are calculated."
 - **Don't repeat what a figure or table already shows.** Prose gives the takeaway in round numbers;
@@ -81,4 +83,19 @@ Matching figures (totals vs. per corridor) get matching captions, word for word 
 ## Tables
 
 - Only what the neighbouring chart shows; one row per chart item.
-- Uncertainty as a single grey ±% after the number.
+- **No in-between text.** Never put small or grey text between a table and the body text: the reader cannot tell
+  whether it belongs to the table or the prose. A note about the table goes inside it, as its last row (full width,
+  small grey text, no rules around it); anything else is ordinary body text.
+- **Footnotes use a symbol marker** (†, then ‡), superscript, after the item it qualifies ("Fare†"). The footnote
+  starts with the same marker, on its own line, first in the table's key, before the key to the uncertainty.
+- **Uncertainty** after the number in a smaller font (0.85em): ±% in grey, red from ±30%. Where it is ±30% or more
+  and lopsided (its two sides more than 10 percentage points apart), give the range itself instead (`unc-pct` in
+  `lib.typ`). The key explains it in one sentence and points to @whiskers.
+- Where each amount has its uncertainty in its own column, head it "(uncertainty)", and right-align the amounts in
+  tabular figures so the decimal points line up.
+- **Tables beside a coloured chart colour their rows like its bars** (the @fig-trip-funding tables): each row filled
+  in its bar's colour with white bold text, the ranges on it white, or light pink where wide. Streams left out of the
+  totals get a light fill with dark text. Rows touch, with only the header ruled; groups ("Who pays", "Where it
+  goes", "Not in the totals") get a light grey heading row and a small gap before them.
+- Keep a short table on one page.
+- On the web page, Typst's export drops table fills, so a coloured table is built as HTML with the same colours.

@@ -48,7 +48,7 @@ How much of each corridor's total cost rests on published data differs widely be
       #grade-names.B #h(6pt) #g("C") #grade-names.C #h(6pt) #g("D") #grade-names.D])
   },
   caption: [Share of each corridor's annual cost (historical basis) by the transparency grade of its
-    least transparent input. For the subways, only original construction, Line 2’s new trains and
+    least transparent input. For the subways, only original construction, Line 2’s new trains, and
     Line 1’s signalling are published line by line, and Line 1’s trains are priced from the
     contracts for 420 of its 456 cars. No cost component is published for the 401 segment. For the
     Gardiner–DVP, the City's published capital plan covers the largest cost. See @grades for the

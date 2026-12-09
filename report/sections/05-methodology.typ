@@ -7,7 +7,7 @@
 
 = Methodology <method>
 
-This section describes how the totals are built, what they include and how dollars, years and usage
+This section describes how the totals are built, what they include, and how dollars, years and usage
 are made comparable across the four corridors. The inputs and their sources are listed in @data.
 
 == How the Totals Are Built <totals>
@@ -100,12 +100,12 @@ cost per trip rises to #ptrip(
 === Fares per Trip <fare-allocation>
 
 A subway trip in this report is one boarding, one rider entering the subway. The TTC, however, sells
-journeys, and one fare covers a whole journey with free transfers between buses, streetcars and the
+journeys, and one fare covers a whole journey with free transfers between buses, streetcars, and the
 subway. In 2024 riders made #fmt(FA.n_journeys_M) million journeys with #fmt(FA.n_boardings_M)
 million boardings, about #fmt(FA.n_boardings_per_journey, dec: 1) boardings per journey, and paid
 #cad(FA.revenue_M) million in fares (2026 dollars) @ttc-2024-conventional @ttc-2024-boardings
 @ttc-2024-yearend-254429. That is #cad(FA.per_journey, dec: 2) per journey, well under the adult
-fare, because monthly passes, senior, student and Fair Pass fares and free rides for children lower
+fare, because monthly passes, senior, student, and Fair Pass fares, and free rides for children lower
 the average. Spread over the boardings, it is #cad(FA.per_boarding, dec: 2) per boarding.
 
 Every boarding, on any mode, gets the same share of fare revenue, #cad(FA.per_boarding, dec: 2) per
@@ -149,6 +149,223 @@ streetcars #pct(1 - FA.n_full_journey_revenue_share) for the other #pct(
       )×]),
   )
 }
+
+== Cost per Trip by Corridor <headline>
+
+The table below gives each corridor's cost per trip in full, from its total cost to the all-in cost
+with the car and parking, and a year of commuting at the end. Each total has its likely and
+stress-test ranges (@by-corridor).
+
+The table's _net public cost_ and the indirect cost in @fig-trip-funding and
+@fig-trip-funding-road both subtract only money that goes back into the corridor: fares and the
+TTC's own revenue, not drivers' fuel taxes, which go into general revenue. They differ only in
+parking. The indirect cost also includes what the TTC's commuter lots and the City's Green P spaces
+cost beyond their fees, which the net public cost leaves out.
+
+#table(
+  columns: (2fr, 1fr, 1fr, 1.1fr, 1.1fr),
+  align: (left, right, right, right, right),
+  table.header[2026 CAD per one-way trip, historical basis][#text(fill: l1c)[Line 1]][#text(
+    fill: ttc,
+  )[Line 2]][#text(fill: hwy)[401 (car occupant)]][#text(fill: gdc)[Gardiner–DVP (car occupant)]],
+  [*Total cost* (construction + renewal + operations)],
+  [*#cad(L1.per_trip_hist, dec: 2)*],
+  [*#cad(L.per_trip_hist, dec: 2)*],
+  [*#cad(H.per_trip_hist, dec: 2)*],
+  [*#cad(G.per_trip_hist, dec: 2)*],
+  [#indent paid by the rider (fares / tolls)],
+  [#ptrip(L1.nonpublic_ry - L1.pay_detail_ry.op_ancillary)],
+  [#ptrip(L.nonpublic_ry - L.pay_detail_ry.op_ancillary)],
+  [\$0 (no tolls)],
+  [\$0 (tolls rejected, 2017)],
+  [#indent paid from the TTC's own revenue (advertising, rents and the like)],
+  [#ptrip(L1.pay_detail_ry.op_ancillary)],
+  [#ptrip(L.pay_detail_ry.op_ancillary)],
+  [—],
+  [—],
+  [#indent *net public cost* (governments: total − fares − TTC's own revenue)],
+  [*#cad(L1.net_public_trip.hist, dec: 2)*],
+  [*#cad(L.net_public_trip.hist, dec: 2)*],
+  [*#cad(H.net_public_trip.hist, dec: 2)* (all Ontario)],
+  [*#cad(G.net_public_trip.hist, dec: 2)* (#pct(G.pay_ry.prov / G.ry.total_hist) Ontario in
+    2024)],
+  [Likely range of the total (80%, back-tested, @backtest)],
+  [#rngt(MC.l1.hist)],
+  [#rngt(MC.l2.hist)],
+  [#rngt(MC.h401.hist)],
+  [#rngt(MC.gdvp.hist)],
+  [Stress-test range of the total (key assumptions at the ends of their ranges, @stress)],
+  [#ptrip(L1.sens.range_hist.at(0))–#ptrip(L1.sens.range_hist.at(1))],
+  [#ptrip(L.sens.range_hist.at(0))–#ptrip(L.sens.range_hist.at(1))],
+  [#ptrip(S.h_range_hist.at(0))–#ptrip(S.h_range_hist.at(1))],
+  [#ptrip(G.sens.range_hist.at(0))–#ptrip(G.sens.range_hist.at(1))],
+  ..if UY.year != 2024 {
+    (
+      [With 2024 ridership instead#if UY.default [ (still below pre-pandemic)]: total · net public
+        (@usage-year)],
+      [#cad(L1.y2024.per_trip_hist, dec: 2) · #cad(L1.y2024.net_public_trip.hist, dec: 2)],
+      [#cad(L.y2024.per_trip_hist, dec: 2) · #cad(L.y2024.net_public_trip.hist, dec: 2)],
+      [no 2024 counts],
+      [no 2024 counts],
+    )
+  } else { () },
+  [Car-specific taxes the rider pays into general revenue (not earmarked)],
+  [—],
+  [—],
+  [#ptrip(H.tax_ry.car_prov + H.tax_ry.car_fed)],
+  [#ptrip(G.tax_ry.car_prov + G.tax_ry.car_fed)],
+  [*Rider's own vehicle costs* (marginal → full ownership)],
+  [none],
+  [none],
+  [#ptrip(H.private_ry.marginal) → #ptrip(H.private_ry.full)],
+  [#ptrip(G.private_ry.marginal) → #ptrip(G.private_ry.full)],
+  [*Parking at one end* (TTC commuter lots / a space at the destination)],
+  [#ptrip(L1.parking.ry)],
+  [#ptrip(L.parking.ry)],
+  [#ptrip(H.parking.ry)],
+  [#ptrip(G.parking.ry)],
+  [#indent paid by the driver · by employers, landlords and shops · by the City or TTC after fees
+    (@park-pay)],
+  [#ptrip(L1.parking.by_ry.driver) · — · #ptrip(L1.parking.by_ry.city)],
+  [#ptrip(L.parking.by_ry.driver) · — · #ptrip(L.parking.by_ry.city)],
+  [#ptrip(H.parking.driver_covers_ry) · #ptrip(H.parking.by_ry.bundled) · City gains #ptrip(
+      H.parking.city_surplus_ry,
+    )],
+  [#ptrip(G.parking.driver_covers_ry) · #ptrip(G.parking.by_ry.bundled) · City gains #ptrip(
+      G.parking.city_surplus_ry,
+    )],
+  [*All-in cost* (total + vehicle + parking)],
+  [*#ptrip(L1.ry.total_hist + L1.parking.ry)*],
+  [*#ptrip(L.ry.total_hist + L.parking.ry)*],
+  [*#ptrip(H.ry.total_hist + H.private_ry.marginal + H.parking.ry) → #ptrip(
+    H.ry.total_hist + H.private_ry.full + H.parking.ry,
+  )*],
+  [*#ptrip(G.ry.total_hist + G.private_ry.marginal + G.parking.ry) → #ptrip(
+    G.ry.total_hist + G.private_ry.full + G.parking.ry,
+  )*],
+  [Same trip by Uber or Lyft (2024 average weekday fare, @ridehail)],
+  [#cad(RH.l1.all.fare, dec: 2)],
+  [#cad(RH.l2.all.fare, dec: 2)],
+  [#cad(RH.h401.all.fare, dec: 2)],
+  [#cad(RH.gdvp.all.fare, dec: 2)],
+  table.cell(colspan: 5, fill: luma(240))[*A year of commuting* (a _rider-year_, #RY one-way
+    trips)],
+  [Total cost · all-in (running costs)],
+  [#cad(L1.ry.total_hist) · #cad(L1.ry.total_hist + L1.parking.ry)],
+  [#cad(L.ry.total_hist) · #cad(L.ry.total_hist + L.parking.ry)],
+  [#cad(H.ry.total_hist) · #cad(H.ry.total_hist + H.private_ry.marginal + H.parking.ry)],
+  [#cad(G.ry.total_hist) · #cad(G.ry.total_hist + G.private_ry.marginal + G.parking.ry)],
+  // the table's key, inside its frame so that it reads as the table's
+  table.cell(colspan: 5, stroke: (x: none, bottom: none), text(size: 7.5pt, fill: luma(110))[
+    Values are shown to the cent or dollar so the arithmetic can be followed. The likely ranges
+    are explained in @by-corridor.
+  ]),
+)
+
+== Counting Whole Journeys <journeys>
+
+Counting a ride that uses both subway lines, or both expressway corridors, as one journey raises
+the per-trip costs, the subways' by about #pct(SUB.allin / SUB-each.allin - 1) and the
+expressways' by about #pct(EXP.allin / EXP-each.allin - 1). The expressways' rise is smaller than
+their trips' (#pct(LJ.expressways.factor.at(1) - 1)) because a journey parks once, however many
+expressways it uses (@parking). The summary and every figure for the two subways or the two
+expressways together count journeys, as here. Figures for one line or one expressway on its own
+count a trip on each corridor a rider uses, since each corridor's cost is divided by its own use.
+Per-year and per-passenger-km figures are the same either way.
+
+// a pair's per-journey amount (key q), with its range from the low and high journeys factors
+#let jrow(keys, q) = {
+  let v(i) = fund-avg(keys, fi: i).at(q) / RY
+  [#cad(v(1), dec: 2) #text(fill: luma(110))[(#cad(v(0), dec: 2)–#cad(v(2), dec: 2))]]
+}
+#table(
+  columns: (1.6fr, 1fr, 1.3fr, 1fr, 1.3fr),
+  align: (left, right, right, right, right),
+  table.header[Per trip, 2026 \$][#text(fill: ttc)[Subways] \ each line][#text(
+      fill: ttc,
+    )[Subways]
+    \
+    journeys][#text(fill: hwy)[Expressways] \ each corridor][#text(fill: hwy)[Expressways] \
+    journeys],
+  [Trips a year],
+  [#fmt(LJ.subways.trips_M) M],
+  [#fmt(LJ.subways.journeys_M.at(1)) M],
+  [#fmt(LJ.expressways.trips_M) M],
+  [#fmt(LJ.expressways.journeys_M.at(1)) M],
+
+  [Average trip],
+  [#fmt(LJ.subways.trip_km, dec: 1) km],
+  [#fmt(LJ.subways.journey_km.at(1), dec: 1) km],
+  [#fmt(LJ.expressways.trip_km, dec: 1) km],
+  [#fmt(LJ.expressways.journey_km.at(1), dec: 1) km],
+
+  [All-in cost],
+  [#cad(SUB-each.allin / RY, dec: 2)],
+  jrow(("l1", "l2"), "allin"),
+  [#cad(EXP-each.allin / RY, dec: 2)],
+  jrow(("h401", "gdvp"), "allin"),
+
+  [Your direct cost],
+  [#cad(SUB-each.direct / RY, dec: 2)],
+  jrow(("l1", "l2"), "direct"),
+  [#cad(EXP-each.direct / RY, dec: 2)],
+  jrow(("h401", "gdvp"), "direct"),
+
+  [Paid from taxes],
+  [#cad(SUB-each.tax / RY, dec: 2)],
+  jrow(("l1", "l2"), "tax"),
+  [#cad(EXP-each.tax / RY, dec: 2)],
+  jrow(("h401", "gdvp"), "tax"),
+)
+
+Counted by journey, a subway trip costs about #pct(SUB.allin / EXP.allin) of an expressway trip
+all in, against #pct(SUB-each.allin / EXP-each.allin) counted by corridor.
+
+- *Subways* #g("C"). In the 2016 Transportation Tomorrow Survey's subway trips, counted from
+  boarding to alighting station @dmg-tts-2016, #pct(ST.transfers.tts_share) of the trips on Lines
+  1 and 2 are one half of a change between them. Applied to 2019's line trips, that is about #fmt(
+    calc.round(LJ.subways.transfers.at(1) / 1000) * 1000,
+  ) of the #fmt(
+    calc.round(
+      LJ.subways.weekday_trips / 1000,
+    )
+      * 1000,
+  ) on a weekday. The survey puts more riders across the downtown cordon than were counted
+  (@hourly), by up to #pct(calc.max(..ST.transfers.tts_overstates_cordon.values()) - 1), and the
+  low end cuts its transfers by that much. A rider changing lines at Bloor–Yonge, St George, or
+  Spadina is counted on both lines' platforms there @ttc-subway-ridership-2019, so the high end is
+  the smaller of each station's two platform counts, about #fmt(
+    calc.round(
+      LJ.subways.transfers.at(2) / 1000,
+    )
+      * 1000,
+  ) in all.
+- *Expressways* #g("C"). Drivers between the DVP and the 401 use both corridors. The City counted
+  both ramps from the northbound DVP onto the 401 in 2000, #fmt(
+    calc.round(
+      LJ.expressways.dvp_on_2016 / 100,
+    )
+      * 100,
+  ) vehicles a weekday at 2016 levels @toronto-traffic-volumes (@hourly). The two ramps from the
+  401 down the DVP were not counted, and each is taken to carry what the reverse movement does
+  over a day (±15%). Drivers between the Gardiner and the 401 east of Highway 427 also use both,
+  but no count shows how many of the Gardiner–427 ramps' #fmt(
+    calc.round(
+      LJ.expressways.gardiner_427 / 1000,
+    )
+      * 1000,
+  ) vehicles a weekday go that way, so #pct(LJ.expressways.via_427_assumed.at(1)) (0–#pct(
+    LJ.expressways.via_427_assumed.at(2),
+  )) is assumed. At #fmt(
+    LJ.expressways.people_per_vehicle,
+    dec: 2,
+  ) people per vehicle this is about #fmt(
+    calc.round(LJ.expressways.transfers.at(1) / 1000) * 1000,
+  ) of the #fmt(calc.round(LJ.expressways.weekday_trips / 1000) * 1000) corridor trips on a
+  weekday.
+
+The ranges in the table cover only these counts of journeys, not the other uncertainties of each
+figure (@backtest).
 
 == The Four Corridors <corridors>
 
@@ -211,12 +428,12 @@ to Line 1 and is treated as one corridor.
 
   Neither basis charges interest. Construction is spread evenly over its life, for the corridors and
   for parking alike, and @capital shows what a 3% return on the capital would add.
-/ Renewal (repairs and replacements): Repaving, bridge rehabilitation, new trains, signals and
+/ Renewal (repairs and replacements): Repaving, bridge rehabilitation, new trains, signals, and
   escalators. A steady annual average is used rather than 2024’s actual spending, which varies from
   year to year.
 / Operations (operations and maintenance): TTC operating costs for the subway lines (e.g., staff,
   power, vehicle maintenance, overhead). For the 401, MTO's snow and ice control, lighting, traffic
-  management, patrol and minor repairs.
+  management, patrol, and minor repairs.
 / Other: Costs each corridor causes outside its own operating budget, counted alike for all four:
   police and fire response (@policing) and the public health care of the people hurt on it
   (@collisions), at their central estimates. The subways' police include the TTC's Special
@@ -232,15 +449,15 @@ to Line 1 and is treated as one corridor.
     calc.max(..(L1, L, H, G).map(X => X.ry.other)) / RY * 100,
   )¢ a trip.
 / Parking at one end: The destination space is counted for drivers, and the TTC's commuter lots for
-  subway riders (@parking). Every car trip needs a parking space at each end, a driveway, garage or
-  street space at home and a space at work, school, the shops or a paid lot downtown at the
+  subway riders (@parking). Every car trip needs a parking space at each end, a driveway, garage, or
+  street space at home and a space at work, school, the shops, or a paid lot downtown at the
   destination. A subway trip needs none unless the rider drives to a commuter lot, which about 2% of
   TTC riders do. Parking is not part of the corridor and most of it is not paid for by the person
   parking, but it is still a real cost of making the trip by car. The home end is excluded because a
   household usually keeps its home parking whether or not it commutes by car.
 
 Land under the corridors and under parking, the private costs of collisions (property damage,
-insurers' accident benefits), emissions, noise and travel time are excluded (@excluded).
+insurers' accident benefits), emissions, noise, and travel time are excluded (@excluded).
 
 == Which Year's Riders and Traffic <usage-year>
 
@@ -360,7 +577,7 @@ Construction prices have risen faster than prices in general, so past constructi
 brought to 2024 prices with Ontario's construction price index rather than the CPI, from the year
 each section opened, and then raised by the CPI to 2026. The index joins Statistics Canada's highway
 construction price index for Ontario, from 1956 to 1993 @statcan-18100096-highway-prices, to the
-price of Ontario's investment in roads, bridges, tunnels and railway lines from 1981
+price of Ontario's investment in roads, bridges, tunnels, and railway lines from 1981
 @statcan-36100608-infrastructure. The two agree within #pct(calc.max(
   ..CP.splice_agreement.map(a => calc.abs(a - 1)),
 )) over the #CP.splice_years.at(0)–#CP.splice_years.at(1) years both cover. Line 1's 1954 section,
@@ -511,7 +728,7 @@ A grade describes the figure, not how it was obtained. Several #g("A") figures f
 as the cost of each Line 1 section and of its signalling, are taken from Wikipedia's citations of
 the original reports rather than from the reports themselves @wiki-line1.
 
-== Ridership, Capacity, Land and Emissions <glance-methods>
+== Ridership, Capacity, Land, and Emissions <glance-methods>
 
 #table(
   columns: (1.15fr, 0.85fr, 0.85fr, 0.9fr, 0.9fr, 2.2fr),
@@ -728,7 +945,7 @@ curves are for a typical pre-pandemic weekday, not 2024.
   and leaving downtown, counted by the hour from 6 a.m. to 8 p.m. with both directions added
   @dmg-ccdrs #g("B"). Line 1 uses its count entering downtown (both branches), and Line 2 the
   average of its counts crossing the Don and at Bathurst. The hourly counts add up exactly to the
-  cordon count's published totals for 6–9 a.m., 3–6 p.m. and 6 a.m.–7 p.m. @ontario-cordon-2016.
+  cordon count's published totals for 6–9 a.m., 3–6 p.m., and 6 a.m.–7 p.m. @ontario-cordon-2016.
 - *Subways after 8 p.m.* The 2016 count ends at 8 p.m., so the later hours, until the subway closes
   at about 1:30 a.m., are estimated #g("C"). From 8 to 9 p.m., each direction falls from the hour
   before as much as it did in 1998, the most recent count to go past 8 p.m. @dmg-ccdrs. Line 2 at
@@ -777,7 +994,7 @@ curves are for a typical pre-pandemic weekday, not 2024.
   MTO's modelled 2012 weekday counts at the nearest 401 stations with data, Milton to the west and
   Whitby to the east @mto-cvs-traffic-counts. In between, the traffic changes at each interchange by
   the City's counts of #FL.n_ramps ramps (1990–2004, scaled to 2016 by MTO's growth there)
-  @toronto-traffic-volumes. The ramps that were not counted, such as those to Highways 427, 400 and
+  @toronto-traffic-volumes. The ramps that were not counted, such as those to Highways 427, 400, and
   404, carry the rest of MTO's change across the interchange in the highway's own hourly pattern
   there #g("C"). Each direction is run from both ends and the two runs are blended by distance.
 - *Gardiner–DVP.* The City's 2001 counts of the Gardiner's main lanes at Islington Avenue, a week
@@ -914,9 +1131,9 @@ show when each point is queued. Hourly averages also smooth over the worst 15 mi
 
 #let CAR = d.car
 #let IP = d.item_prices
-The TTC's operating budget pays for the subway's vehicles, energy and drivers, so the comparison
+The TTC's operating budget pays for the subway's vehicles, energy, and drivers, so the comparison
 adds what drivers on the 401 and the Gardiner–DVP pay themselves. _Running costs_ (fuel before tax,
-maintenance and tires) are #cad(H.running_per_km, dec: 2) per vehicle-km on the 401, or #ptrip(
+maintenance, and tires) are #cad(H.running_per_km, dec: 2) per vehicle-km on the 401, or #ptrip(
   H.private_ry.marginal,
 ) per 401 trip. _Full ownership_ adds depreciation and insurance, for #cad(
   H.running_per_km + CAR.ownership_per_km,
@@ -1010,7 +1227,7 @@ costs #cad(PK.space_year.suburban_surface) a year in a suburban surface lot, #ca
   PK.space_year.urban_surface,
 ) in an urban surface lot, #cad(PK.space_year.urban_structure) in an urban structure and #cad(
   PK.space_year.cbd_underground,
-) downtown underground. These are lower than market prices, which also pay for land, financing and
+) downtown underground. These are lower than market prices, which also pay for land, financing, and
 profit. Downtown monthly parking was around \$316 in 2012 @colliers-parking-2012, about \$5,200 a
 year in 2026 dollars. @capital shows what a return on the capital would add.
 
@@ -1050,8 +1267,8 @@ year in 2026 dollars. @capital shows what a return on the capital would add.
 )
 
 The mix of destinations is assumed #g("D"), with the 401 serving mostly suburban workplaces and the
-Gardiner–DVP feeding downtown. Most destination parking is free to the driver. Employers, landlords
-and shops pay for it and pass the cost on through wages, rents and prices. VTPI estimates that US
+Gardiner–DVP feeding downtown. Most destination parking is free to the driver. Employers, landlords,
+and shops pay for it and pass the cost on through wages, rents, and prices. VTPI estimates that US
 drivers pay directly for only about 5% of non-residential parking @vtpi-tca-parking-costs. The
 shares paid by drivers here are higher because they are shares of cost, and the downtown and
 structured spaces that cost the most are also the ones most often paid for. Drivers are assumed to
@@ -1084,13 +1301,13 @@ every mode (@excluded).
 === Who Pays for Parking <park-pay>
 
 #let TP = PK.tpa
-Studies of the full cost of driving count a parking space at what its construction, upkeep and land
+Studies of the full cost of driving count a parking space at what its construction, upkeep, and land
 cost, whoever pays, with fees deciding only who pays it. The US social-cost accounts of #cite(
   <delucchi-social-cost-summary>,
   form: "prose",
 ) count public parking as a public-sector cost and private parking at its resource cost, and treat
 parking fees and taxes as payments rather than costs. VTPI @vtpi-tca-parking-costs splits each
-space's cost into the part drivers pay directly and the rest, which is bundled into rents, wages and
+space's cost into the part drivers pay directly and the rest, which is bundled into rents, wages, and
 prices or paid by governments. #cite(
   <shoup-2005>,
   form: "prose",
@@ -1098,7 +1315,7 @@ prices or paid by governments. #cite(
 that split.
 
 - *The driver* pays fees, which cover most of a downtown space and little of a suburban one.
-- *Employers, landlords and shops* pay for the "free" parking at workplaces, malls and apartment
+- *Employers, landlords, and shops* pay for the "free" parking at workplaces, malls, and apartment
   buildings.
 - *The City* runs Toronto's public parking through the Toronto Parking Authority (Green P), with
   about #fmt(TP.spaces / 1000) k spaces, around 40 k off-street and 21 k at street meters
@@ -1173,7 +1390,7 @@ way. For a 401 commuter the City gains about #ptrip(H.parking.city_surplus_ry) p
 ) on its own cash books), against #ptrip(H.parking.ry) for the space as a whole. Counting the City's
 land would turn that into a cost of about #ptrip(
   H.parking.public_share * TP.net_resource_with_land / H.occupancy,
-) a trip. Most destination parking is private and "free". Employers, landlords and shops pay for it,
+) a trip. Most destination parking is private and "free". Employers, landlords, and shops pay for it,
 and so does everyone who pays their rents and prices, drivers or not. None of this enters the
 corridors' net public cost. It appears only in the all-in cost.
 

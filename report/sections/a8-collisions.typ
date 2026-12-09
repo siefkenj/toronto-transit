@@ -1,17 +1,17 @@
-// Appendix H: Collisions, Health Care and Policing.
+// Appendix H: Collisions, Health Care, and Policing.
 // The report (toronto-transit-report.typ) imports `body` and places it; compiled on its own, this file shows just
 // this section, with the report's look and a reference list (references to other sections show as their labels).
 #import "../preamble.typ": *
 
 #let body = [
 
-= Collisions, Health Care and Policing <collisions>
+= Collisions, Health Care, and Policing <collisions>
 
 #let sub-injured(X) = X.customer_injuries + X.track.major + X.track.minor
 The health care that collision injuries need adds about #ct(CL.h401.per_trip.total.at(1)) to a trip
 on the 401 and #ct(CL.gdvp.per_trip.total.at(1)) on the Gardiner–DVP, against under 1¢ on the
 subways. Most of the expressways' share is paid by auto insurers and is already inside the insurance
-premium that is counted with owning the car (@own-costs). The public part, hospitals, physicians and
+premium that is counted with owning a car (@own-costs). The public part, hospitals, physicians, and
 ambulances, is in each corridor's total under Other (@cost-categories): about #ct(
   CL.h401.per_trip.public.at(1),
 ) per 401 trip, #ct(CL.gdvp.per_trip.public.at(1)) per Gardiner–DVP trip and #ct(
@@ -20,7 +20,7 @@ ambulances, is in each corridor's total under Other (@cost-categories): about #c
 
 For each person-km, the expressways injure only slightly more people than the subways, and the
 subways' deaths are mostly people harming themselves. The difference in cost comes from the care
-afterwards. A crash injury often needs months of physiotherapy, rehabilitation or attendant care,
+afterwards. A crash injury often needs months of physiotherapy, rehabilitation, or attendant care,
 while most subway injuries are falls on stairs and escalators that are treated in one visit.
 
 #table(
@@ -86,13 +86,13 @@ injuries the police record in Ontario, it covers about #pct(CL.levy_share.at(1))
 cost at this report's central estimate, and #pct(CL.levy_share.at(2)) at the high end, which counts
 the care an injury needs over a lifetime. The public cost of a corridor's injuries reduced by that
 share is the part insurers do not repay. The totals count the whole public cost, since the levy
-comes out of premiums, which are counted only with owning the car.
+comes out of premiums, which are counted only with owning a car.
 
 Accident benefits pay for the care the health plan does not, such as physiotherapy, rehabilitation,
-attendant care and assessments, up to \$65,000 for most injuries and \$1 M for a catastrophic one
+attendant care, and assessments, up to \$65,000 for most injuries and \$1 M for a catastrophic one
 @ontario-reg-34-10-sabs. Across Ontario they come to about #cad10(CL.per_injured.insurers.at(1)) for
 each injury the police record, against about #cad10(CL.per_injured.public.at(1)) of public care.
-They are paid from insurance premiums, which this report counts with owning the car, so they are not
+They are paid from insurance premiums, which this report counts with owning a car, so they are not
 added again.
 
 Accident benefits do not cover a subway injury, since an automobile does not include rolling stock
@@ -101,7 +101,7 @@ and the rider's own health plan or pocket pays for physiotherapy and similar car
 TTC's own accident claims are paid from its operating budget @ttc-2019-financial-statements, which
 is already in the subways' totals.
 
-These are health-care costs only. Property damage, lost work and any value placed on a life are not
+These are health-care costs only. Property damage, lost work, and any value placed on a life are not
 included, nor are the costs of insurers' own medical assessments, workplace insurance for people
 injured while driving for work, or the share of crash care paid by workplace health plans.
 
@@ -130,7 +130,7 @@ injured while driving for work, or the share of crash care paid by workplace hea
   @ttc-ceo-report-2020-03. Half are assumed to be treated in hospital (30–70% in the range), and the
   share of those admitted is that of falls on stairs @pho-cost-of-injury-ontario-2024. People struck
   by trains or fallen to the tracks are the TTC's count for 2019, #CL.subway.track_2019.killed
-  killed, #CL.subway.track_2019.major seriously and #CL.subway.track_2019.minor slightly injured
+  killed, #CL.subway.track_2019.major seriously, and #CL.subway.track_2019.minor slightly injured
   @ttc-ped-business-case-2025, split between the lines by the delay log's incidents of a train in
   contact with a person @toronto-ttc-subway-delay.
 / Public cost per road injury: The same method as for the subways, so that the two are counted
@@ -142,7 +142,7 @@ injured while driving for work, or the share of crash care paid by workplace hea
   motor vehicle injuries in Ontario @hsprn-mva-public-cost-2016 divided by the injuries the police
   recorded in 2019. It takes in injuries the police never record and care in later years, but also
   off-road and non-traffic crashes.
-/ Accident benefits per road injury: Ontario's accident benefits for medical, rehabilitation and
+/ Accident benefits per road injury: Ontario's accident benefits for medical, rehabilitation, and
   attendant care in 2013 @marshall-2017-auto-insurance-review divided by the same injuries. The low
   end is what was invoiced per claimant in 2019 @ibc-hcdb-2026h1, which leaves out attendant care
   and drugs. The high end divides by 2019's police count, which fell by a fifth while claims did
@@ -198,7 +198,7 @@ The TTC's Special Constables cost \$27.4 M in 2024 @ttc-254416-special-constable
   PO.subway.special_constables_subway_share,
 ) of their calls were on the subway @ttc-254417-special-constable-report-2024. That share of their
 cost is counted here and left out of the subways' operating cost. The TTC's community safety program
-of station staff, guards and outreach workers (#musd(31.7) in 2026 across all modes, paid for with
+of station staff, guards, and outreach workers (#musd(31.7) in 2026 across all modes, paid for with
 one-time money from the Province) is not policing and is not taken out @ttc-287330-safety-2026. The
 Toronto Police also answers calls in the subway, investigates crimes there and, since November 2025,
 has had #PO.subway.tps_nco_line1 neighbourhood officers on Line 1 between Union and Eglinton
@@ -216,11 +216,11 @@ health-care cost above, as the public share of ambulance trips.
   applied to each expressway's vehicle-km. The 407 reports a collision rate 60% below that of the
   other 400-series highways, so if police time follows collisions rather than traffic, the 401 and
   the Gardiner–DVP need #fmt(PO.collision_factor, dec: 1) times as much, the upper end.
-/ Subway policing: The subway's stations, trains and tunnels saw #fmt(
+/ Subway policing: The subway's stations, trains, and tunnels saw #fmt(
     PO.mci_subway_share.at("2019") * 100,
     dec: 1,
   )% of the major crimes reported in Toronto in 2019 @toronto-tps-mci. The same share of the Toronto
-  Police's budget for response, patrol and investigations @toronto-tps-program-summary-2024 is
+  Police's budget for response, patrol, and investigations @toronto-tps-program-summary-2024 is
   #musd(PO.subway.tps_max_M). This is an upper bound, since some of that crime would happen
   elsewhere without the subway, and half of it is used as the central figure. It is shared between
   the lines by boardings and added to the Special Constables. The lower end is the
@@ -229,7 +229,7 @@ health-care cost above, as the public share of ambulance trips.
   @toronto-tps-program-summary-2024, or #musd(PO.subway.tps_nco_line1_M). Line 2's lower end is
   zero.
 / Fire response: Toronto Fire's calls to vehicle collisions whose location names the 401, the
-  Gardiner or the DVP, ramps included, and its subway fire and rescue calls, a year over 2023–2025
+  Gardiner, or the DVP, ramps included, and its subway fire and rescue calls, a year over 2023–2025
   @toronto-tfs-incidents. The 401's calls cover the whole highway in Toronto and are cut to the
   segment by vehicle-km. Each call is charged Toronto Fire's average cost per emergency incident,
   #cad10(PO.fire_per_incident) @toronto-242354-fire-budget-2024. Most of that is the cost of keeping
