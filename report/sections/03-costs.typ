@@ -275,7 +275,7 @@
     detail-title: [By Corridor],
   )
 
-  See @headline for more details.
+  See @totals for how these costs are calculated.
 
 ]
 

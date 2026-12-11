@@ -10,6 +10,45 @@
 This section lists every input, corridor by corridor, with its basis and transparency grade
 (@grades), followed by how far off the results may be (@backtest).
 
+Each corridor's annual cost is also given on a _replacement-cost basis_, what building the corridor
+today would cost, spread over the same life as the historical cost (@totals) with no interest
+charged. The historical cost is what was actually spent, while the replacement cost is what the
+corridor is worth each year.
+
+== Transparency Grades <grades>
+
+Every input carries a grade showing whether it comes straight from published data or is an
+estimate made for this report.
+
+#table(
+  columns: (auto, auto, 1fr),
+  align: (center, left, left),
+  table.header[Grade][In short][What it means],
+  [#g("A")],
+  [*#grade-names.A*],
+  [Published for this specific line or highway segment, and recent. Only units or inflation are
+    converted.],
+
+  [#g("B")],
+  [*#grade-names.B*],
+  [Published for the whole TTC or MTO network and split to the line or segment with a simple,
+    stated rule (e.g., share of boardings).],
+
+  [#g("C")],
+  [*#grade-names.C*],
+  [Some published data, but a key share, rate or allocation is a judgment call or comes from
+    comparable projects.],
+
+  [#g("D")],
+  [*#grade-names.D*],
+  [Nothing published for this item. The estimate rests on outside comparables or engineering rules
+    of thumb.],
+)
+
+A grade describes the figure, not how it was obtained. Several #g("A") figures for the subways,
+such as the cost of each Line 1 section and of its signalling, are taken from Wikipedia's
+citations of the original reports rather than from the reports themselves @wiki-line1.
+
 == #cname(l1c)[Line 1 Yonge–University] <line1>
 
 === Usage <l1-usage>
@@ -1068,28 +1107,37 @@ estimate), are included in maintenance and construction, but the City roads that
 
 == GTA Transportation Money <gta-data>
 
-The municipal figures in @fig-gta-flows come from the Financial Information Returns that
-municipalities file with the Province (schedules 40, 51, 12, and 10) @fir2024. They are operating
-spending (expenses less amortization) plus new capital assets, for roads and transit, less user fees
-and grants from other municipalities, and split by the grants received from Ontario and Canada. The
-GTA is the City of Toronto and the regions of Durham, Halton, Peel, and York with their lower-tier
-municipalities. Toronto puts all of its Canada Community-Building Fund money into the TTC.
-Elsewhere, half is assumed to go to roads (#g("D")).
-- *Metrolinx* #g("A"): #bn(GF.parts.metrolinx_total) in 2026 \$ (\$9.0 B as reported) from the
-  Province in operating subsidy and capital contributions, from its 2024–25 audited statements
-  @metrolinx-fs-2024-25. The share spent in the GTA, #pct(GF.parts.mx_gta_share), is our estimate
-  (#g("D")), since the Hamilton LRT and the outer ends of GO lines are outside it.
-- *Provincial highways* #g("A"): #bn(GF.parts.highways_total) in 2024–25 (in 2026 \$), made up of
-  #bn(D(3387e6)) in capital @ontario-budget-2025-ch3 and #bn(D(635e6)) in operations and maintenance
-  @mto-estimates-2024-25. The GTA's share, #pct(GF.parts.hwy_gta_share), is our estimate (#g("D")).
-  MTO's Central Region, which takes in the GTA and more, has 14% of provincial highway lane-km
-  @auditor-general-2022-highways, but the GTA has much of the expansion and the costliest
+The money in @fig-gta-flows is a typical year of the last ten. Each input below is found for every year
+from 2015 to 2024 (fiscal years 2015–16 to 2024–25 for the Province and Metrolinx), brought to 2024
+prices with the construction price index (@norm), and its median taken. The streams are then built
+from these medians, so a total is the sum of its parts' medians rather than the median of the totals.
+A single year would mislead: municipalities record capital when an asset is finished, so Toronto's
+transit spending jumps in 2017 when the Spadina subway extension opened, and Metrolinx's capital
+spending has grown each year with its projects.
+
+The municipal figures come from the Financial Information Returns that municipalities file with the
+Province (schedules 40, 51, 12, and 10) @fir-2015-2024. They are operating spending (expenses less
+amortization) plus new capital assets, for roads and transit, less user fees and grants from other
+municipalities, and split by the grants received from Ontario and Canada. The GTA is the City of
+Toronto and the regions of Durham, Halton, Peel, and York with their lower-tier municipalities.
+Toronto puts all of its Canada Community-Building Fund money into the TTC. Elsewhere, half is assumed
+to go to roads (#g("D")).
+- *Metrolinx* #g("A"): #bn(GF.parts.metrolinx_total) a year in 2026 \$ from the Province in operating
+  subsidy and capital contributions, including its grants for land, from Metrolinx's audited
+  statements @metrolinx-annual-reports @metrolinx-fs-2024-25. The share spent in the GTA,
+  #pct(GF.parts.mx_gta_share), is our estimate (#g("D")), since the Hamilton LRT and the outer ends of
+  GO lines are outside it.
+- *Provincial highways* #g("A"): #bn(GF.parts.highways_total) a year in 2026 \$, capital from the
+  budgets' infrastructure tables @ontario-budgets and operations and maintenance from the Public
+  Accounts @ontario-public-accounts. The GTA's share, #pct(GF.parts.hwy_gta_share), is our estimate
+  (#g("D")). MTO's Central Region, which takes in the GTA and more, has 14% of provincial highway
+  lane-km @auditor-general-2022-highways, but the GTA has much of the expansion and the costliest
   maintenance, and no public source splits MTO's spending by region.
 - *Federal money passing through the Province* #g("D"): Ontario received #bn(
     GF.parts.fed_infra_to_ontario,
-  ) in 2026 \$ (\$1.2 B as reported) from federal infrastructure programs in 2024–25, across all
-  sectors @ontario-budget-2025-ch3. Transit is taken as 70% of this, its share of Ontario's
-  Investing in Canada allocation. After what reached municipalities, #bn(
+  ) a year in 2026 \$ from federal infrastructure programs, across all sectors
+  @ontario-public-accounts. Transit is taken as 70% of this, its share of Ontario's Investing in
+  Canada allocation. After what reached municipalities, #mn(
     GF.parts.fed_via_ontario_to_metrolinx,
   ) is counted as Canada's share of Metrolinx's capital.
 - *The corridors*: 2024 operations and renewal from this report's model (@line1, @line2, @h401,
@@ -1473,6 +1521,14 @@ way the evidence leans.
 Running every input's tested error through the model at once gives a likely range for every total.
 This is done with a _Monte Carlo simulation_ of #fmt(BT.N) runs, in which each input is drawn
 independently from a log-normal error centred on its estimate.
+
+@fig-mc also shows each subway line's _net public cost_, the part of its total left for government
+to pay once the fares its riders pay and its share of the TTC's other revenue (e.g., advertising,
+rents) are taken off. The expressways charge no tolls, so their net public cost is their total.
+Drivers' fuel taxes are not taken off, since they go into general revenue rather than back into the
+expressways. The net public cost differs from the indirect cost (taxes) in @fig-trip-funding only in
+parking. The indirect cost also includes what the TTC's commuter lots and the City's Green P spaces
+cost beyond their fees.
 
 #let mcrow(lab, c, x, lo, hi, W) = (
   barlabel[#cname(c)[#lab]],

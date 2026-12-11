@@ -38,7 +38,7 @@
     H.ry.total_hist + H.private_ry.marginal + H.parking.ry,
   )–#ptrip(H.ry.total_hist + H.private_ry.full + H.parking.ry), more than the subways' #ptrip(
     sub-lo + L.parking.ry,
-  )–#ptrip(sub-hi + L.parking.ry) (@headline). Parking alone costs #cad(H.parking.trip, dec: 2) a
+  )–#ptrip(sub-hi + L.parking.ry) (@costs-road). Parking alone costs #cad(H.parking.trip, dec: 2) a
   trip, #pct(H.parking.trip / L.per_trip_hist) of the full cost of a Line 2 trip, and is mostly paid
   by employers, landlords, and shops rather than the driver.
 + *Line 1 and Line 2 cost almost the same per trip* (#ptrip(L1.ry.total_hist) and #ptrip(
@@ -75,7 +75,7 @@
 + *Under optimal conditions, a subway trip could cost about half as much, but a trip by car would
   not* (@optimal). Building at best-practice costs and running at European rates would cut the cost
   of every corridor by about half or more, the Gardiner–DVP's by about three-quarters. For a driver
-  the road is a small part of the trip's cost, and the car and parking would not get any cheaper.
+  the road is a small part of the trip's cost, and a car and parking would not get any cheaper.
   Tolls of 3–7¢/km would then pay for each road in full.
 + *Transparency runs in opposite directions.* The TTC publishes detailed finances, including fares,
   subsidies, and every capital funding source, but mostly for the agency as a whole, rarely by line.

@@ -1,0 +1,21 @@
+fiscal_year,prov_operating_M,prov_capital_dcc_M,prov_land_grants_M,prov_capital_incl_land_M,municipal_capital_M,federal_capital_M,cash_capital_contributions_all_funders_M,entity,source,flags
+2005-06,29.508,,,205.631,48.464,24.803,,GO Transit,PA 2006-07 Vol 2 p2-67/68 (GO FS 2007 comparatives),capital = contributions for capital expenditures recognised to match capex (old method); land not split
+2006-07,28.205,,,326.192,86.297,73.928,,GO Transit (GTTA/Metrolinx began ops 2007-03-26; nil),GO FS 2007-08 stmt of operations; PA 2006-07 Vol 2 p2-67,old method; PA Vol1 shows GO op subsidy 30.689 and separate 'GO Transit Refinancing Obligations' 391.681 not in GO revenue
+2007-08,46.240,455.064,30.844,485.908,46.716,72.777,,GO 34.885 + GTTA/Metrolinx 11.355,GO FS 2007-08 p2; GO FS 2008-09 note 10 & cash flow (restated); Metrolinx FS 2007-08 note 7b; PA 2007-08 Vol1 p2-392,GO restated to deferral method in 2008-09 FS; GTTA restated all as operating
+2008-09,78.174,603.214,165.637,768.851,32.657,60.225,,combined GO 65.095 + GTTA 13.079,Metrolinx FS 2009-10 comparatives (continuity of interests); GO FS 2008-09,
+2009-10,68.427,739.919,355.056,1094.975,24.409,37.440,801.768,Metrolinx (GO wound in 2009-05-14),Metrolinx FS 2009-10 stmt ops; note 10; cash flow,cash line equals accrual additions this year
+2010-11,97.137,904.263,376.808,1281.071,29.179,24.605,958.047,Metrolinx,Metrolinx FS 2010-11 stmt ops; note 9 (p37 image); cash flow,cash line equals accrual additions this year
+2011-12,92.110,1464.114,533.833,1997.947,30.223,10.607,1453.403,Metrolinx,Metrolinx AR 2012-13 FS comparatives,operating restated (orig ~99.7; 7.569 reclassified to interest)
+2012-13,120.538,1679.079,156.691,1835.770,27.877,4.681,1769.764,Metrolinx,Metrolinx AR 2013-14 FS comparatives (restated note 3),orig DCC 1616.720 land 219.050 cash 1707.405
+2013-14,161.480,1675.947,163.765,1839.712,33.311,2.718,1631.266,Metrolinx,Metrolinx AR 2013-14 FS,
+2014-15,190.440,2070.305,132.765,2203.070,6.529,28.437,2006.620,Metrolinx,Metrolinx AR 2014-15 FS,
+2015-16,233.829,2528.462,169.878,2698.340,9.886,34.563,1846.902,Metrolinx,Metrolinx AR 2015-16 FS,
+2016-17,262.834,2518.187,241.107,2759.294,7.662,26.445,1955.261,Metrolinx,Metrolinx AR 2016-17 FS,
+2017-18,341.309,2799.609,512.146,3311.755,109.086,111.625,2442.888,Metrolinx,Metrolinx AR 2017-18 FS p75/77/87 (image pages),municipal incl 95.460 City of Toronto GTS grade-separation
+2018-19,478.135,3455.009,364.559,3819.568,12.746,26.996,2986.464,Metrolinx,Metrolinx AR 2019-20 FS comparatives; AR 2018-19 MD&A (prov 3819.6),
+2019-20,590.394,3170.183,212.283,3382.466,5.946,4.282,2854.803,Metrolinx,Metrolinx AR 2019-20 FS,PA Vol1 shows op subsidy 420.837 only
+2020-21,961.560,3862.673,41.562,3904.235,20.342,0,3013.117,Metrolinx,Metrolinx AR 2020-21 FS,COVID; other orgs 9.174
+2021-22,946.172,4666.346,709.164,5375.510,13.042,0,3922.372,Metrolinx,Metrolinx AR 2021-22 FS,COVID; other orgs 0.500
+2022-23,1001.887,4632.434,595.092,5227.526,14.770,0,3457.944,Metrolinx,Metrolinx FS 2022-23; PA 2022-23 Vol1 p2-468 (5227.525 capital; 1001.887 op),other orgs 5.002; PA matches FS exactly
+2023-24,1213.296,6045.768,534.268,6580.036,10.473,8.550,6210.886,Metrolinx,Metrolinx FS 2024-25 comparatives (restated note 3a); PA 2023-24 Vol1 (6580.035 capital; 1221.042 op),orig DCC 6046.445 land 533.591
+2024-25,1288.853,7681.841,1036.796,8718.637,9.464,1.263,6338.511,Metrolinx,Metrolinx FS 2024-25 stmt ops; note 13; cash flow,PA 2024-25 Vol1 shows capital 10184.797 and op 1384.559 (gap unexplained)

@@ -32,6 +32,17 @@ shore, the motorways and the City of Toronto's boundary; © OpenStreetMap contri
 available under the Open Database License, <https://www.openstreetmap.org/copyright>).
 `data-analysis/fetch_open_data.py` makes them from the full downloads.
 
+`funding/fir2015-2024-transport.csv` holds the transportation rows of the municipal Financial Information Returns
+for 2015–2024 (schedules 40, 51, 12 and 10, every municipality), extracted from the Province's FIR open data "by
+schedule and year" files (<https://efis.fma.csc.gov.on.ca/fir/index.php/en/open-data/>). The other three CSVs in
+`funding/` are compiled for this repository from published documents too large to keep here, each row citing its
+document and page or table: `metrolinx-provincial-funding-2005-2025.csv` (the Province's operating and capital
+contributions to Metrolinx and, before 2009, GO Transit, from their audited financial statements and Ontario's Public
+Accounts), `ontario-highway-spending-2005-2025.csv` (provincial highway capital from the Ontario budgets'
+infrastructure expenditure tables, and highway operations and maintenance from the Public Accounts) and
+`ontario-federal-infrastructure-transfers-2005-2025.csv` (federal infrastructure-program transfers to Ontario, from
+the Public Accounts' revenue schedule).
+
 `fuel-speed/` holds table A1.3.8 (fuel consumption parameters) of the UK Department for Transport's TAG Data Book (May
 2026 v2.03, tag-data-book-v2-03.xlsm from gov.uk), used under the Open Government Licence v3.0: that one sheet, saved as
 CSV with its spreadsheet row numbers in the first column and its columns lettered as in the workbook.

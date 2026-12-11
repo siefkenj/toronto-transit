@@ -694,13 +694,28 @@ osm:
   url: {value: "https://www.openstreetmap.org/copyright", date: 2026-11-30}
 
 # ---------- Funding streams and population ----------
-fir2024:
+fir-2015-2024:
   type: report
-  title: "Financial Information Return 2024, by schedule"
+  title: "Financial Information Returns 2015–2024, by schedule"
   genre: "Data set"
   author: {name: "Ontario Ministry of Municipal Affairs and Housing"}
-  date: 2025
-  url: https://efis.fma.csc.gov.on.ca/fir/index.php/open-data/fir-by-schedule-and-year/
+  date: 2026
+  url: https://efis.fma.csc.gov.on.ca/fir/index.php/en/open-data/fir-by-schedule-and-year/
+metrolinx-annual-reports:
+  type: report
+  title: "Annual reports and audited financial statements, 2015–16 to 2024–25"
+  author: {name: "Metrolinx"}
+  url: https://www.metrolinx.com/en/about-us/annual-reports
+ontario-public-accounts:
+  type: report
+  title: "Public Accounts of Ontario, 2015–16 to 2024–25"
+  author: {name: "Ontario Treasury Board Secretariat"}
+  url: https://www.ontario.ca/page/public-accounts-ontario
+ontario-budgets:
+  type: report
+  title: "Ontario budgets, 2016 to 2025: infrastructure expenditure tables"
+  author: {name: "Ontario Ministry of Finance"}
+  url: https://budget.ontario.ca
 metrolinx-fs-2024-25:
   type: report
   title: "Financial statements, March 31, 2025"

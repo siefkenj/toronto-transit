@@ -1,101 +1,168 @@
 """Who pays for transportation in Ontario, how much of it is spent in the GTA, and on what: the money stream of the
 report's alluvial diagram, with a parallel population stream. Writes data-analysis/output/gta_flows.json. Run after
-model.py (data-analysis/run_all.py runs both in order).
+construction_prices.py and model.py (data-analysis/run_all.py runs them in order).
 
 Money is public money only (fares and other user fees are left out, as in the report's net public cost) and is
 *spending*: operating spending plus capital investment in the year, not the amortized cost used elsewhere in the report.
-Years: municipal calendar 2024; provincial and Metrolinx fiscal 2024-25.
+It is a typical year of the last ten: each input below is found for every year from 2015 to 2024 (municipal calendar
+years; provincial and Metrolinx fiscal years, 2015-16 to 2024-25, taken as the year they start), brought to 2024
+prices with the construction price index (construction_prices.py), and its median taken. The streams are then built
+from the medians, so they still add up; a total is the sum of its parts' medians, not the median of the totals. One
+year's spending is lumpy: municipalities record capital when an asset is added, so a finished project shows in one
+year (Toronto's transit, 2017: the Spadina subway extension), and Metrolinx's capital has grown with its projects.
 
 Sources (sources/funding/, text in sources/text/):
-- Municipal Financial Information Returns (FIR) 2024, Ontario Ministry of Municipal Affairs and Housing, open data:
-  fir2024-transport.csv, extracted from schedules 40 (expenses), 51 (capital assets), 12 (grants and user fees by
+- Municipal Financial Information Returns (FIR) 2015-2024, Ontario Ministry of Municipal Affairs and Housing, open data:
+  fir2015-2024-transport.csv, extracted from schedules 40 (expenses), 51 (capital assets), 12 (grants and user fees by
   function) and 10 (gas tax and Canada Community-Building Fund) for every municipality, transportation lines only.
-- Metrolinx audited financial statements 2024-25 (metrolinx-fs-2024-25): provincial operating contribution and capital
-  contributions by source.
-- Ontario Budget 2025, Table 3.11 (provincial highways capital, 2024-25 interim) and Table 3.9 (federal infrastructure
-  program transfers to Ontario, 2024-25 interim); MTO Expenditure Estimates 2024-25 (mto-estimates-2024-25; Operations).
+- metrolinx-provincial-funding-2005-2025.csv: the Province's operating contribution and capital contributions
+  (including its grants for land) to Metrolinx, and its municipal and federal capital contributions, from Metrolinx's
+  audited financial statements (metrolinx-annual-reports; 2024-25: metrolinx-fs-2024-25).
+- ontario-highway-spending-2005-2025.csv: provincial highways capital (each year's interim figure in the next spring's
+  Ontario budget, infrastructure expenditure table; ontario-budgets) and highway operations and maintenance (the actual
+  of MTO's Operations and Maintenance sub-item, Public Accounts; ontario-public-accounts).
+- ontario-federal-infrastructure-transfers-2005-2025.csv: federal infrastructure-program transfers to Ontario (Public
+  Accounts, Schedule 1, actuals).
 - Statistics Canada, 2021 Census of Population, from its Geographic Attribute File (population;
   sources/opendata/statcan-2021-population-gta.csv).
 """
 import csv
 import json
+import statistics
 from collections import defaultdict
 
 from common import DOLLAR_YEAR, F, read_output, to_dollar_year, write_output
 
 M = 1e6
+YEARS = range(2015, 2025)  # the last ten years of spending
 GTA_UT = {"1", "10", "14", "21", "27"}  # Toronto (single tier); Durham, Halton, Peel, York regions and their lower tiers
 ROADS = {"611", "612", "613", "614", "621", "622", "640", "650", "698"}  # roads, bridges, winter control, parking, lights, other
 TRANSIT = {"631", "632"}
+GROUPS = ("toronto", "gta_other", "rest")
+
+# each year's dollars -> 2024 dollars, by the construction price index
+IDX = read_output("construction_prices")["index_2024"]
+def to_2024(year):
+    return IDX["2024"] / IDX[str(year)]
 
 def group(row):
     if row["municipality"] == "Toronto C":
         return "toronto"
     return "gta_other" if row["ut"] in GTA_UT else "rest"
 
-# ---------------------------------------------------------------- municipalities (FIR 2024)
-v = defaultdict(float)  # (group, mode, item) -> $
-ccbf = defaultdict(float)  # group -> CCBF recognized in the year
-pgt_cap = defaultdict(float)  # group -> provincial gas tax used for transit capital
-for r in csv.DictReader(open("sources/funding/fir2024-transport.csv")):
-    g, line, col, x = group(r), r["line"], r["column"], float(r["value"])
-    if r["schedule"] == "10":
-        if line == "4299":
-            ccbf[g] += x
-        elif line == "4019":
-            pgt_cap[g] += x
-        continue
-    mode = "roads" if line in ROADS else "transit" if line in TRANSIT else None
-    if mode is None:
-        continue
-    item = {"40 xxxx 11": "expenses", "40 xxxx 16": "amortization", "51 xxxx 03": "capital_additions",
-            "12 xxxx 01": "ont", "12 xxxx 05": "ont", "12 xxxx 02": "can", "12 xxxx 06": "can",
-            "12 xxxx 03": "other_munis", "12 xxxx 04": "user_fees", "12 xxxx 07": "other_munis"}[col]
-    v[(g, mode, item)] += x
+# ---------------------------------------------------------------- municipalities (FIR), year by year
+fir = defaultdict(list)
+for r in csv.DictReader(open("sources/funding/fir2015-2024-transport.csv")):
+    fir[int(r["year"])].append(r)
 
 # Canada Community-Building Fund: Toronto puts all of it into the TTC (toronto-243004-gas-tax); elsewhere it also
 # funds water, recreation and other assets, so half is assumed to go to transportation, all of it to roads
 # (ASSUMPTION, grade D).
 CCBF_TRANSPORT = {"toronto": ("transit", 1.0), "gta_other": ("roads", 0.5), "rest": ("roads", 0.5)}
 
-muni = {}
-for g in ("toronto", "gta_other", "rest"):
-    for mode in ("roads", "transit"):
-        gross = v[(g, mode, "expenses")] - v[(g, mode, "amortization")] + v[(g, mode, "capital_additions")]
-        public = gross - v[(g, mode, "user_fees")] - v[(g, mode, "other_munis")]
-        ont = v[(g, mode, "ont")] + (pgt_cap[g] if mode == "transit" else 0.0)
-        cm, share = CCBF_TRANSPORT[g]
-        can = v[(g, mode, "can")] + (ccbf[g] * share if mode == cm else 0.0)
-        own = max(public - ont - can, 0.0)
-        muni[(g, mode)] = {"gross": gross, "public": ont + can + own, "ont": ont, "can": can, "own": own,
-                           "user_fees": v[(g, mode, "user_fees")]}
+def muni_year(rows):
+    """One year's FIR: per (group, mode) gross spending, its public part, and who paid it; with the CCBF and the
+    provincial gas tax for transit capital by group."""
+    v = defaultdict(float)  # (group, mode, item) -> $
+    ccbf = defaultdict(float)  # group -> CCBF recognized in the year
+    pgt_cap = defaultdict(float)  # group -> provincial gas tax used for transit capital
+    # the CCBF recognized in the year (line 4299, from 2024); before, the Canada gas tax line 4099
+    ccbf_line = "4299" if any(r["schedule"] == "10" and r["line"] == "4299" for r in rows) else "4099"
+    for r in rows:
+        g, line, col, x = group(r), r["line"], r["column"], float(r["value"])
+        if r["schedule"] == "10":
+            if line == ccbf_line:
+                ccbf[g] += x
+            elif line == "4019":
+                pgt_cap[g] += x
+            continue
+        mode = "roads" if line in ROADS else "transit" if line in TRANSIT else None
+        if mode is None:
+            continue
+        item = {"40 xxxx 11": "expenses", "40 xxxx 16": "amortization", "51 xxxx 03": "capital_additions",
+                "12 xxxx 01": "ont", "12 xxxx 05": "ont", "12 xxxx 02": "can", "12 xxxx 06": "can",
+                "12 xxxx 03": "other_munis", "12 xxxx 04": "user_fees", "12 xxxx 07": "other_munis"}[col]
+        v[(g, mode, item)] += x
+    muni = {}
+    for g in GROUPS:
+        for mode in ("roads", "transit"):
+            gross = v[(g, mode, "expenses")] - v[(g, mode, "amortization")] + v[(g, mode, "capital_additions")]
+            public = gross - v[(g, mode, "user_fees")] - v[(g, mode, "other_munis")]
+            ont = v[(g, mode, "ont")] + (pgt_cap[g] if mode == "transit" else 0.0)
+            cm, share = CCBF_TRANSPORT[g]
+            can = v[(g, mode, "can")] + (ccbf[g] * share if mode == cm else 0.0)
+            own = max(public - ont - can, 0.0)
+            muni[(g, mode)] = {"gross": gross, "public": ont + can + own, "ont": ont, "can": can, "own": own,
+                               "user_fees": v[(g, mode, "user_fees")]}
+    return muni, ccbf, pgt_cap
+
+# ---------------------------------------------------------------- the Province, Metrolinx and Ottawa, year by year
+def fiscal(path):
+    return {int(r["fiscal_year"][:4]): r for r in csv.DictReader(open("sources/funding/" + path))}
+MX = fiscal("metrolinx-provincial-funding-2005-2025.csv")
+HWYS = fiscal("ontario-highway-spending-2005-2025.csv")
+FED = fiscal("ontario-federal-infrastructure-transfers-2005-2025.csv")
+
+def year_inputs(y):
+    k = to_2024(y)
+    muni, ccbf, pgt_cap = muni_year(fir[y])
+    m, h = MX[y], HWYS[y]
+    return {
+        "muni": {gm: {key: x * k for key, x in d.items()} for gm, d in muni.items()},
+        "ccbf": {g: x * k for g, x in ccbf.items()},
+        "pgt_cap": {g: x * k for g, x in pgt_cap.items()},
+        # Metrolinx (GO Transit and UP Express, and the provincial subway, LRT and GO projects): the Province's
+        # contribution to its operations, and its capital contributions with its grants for land (as the Public
+        # Accounts' transfers to Metrolinx); its capital contributions from municipalities and from Canada.
+        "mx_oper": float(m["prov_operating_M"]) * M * k,
+        "mx_cap": float(m["prov_capital_incl_land_M"]) * M * k,
+        "mx_mun": float(m["municipal_capital_M"]) * M * k,
+        "mx_can": float(m["federal_capital_M"]) * M * k,
+        # Federal infrastructure-program transfers to Ontario, for every sector.
+        "fed_infra": float(FED[y]["infrastructure_programs_musd"]) * M * k,
+        # Provincial highways: capital (budget interim) + operations and maintenance (Public Accounts actual).
+        "hwy": (float(h["highway_capital_M"]) + float(h["highway_om_subitem_M"])) * M * k,
+    }
+
+def median_of(xs):
+    """The median of each input across the years, the dictionaries' structure kept."""
+    first = xs[0]
+    if isinstance(first, dict):
+        return {key: median_of([x.get(key, 0.0) for x in xs]) for key in first}
+    return statistics.median(xs)
+
+per_year = {y: year_inputs(y) for y in YEARS}
+for y in YEARS:  # every year has the same groups, so the medians line up
+    for g in GROUPS:
+        per_year[y]["ccbf"].setdefault(g, 0.0)
+        per_year[y]["pgt_cap"].setdefault(g, 0.0)
+med = median_of([{**i, "muni": {f"{g}|{mo}": d for (g, mo), d in i["muni"].items()}} for i in per_year.values()])
+muni = {tuple(gm.split("|")): d for gm, d in med["muni"].items()}
+for d in muni.values():  # medians taken one by one: the public part is again the sum of who paid it
+    d["public"] = d["ont"] + d["can"] + d["own"]
+ccbf, pgt_cap = defaultdict(float, med["ccbf"]), defaultdict(float, med["pgt_cap"])
 
 # ---------------------------------------------------------------- the Province's own spending
-# Metrolinx, fiscal 2024-25 (metrolinx-fs-2024-25): contribution from the Province $1,288.9 M (operating) and capital
-# contributions from the Province $7,681.8 M, municipalities $9.5 M, Canada $1.3 M. Federal money for the provincial
-# subway projects reaches Metrolinx through the Province.
-MX_PROV_OPER = 1_288.853 * M
-MX_PROV_CAP = 7_681.841 * M
-MX_OTHER = (9.464 + 1.263) * M
-# Federal infrastructure-program transfers to Ontario, 2024-25 interim: $1,222 M (Ontario Budget 2025, Table 3.9), for
-# every sector. Transit is ≈70% of Ontario's allocation under the Investing in Canada Infrastructure Program (ASSUMPTION
-# from the program's stream allocations, grade D). What the Province passed on to municipalities appears in their FIR
-# as Canada grants; the rest is taken to fund Metrolinx.
-FED_INFRA_TO_ONTARIO = 1_222 * M
+MX_PROV_OPER, MX_PROV_CAP = med["mx_oper"], med["mx_cap"]
+MX_MUN, MX_CAN = med["mx_mun"], med["mx_can"]
+MX_OTHER = MX_MUN + MX_CAN
+# Federal infrastructure-program transfers to Ontario, for every sector. Transit is ≈70% of Ontario's allocation under
+# the Investing in Canada Infrastructure Program (ASSUMPTION from the program's stream allocations, grade D). What the
+# Province passed on to municipalities appears in their FIR as Canada grants; the rest is taken to fund Metrolinx.
+FED_INFRA_TO_ONTARIO = med["fed_infra"]
 FED_TRANSIT_SHARE = 0.70
-fed_muni_transit = sum(muni[(g, "transit")]["can"] for g in ("toronto", "gta_other", "rest")) - ccbf["toronto"]
+fed_muni_transit = sum(muni[(g, "transit")]["can"] for g in GROUPS) - ccbf["toronto"]
 fed_via_ontario_to_mx = max(FED_INFRA_TO_ONTARIO * FED_TRANSIT_SHARE - fed_muni_transit, 0.0)
 mx_total = MX_PROV_OPER + MX_PROV_CAP + MX_OTHER
 # Share of Metrolinx spending in the GTA: GO Transit and UP Express operate in the GTHA and beyond; the capital program is
 # the GTA subways, LRTs and GO Expansion, with the Hamilton LRT and the outer ends of GO lines outside. ASSUMPTION 90%, D.
 MX_GTA = 0.90
-# Provincial highways: capital 2024-25 interim $3,387 M (Ontario Budget 2025, Table 3.11); operations (maintenance,
-# winter control, traffic management) $635 M (MTO Estimates 2024-25, vote 2707, its Operations and Maintenance
-# sub-item; the vote's $652 M also has Remote Aviation, as model.py). Share in the GTA: the region has ≈5% of
-# provincial lane-km but much of the expansion (401, 427, QEW, 413) and the costliest urban maintenance. ASSUMPTION 30%, D.
-HWY = 3_387 * M + 634.9843 * M
+# Provincial highways, capital and operations. Share in the GTA: the region has ≈5% of provincial lane-km but much of the
+# expansion (401, 427, QEW, 413) and the costliest urban maintenance. ASSUMPTION 30%, D.
+HWY = med["hwy"]
 HWY_GTA = 0.30
-# Ontario Northland (rail and bus in the north), MTO Estimates 2024-25: operating $73.8 M + capital $266.6 M; outside the GTA.
+# Ontario Northland (rail and bus in the north), MTO Estimates 2024-25: operating $73.8 M + capital $266.6 M; outside the
+# GTA. (2024-25 only, as it does not reach the GTA's streams.)
 ONTC = (73.848 + 266.600) * M
 
 # ---------------------------------------------------------------- the corridors (2024 public spending)
@@ -122,9 +189,9 @@ gta_m = {mode: {k: muni[("toronto", mode)][k] + muni[("gta_other", mode)][k] for
 rest_m = {mode: muni[("rest", mode)] for mode in ("roads", "transit")}
 
 ont_gta = (MX_PROV_OPER + MX_PROV_CAP - fed_via_ontario_to_mx) * MX_GTA + HWY * HWY_GTA + gta_m["roads"]["ont"] + gta_m["transit"]["ont"]
-# Metrolinx's direct municipal ($9.5 M, York Region and Toronto) and federal ($1.3 M) contributions are all for GTA work
-can_gta = fed_via_ontario_to_mx * MX_GTA + gta_m["roads"]["can"] + gta_m["transit"]["can"] + 1.263 * M
-mun_gta = gta_m["roads"]["own"] + gta_m["transit"]["own"] + 9.464 * M
+# Metrolinx's direct municipal and federal capital contributions are all for GTA work
+can_gta = fed_via_ontario_to_mx * MX_GTA + gta_m["roads"]["can"] + gta_m["transit"]["can"] + MX_CAN
+mun_gta = gta_m["roads"]["own"] + gta_m["transit"]["own"] + MX_MUN
 ont_rest = (MX_PROV_OPER + MX_PROV_CAP - fed_via_ontario_to_mx) * (1 - MX_GTA) + HWY * (1 - HWY_GTA) + rest_m["roads"]["ont"] + rest_m["transit"]["ont"] + ONTC
 can_rest = fed_via_ontario_to_mx * (1 - MX_GTA) + rest_m["roads"]["can"] + rest_m["transit"]["can"]
 
@@ -165,6 +232,7 @@ out = {
         "fed_via_ontario_to_metrolinx": fed_via_ontario_to_mx, "fed_infra_to_ontario": FED_INFRA_TO_ONTARIO,
         "muni": {f"{g}_{m}": x for (g, m), x in muni.items()}, "ccbf": dict(ccbf), "pgt_cap": dict(pgt_cap),
     },
+    "years": {"first": YEARS[0], "last": YEARS[-1]},  # the years whose median is taken
     "pop": {**POP, "rest": POP["ontario"] - POP["gta"], "users": users, "people": people,
             "other_gta": POP["gta"] - sum(people.values())},
 }
@@ -227,7 +295,7 @@ def _money(p):
 out = to_dollar_year(out, money=_money)
 out["people_per_M"] = {k: v / F for k, v in out["people_per_M"].items()}
 out["dollars"] = {"year": DOLLAR_YEAR, "from_2024": F}
-write_output("gta_flows", out, doc=__doc__, reads=["model", "linked_trips", "sources/funding/", "sources/opendata/"])
+write_output("gta_flows", out, doc=__doc__, reads=["construction_prices", "model", "linked_trips", "sources/funding/", "sources/opendata/"])
 
 B = 1e9
 m = out["M"]

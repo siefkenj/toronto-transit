@@ -130,7 +130,7 @@ pay for each road in full.
   },
   caption: [Cost per trip today (white) and under optimal conditions (pink). The corridor's cost is
     split into operations, renewal and construction (dark), on the replacement basis. For the
-    expressways, the car's running cost and parking at one end are added at today's cost for one car
+    expressways, a car's running cost and parking at one end are added at today's cost for one car
     occupant, as in @fig-trip-funding-road. Car ownership is left out, as in the rest of the
     report.
 

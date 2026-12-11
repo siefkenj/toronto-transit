@@ -271,7 +271,7 @@
     ..if road {
       (
         row(
-          [Running the car (fuel, tires, maintenance)],
+          [Running a car (fuel, tires, maintenance)],
           F => F.car,
           luma(80),
           q: "car",

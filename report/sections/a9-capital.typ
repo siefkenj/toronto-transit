@@ -30,7 +30,7 @@ garage. Renewal, which is paid for as it is done, and operations do not change.
   ..(L1, L, H, G).map(X => [#ptrip(X.ry.total_repl) → #ptrip(CP(X).total_repl)]),
   [Parking at one end],
   ..(L1, L, H, G).map(X => [#ptrip(X.parking.ry) → #ptrip(X.parking.ry + CP(X).extra_parking)]),
-  [All-in, historical basis (with the car's running costs)],
+  [All-in, historical basis (with a car's running costs)],
   ..(L1, L, H, G).map(X => [#ptrip(CP(X).allin_hist - CP(X).extra_hist - CP(X).extra_parking) →
     #ptrip(
       CP(X).allin_hist,
@@ -45,7 +45,7 @@ part of their cost. A subway line that would cost tens of billions to rebuild ti
 capital per rider than a road does.
 
 For the subways, the return is charged on the trains and signalling as well as the tunnels. For
-drivers, it is charged on the parking space but not on the car, since the cost of owning a car (@own-costs)
+drivers, it is charged on the parking space but not on a car, since the cost of owning a car (@own-costs)
 already includes depreciation. Green P's spaces are left as they are in the City's own accounts.
 
 ]

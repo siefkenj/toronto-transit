@@ -12,7 +12,7 @@
 
 // ---------- shared definitions (used by several sections) ----------
 #import "graphics/glance-charts.typ": co2r, glance-pair-chart, glance-pay-chart, glance-time-chart, glance-use-chart
-#import "graphics/gta-flows-chart.typ": gta-flows-chart
+#import "graphics/gta-flows-chart.typ": gta-flows-chart, gta-flows-table
 
 // ---------- the report's title, names and date: written once here, used by the PDF and the web page ----------
 #let doc-title = "Toronto's Subway and Expressway Costs per Trip"

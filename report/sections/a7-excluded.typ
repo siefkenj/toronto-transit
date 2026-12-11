@@ -38,11 +38,14 @@ quantified in this report or because they are not caused by the commute.
     in no budget. The Gardiner–DVP's #fmt(G.land_ha / 100, dec: 1) km² include waterfront and ravine
     land of similar or higher value. The land under destination parking is also left out, about
     #ptrip(H.parking.land_ry) (401) and #ptrip(G.parking.land_ry) (Gardiner–DVP) per trip at VTPI's
-    land values],
+    land values. Counting its land would also turn the City's gain on Green P parking (@park-pay)
+    into a cost of about #ptrip(
+      H.parking.public_share * d.parking.tpa.net_resource_with_land / H.occupancy,
+    ) per 401 trip],
 
   [Parking at the home end],
   [Only for riders who own a car anyway; not caused by the subway trip],
-  [The driveway, garage or street space where the car is kept overnight, roughly \$1,000–\$3,500 a
+  [The driveway, garage or street space where a car is kept overnight, roughly \$1,000–\$3,500 a
     year per car at the rates in @parking. Most households keep it whether or not they commute by
     car],
 

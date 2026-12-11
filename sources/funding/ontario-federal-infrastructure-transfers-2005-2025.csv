@@ -1,0 +1,21 @@
+fiscal_year,infrastructure_programs_musd,status,source_doc,source_url,note
+2005-06,285,actual,Public Accounts 2005-06 Schedule 1 (Revenues by Source),https://www.sec.gov/Archives/edgar/data/74615/000007461506000018/form_18ka6.htm,
+2006-07,191,actual,Public Accounts 2006-07 Schedule 1,https://www.sec.gov/Archives/edgar/data/74615/000007461507000018/form_18ka4.htm,PTCT 2006 ($117M) on separate line
+2007-08,207,actual,Public Accounts 2007-08 Schedule 1,https://www.sec.gov/Archives/edgar/data/74615/000007461508000024/form_18ka8.htm,PTCT 2006 ($117M) on separate line
+2008-09,151,actual,Public Accounts 2008-09 Schedule 1,https://www.sec.gov/Archives/edgar/data/74615/000007461509000017/form_18ka8.htm,PTCT 2006 ($117M) + PTCT 2008 ($97M) on separate lines
+2009-10,990,actual,Public Accounts 2009-10 Schedule 1,https://www.sec.gov/Archives/edgar/data/74615/000007461510000026/public10_ar.htm,stimulus (ISF/KIP/RInC); PTCT 2008 ($98M) on separate line
+2010-11,1712,actual,Public Accounts 2010-11 Schedule 1,https://www.sec.gov/Archives/edgar/data/74615/000007461511000016/public11_ar.htm,stimulus peak
+2011-12,362,actual,Public Accounts 2011-12 Schedule 1,https://www.sec.gov/Archives/edgar/data/74615/000007461512000029/public12_ar.htm,shown as 353 in PA 2012-13 comparative; budgets keep 362
+2012-13,116,actual,Public Accounts 2012-13 Schedule 1,https://www.sec.gov/Archives/edgar/data/74615/000007461513000019/public13_ar.htm,
+2013-14,123,actual,Public Accounts 2013-14 Schedule 1,https://www.sec.gov/Archives/edgar/data/74615/000007461514000032/public14_ar.htm,
+2014-15,137,actual,Public Accounts 2014-15 Schedule 1,https://www.sec.gov/Archives/edgar/data/74615/000007461515000021/exhibit99_6.htm,
+2015-16,146,actual,Public Accounts 2015-16 Schedule 1,https://www.sec.gov/Archives/edgar/data/74615/000119312516733321/d244794dex9913.htm,
+2016-17,732,actual,Public Accounts 2016-17 Schedule 1,https://www.sec.gov/Archives/edgar/data/74615/000119312517281092/d448116dex9910.htm,PTIF/CWWF/SIF begin
+2017-18,1065,actual,Public Accounts 2017-18 Schedule 1,https://www.sec.gov/Archives/edgar/data/74615/000119312518281736/d627219dex999.htm,
+2018-19,605,actual,Public Accounts 2018-19 Schedule 1,https://www.sec.gov/Archives/edgar/data/74615/000119312519246277/d725197dex9912.htm,
+2019-20,400,actual,Public Accounts 2019-20 Schedule 1,https://www.sec.gov/Archives/edgar/data/74615/000119312520253992/d94130dex998.htm,
+2020-21,769,actual (restated),Public Accounts 2021-22 Schedule 1 comparative,https://www.sec.gov/Archives/edgar/data/74615/000119312522251728/d283952dex999.htm,originally 626 in PA 2020-21; +143 reclassified from Other federal
+2021-22,562,actual,Public Accounts 2021-22 Schedule 1,https://www.sec.gov/Archives/edgar/data/74615/000119312522251728/d283952dex999.htm,
+2022-23,769,actual,Public Accounts 2022-23 Schedule 1,https://www.sec.gov/Archives/edgar/data/74615/000119312523246462/d482712dex996.htm,
+2023-24,609,actual,Public Accounts 2023-24 Schedule 1,https://www.sec.gov/Archives/edgar/data/74615/000119312524223284/d810858dex999.htm,
+2024-25,1124,actual,Public Accounts 2024-25 Schedule 1; 2026 Ontario Budget Table 3.9,https://www.sec.gov/Archives/edgar/data/74615/000119312525224115/d941512dex998.htm,2025 Budget interim was 1222

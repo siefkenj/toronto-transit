@@ -47,7 +47,7 @@ It costs about #fmt(
 (#cad(
   (H.ry.total_hist + H.private_ry.full + H.parking.ry) / RY,
   dec: 2,
-)). The fare pays for a driver's time and the car's empty trips between riders, while neither the
+)). The fare pays for a driver's time and a car's empty trips between riders, while neither the
 subway nor the private-car figures put a value on the traveller's own time. For the subways, the
 comparison is a door-to-door road trip of the same length, not the same route.
 

@@ -238,6 +238,30 @@
 
 // a share, with a decimal when it is under 10%
 #let pc(x) = if x < 0.1 { fmt(x * 100, dec: 1) + "%" } else { pct(x) }
+// A colour's relative luminance (WCAG), and its contrast with another.
+#let luminance(c) = {
+  let lin(x) = { let v = x / 100%; if v <= 0.04045 { v / 12.92 } else { calc.pow((v + 0.055) / 1.055, 2.4) } }
+  let (r, g, b, ..) = c.rgb().components()
+  0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
+}
+#let contrast(a, b) = {
+  let (x, y) = (luminance(a), luminance(b))
+  (calc.max(x, y) + 0.05) / (calc.min(x, y) + 0.05)
+}
+// The ink for a label on a colour: white where it reads (4.5:1 contrast or more), else the dark ink given.
+#let ink-on(c, dark) = if contrast(c, white) >= 4.5 { white } else { dark }
+// A see-through colour as it shows on white.
+#let on-white(c) = {
+  let (r, g, b, a) = c.rgb().components()
+  color.mix((rgb(r, g, b), a), (white, 100% - a), space: rgb)
+}
+// A colour as text: itself, opaque, darkened in steps until it reads on the given ground (4.5:1).
+#let text-ink(c, on: white) = {
+  let c = c.opacify(100%)
+  while contrast(c, on) < 4.5 { c = c.darken(12%) }
+  c
+}
+
 // Alluvial (Sankey) diagram. nodes: (id, col, val, fill, lab, lines); links: (from, to, val, fill).
 // Each column is stacked in the order given and centred; bands leave and enter each node in the order the links are listed.
 // Where each node sits: top and height, column by column (shared with the side panels below).
@@ -347,6 +371,10 @@
   low: (),
   dash-lighten: 70%, // how pale dashed nodes are; from 20% on, their labels are dark, not white
   band-min: 60%, // the least a band may thin, measured square to its path, where it runs steep
+  // shares: where a bar splits, each stream's share of what leaves it, on the stream just after the bar, in the
+  // stream's colour darkened to read on it. A stream too thin for its share has it just above (the first stream of
+  // the split) or just below (the last); one between others is left unlabelled.
+  shares: false,
 ) = {
   let pos = alluvial-pos(nodes, xs.len(), k, H, gap: gap, minh: minh, dgap: dgap, low: low, links: links)
   let junction(id) = links.any(l => l.to == id) and links.any(l => l.from == id)
@@ -367,6 +395,7 @@
     let pos = pos // a local copy: the bands below advance each node's in/out offsets
     let marks = () // node segments touched by dashed links
     let dh = (:) // per node: the height of its dashed part
+    let share-labels = () // drawn last, over the bands and bars
     for l in links {
       let s = nodes.find(n => n.id == l.from)
       let t = nodes.find(n => n.id == l.to)
@@ -374,6 +403,19 @@
       let (x0, x1) = (xs.at(s.col) + width(s.id), xs.at(t.col))
       let y0 = pos.at(l.from).y + pos.at(l.from).out
       let y1 = pos.at(l.to).y + pos.at(l.to).inn
+      let sib = links.filter(m => m.from == l.from)
+      if shares and sib.len() > 1 {
+        let sh = pc(l.val / sib.map(m => m.val).sum())
+        let m = measure(text(5.8pt, sh))
+        let inside = m.height + 1.5pt <= th
+        let dy = if inside { y0 + th / 2 - m.height / 2 } else if sib.first() == l {
+          y0 - m.height - 1.5pt
+        } else if sib.last() == l { y0 + th + 1.5pt } else { none }
+        // In the stream's own colour, darkened until it reads (4.5:1) on the stream's tint, or on the page beside it;
+        // semibold on the stream.
+        let a = text(5.8pt, weight: if inside { "semibold" } else { "regular" }, fill: text-ink(l.fill, on: on-white(l.fill)), sh)
+        if dy != none { share-labels.push((x: x0 + 2.5pt, y: dy, body: a)) }
+      }
       pos.at(l.from).out += th
       pos.at(l.to).inn += th
       let xm = (x0 + x1) / 2
@@ -544,31 +586,8 @@
         }
       }
     }
+    for o in share-labels { place(dx: o.x, dy: o.y, o.body) }
   })
-}
-
-// A colour's relative luminance (WCAG), and its contrast with another.
-#let luminance(c) = {
-  let lin(x) = { let v = x / 100%; if v <= 0.04045 { v / 12.92 } else { calc.pow((v + 0.055) / 1.055, 2.4) } }
-  let (r, g, b, ..) = c.rgb().components()
-  0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
-}
-#let contrast(a, b) = {
-  let (x, y) = (luminance(a), luminance(b))
-  (calc.max(x, y) + 0.05) / (calc.min(x, y) + 0.05)
-}
-// The ink for a label on a colour: white where it reads (4.5:1 contrast or more), else the dark ink given.
-#let ink-on(c, dark) = if contrast(c, white) >= 4.5 { white } else { dark }
-// A see-through colour as it shows on white.
-#let on-white(c) = {
-  let (r, g, b, a) = c.rgb().components()
-  color.mix((rgb(r, g, b), a), (white, 100% - a), space: rgb)
-}
-// A colour as text: itself, opaque, darkened in steps until it reads on the given ground (4.5:1).
-#let text-ink(c, on: white) = {
-  let c = c.opacify(100%)
-  while contrast(c, on) < 4.5 { c = c.darken(12%) }
-  c
 }
 
 // The words of some content, as a string (for measuring each word).

@@ -338,6 +338,7 @@
       ink: a.at("row-ink", default: if fill == none { black } else { white }),
       bold: a.at("row-bold", default: fill != none),
       gap: a.at("gap-before", default: false), // a blank band before the row, setting it apart
+      span: a.at("row-span", default: false), // a group's heading: its name across the whole row, no values
       vals: rows.map(r => {
         let (lo, hi) = (r.at("lo", default: none), r.at("hi", default: none))
         let lab = if tu == none { r.lab } else { f(r.v) }
@@ -402,7 +403,7 @@
             let c = css(r.fill)
             "background: " + c + "; color: " + css(r.ink) + "; border: 1px solid " + c + "; "
           }
-          html.elem("tr", {
+          html.elem("tr", if r.span { td(colspan: str(m), style: paint, bold(r, r.name)) } else {
             td(style: paint, bold(r, r.name))
             for (lab, pm, pm-ink) in r.vals {
               td(
@@ -445,14 +446,18 @@
       ..rs
         .map(r => (
           ..if r.gap { (std.table.cell(colspan: m, inset: 0pt, stroke: none, v(6pt)),) },
-          cell(r, bold(r, r.name)),
-          ..r
-            .vals
-            .map(((lab, pm, pm-ink)) => (
-              cell(r, bold(r, lab), inset: (left: 12pt, right: 3pt, y: 4pt)),
-              cell(r, unc(pm, pm-ink), inset: (left: 3pt, right: 5pt, y: 4pt)),
-            ))
-            .flatten(),
+          ..if r.span { (cell(r, bold(r, r.name), colspan: m),) } else {
+            (
+              cell(r, bold(r, r.name)),
+              ..r
+                .vals
+                .map(((lab, pm, pm-ink)) => (
+                  cell(r, bold(r, lab), inset: (left: 12pt, right: 3pt, y: 4pt)),
+                  cell(r, unc(pm, pm-ink), inset: (left: 3pt, right: 5pt, y: 4pt)),
+                ))
+                .flatten(),
+            )
+          },
         ))
         .flatten(),
       ..keys.map(ft => std.table.cell(colspan: m, stroke: none, text(
