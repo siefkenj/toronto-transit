@@ -38,9 +38,9 @@ the centre of a Greater Toronto Area (GTA) of #fmt(GP.gta / 1e6, dec: 1) million
 @statcan-census-2021. The main subways, Toronto Transit Commission's (TTC) Line 1 and Line 2, and
 expressways, Highway 401 and the Gardiner--Don Valley Parkway, are shown in @fig-map.
 
-This report compares ridership and costs-per-rider of the TTC's Line 1 and Line 2 with ridership and
-costs-per-rider of the busiest sections of the two expressways. The comparison includes direct costs
-(fares, tolls, parking) and indirect costs (taxes, government-funded construction).
+This report compares ridership and costs-per-trip of the TTC's Line 1 and Line 2 with ridership and
+costs-per-trip of the busiest sections of the two expressways. The comparison includes direct costs
+(fares, fuel, parking) and indirect costs (taxes, government-funded construction).
 
 ]
 

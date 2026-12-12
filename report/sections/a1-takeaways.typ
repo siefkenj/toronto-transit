@@ -7,9 +7,6 @@
 
 = Nine Things to Take Away <takeaways>
 
-#let sub-lo = calc.min(L1.ry.total_hist, L.ry.total_hist)
-#let sub-hi = calc.max(L1.ry.total_hist, L.ry.total_hist)
-// "a to b", or just "a" when both round the same
 // REVIEW on re-run: over a weekday the expressways carry more trips (TR.expressways.day > TR.subways.day),
 // and at the busiest hour the subways do (TR.subways.peak > TR.expressways.peak).
 + *Over a weekday the expressways carry more trips, while at the busiest hour the subways carry
@@ -23,33 +20,26 @@
   #fmt(
     sub-co2 / exp-co2 * 100,
   )% of their greenhouse gas emissions (@usage-agg).
-+ *Per trip, a subway line costs about #span(
-    L1.ry.total_hist / H.ry.total_hist,
-    L.ry.total_hist / H.ry.total_hist,
-  ) times as much as the 401* (#cad(L1.per_trip_hist, dec: 2) and #cad(
-    L.per_trip_hist,
-    dec: 2,
-  ) against #cad(H.per_trip_hist, dec: 2)), and about #span(
-    L1.net_public_ry.hist / H.ry.total_hist,
-    L.net_public_ry.hist / H.ry.total_hist,
-  ) times as much in public money once fares are taken off. The TTC's costs include the trains,
-  electricity, and drivers, while 401 users buy and run their own cars. Once car costs and a parking
-  space at the destination are added, a 401 trip costs #ptrip(
-    H.ry.total_hist + H.private_ry.marginal + H.parking.ry,
-  )–#ptrip(H.ry.total_hist + H.private_ry.full + H.parking.ry), more than the subways' #ptrip(
-    sub-lo + L.parking.ry,
-  )–#ptrip(sub-hi + L.parking.ry) (@costs-road). Parking alone costs #cad(H.parking.trip, dec: 2) a
-  trip, #pct(H.parking.trip / L.per_trip_hist) of the full cost of a Line 2 trip, and is mostly paid
-  by employers, landlords, and shops rather than the driver.
+// REVIEW on re-run: the expressways' all-in is somewhat below the subways' (EXP.allin < SUB.allin; $5.05 against $5.77
+// as of this writing) and the two ranges overlap; with owning a car it is above.
++ *All in, a trip costs about the same on the expressways as on the subways.* An average
+  expressway trip costs #ptrip(EXP.allin) per car occupant and an average subway trip #ptrip(
+    SUB.allin,
+  ), a difference smaller than the uncertainty of either estimate. With the cost of buying and
+  insuring a car, an expressway trip costs #ptrip(EXP.allin + EXP.own) (@by-corridor).
+// REVIEW on re-run: taxes pay more for a subway trip, drivers pay more than riders, and businesses pay more for an
+// expressway trip (SUB.tax > EXP.tax, EXP.direct > SUB.direct, EXP.ext > SUB.ext).
++ *Who pays differs far more than the total.* Taxes pay #ptrip(SUB.tax) of a subway trip and
+  #ptrip(EXP.tax) of an expressway trip. Drivers pay #ptrip(EXP.direct) themselves, against
+  #ptrip(SUB.direct) for subway riders, and employers, landlords, and shops pay #ptrip(EXP.ext)
+  through the parking they provide (@costs-road). The TTC's costs include the trains, electricity,
+  and drivers, while expressway users buy and run their own cars.
+#let share(X, k) = X.pay_ry.at(k) / X.ry.total_hist
 + *Line 1 and Line 2 cost almost the same per trip* (#ptrip(L1.ry.total_hist) and #ptrip(
     L.ry.total_hist,
-  )). Line 1 is longer and older and includes the 2017 extension to Vaughan (\$3.2 B then, about
-  #bn(L1.segments.last().real_M * 1e6) today), but it carries #fmt(
-    (L1.boardings_M / L.boardings_M - 1) * 100,
-  )% more riders.
-#let share(X, k) = X.pay_ry.at(k) / X.ry.total_hist
-+ *Subway riders pay about #span(share(L1, "riders") * 100, share(L, "riders") * 100)% of their
-  line's cost in fares.* The City of Toronto pays #span(
+  )), *and riders pay about #span(share(L1, "riders") * 100, share(L, "riders") * 100)% of it in
+  fares.* Line 1 is longer and older and includes the 2017 extension to Vaughan, but it carries
+  #fmt((L1.boardings_M / L.boardings_M - 1) * 100)% more riders. The City of Toronto pays #span(
     share(L1, "city") * 100,
     share(L, "city") * 100,
   )%, Ontario #span(share(L1, "prov") * 100, share(L, "prov") * 100)% and Ottawa #span(
@@ -83,17 +73,11 @@
   the 401 beyond individual tender notices. The City is the most open of the three, having published
   the Gardiner–DVP's capital budget, rehabilitation contracts, and a full-cost tolling study
   (@transparency).
-+ *The 401 numbers are much less certain than the others, but the ranking is not.* When each
-  estimating method is tested against published values (@backtest), the likely range for a 401 trip
-  is #rngt(
-    MC.h401.hist,
-  ) against #rngt(MC.l2.hist) for Line 2. Line 2 costs more per trip than the 401 in #fmt(
-    MC.p_l2_gt_h401_hist * 100,
-    dec: 1,
-  )% of simulations, by a factor of #fmt(
-    MC.ratios.l2_h401_hist.p10,
-  ) to #fmt(MC.ratios.l2_h401_hist.p90). The weakest inputs are replacement costs and road
-  maintenance.
++ *The cost of the 401 itself is the least certain number, but it is a small part of a trip.* When
+  each estimating method is tested against published values (@backtest), the likely range for the
+  road's cost is #rngt(MC.h401.hist) a trip, against #rngt(MC.l2.hist) for Line 2, whose cost also
+  covers its trains, electricity, and drivers. The weakest inputs are replacement costs, road
+  maintenance, and parking.
 
 ]
 

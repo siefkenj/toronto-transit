@@ -309,7 +309,9 @@
   )
   // the key to the ±, as under the at-a-glance tables
   let key = [
-    #if not road [#super[†]Only the portion of the fare spent on the subway is included. \ ]
+    #if not road [#super[†]Only the portion of the fare spent on the subway is included. Line 1's
+      also counts the #cad(d.l1.pay_detail_ry.hist_riders / RY, dec: 2) a trip of its 1954
+      construction, which was paid from fares. \ ]
     #unc-key
   ]
   let bold(r, body) = if r.bold { strong(body) } else { body }
@@ -1319,7 +1321,7 @@
     columns: (1.8fr, 1fr, 1fr, 1fr),
     align: (left, right, right, right),
     table.header(
-      [2026 \$, #if d.usage_year.default [pre-pandemic] else [#d.usage_year.year] usage],
+      [2026 \$, #d.usage_year.year usage],
       ..cases.map(c => c.label),
     ),
     [Fare per subway trip],

@@ -142,7 +142,7 @@
     },
   )
 }
-// The 80% range around an estimate of grade gr, from the back-tests (@fig-grade-bars): ×/÷ e^(1.28 σ).
+// The 80% range around an estimate of grade gr, from the back-tests (@bt-rules): ×/÷ e^(1.28 σ).
 #let grade-factor(gr) = calc.exp(1.2816 * BT.pool.at(gr))
 // The simulated 80% range of a corridor's yearly usage (q: "trips_M" or "pkm_B"), from its own inputs (@bt-totals).
 #let urng(key, q, k: 1) = (lo: MC.usage.at(key).at(q).p10 * k, hi: MC.usage.at(key).at(q).p90 * k)
@@ -615,7 +615,7 @@
     ),
     co2ry: section(
       [CO#sub[2] emissions per year per rider],
-      [kg of CO#sub[2]e (#RY one-way trips)#super[\*]],
+      [kg of CO#sub[2] (#RY one-way trips)#super[\*]],
       foot: co2-foot,
       (
         (..l1r, v: L1.co2_kg_per_ry, ..urng("l1", "co2_kg_ry"), lab: fmt(L1.co2_kg_per_ry) + " kg"),
@@ -859,7 +859,7 @@
     ),
     co2ry: psection(
       [CO#sub[2] emissions per year per rider],
-      [kg of CO#sub[2]e (#RY one-way trips)#super[\*]],
+      [kg of CO#sub[2] (#RY one-way trips)#super[\*]],
       foot: [#super[\*]Excludes emissions due to trucks and construction.],
       (
         (..sr, v: sw.co2ry, ..urng("subways", "co2_kg_ry", k: 1 / PB), lab: fmt(sw.co2ry) + " kg"),
@@ -986,8 +986,8 @@
             dash2: "dashed",
           )
         }),
-      // REVIEW on re-run: the expressways' all-in is about the subways' ($4.69 against $4.51 as of this writing).
-      note: if pair [Expressway trips cost about the same as subway trips, all in. Owning a car
+      // REVIEW on re-run: the expressways' all-in is somewhat below the subways' ($5.05 against $5.77 as of this writing).
+      note: if pair [Expressway trips cost somewhat less than subway trips, all in. Owning a car
         would add another #money(EXP.own / RY) to an expressway trip.],
       f: money,
       lw: lw,
@@ -996,7 +996,7 @@
       text(fill: c-direct)[Direct cost per trip],
       [Fares, fuel, upkeep, and parking],
       rows("direct"),
-      // REVIEW on re-run: drivers pay more than subway riders ($2.28 against $1.72 as of this writing).
+      // REVIEW on re-run: drivers pay more than subway riders ($2.43 against $1.74 as of this writing).
       note: if pair [Drivers pay #pct(EXP.direct / SUB.direct - 1) more than subway riders do, out
         of their own pocket.],
       f: money,
@@ -1006,7 +1006,7 @@
       text(fill: c-tax)[Indirect cost (taxes) per trip],
       [Taxes covering construction, renewal, and running the corridor],
       rows("tax"),
-      // REVIEW on re-run: taxes pay more for a subway trip ($2.61 against $0.61 as of this writing).
+      // REVIEW on re-run: taxes pay more for a subway trip ($3.85 against $0.72 as of this writing).
       note: if pair [Taxes pay about #fmt(SUB.tax / EXP.tax, dec: 1) times as much for a subway trip
         as for an expressway trip.],
       f: money,
@@ -1016,7 +1016,7 @@
       text(fill: c-ext)[Outside money per trip],
       [Advertising and rents, or "free" parking from employers and shops],
       rows("ext"),
-      // REVIEW on re-run: businesses pay more for an expressway trip ($1.79 against $0.18 as of this writing).
+      // REVIEW on re-run: businesses pay more for an expressway trip ($1.90 against $0.18 as of this writing).
       note: if pair [Businesses pay about #fmt(EXP.ext / SUB.ext, dec: 1) times as much for an
         expressway trip as for a subway trip.],
       f: money,

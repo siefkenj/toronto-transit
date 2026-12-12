@@ -33,12 +33,10 @@ from construction_prices import to2024 as con2024
 subway_boardings = 331.788 * M
 all_boardings = 800.212 * M
 wk = {"l1": 669e3, "l2": 438e3, "l4": 41e3}
-# Usage year. Costs are always 2024's; usage is one year's. The default is 2019 (pre-pandemic), so that the four
-# corridors are compared like for like: the road volumes come from 2015-2019 counts and 2016 occupancy, and 2024 subway
-# ridership was still well below 2019's. TTC service was at 97% of pre-pandemic levels in 2024
-# (ttc-2024-yearend-254429), so the 2024 costs carry 2019's riders with little more service, except at the peak
-# (Line 1's 2024 schedule carries ≈23,000 an hour, against 28,000-30,000 before the pandemic). Variant ("y2024"): 2024
-# ridership as counted. The web page's year slider shows the other years (USAGE_YEAR; run_all.py runs each).
+# Usage year. Costs are always 2024's; usage is one year's. The default is 2024, the year of the costs, for all four
+# corridors: the subways' 2024 ridership as counted, and the roads' pre-pandemic counts scaled by the 2022 cordon count
+# and held there (ROAD_USAGE below; no count of these stretches exists after 2019). Variant ("y2024"): 2024 ridership
+# (the same as the default). The web page's year slider shows the other years (USAGE_YEAR; run_all.py runs each).
 #
 # Subways: TTC Operating Statistics, "Passengers by Vehicle Mode" (linked trips assigned to the mode), subway trains
 # and all modes, for every year (ttc-2019-conventional, ttc-2024-conventional; the other years are in
@@ -62,7 +60,7 @@ ROAD_USAGE = {  # year: (vehicle-km ÷ pre-pandemic, occupancy, basis)
     2022: (0.905, 1.085, "scaled"),
     **{y: (0.905, 1.085, "held") for y in (2023, 2024, 2025)},
 }
-DEFAULT_YEAR = 2019
+DEFAULT_YEAR = 2024
 SLIDER = {"years": sorted(ROAD_USAGE), "gaps": [2020, 2021], "default": DEFAULT_YEAR}
 YEAR = int(USAGE_YEAR) if USAGE_YEAR else DEFAULT_YEAR
 assert YEAR in ROAD_USAGE, f"no usage data for {YEAR}"

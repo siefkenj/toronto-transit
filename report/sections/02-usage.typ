@@ -7,9 +7,8 @@
 
 = Usage <usage>
 
-#if UY.default [Transit usage is benchmarked against a typical pre-pandemic year
-  (@usage-year)] else [Transit usage is benchmarked against #UY.year, using the TTC's subway
-  ridership in that year and #road-basis (@usage-year)], and a _rider-year_ is defined as #RY
+Transit usage is benchmarked against #UY.year#if UY.year == 2024 [, the same year as the costs], using the TTC's subway
+ridership in that year and #road-basis (@usage-year), and a _rider-year_ is defined as #RY
 one-way trips (commuting twice a day for #WD workdays).
 
 == Subways vs. Expressways <usage-agg>
@@ -25,9 +24,11 @@ one-way trips (commuting twice a day for #WD workdays).
     #figure(
       glance-pair-chart(),
       caption: [Usage and environmental footprint of the subways (Lines 1 + 2) and the expressways
-        (401 + Gardiner–DVP). Uncertainty ranges are shown with each estimate (@whiskers).
+        (401 + Gardiner–DVP). Uncertainty ranges are shown with each estimate (@whiskers). Peak trips
+        per hour are at the busiest time of an average weekday, both directions added
+        (@fig-hourly-total).
 
-        Note: a single trip that uses both subway lines or both expressways, is counted only once
+        Note: a single trip that uses both subway lines or both expressways is counted only once
         (@journeys).
 
         Sources: TTC boardings, schedules, and capacity reports @ttc-2024-boardings
@@ -58,16 +59,16 @@ one-way trips (commuting twice a day for #WD workdays).
       (HR.l1.capacity_both + HR.l2.capacity_both) / (HR.h401.capacity_both + HR.g427.capacity_both),
       dec: 1,
     ) times the maximum capacity of the expressways @ttc-2019-line1-capacity
-    @ttc-service-summary-2016 @ttc-line2-modernization-2024 @hcm-7, it carries most of its riders
-    during rush hour, while the expressways stay busy all day and so carries more trips overall
+    @ttc-service-summary-2016 @ttc-line2-modernization-2024 @hcm-7, it carries about half of its riders
+    during rush hour, while the expressways stay busy all day and so carry more trips overall
     (@fig-hourly-total). There is little room to increase the maximum capacity of the expressways
     @globalnews-401-bottleneck-2025, with ramps and merging slowdowns due to changing numbers of
     lanes limiting capacity @hcm-7 (@road-capacity). Subway capacity can be increased by advanced
     signalling and additional trains to serve higher frequencies @wiki-line1 @ttc-line2-atc-contract
     @ttc-2024-budget-capital-plan. Plans are in the works to increase Line 2's capacity from about
     #fmt(L.capacity) to about 33,000 people an hour in each direction @ttc-line2-modernization-2024,
-    once its new signalling is finished in 2037 @ttc-line2-atc-contract and when trains arrive in
-    2030 @cbc-line2-trains.
+    once new trains arrive in 2030 @cbc-line2-trains and its new signalling is finished in 2037
+    @ttc-line2-atc-contract.
 
     The subway uses far less land and emits far less. In all, it uses around #fmt(
       calc.round(sub-land / exp-land * 10) * 10,
@@ -83,6 +84,10 @@ one-way trips (commuting twice a day for #WD workdays).
         * 10,
     )% of the land and #fmt((sub-co2 / sub-pkm) / (exp-co2 / exp-pkm) * 100)% of the emissions.
 
+    Peak trips per hour count the trips under way anywhere on a corridor, while maximum capacity
+    is the most people who can pass its busiest point, so the first can be larger than the second
+    (@hourly).
+
     See @glance-methods for details about how these figures are calculated.
   ],
   [
@@ -92,7 +97,7 @@ one-way trips (commuting twice a day for #WD workdays).
         expressway (401, Gardiner–DVP). Uncertainty ranges are shown with each estimate (@whiskers). Peak trips per hour are at the busiest time of
         an average weekday, both directions added (@fig-hourly).
 
-        Note: a single trip that uses both subway lines or both expressways, contributes to each
+        Note: a single trip that uses both subway lines or both expressways contributes to each
         subway/expressway's totals (@journeys).
 
         Sources: TTC boardings, schedules, and capacity reports @ttc-2024-boardings
@@ -156,8 +161,8 @@ one-way trips (commuting twice a day for #WD workdays).
       hourly-corridor-chart(),
       caption: [Trips per hour on each subway and expressway along with the average time a trip
         takes. A trip that changes subway lines or expressways contributes to each total. Waiting
-        times are included in subway trip durations and expressway times are based on average
-        collected speed data.
+        times are included in average trip durations for subway trips and expressway times are
+        based on average speed data.
 
         Subway counts are only available from 6 a.m. to 8 p.m., so later hours are estimated. See
         @hourly for details.

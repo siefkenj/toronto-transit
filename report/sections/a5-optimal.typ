@@ -167,9 +167,9 @@ pay for each road in full.
       @levy-rolling-stock-2024, against about #cad(O.bench.train_per_m.toronto / 1e3) k per metre
       for Toronto's Line 2 order. Line 2’s 55 trains would cost #cad(O.l2.trains_M) M, not #cad(
         L.trains_cost_M,
-      ) M. Line 1’s trains were bought for less than the benchmark, about #cad(
-        L1.trains_cost_M * 1e3 / (76 * 138),
-      ) k per metre at their contract values, so their cost is unchanged],
+      ) M. Line 1’s 76 trains are priced at the same order (@sub-cost), and would cost #cad(
+        O.l1.trains_M,
+      ) M, not #cad(L1.trains_cost_M) M],
     [#g("C")],
 
     [Subway operations],

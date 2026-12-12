@@ -38,8 +38,11 @@ garage. Renewal, which is paid for as it is done, and operations do not change.
 )
 
 A return on capital raises every figure but changes no ranking. On the historical basis, it adds the
-most dollars to the subways (#ptrip(CP(L1).extra_hist) and #ptrip(CP(L).extra_hist) per trip) and
-the largest share to the 401 (#pct(CP(H).extra_hist / H.ry.total_hist)). On the replacement basis,
+most to the subways, #ptrip(CP(L1).extra_hist) and #ptrip(CP(L).extra_hist) per trip (#pct(
+  CP(L1).extra_hist / L1.ry.total_hist,
+) and #pct(CP(L).extra_hist / L.ry.total_hist)), against #pct(
+  CP(H).extra_hist / H.ry.total_hist,
+) on the 401 and #pct(CP(G).extra_hist / G.ry.total_hist) on the Gardiner–DVP. On the replacement basis,
 it nearly doubles the totals of the subways and of the 401, because construction is then the largest
 part of their cost. A subway line that would cost tens of billions to rebuild ties up far more
 capital per rider than a road does.

@@ -172,7 +172,8 @@ TTS_PERIODS = {"0600-0859": range(6, 9), "0900-1459": range(9, 15), "1500-1859":
 
 def tts_spans(period=""):
     """[(weekday trips, [(line, km from, km to), ...], changes lines), ...] on Lines 1 and 2 for every station pair of
-    the TTS 2016 table (period: "" for the whole day, or a key of TTS_PERIODS)."""
+    the TTS 2016 table (period: "" for the whole day, or a key of TTS_PERIODS). changes lines: False, or the line the
+    trip changes to ("l1" or "l2")."""
     rows = list(csv.reader(open(TTS_FILE.format("-" + period if period else ""))))
     h = next(i for i, r in enumerate(rows) if r and r[0] == "" and len(r) > 10)
     cols = [c.replace(" Station", "") for c in rows[h][1:]]
@@ -208,7 +209,8 @@ def tts_spans(period=""):
                 e2, e1 = (ea, eb) if i <= 1 else (eb, ea)
                 x = min(INTERCHANGES, key=lambda s: abs(pos["l2"][e2] - pos["l2"][s]) + abs(pos["l1"][e1] - pos["l1"][s]))
                 sp = [(k, pos[k][e], pos[k][x]) for k, e in (("l2", e2), ("l1", e1)) if e != x]
-                out.append((float(v), sp, True))
+                # boarding on Line 2's side, it changes to Line 1
+                out.append((float(v), sp, "l1" if e2 == ea else "l2"))
             else:
                 k = next((k for k in ("l1", "l2") if k in uses and ea in pos[k] and eb in pos[k]), None)
                 out.append((float(v), [(k, pos[k][ea], pos[k][eb])] if k and ea != eb else [], False))
@@ -221,12 +223,14 @@ def tts_check():
     line_trips = {k: sum(v for v, sp, _ in spans for kk, *_ in sp if kk == k) for k in ("l1", "l2")}
     km = {k: sum(v * abs(b - a) for v, sp, _ in spans for kk, a, b in sp if kk == k) for k in ("l1", "l2")}
     changes = sum(v for v, _, t in spans if t)
+    changes_to = {k: sum(v for v, _, t in spans if t == k) for k in ("l1", "l2")}
     cross = {}
     for s, (ck, links) in [(s, x) for screens in SCREENS.values() for s, x in screens.items()]:
         k = "l1" if ck == "l1" else "l2"
         cuts = [(pos[k][a] + pos[k][b]) / 2 for a, b in links]
         cross[s] = sum(v for v, sp, _ in spans for kk, a, b in sp for c in cuts if kk == k and min(a, b) < c < max(a, b))
     return {"journeys": sum(v for v, _, _ in spans), "line_trips": line_trips, "changes": changes,
+            "changes_to": changes_to,
             "change_share": changes / sum(line_trips.values()),
             "trip_km": {k: km[k] / line_trips[k] for k in km}, "crossings": cross}
 
@@ -290,7 +294,11 @@ def transfers(tts, counted):
     over = {s: tts["crossings"][s] * scale["l1" if s == "north" else "l2"] / counted[s] for s in counted}
     return {"bound_by_station": bound, "bound": sum(bound.values()), "tts_share": tts["change_share"],
             "tts_overstates_cordon": over,
-            "weekday": [central / max(over.values()), central, sum(bound.values())]}
+            "weekday": [central / max(over.values()), central, sum(bound.values())],
+            # the same, by the line changed to, in the survey's proportions
+            "weekday_to": {k: [x * tts["changes_to"][k] / tts["changes"]
+                               for x in (central / max(over.values()), central, sum(bound.values()))]
+                           for k in ("l1", "l2")}}
 
 
 def main():

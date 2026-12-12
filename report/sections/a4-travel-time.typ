@@ -209,9 +209,8 @@
 - *Travel time is not costed.* Neither travel time nor its value is included in the cost figures
   elsewhere in this report.
 
-*Where these numbers come from.* #if UY.default [Like the usage figures, the road speeds are
-  pre-pandemic (2016) measurements.] else [The road speeds are pre-pandemic (2016) measurements, the
-  same for every usage year.]
+*Where these numbers come from.* The road speeds are pre-pandemic (2016) measurements, the latest
+  available, and the same for every usage year.
 - *Lines 1 and 2* #g("A"): The TTC's scheduled weekday speeds and train intervals for
   October–November 2024 @ttc-service-summary-2024-10-06, with round trips of 76.78 km (Line 1) and
   52.46 km (Line 2). Waiting time is half the interval between trains. Real trips are slower when

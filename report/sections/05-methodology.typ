@@ -7,6 +7,28 @@
 
   = Methodology <method>
 
+  == The Corridors <corridors>
+
+  The four corridors chosen are the TTC's Line 1 and Line 2 subways and the busiest sections of the
+  Highway 401 and Gardiner–Don Valley Parkway expressways, the main routes of their modes in Toronto
+  (@fig-map). Lines 1 and 2 are the
+  TTC's two main subway lines and carry #pct(L1.share_of_subway + L.share_of_subway) of its subway
+  boardings. Highway 401 and the Gardiner–DVP are the city's two main expressways.
+
+  They are compared in pairs that do the same job for their modes. Line 1 and the Gardiner–DVP carry
+  commuters into and out of downtown. Line 2 and the 401 cross the city from east to west, both from
+  Etobicoke near Highway 427 to Kennedy Road in Scarborough, about 8 km apart. The two modes cover a
+  similar distance, #fmt(L1.length_km + L.length_km) km of subway and #fmt(H.route_km + G.route_km)
+  km of expressway.
+
+  On an average weekday about #fmt(
+    (GP.people.subs + GP.people.hwys) / 1e6,
+    dec: 1,
+  ) million people use at least one of the four corridors, a number equal to about #pct(
+    (GP.people.subs + GP.people.hwys) / 3213230,
+  ) of the 3.2 million people in the Greater Toronto and Hamilton Area who commuted to work in 2016
+  @toronto-2016-census-journey-to-work.
+
   == Annualized Costs <totals>
 
   Each corridor's _total annual cost_ is the sum of four parts.
@@ -29,8 +51,8 @@
   }
 
   The total is divided by the corridor's annual trips to get a _cost per trip_. A commuter's
-  _rider-year_ is obtained by multiplying the cost per trip by #RY (which assumes #TPD for #WD
-  workdays).
+  _rider-year_ is obtained by multiplying the cost per trip by #RY (which assumes #TPD trips a day for
+  #WD workdays).
 
   For expressway computations, only car traffic was considered (i.e., truck traffic was not
   considered).
@@ -141,197 +163,197 @@
 
   == Counting Transfers <journeys>
 
-  The report is phrased in terms of _trips_ on a corridor. If a car starts on Gardiner-DVP and
+  The report is phrased in terms of _trips_ on a corridor. If a car starts on the Gardiner–DVP and
   transfers to the 401 or if a rider starts on Line 2 and transfers to Line 1, that counts as a
   single trip for the combined statistics (of Expressway and Subway) but as multiple trips for the
   disaggregated statistics. This results in the per-trip costs being higher for the combined
   statistics than for the disaggregated statistics (by about #pct(SUB.allin / SUB-each.allin - 1)
   for the subways and #pct(EXP.allin / EXP-each.allin - 1) for the expressways).
 
-  // transfers on an average weekday (linked_trips.py), in millions: central (low–high)
-  #let mil(x) = fmt(x / 1e6, dec: 2) + " M"
-  #let xrow(x) = [#mil(x.at(1)) #text(fill: luma(110))[(#fmt(x.at(0) / 1e6, dec: 2)–#mil(x.at(2)))]]
-  #let jday(X) = X.factor.map(f => X.weekday_trips / f)
-  #table(
-    columns: (2fr, 1.2fr, 1.2fr),
-    align: (left, right, right),
-    table.header[Average weekday][#text(fill: ttc)[Subways] \ Lines 1 + 2][#text(
-        fill: hwy,
-      )[Expressways] \ 401 + Gardiner–DVP],
-    [Trips on each corridor],
-    [#mil(LJ.subways.weekday_trips)],
-    [#mil(LJ.expressways.weekday_trips)],
-
-    [Transfers between the two corridors],
-    xrow(LJ.subways.transfers),
-    xrow(LJ.expressways.transfers),
-
-    [Whole journeys],
-    xrow(jday(LJ.subways).rev()),
-    xrow(jday(LJ.expressways).rev()),
-
-    [Share of journeys that transfer],
-    [#pct(LJ.subways.factor.at(1) - 1) #text(fill: luma(110))[(#pct(LJ.subways.factor.at(0) - 1)–#pct(
-          LJ.subways.factor.at(2) - 1,
-        ))]],
-    [#pct(LJ.expressways.factor.at(1) - 1) #text(fill: luma(110))[(#pct(
-          LJ.expressways.factor.at(0) - 1,
-        )–#pct(LJ.expressways.factor.at(2) - 1))]],
-
-    [Where they transfer],
-    table.cell(align: left)[Bloor–Yonge, St George, and Spadina],
-    table.cell(align: left)[The DVP–401 ramps, and the Gardiner–427 ramps to the 401],
-
-    [Basis],
-    table.cell(align: left)[2016 Transportation Tomorrow Survey and station counts #g("C")],
-    table.cell(align: left)[City ramp counts (2000) and an assumed share via Highway 427 #g("C")],
-  )
-
-
-  // a pair's per-journey amount (key q), with its range from the low and high journeys factors
-  #let jrow(keys, q) = {
-    let v(i) = fund-avg(keys, fi: i).at(q) / RY
-    [#cad(v(1), dec: 2) #text(fill: luma(110))[(#cad(v(0), dec: 2)–#cad(v(2), dec: 2))]]
+  // Trips and transfers on an average weekday (linked_trips.py), in thousands, a column for each corridor. The transfers
+  // and the trips counting a transfer once belong to a pair of corridors, so they are centred across its two columns.
+  // Uncertainty as the report's other tables (glance-charts.typ glance-table): ± in grey after the amount, red from
+  // ±30%, the range itself where wide and lopsided; the ranges are the low and high counts of transfers only.
+  #context {
+    let S = LJ.subways
+    let E = LJ.expressways
+    // an amount (in thousands) and its uncertainty: (amount, uncertainty or none, its colour)
+    let amt(x) = fmt(x / 1e3) + " K"
+    let ranged(x) = {
+      let (lo, hi) = (calc.min(x.at(0), x.at(2)), calc.max(x.at(0), x.at(2)))
+      let (p, as-range) = unc-pct(x.at(1), lo, hi)
+      let ink = if p >= 30 { wide-col } else { luma(120) }
+      (amt(x.at(1)), if as-range [#fmt(lo / 1e3)–#amt(hi)] else [±#p%], ink)
+    }
+    let journeys(X) = X.factor.map(f => X.weekday_trips / f)
+    // rows: (name, cells), a cell (amount, uncertainty, colour, columns it spans: 1 a corridor, 2 a pair)
+    let one(x) = (amt(x), none, none, 1)
+    let pair(r) = (..r, 2)
+    let blank = ("", none, none, 2)
+    let rows = (
+      (
+        [Trips],
+        (
+          one(S.weekday_trips_by.l1),
+          one(S.weekday_trips_by.l2),
+          one(E.weekday_trips_by.h401),
+          one(E.weekday_trips_by.gdvp),
+        ),
+      ),
+      // both directions together: each pair's are about the same each way (the subsections below)
+      ([Transfers between Line 1 and Line 2], (pair(ranged(S.transfers)), blank)),
+      ([Transfers between the 401 and the Gardiner–DVP], (blank, pair(ranged(E.transfers)))),
+      ([Trips (with transfers)], (pair(ranged(journeys(S))), pair(ranged(journeys(E))))),
+    )
+    let heads = (
+      text(fill: l1c)[Line 1],
+      text(fill: ttc)[Line 2],
+      text(fill: hwy)[401],
+      text(fill: gdc)[Gardiner–DVP],
+    )
+    let key = [#unc-key The ranges cover only the counts of transfers (below), not the other
+      uncertainties of each figure (@backtest).]
+    let unc(pm, ink) = if pm == none { [] } else { text(size: 0.85em, fill: ink, pm) }
+    if target() == "html" {
+      let td(body, ..a) = html.elem("td", attrs: a.named(), body)
+      let num = "text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums"
+      let uncs(ink) = "white-space: nowrap; font-size: 0.85em; color: " + ink.to-hex()
+      html.elem("table", {
+        html.elem("thead", html.elem("tr", {
+          html.elem("th", [Average weekday])
+          for h in heads { html.elem("th", attrs: (colspan: "2", style: "text-align: center"), h) }
+        }))
+        html.elem("tbody", {
+          for (name, cells) in rows {
+            html.elem("tr", {
+              td(name)
+              for (a, pm, ink, n) in cells {
+                if n == 1 {
+                  td(style: num, a)
+                  td(
+                    style: if ink == none { "" } else { uncs(ink) },
+                    if pm == none { [] } else { pm },
+                  )
+                } else {
+                  // the amount centred, its uncertainty hanging off to its right
+                  td(
+                    colspan: "4",
+                    style: "text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums",
+                  )[
+                    #html.elem("span", attrs: (style: "position: relative"))[#a#if pm != none {
+                        html.elem(
+                          "span",
+                          attrs: (
+                            style: "position: absolute; left: 100%; margin-left: 0.3em; "
+                              + uncs(ink),
+                          ),
+                          pm,
+                        )
+                      }]]
+                }
+              }
+            })
+          }
+          html.elem("tr", td(colspan: "9", style: "font-size: 0.8em; color: #6e6e6e", key))
+        })
+      })
+    } else {
+      set text(number-width: "tabular")
+      block(breakable: false, table(
+        columns: (1fr,) + (auto, auto) * 4,
+        align: (left,) + (right, left) * 4,
+        table.header([Average weekday], ..heads.map(h => table.cell(colspan: 2, align: center, h))),
+        ..rows
+          .map(((name, cells)) => (
+            name,
+            ..cells
+              .map(((a, pm, ink, n)) => if n == 1 {
+                (
+                  table.cell(inset: (left: 12pt, right: 3pt, y: 4pt), a),
+                  table.cell(inset: (left: 3pt, right: 5pt, y: 4pt), unc(pm, ink)),
+                )
+              } else {
+                // the amount centred, its uncertainty hanging off to its right: as much blank space on its left
+                let u = unc(pm, ink)
+                let w = measure(u).width + 0.3em.to-absolute()
+                (table.cell(colspan: 4, align: center)[#h(w)#a#h(0.3em)#u],)
+              })
+              .flatten(),
+          ))
+          .flatten(),
+        table.cell(colspan: 9, stroke: none, text(size: 7.5pt, fill: luma(110), key)),
+      ))
+    }
   }
-  #table(
-    columns: (1.6fr, 1fr, 1.3fr, 1fr, 1.3fr),
-    align: (left, right, right, right, right),
-    table.header[Per trip, 2026 \$][#text(fill: ttc)[Subways] \ each line][#text(
-        fill: ttc,
-      )[Subways]
-      \
-      journeys][#text(fill: hwy)[Expressways] \ each corridor][#text(fill: hwy)[Expressways] \
-      journeys],
-    [Trips a year],
-    [#fmt(LJ.subways.trips_M) M],
-    [#fmt(LJ.subways.journeys_M.at(1)) M],
-    [#fmt(LJ.expressways.trips_M) M],
-    [#fmt(LJ.expressways.journeys_M.at(1)) M],
 
-    [Average trip],
-    [#fmt(LJ.subways.trip_km, dec: 1) km],
-    [#fmt(LJ.subways.journey_km.at(1), dec: 1) km],
-    [#fmt(LJ.expressways.trip_km, dec: 1) km],
-    [#fmt(LJ.expressways.journey_km.at(1), dec: 1) km],
+  === Subway Transfers <subway-transfers>
 
-    [All-in cost],
-    [#cad(SUB-each.allin / RY, dec: 2)],
-    jrow(("l1", "l2"), "allin"),
-    [#cad(EXP-each.allin / RY, dec: 2)],
-    jrow(("h401", "gdvp"), "allin"),
+  The quality of the data for subway transfers is grade #g("C") (see @grades). Riders change between
+  Line 1 and Line 2 at Bloor–Yonge, St George, and Spadina. No dataset counts these changes
+  directly, so they are estimated from the 2016 Transportation Tomorrow Survey, which records each
+  subway trip from the station where the rider got on to the station where they got off
+  @dmg-tts-2016. In the survey, #pct(ST.transfers.tts_share) of the trips on Lines 1 and 2 end in a
+  transfer. Applied to #UY.year's weekday trips, that is about #fmt(
+    calc.round(LJ.subways.transfers.at(1) / 1000) * 1000,
+  ) changes a day. They are split almost evenly by direction, about #fmt(
+    calc.round(LJ.subways.transfers_to.l1.at(1) / 1000) * 1000,
+  ) from Line 2 to Line 1 and #fmt(calc.round(LJ.subways.transfers_to.l2.at(1) / 1000) * 1000) the
+  other way, since most riders who change lines on the way in change back on the way home.
 
-    [Your direct cost],
-    [#cad(SUB-each.direct / RY, dec: 2)],
-    jrow(("l1", "l2"), "direct"),
-    [#cad(EXP-each.direct / RY, dec: 2)],
-    jrow(("h401", "gdvp"), "direct"),
+  A lower-bound estimate for transfers is computed by correcting for the 2016 Transportation
+  Tomorrow Survey's bias towards long trips. The survey has up to #pct(calc.max(..ST.transfers.tts_overstates_cordon.values()) - 1) more
+  riders crossing into downtown than the cordon counts (@hourly), and those long trips are the ones
+  most likely to change lines, so the survey may overstate the transfers too. Dividing the estimate
+  by #fmt(calc.max(..ST.transfers.tts_overstates_cordon.values()), dec: 2) gives about #fmt(
+    calc.round(LJ.subways.transfers.at(0) / 1000) * 1000,
+  ) transfers a day.
 
-    [Paid from taxes],
-    [#cad(SUB-each.tax / RY, dec: 2)],
-    jrow(("l1", "l2"), "tax"),
-    [#cad(EXP-each.tax / RY, dec: 2)],
-    jrow(("h401", "gdvp"), "tax"),
-  )
+  An upper-bound estimate for transfers is computed from the station counts. A rider changing lines
+  is counted on both lines' platforms at the interchange station @ttc-subway-ridership-2019, so the
+  transfers at a station cannot exceed the smaller of its two platform counts. Added over the three
+  interchange stations, this gives about #fmt(calc.round(ST.transfers.bound / 1000) * 1000) transfers
+  a day in 2019#if UY.year != 2019 [, or about #fmt(calc.round(LJ.subways.transfers.at(2) / 1000) * 1000)
+    at #UY.year's ridership].
 
-  Counted by journey, a subway trip costs about #pct(SUB.allin / EXP.allin) of an expressway trip
-  all in, against #pct(SUB-each.allin / EXP-each.allin) counted by corridor.
+  === Expressway Transfers <expressway-transfers>
 
-  - *Subways* #g("C"). In the 2016 Transportation Tomorrow Survey's subway trips, counted from
-    boarding to alighting station @dmg-tts-2016, #pct(ST.transfers.tts_share) of the trips on Lines
-    1 and 2 are one half of a change between them. Applied to 2019's line trips, that is about #fmt(
-      calc.round(LJ.subways.transfers.at(1) / 1000) * 1000,
-    ) of the #fmt(
-      calc.round(
-        LJ.subways.weekday_trips / 1000,
-      )
-        * 1000,
-    ) on a weekday. The survey puts more riders across the downtown cordon than were counted
-    (@hourly), by up to #pct(calc.max(..ST.transfers.tts_overstates_cordon.values()) - 1), and the
-    low end cuts its transfers by that much. A rider changing lines at Bloor–Yonge, St George, or
-    Spadina is counted on both lines' platforms there @ttc-subway-ridership-2019, so the high end is
-    the smaller of each station's two platform counts, about #fmt(
-      calc.round(
-        LJ.subways.transfers.at(2) / 1000,
-      )
-        * 1000,
-    ) in all.
-  - *Expressways* #g("C"). Drivers between the DVP and the 401 use both corridors. The City counted
-    both ramps from the northbound DVP onto the 401 in 2000, #fmt(
-      calc.round(
-        LJ.expressways.dvp_on_2016 / 100,
-      )
-        * 100,
-    ) vehicles a weekday at 2016 levels @toronto-traffic-volumes (@hourly). The two ramps from the
-    401 down the DVP were not counted, and each is taken to carry what the reverse movement does
-    over a day (±15%). Drivers between the Gardiner and the 401 east of Highway 427 also use both,
-    but no count shows how many of the Gardiner–427 ramps' #fmt(
-      calc.round(
-        LJ.expressways.gardiner_427 / 1000,
-      )
-        * 1000,
-    ) vehicles a weekday go that way, so #pct(LJ.expressways.via_427_assumed.at(1)) (0–#pct(
-      LJ.expressways.via_427_assumed.at(2),
-    )) is assumed. At #fmt(
-      LJ.expressways.people_per_vehicle,
-      dec: 2,
-    ) people per vehicle this is about #fmt(
-      calc.round(LJ.expressways.transfers.at(1) / 1000) * 1000,
-    ) of the #fmt(calc.round(LJ.expressways.weekday_trips / 1000) * 1000) corridor trips on a
-    weekday.
+  The quality of the data for expressway transfers is grade #g("C") (see @grades). Drivers can move
+  between the 401 and the Gardiner–DVP in two places.
 
-  The ranges in the table cover only these counts of journeys, not the other uncertainties of each
-  figure (@backtest).
+  + *Where the DVP meets the 401.* The City of Toronto's traffic counts of 2000 include both ramps
+    from the northbound DVP onto the 401, about #fmt(calc.round(LJ.expressways.dvp_on_2016 / 100) * 100)
+    vehicles a weekday at 2016 levels @toronto-traffic-volumes (@hourly). The ramps from the 401 down
+    the DVP were not counted, so they are assumed to carry as many over a day.
+  + *By way of Highway 427.* A driver can go between the Gardiner and the 401 east of Highway 427.
+    The City's counts of the Gardiner–427 ramps (2001 and 2005) give about #fmt(
+      calc.round(LJ.expressways.gardiner_427 / 1000) * 1000,
+    ) vehicles a weekday, but no dataset shows how many of them continue to or from the 401, so #pct(
+      LJ.expressways.via_427_assumed.at(1),
+    ) is assumed.
 
-  == The Four Corridors <corridors>
+  Counting cars only, at their average occupancy, these come to about #fmt(
+    calc.round(LJ.expressways.transfers.at(1) / 1000) * 1000,
+  ) people a weekday changing between the two corridors, about half in each direction (#fmt(
+    calc.round(LJ.expressways.transfers_to.h401.at(1) / 1000) * 1000,
+  ) onto the 401 and #fmt(calc.round(LJ.expressways.transfers_to.gdvp.at(1) / 1000) * 1000) onto the
+  Gardiner–DVP). This even split is partly assumed, since only the movement from the DVP onto the
+  401 was counted, but it matches the subways', where both directions are measured.
 
-  #table(
-    columns: (0.75fr, 1.4fr, 1.4fr, 1.6fr, 1.6fr),
-    align: (left, left, left, left, left),
-    table.header[][#text(fill: l1c)[Line 1 Yonge–University]][#text(fill: ttc)[Line 2
-      Bloor–Danforth]][#text(fill: hwy)[Highway 401, Hwy 427 → Kennedy Rd]][#text(
-      fill: gdc,
-    )[Gardiner Expressway + Don Valley Parkway]],
-    [Length],
-    [38.4 km, Vaughan–Union–Finch (U-shaped), 38 stations],
-    [26.2 km, Kipling to Kennedy, 31 stations],
-    [≈27 km. Lanes in both directions together: 8 through the 427 junction, 12 to Hwy 409, then
-      12–16 on the collector–express section],
-    [33 km: Gardiner 18.0 km (Hwy 427 to the Don; 6.8 km elevated; 6 lanes, 10 west of the Humber) +
-      DVP 15.0 km (Gardiner to Hwy 401; mostly 6 lanes)],
+  A lower-bound estimate for transfers is computed by assuming that the uncounted ramps from the 401
+  down the DVP carry #pct(1 - LJ.expressways.off_ramps_assumed.at(0)) less than the counted ramps
+  in the other direction, and that #if LJ.expressways.via_427_assumed.at(0) == 0 [none] else [#pct(
+    LJ.expressways.via_427_assumed.at(0),
+  )] of the traffic on the
+  Gardiner–427 ramps continues to or from the 401. This gives about #fmt(
+    calc.round(LJ.expressways.transfers.at(0) / 1000) * 1000,
+  ) transfers a weekday.
 
-    [Opened],
-    [1954 (Union–Eglinton); extended 1963, 1973–74, 1978, 1996 and 2017 @wiki-line1],
-    [1966 (Keele–Woodbine); extended 1968 and 1980 @wiki-line2],
-    [1956 as the Toronto Bypass; widened 1963–72 @wiki-401],
-    [Gardiner 1955–65; DVP 1961–66 @wiki-gardiner @wiki-dvp],
-
-    [Use (#usage-adj\; @usage-year)],
-    [669,000 weekday boardings (Nov 2024); ≈#fmt(L1.boardings_M) M a year at #UY.year ridership
-      @ttc-2024-boardings],
-    [438,000 weekday boardings (Nov 2024); ≈#fmt(L.boardings_M) M a year at #UY.year ridership
-      @ttc-2024-boardings],
-    [≈#fmt(calc.round(H.aadt.used / 1000) * 1000) vehicles/day on average (275,000–417,000 by
-      section, 2016 counts); ≈#fmt(H.vkm_B, dec: 1) B vehicle-km a year @mto-traffic-volumes],
-    [Gardiner ≈140,000, DVP ≈#fmt(calc.round(G.weekday.dvp / 1000) * 1000) vehicles per weekday on
-      average (2015 counts); ≈#fmt(
-        G.vkm_B,
-        dec: 2,
-      ) B vehicle-km a year @toronto-about-gardiner @toronto-83671-road-pricing-2015],
-
-    [Owner],
-    [TTC (City of Toronto agency)],
-    [TTC],
-    [Ontario Ministry of Transportation (MTO)],
-    [City of Toronto; transfer to Ontario agreed in the 2023 New Deal, due fall 2027
-      @ctv-upload-fall-2027],
-  )
-
-  The 401 stretch matches Line 2’s length and east–west extent, with both running from Etobicoke
-  near Highway 427 to Kennedy Road in Scarborough, about 8 km apart. Line 1 runs north–south and
-  crosses the 401 at Yonge Street and Allen Road. No stretch of highway runs parallel to it, so it
-  is compared with the same 401 stretch on a per-trip basis. The Gardiner–DVP, an L-shaped pair of
-  City-built expressways that carries commuters into and out of downtown, is the closest expressway
-  counterpart to Line 1 and is treated as one corridor.
+  An upper-bound estimate for transfers is computed by assuming that the uncounted ramps carry
+  #pct(LJ.expressways.off_ramps_assumed.at(2) - 1) more than the counted ones, and that #pct(
+    LJ.expressways.via_427_assumed.at(2),
+  ) of the traffic on the Gardiner–427 ramps continues to or from the 401. This gives about #fmt(
+    calc.round(LJ.expressways.transfers.at(2) / 1000) * 1000,
+  ) transfers a weekday.
 
   == Cost Categories <cost-categories>
 
@@ -347,25 +369,17 @@
     traffic management, patrol, and minor repairs.
   / Other: Costs each corridor causes outside its own operating budget, counted alike for all four:
     police and fire response (@policing) and the public health care of the people hurt on it
-    (@collisions), at their central estimates. The subways' police include the TTC's Special
-    Constables, which are taken out of its operating cost so that they are counted once. The roads
-    also carry the overhead of the government that runs them, as the TTC's operating cost already
-    holds the TTC's own. MTO's support programs (administration, infrastructure management, shared
-    IT, and policy and planning) come to #pct(H.overhead_rate) of the programs they support
-    @mto-estimates-2024-25 @ontario-budget-2025-ch3, and this share of each road's renewal and
-    operations is added #g("D"). The City publishes no such figure for the Gardiner–DVP, so the same
-    share is used. Together these come to #fmt(
+    (@collisions). The roads also carry the overhead of the government that runs them, taken as
+    #pct(H.overhead_rate) of their renewal and operations @mto-estimates-2024-25
+    @ontario-budget-2025-ch3 #g("D"). Together these come to #fmt(
       calc.min(..(L1, L, H, G).map(X => X.ry.other)) / RY * 100,
     )–#fmt(
       calc.max(..(L1, L, H, G).map(X => X.ry.other)) / RY * 100,
     )¢ a trip.
   / Parking at one end: The destination space is counted for drivers, and the TTC's commuter lots
-    for subway riders (@parking). Every car trip needs a parking space at each end, a driveway,
-    garage, or street space at home and a space at work, school, the shops, or a paid lot downtown
-    at the destination. A subway trip needs none unless the rider drives to a commuter lot, which
-    about 2% of TTC riders do. Parking is not part of the corridor and most of it is not paid for by
-    the person parking, but it is still a real cost of making the trip by car. The home end is
-    excluded because a household usually keeps its home parking whether or not it commutes by car.
+    for subway riders (@parking). Most of it is not paid for by the person parking, but it is still
+    a real cost of making the trip by car. Parking at the home end is excluded, since a household
+    usually keeps it whether or not it commutes by car.
 
   Land under the corridors and under parking, the private costs of collisions (property damage,
   insurers' accident benefits), emissions, noise, and travel time are excluded (@excluded).
@@ -374,31 +388,17 @@
 
   Costs are from 2024 in every version of this report, while usage is from a single chosen year.
   #if not UY.default [*This version uses #UY.year’s usage*, the TTC's subway ridership in #UY.year
-    and #road-basis. The default, used in the PDF, is 2019.]
+    and #road-basis. The default, used in the PDF, is 2024.]
 
-  By default all four corridors use pre-pandemic usage, so that they are compared like for like.
-  Expressway traffic volumes come from counts made in 2015–2019, since MTO publishes counts a few
-  years late and no 2024 count exists for these stretches. Car occupancy comes from the 2016 cordon
-  count @dmg-cordon-2022-trends. Subway ridership had not recovered by 2024, with the TTC counting
-  about #fmt(d.ridership_2019.subway_2024 / 1e6) million subway passengers in 2024 against #fmt(
-    d.ridership_2019.subway_2019 / 1e6,
-  ) million in 2019 @ttc-2024-conventional @ttc-2019-conventional#footnote[The TTC's _subway
-    passengers_ count each journey once, under the one mode the TTC assigns it to, so they are fewer
-    than the subway's boardings.]. The default subway figures therefore pair 2024’s costs with
-  2019’s ridership, #pct(d.ridership_2019.subway_vs_2024 - 1) more than 2024’s. TTC service in 2024
-  was already at #pct(
-    d.ridership_2019.service_2024,
-  ) of its pre-pandemic level, so carrying 2019’s riders would need little more service over the
-  day. The rush hours are the exception. Line 1's October 2024 schedule, #fmt(
-    L1.trains_per_hour,
-    dec: 0,
-  ) trains an hour, carries about #fmt(calc.round(L1.capacity_trains / 1000) * 1000) people an hour
-  at its busiest point @ttc-service-summary-2024-10-06, against the #fmt(
-    L1.peak_riders_range.at(0),
-  )–#fmt(
-    L1.peak_riders_range.at(1),
-  ) it carried before the pandemic @ttc-2018-crowding. 2019's rush would need more trains or more
-  crowding than 2024's costs pay for.
+  By default all four corridors use 2024 usage, the same year as the costs. The subways use the
+  TTC's 2024 ridership as counted, about #fmt(d.ridership_2019.subway_2024 / 1e6) million subway
+  passengers, against #fmt(d.ridership_2019.subway_2019 / 1e6) million in 2019 before the pandemic
+  @ttc-2024-conventional @ttc-2019-conventional#footnote[The TTC's _subway passengers_ count each
+    journey once, under the one mode the TTC assigns it to, so they are fewer than the subway's
+    boardings.]. The expressways have no count after 2019, since MTO publishes counts a few years
+  late and no 2024 count exists for these stretches. Their 2024 traffic is therefore the 2015–2019
+  counts scaled by how much expressway traffic and car occupancy fell between the 2016 and 2022
+  cordon counts @dmg-cordon-2022-trends, and held at 2022's level since #g("D").
 
   The web page's year slider shows the same 2024 costs with other years' usage (table below), not
   each year's own costs.
@@ -406,19 +406,14 @@
   / Subways: Boardings are 2024’s scaled by the ratio of that year's subway passengers to 2024’s
     @ttc-2016-conventional @ttc-2017-conventional @ttc-2018-conventional @ttc-2019-conventional
     @ttc-2020-conventional @ttc-2021-conventional @ttc-2022-conventional @ttc-2023-conventional
-    @ttc-2024-conventional @ttc-2025-conventional, keeping 2024’s split between the lines. Fare
-    revenue rises and falls with TTC passengers on all modes, so the fare per trip is unchanged.
-  / Expressways: Years through 2019 use the pre-pandemic counts, since no count of these stretches
-    exists after 2019. The 401’s own counts barely move, as a road at capacity can hardly grow
-    (442,900 vehicles a day at Weston Rd in 2008 and 416,500 in 2016 @wiki-401). For 2022, the
-    pre-pandemic volumes are scaled by the cordon count. Across the GTHA's strategic screenlines
-    from 2016 to 2022, expressway auto trips over 13 hours fell 9% in the morning-peak direction and
-    10% in the other, and expressway occupancy fell from 1.15–1.16 to 1.08–1.09
-    @dmg-cordon-2022-trends. Years 2023–2025 have no count and are held at 2022’s level #g("D").
+    @ttc-2024-conventional @ttc-2025-conventional, keeping 2024’s split between the lines and its
+    fare per trip.
+  / Expressways: Years through 2019 use the pre-pandemic counts. For 2022 they are scaled by the
+    cordon count, in which expressway auto trips fell 9–10% from 2016 and expressway occupancy fell
+    from 1.15–1.16 to 1.08–1.09 @dmg-cordon-2022-trends. Years 2023–2025 have no count and are held
+    at 2022’s level #g("D").
   / 2020 and 2021: Left out. Subway ridership fell to a third of normal, and expressway traffic was
-    not counted in a usable way. The 401’s published 2021 counts are higher than 2016’s at every
-    point listed @wiki-401, which suggests they were estimated from earlier counts rather than
-    counted.
+    not counted in a usable way.
 
   #let basis-name = (
     counted: [pre-pandemic counts],
@@ -621,8 +616,8 @@
     [#fmt(L.boardings_M, dec: 1) M #g("B")],
     [#fmt(H.car_trips_M) M #g("C")],
     [#fmt(G.car_trips_M) M #g("C")],
-    [Subways: TTC boardings (@l1-usage, @l2-usage). Expressways: vehicle-km × occupancy ÷ average
-      trip length (@h401-usage, @gdvp-usage)],
+    [Subways: TTC boardings (@sub-usage). Expressways: vehicle-km × occupancy ÷ average
+      trip length (@road-usage)],
 
     [Rider-years served],
     [#fmt(L1.rider_years_k) k],
@@ -635,11 +630,8 @@
     ..(("l1", "A"), ("l2", "A"), ("h401", "C"), ("gdvp", "C")).map(((k, gr)) => [#fmt(
         calc.round(TR.at(k).day / 1000) * 1000,
       ) #g(gr)]),
-    [Subways: half the stations' usage on a 2019 weekday, riders entering and leaving, transfers
-      included (@hourly). Expressways: trips per year ÷ 365 ÷ 0.90, since an average day carries
-      about 90% of a weekday's traffic. A year holds about #fmt(L1.boardings_M * 1e6 / TR.l1.day)
-      weekdays' worth of subway trips but #fmt(H.car_trips_M * 1e6 / TR.h401.day) of expressway
-      trips, as transit use falls further at weekends],
+    [Subways: half the stations' usage on a 2019 weekday, scaled to #UY.year's ridership.
+      Expressways: trips per year ÷ 365 ÷ 0.90 (@hourly)],
 
     [Peak trips per hour (both directions)],
     ..("l1", "l2", "h401", "gdvp").map(k => [#fmt(calc.round(TR.at(k).peak / 100) * 100) #g("C")]),
@@ -651,25 +643,10 @@
     ..(("l1", "A"), ("l2", "B"), ("h401", "C"), ("g427", "C")).map(((k, gr)) => [#fmt(
         calc.round(HR.at(k).capacity_both / 100) * 100,
       ) #g(gr)]),
-    [*Subways*: both tracks, each at the line's capacity. Line 1: the scheduled #fmt(L1.capacity) an
-      hour through Bloor–Yonge in the a.m. peak, 25.5 trains an hour (every 2 min 21 s) of #fmt(
-        calc.round(L1.capacity / 25.5 / 100) * 100,
-      ) each @ttc-2019-line1-capacity. Line 2: 25.5 trains an hour in the 2016 a.m. peak
-      @ttc-service-summary-2016 × 1,000 passengers per T1 train @ttc-line2-modernization-2024. Its
-      range runs down to its 2024 a.m.-peak trains (every #fmt(
-        d.time.l2_intervals.am,
-        dec: 2,
-      ) min) × 6 cars × Line 1's #fmt(L.load_per_car) people per car, #fmt(
-        calc.round(L.capacity_trains / 100) * 100,
-      ) a direction. *Expressways*: twice what the busier direction passes in its peak hour, since
-      it is queued then and each direction can pass as much (@road-capacity); the Gardiner–DVP's is
-      the Gardiner's east of Highway 427. The Highway Capacity Manual's (HCM) lane capacity while
-      traffic is not queued, about #fmt(H.veh_per_lane_hr) vehicles per lane per hour × #fmt(
-        H.occupancy,
-        dec: 2,
-      ) people per car, would give #fmt(calc.round(H.capacity / 100) * 100) people an hour in one
-      direction on the 401 (about 6.5 lanes) and #fmt(calc.round(G.capacity / 100) * 100) on the
-      Gardiner and DVP (3 lanes). All figures are rounded to the nearest 100],
+    [Subways: both tracks, each at the line's published capacity @ttc-2019-line1-capacity
+      @ttc-service-summary-2016 @ttc-line2-modernization-2024. Expressways: twice what the busier
+      direction passes in its peak hour, when it is queued. The Gardiner–DVP's is the Gardiner's
+      east of Highway 427 (@road-capacity)],
 
     [Distance travelled (passenger-km per year)],
     [#fmt(L1.pkm_M / 1000, dec: 2) B #g("C")],
@@ -677,7 +654,7 @@
     [#fmt(H.car_pkm_B, dec: 2) B #g("B")],
     [#fmt(G.car_pkm_B, dec: 2) B #g("B")],
     [Subways: boardings × the average trip. Expressways: car-km × #fmt(H.occupancy, dec: 2) people
-      per car, trucks left out (@h401-usage, @gdvp-usage)],
+      per car, trucks left out (@road-usage)],
 
     [Average trip],
     ..((L1, "C"), (L, "C"), (H, "C"), (G, "C")).map(((X, gr)) => [#fmt(X.trip_km, dec: 1) km #g(
@@ -692,15 +669,14 @@
     [≈#sig(L.co2_t) t (#co2r("l2")) #g("C")],
     [≈#sig(H.co2_cars_t) t cars (#co2r("h401")) + ≈#sig(H.co2_trucks_t) t trucks #g("B")],
     [≈#sig(G.co2_cars_t) t cars (#co2r("gdvp")) + ≈#sig(G.co2_trucks_t) t trucks #g("B")],
-    [Ranges are 80% intervals, simulated from the inputs' tested errors (@bt-totals), as in
-      @fig-glance. Subways: the line's share of the TTC's 81.4 M subway car-km
-      @ttc-2024-conventional × about #fmt(d.subway_kwh.per_car_km, dec: 1) kWh/car-km, from the
-      City's 2023 emissions inventory (@bt-findings), + 25% for stations, at Ontario's 2024 grid
-      average of #sig(
+    [Subways: the line's share of the TTC's subway car-km @ttc-2024-conventional × about #fmt(
+        d.subway_kwh.per_car_km,
+        dec: 1,
+      ) kWh/car-km (@bt-findings), + 25% for stations, at Ontario's 2024 grid average of #sig(
         d.grid_g_per_kwh,
-      ) g/kWh @taf-ontario-emissions-factors-2025. Expressways: car-km × each road's fuel use at its
-      speeds through the day (@road-fuel), plus truck-km × 35 L/100 km, at 2.31 kg/L for gasoline
-      and 2.68 kg/L for diesel, tailpipe only],
+      ) g/kWh @taf-ontario-emissions-factors-2025. Expressways: car-km × each road's fuel use
+      (@road-fuel), plus truck-km × 35 L/100 km, at 2.31 kg/L for gasoline and 2.68 kg/L for diesel,
+      tailpipe only. Ranges are 80% intervals (@bt-totals)],
 
     [CO#sub[2]e per year per rider],
     [#fmt(L1.co2_kg_per_ry) kg #g("C")],
@@ -709,94 +685,69 @@
     [#fmt(G.co2_kg_per_ry) kg #g("B")],
     [CO#sub[2]e per year ÷ rider-years served, cars only on the expressways. Per passenger-km this
       is #sig(L1.co2_g_per_pkm) g (Line 1), #sig(L.co2_g_per_pkm) g (Line 2), #sig(H.co2_g_per_pkm)
-      g (401) and #sig(G.co2_g_per_pkm) g (Gardiner–DVP). The subway figures move with the grid.
-      Ontario's rose from 29 g/kWh in 2019 to 73 g/kWh in 2024 @taf-ontario-emissions-factors-2025],
+      g (401) and #sig(G.co2_g_per_pkm) g (Gardiner–DVP)],
 
     [Land usage (total)],
     [#fmt(L1.land_km2, dec: 2) km² #g("C")],
     [#fmt(L.land_km2, dec: 2) km² #g("C")],
     [#fmt(H.land_km2, dec: 1) km² #g("B")],
     [#fmt(G.land_km2, dec: 1) km² #g("B")],
-    [Above-ground land, tunnels left out. The strip averages #fmt(L1.land_km2_per_km * 1000) m wide
-      on Line 1, #fmt(L.land_km2_per_km * 1000) m on Line 2, #fmt(H.land_km2_per_km * 1000) m on the
-      401 and #fmt(G.land_km2_per_km * 1000) m on the Gardiner–DVP. *Expressways* are measured on
-      the City's parcel map @toronto-property-boundaries. Highways are not parcels, so a highway's
-      land is the unparcelled land. Each 5 m cell of it goes to the nearest line of the City's
-      street centreline file @toronto-centreline (the highway's own carriageways and ramps, or a
-      crossing street, railway, river or trail), and the highway keeps the cells within 100 m of its
-      lines. This gives the Gardiner #fmt(
-        LD.roads.gardiner.central / 100,
-        dec: 2,
-      ) km² and the DVP #fmt(LD.roads.dvp.central / 100, dec: 2) km². Where the Gardiner is elevated
-      over Lake Shore Blvd, the strip is split between the two roads by distance. The range uses a
-      30–200 m cutoff and ±5% for the map. *Subways* are measured on the same parcel map and from
-      OpenStreetMap @osm. They include yards (Line 1: #yard-names(LD.subways.l1.yards) #fmt(
-        LD.subways.l1.yards_ha,
-      ) ha; Line 2: #yard-names(LD.subways.l2.yards) #fmt(LD.subways.l2.yards_ha) ha), whose mapped
-      outlines match the parcel map within about 5%, the track outside yards and tunnels, and the
-      bus terminals at their stations. Track outside yards and tunnels runs #fmt(
-        LD.subways.l1.open_route_km,
-        dec: 1,
-      ) km on Line 1 and #fmt(LD.subways.l2.open_route_km, dec: 1) km on Line 2. Where it runs on
-      the TTC's own strip of land between other properties (#fmt(
-        LD.subways.l1.own_parcel_route_km.central,
-        dec: 1,
-      ) and #fmt(LD.subways.l2.own_parcel_route_km.central, dec: 1) km), the whole strip counts.
-      These strips are about #fmt(LD.strip_width_m.central) m wide at the median. Where it runs in a
-      road median, mostly Line 1's in Allen Road (#fmt(LD.subways.l1.median_route_km, dec: 1) km),
-      it keeps the unparcelled land closer to it than to the road, as for the expressways. Where it
-      crosses someone else's land, such as a ravine park or station grounds (#fmt(
-        LD.subways.l1.other_parcel_route_km.central,
-        dec: 1,
-      ) and #fmt(LD.subways.l2.other_parcel_route_km.central, dec: 1) km), it gets a strip as wide
-      as the TTC's own, #fmt(LD.strip_width_m.central) m (#fmt(LD.strip_width_m.lo)–#fmt(
-        LD.strip_width_m.hi,
-      ) m). Bridges and viaducts (#fmt(LD.subways.l1.bridge_route_km, dec: 1) and #fmt(
-        LD.subways.l2.bridge_route_km,
-        dec: 1,
-      ) km) get a #LD.bridge_width_m.at(0) m strip (#LD.bridge_width_m.at(1)–#LD.bridge_width_m.at(
-        2,
-      ) m), since the land under them can't be built on. Terminals use their mapped areas. A
-      terminal mapped only as a point gets #pct(LD.terminal_share.central) of its station's parcel,
-      the median share that mapped terminals take of theirs. The range uses stricter and looser
-      rules for which parcels are the TTC's, the spread of the strips' widths and ±5% for the map.
-      Tunnels are left out. Commuter lots and drivers' parking are also left out here and are
-      counted in @parking],
+    [Above-ground land, tunnels left out, measured on the City's parcel map and from OpenStreetMap
+      as described below. The strip averages #fmt(L1.land_km2_per_km * 1000) m wide on Line 1, #fmt(
+        L.land_km2_per_km * 1000,
+      ) m on Line 2, #fmt(H.land_km2_per_km * 1000) m on the 401 and #fmt(
+        G.land_km2_per_km * 1000,
+      ) m on the Gardiner–DVP],
 
     [Land usage per rider per km (cm² per passenger-km)],
     [#sig(L1.land_km2 * 10 / (L1.pkm_M / 1000)) cm² #g("C")],
     [#sig(L.land_km2 * 10 / (L.pkm_M / 1000)) cm² #g("C")],
-    [#sig(H.land_km2 * 10 / H.car_pkm_B) cm² #g("C")],
-    [#sig(G.land_km2 * 10 / G.car_pkm_B) cm² #g("C")],
-    [Land ÷ passenger-km per year. Expressways: the whole road's land, which all its traffic uses,
-      over its car occupants' passenger-km],
+    [#sig(H.land_km2 * H.car_cost_share * 10 / H.car_pkm_B) cm² #g("C")],
+    [#sig(G.land_km2 * G.car_cost_share * 10 / G.car_pkm_B) cm² #g("C")],
+    [Land ÷ passenger-km per year. Expressways: the cars' share of the road's land, split with
+      trucks as the road's costs are (@totals), over its car occupants' passenger-km],
   )
+
+  Highways are not parcels on the City's parcel map @toronto-property-boundaries, so an expressway's
+  land is the unparcelled land nearest its own carriageways and ramps in the City's street
+  centreline file @toronto-centreline, within 100 m of them (30–200 m in the range). Where the
+  Gardiner is elevated over Lake Shore Blvd, the strip is split between the two roads by distance.
+
+  The subways' land is measured on the same parcel map and from OpenStreetMap @osm. It is their
+  yards (Line 1: #yard-names(LD.subways.l1.yards) #fmt(LD.subways.l1.yards_ha) ha; Line 2:
+  #yard-names(LD.subways.l2.yards) #fmt(LD.subways.l2.yards_ha) ha), the bus terminals at their
+  stations, and the track outside yards and tunnels (#fmt(LD.subways.l1.open_route_km, dec: 1) km
+  on Line 1 and #fmt(LD.subways.l2.open_route_km, dec: 1) km on Line 2). Open track counts the TTC's
+  own strip of land where it has one, about #fmt(LD.strip_width_m.central) m wide, and a strip of
+  that width where it crosses other land. In a road median, mostly Line 1's in Allen Road, it keeps
+  the unparcelled land closer to it than to the road. Bridges and viaducts get a
+  #LD.bridge_width_m.at(0) m strip. Commuter lots and drivers' parking are counted in @parking
+  instead.
 
   == Trips per Hour <hourly>
 
   @fig-hourly-total and @fig-hourly show how many trips each corridor carries in each hour of an
   average weekday, and how long a typical trip takes. Each one-way trip on a corridor is counted
   once, whatever its length, so a corridor's hours add up to its trips that day. On the expressways
-  these are drivers plus passengers (about 85% of the people in cars are drivers), and on the
+  these are drivers plus passengers (about #pct(1 / H.occupancy) of the people in cars are drivers), and on the
   subways they are riders. No agency publishes trips by hour, so each curve spreads a published
-  daily total over an hourly pattern, counted elsewhere or modelled from older counts. All of the
-  data predates the pandemic (1990–2019). Travel in 2020–2024 was still recovering and would distort
-  the pattern, so the curves are for a typical pre-pandemic weekday, not 2024.
+  daily total over an hourly pattern, counted elsewhere or modelled from older counts. The daily
+  totals are #UY.year's, but every hourly pattern predates the pandemic (1990–2019), since no later
+  hourly counts of these corridors are published. Travel since 2020 may have spread out over the day,
+  so the real peaks are likely somewhat lower and the off-peak hours fuller than shown.
 
   - *Subways.* Each line's trips a day are half its stations' usage on a 2019 weekday (riders
-    entering and leaving, transfers included), #fmt(calc.round(TR.l1.day / 100) * 100) on Line 1 and
+    entering and leaving, transfers included), scaled to #UY.year's ridership, #fmt(calc.round(TR.l1.day / 100) * 100) on Line 1 and
     #fmt(
       calc.round(TR.l2.day / 100) * 100,
     ) on Line 2 @ttc-subway-ridership-2019 #g("A"). A trip that changes lines counts on each. The
     two lines together count it once: their trips added, × #fmt(LJ.subways.share.at(1), dec: 2), the
     share of the 2016 Transportation Tomorrow Survey's trips on Lines 1 and 2 that are not the
-    second half of a change between them #g("B") @dmg-tts-2016 (@journeys). The share is about the
-    same in every part of the day. They are spread over the day by the 2016 cordon counts of subway
+    second half of a change between them #g("B") @dmg-tts-2016 (@journeys). They are spread over the day by the 2016 cordon counts of subway
     riders entering and leaving downtown, counted by the hour from 6 a.m. to 8 p.m. with both
     directions added @dmg-ccdrs #g("B"). Line 1 uses its count entering downtown (both branches),
-    and Line 2 the average of its counts crossing the Don and at Bathurst. The hourly counts add up
-    exactly to the cordon count's published totals for 6–9 a.m., 3–6 p.m., and 6 a.m.–7 p.m.
-    @ontario-cordon-2016.
+    and Line 2 the average of its counts crossing the Don and at Bathurst.
+  - *Subways after 8 p.m.*@ontario-cordon-2016.
   - *Subways after 8 p.m.* The 2016 count ends at 8 p.m., so the later hours, until the subway
     closes at about 1:30 a.m., are estimated #g("C"). From 8 to 9 p.m., each direction falls from
     the hour before as much as it did in 1998, the most recent count to go past 8 p.m. @dmg-ccdrs.
@@ -807,12 +758,12 @@
     cordon counts in two ways and the two are averaged #g("C"). First, a model of the trips between
     each line's stations is built from their usage and the distances between them
     @ttc-subway-ridership-2019 @osm. The longer the trips, the more of them cross the middle of the
-    line, so the average trip is set where the model puts as many riders across the cordon as were
+    line, so the average trip is set where the model has as many riders crossing the cordon as were
     counted on a weekday in 2016 @dmg-ccdrs. This gives #fmt(ST.l1.fit_km, dec: 1) km on Line 1 and
     #fmt(ST.l2.fit_km, dec: 1) km on Line 2, from its counts at the Don and at Bathurst. Second, the
     2016 Transportation Tomorrow Survey records each subway trip's boarding and alighting stations
-    @dmg-tts-2016. Its trips put #pct(1 / ST.tts_scaled.l1.weights.at("0600-0859") - 1) more riders
-    across the cordon north of downtown than were counted in the a.m. peak, and #pct(
+    @dmg-tts-2016. Its trips have #pct(1 / ST.tts_scaled.l1.weights.at("0600-0859") - 1) more riders
+    crossing the cordon north of downtown than were counted in the a.m. peak, and #pct(
       1 - 1 / ST.tts_scaled.l1.weights.at("0900-1459"),
     ) fewer at midday, so each period's trips are scaled to its count. The scaled survey still
     accounts for fewer trips than the station usage. The rest cannot cross the cordon and are taken
@@ -822,20 +773,17 @@
       dec: 1,
     ) and #fmt(L.trip_km, dec: 1) km.
   - *A check on the fit.* Spread over the day by the cordon counts, the model at these trip lengths
-    puts about #k1000(ST.peaks.l1_bloor_yonge_sb.modelled) riders an hour on Line 1 south of
+    gives about #k1000(ST.peaks.l1_bloor_yonge_sb.modelled) riders an hour on Line 1 south of
     Bloor–Yonge at the a.m. peak, against the TTC's counted #fmt(L1.peak_riders), and about #k1000(
       ST.peaks.l2_into_yonge_wb.modelled,
     ) on Line 2 westbound into Bloor–Yonge, against about #fmt(ST.peaks.l2_into_yonge_wb.counted)
-    @ttc-2018-crowding @ttc-2019-line1-capacity. Eastbound into St George it puts only #k1000(
+    @ttc-2018-crowding @ttc-2019-line1-capacity. Eastbound into St George it gives only #k1000(
       ST.peaks.l2_into_st_george_eb.modelled,
-    ) against #fmt(ST.peaks.l2_into_st_george_eb.counted), since it misses the riders heading there
-    to change to Line 1.
-  - *The error range.* Unscaled, the survey's trips average #fmt(ST.tts.trip_km.l1, dec: 1) km on
-    Line 1 and #fmt(ST.tts.trip_km.l2, dec: 1) km on Line 2, since it over-represents commutes into
-    downtown. The two estimates disagree in opposite directions on the two lines, the model's being
-    the longer on Line 1 and the survey's on Line 2. That disagreement and the TTC's three counts
-    give the trip length its error range (@backtest).
-  - *Expressways.* Each corridor's weekday trips are its trips a year (@h401-usage, @gdvp-usage) ÷
+    ) against #fmt(ST.peaks.l2_into_st_george_eb.counted), since it leaves out the riders heading
+    there to change to Line 1.
+    This check, and the gap between the two estimates, give the trip length its error range
+    (@backtest).
+  - *Expressways.* Each corridor's weekday trips are its trips a year (@road-usage) ÷
     365 ÷ 0.90, since an average day carries about 90% of a weekday's traffic. The two expressways
     together count a trip on both once: their trips added, × #fmt(
       LJ.expressways.share.at(1),
@@ -877,13 +825,10 @@
     ) on #HR.gspa.lanes lanes each way, and the DVP north of Bloor #fmt(HR.dvp.daily_vehicles) on
     #HR.dvp.lanes lanes each way. All three take the Gardiner's 2001 pattern at Islington #g("C").
 
-  On the subways, the TTC counts the busiest stretches directly. Line 1’s, southbound below
-  Bloor–Yonge, carried "historical maximums of 28,000 to 30,000 passengers per hour" in the morning
-  rush, above its scheduled #fmt(L1.capacity) @ttc-2018-crowding @ttc-2019-line1-capacity. Line 2
-  carried about 22,200 an hour westbound into Yonge and 22,500 eastbound into St George in 2016,
-  "approaching capacity" with "no sections ... where demand exceeds scheduled capacity"
-  @ttc-2018-crowding[p. 7]. The TTC later put its morning rush at "more than 23,000 passengers per
-  hour" @ttc-line2-capacity.
+  On the subways, the TTC counts the busiest stretches directly. Line 1 carried 28,000 to 30,000
+  passengers an hour southbound below Bloor–Yonge in the morning rush, and Line 2 about 22,200
+  westbound into Yonge and 22,500 eastbound into St George in 2016 @ttc-2018-crowding
+  @ttc-2019-line1-capacity.
 
   == Subways <subway-methods>
 
@@ -907,32 +852,12 @@
   one-seat journey half a fare and a three-seat journey one and a half fares
   @munro-allocating-costs. The split is tested against US agencies in @bt-rules.
 
-  Counting fares per journey instead changes little (table below). In that version, each journey the
-  TTC assigns to the subway in its "Passengers by Vehicle Mode" brings the subway the average fare,
-  spread over the subway's boardings. An upper bound credits every subway boarding with a whole
-  journey's fare. This overstates the subway's share, giving it #pct(
-    FA.n_full_journey_revenue_share,
-  ) of all fare revenue for #pct(FA.subway_boarding_share) of the boardings and leaving buses and
-  streetcars #pct(1 - FA.n_full_journey_revenue_share) for the other #pct(
-    1 - FA.subway_boarding_share,
-  ).
-
-  #{
-    let alt = (FA.per_boarding, FA.by_journey, FA.full_journey)
-    table(
-      columns: (2.2fr, 1fr, 1fr, 1.2fr),
-      align: (left, right, right, right),
-      table.header[2026 \$, #usage-adj usage][Per boarding (used)][Per journey][Upper bound: a whole
-        journey's fare per trip],
-      [Fare per subway trip], ..alt.map(f => [#cad(f, dec: 2)]),
-      [Subway's share of all fare revenue],
-      [#pct(FA.subway_boarding_share)],
-      [#pct(FA.subway_journey_share)],
-      [#pct(FA.n_full_journey_revenue_share)],
-      [Fares' share of Line 1's total cost], ..alt.map(f => [#pct(f / L1.per_trip_hist)]),
-      [Fares' share of Line 2's total cost], ..alt.map(f => [#pct(f / L.per_trip_hist)]),
-    )
-  }
+  Counting fares per journey instead, with each journey the TTC assigns to the subway bringing it
+  the average fare, gives #cad(FA.by_journey, dec: 2) per subway trip and changes little. Crediting
+  every subway boarding with a whole journey's fare (#cad(FA.full_journey, dec: 2)) would overstate
+  the subway's share, giving it #pct(FA.n_full_journey_revenue_share) of all fare revenue for #pct(
+    FA.subway_boarding_share,
+  ) of the boardings.
 
   === Commuter Lots <commuter-lots>
 
@@ -998,44 +923,24 @@
   an hour in each direction and Line 2’s #fmt(L.capacity), 25.5 trains an hour of 1,000 passengers
   each, with both directions added (@glance-methods).
 
-  Per lane, the Highway Capacity Manual (HCM) gives the highest flow a freeway lane sustains for 15
-  minutes while traffic is not queued @hcm-7[ch. 12] @hcm-freeway-summary. This is 2,200 + 10 ×
-  (free-flow speed − 50) cars per lane per hour, with speed in mi/h, up to 2,400, and trucks count
-  as two cars. Assuming free-flow speeds 10 km/h over the limit, this is about #fmt(
-    RC.h401.veh_lane,
-  ) vehicles per lane on the 401 and #fmt(RC.g427.veh_lane) on the Gardiner and DVP, multiplied by
-  the lanes at each point.
-
-  HCM capacity is reached only while traffic is still moving fast. As a road fills, speed hardly
-  drops at first, and at capacity HCM speeds are still about #fmt(RC.h401.speed_at_capacity) km/h on
-  the 401 and #fmt(RC.g427.speed_at_capacity) km/h on the Gardiner. That is about 80% of the
-  free-flow speed and above 80% of the limits (#fmt(RC.h401.eighty_pct_limit) and #fmt(
-    RC.g427.eighty_pct_limit,
-  ) km/h), so HCM capacity is also the most cars the road can carry while moving at 80% of its
-  limit. If more cars arrive, a queue forms at the narrowest point. Cars in a queue are closer
-  together but much slower, so fewer get through each hour. On the QEW, flow leaving a queue ran
-  6–10% below the pre-breakdown maximum @hall-agyemang-duah-1991, and a point inside the queue
-  passes even less. A traffic count therefore never shows a road above its HCM capacity. A full road
-  shows up as low speed with flow below that capacity, and that flow is the most the road can pass
-  at the time.
+  Per lane, the Highway Capacity Manual (HCM) gives the highest flow a freeway lane sustains while
+  traffic is not queued @hcm-7[ch. 12] @hcm-freeway-summary, about #fmt(RC.h401.veh_lane) vehicles
+  per lane per hour on the 401 and #fmt(RC.g427.veh_lane) on the Gardiner and DVP, assuming
+  free-flow speeds 10 km/h over the limit. That flow is reached while traffic is still moving at
+  about 80% of its free-flow speed. If more cars arrive, a queue forms at the narrowest point and
+  fewer cars get through each hour @hall-agyemang-duah-1991. A traffic count therefore never shows
+  a road above its HCM capacity. A full road shows up as low speed with flow below that capacity.
 
   The shaded hours in @fig-hourly are the hours when a corridor's busiest point is _queued_, meaning
   slower in at least one direction than 80% of its own free-flow speed (its median speed from 10
   p.m. to 5 a.m.). They are based on 2016 speeds on the stretch that contains each point
-  @toronto-bluetooth-2016 @mto-car-speeds-2016. The point's own free-flow speed is used rather than
-  the limit so that a stretch held below the limit at every hour by curves and ramps, such as the
-  Gardiner eastbound at Spadina (about 70–85 km/h even at night), does not read as queued all day.
+  @toronto-bluetooth-2016 @mto-car-speeds-2016.
   Along the whole corridors:
 
   - *Gardiner, Islington to Don Roadway* (#fmt(CR.gardiner_eb.km, dec: 1) km): a median of #fmt(
       CR.gardiner_eb.worst_min,
     ) min eastbound at #hm(CR.gardiner_eb.worst_bin) a.m. (#fmt(CR.gardiner_eb.worst_speed) km/h),
-    against #fmt(CR.gardiner_eb.free_min) min with the road clear. Just east of the Humber, from
-    Park Lawn to Jameson, the median falls to #fmt(calc.min(..CG.segments.B_B1.speed.map(b => {
-      b.p50
-    }))) km/h, and in the 8 a.m. hour that stretch is below 72 km/h in #pct(
-      CG.segments.B_B1.slow_share.at(8),
-    ) of 5-minute intervals. Westbound, the worst is #fmt(CR.gardiner_wb.worst_min) min at #hm(
+    against #fmt(CR.gardiner_eb.free_min) min with the road clear. Westbound, the worst is #fmt(CR.gardiner_wb.worst_min) min at #hm(
       CR.gardiner_wb.worst_bin - 48,
     ) p.m. #g("A")
   - *DVP, York Mills to Don Roadway* (#fmt(CR.dvp_sb.km, dec: 1) km): #fmt(CR.dvp_sb.worst_min) min
@@ -1056,38 +961,18 @@
     ). These come from MTO's GPS sample rather than Bluetooth. On the Gardiner and DVP, that sample
     agrees with the Bluetooth medians within about 10 km/h at the height of the rush hours but reads
     10–40 km/h lower at midday, so the 401’s midday shading is the least certain part of the chart.
-    CAA's 2017 study of HERE probe data independently agrees on the peaks @caa-bottlenecks-2017. It
-    ranks the 401 from Highway 427 to Yonge Street as Canada's worst bottleneck, with speeds below
-    50 km/h in the p.m. peak. It also finds speeds below 50 km/h in both peaks on the DVP and the
-    Gardiner (ranked second and fourth), which stay slow through the day.
+    CAA's 2017 study of probe data independently agrees on the peaks @caa-bottlenecks-2017.
 
-  The Gardiner east of Highway 427 peaks further below its HCM capacity than the 401, though both
-  are jammed, because it sits upstream of the corridor's bottleneck. Each point's peak spreads its
-  daily count over an hourly pattern (@hourly), so how close it comes to HCM capacity mostly
-  reflects how many vehicles each lane carries in a day. The 401 at Weston Road carries about #fmt(
-    calc.round(HR.h401.day_veh_lane / 100) * 100,
-  ) vehicles per lane each weekday and peaks at about #pct(HR.h401.peak_share_of_capacity) of HCM
-  capacity. The Gardiner east of Highway 427 carries only about #fmt(
-    calc.round(HR.g427.day_veh_lane / 100) * 100,
-  ) and peaks at about #pct(
-    HR.g427.peak_share_of_capacity,
-  ), even though it crawls in both rush hours. East of the Humber the road narrows from five lanes
-  each way to three. A queue on the wide section can pass only what the narrow section discharges,
-  plus the traffic that exits before it (Kipling, Islington, Park Lawn, Lake Shore). The wide
-  section fills with slow cars and passes well under its HCM capacity, yet it has no spare capacity
-  because it can pass no more than the bottleneck allows. At the bottleneck itself, west of Spadina,
-  the Gardiner carries about #fmt(
-    calc.round(HR.gspa.day_veh_lane / 100) * 100,
-  ) vehicles per lane, like the 401, and peaks at about #pct(HR.gspa.peak_share_of_capacity) of HCM
-  capacity. The DVP north of Bloor carries about #fmt(calc.round(HR.dvp.day_veh_lane / 100) * 100)
-  per lane and peaks at about #pct(HR.dvp.peak_share_of_capacity), yet it too is queued in both rush
-  hours, behind narrower points elsewhere on the parkway.
+  How close a point's peak comes to HCM capacity mostly reflects how many vehicles each lane carries
+  in a day. The 401 at Weston Road peaks at about #pct(HR.h401.peak_share_of_capacity) of HCM
+  capacity, the Gardiner's bottleneck west of Spadina at #pct(HR.gspa.peak_share_of_capacity), the
+  Gardiner east of Highway 427 at #pct(HR.g427.peak_share_of_capacity), and the DVP north of Bloor
+  at #pct(HR.dvp.peak_share_of_capacity). The last two are queued in both rush hours all the same,
+  since a queue on a wide section can pass only what the narrower section downstream discharges.
 
-  Two cautions apply. The 401’s hourly pattern starts from MTO stations outside Toronto that rarely
-  queue, and the Gardiner's is a single week's count from 2001, so the peaks show how large each
-  road's volume is against its HCM capacity more reliably than in which hours it is queued. A queued
-  road's real curve is flatter, with a lower peak and fuller shoulders, and the measured speed lines
-  show when each point is queued. Hourly averages also smooth over the worst 15 minutes.
+  The 401’s hourly pattern starts from MTO stations outside Toronto that rarely queue, and the
+  Gardiner's is a single week's count from 2001, so the peaks show how large each road's volume is
+  against its HCM capacity more reliably than in which hours it is queued.
 
   === Drivers' Own Costs <own-costs>
 
@@ -1120,7 +1005,7 @@
       )¢ in 2024. The on-road fleet average over all driving is #fmt(
         d.fuel_speed.fleet_L_per_100km,
         dec: 1,
-      ) L/100 km, back-tested in @bt-findings. Fuel taxes are counted separately (@h401-pay)],
+      ) L/100 km, back-tested in @bt-findings. Fuel taxes are counted separately (@road-pay)],
     [#g("B")],
 
     [Maintenance and tires],
@@ -1177,12 +1062,7 @@
   The Victoria Transport Policy Institute's (VTPI) parking calculator gives 2022 US costs by
   facility type @vtpi-tca-parking-costs. Its annual construction figures are loan payments at 6%
   over 20 years, so the construction cost of a space is worked back from them and spread over an
-  assumed life instead, 20 years for a surface lot and 40 for a structure or garage #g("D"). In 2026
-  Canadian dollars a space costs #cad10(
-    PK.space_build.suburban_surface,
-  ) to build in a suburban lot, #cad10(PK.space_build.urban_surface) in an urban lot and #cad10(
-    PK.space_build.urban_structure,
-  ) in an urban structure. Downtown underground uses Toronto's own figure, the middle of the
+  assumed life instead, 20 years for a surface lot and 40 for a structure or garage #g("D"). Downtown underground uses Toronto's own figure, the middle of the
   \$64–100 k a space in Altus Group's cost guides @altus-cost-guide. With operation and maintenance,
   a space costs #cad(PK.space_year.suburban_surface) a year in a suburban surface lot, #cad(
     PK.space_year.urban_surface,
@@ -1229,11 +1109,7 @@
 
   The mix of destinations is assumed #g("D"), with the 401 serving mostly suburban workplaces and
   the Gardiner–DVP feeding downtown. Most destination parking is free to the driver. Employers,
-  landlords, and shops pay for it and pass the cost on through wages, rents, and prices. VTPI
-  estimates that US drivers pay directly for only about 5% of non-residential parking
-  @vtpi-tca-parking-costs. The shares paid by drivers here are higher because they are shares of
-  cost, and the downtown and structured spaces that cost the most are also the ones most often paid
-  for. Drivers are assumed to pay #pct(PK.paid.cbd_underground) of a downtown underground space's
+  landlords, and shops pay for it and pass the cost on through wages, rents, and prices. Drivers are assumed to pay #pct(PK.paid.cbd_underground) of a downtown underground space's
   cost, #pct(
     PK.paid.urban_structure,
   ) of a structure's, #pct(PK.paid.urban_surface) of an urban lot's and #pct(
@@ -1249,97 +1125,31 @@
   ==== Who Pays for Parking <park-pay>
 
   #let TP = PK.tpa
-  Studies of the full cost of driving count a parking space at what its construction, upkeep, and
-  land cost, whoever pays, with fees deciding only who pays it. The US social-cost accounts of
-  #cite(
-    <delucchi-social-cost-summary>,
-    form: "prose",
-  ) count public parking as a public-sector cost and private parking at its resource cost, and treat
-  parking fees and taxes as payments rather than costs. VTPI @vtpi-tca-parking-costs splits each
-  space's cost into the part drivers pay directly and the rest, which is bundled into rents, wages,
-  and prices or paid by governments. #cite(
-    <shoup-2005>,
-    form: "prose",
-  ) defines the parking subsidy as the cost of a space minus what its user pays. This report follows
-  that split.
+  Studies of the full cost of driving count a parking space at what it costs, whoever pays, and
+  treat fees as payments rather than costs @delucchi-social-cost-summary @vtpi-tca-parking-costs.
+  #cite(<shoup-2005>, form: "prose") defines the parking subsidy as the cost of a space minus what
+  its user pays. This report follows that split.
 
   - *The driver* pays fees, which cover most of a downtown space and little of a suburban one.
   - *Employers, landlords, and shops* pay for the "free" parking at workplaces, malls, and apartment
     buildings.
   - *The City* runs Toronto's public parking through the Toronto Parking Authority (Green P), with
-    about #fmt(TP.spaces / 1000) k spaces, around 40 k off-street and 21 k at street meters
-    @toronto-2026-budget-tpa. In 2025 it took in #cad(TP.revenue / 1e6, dec: 1) M from parking, or
-    #cad(TP.fee_per_space) per space. After all its costs, including #cad(
-      TP.property_tax / 1e6,
-      dec: 1,
-    ) M of property tax paid to the City, it returned a #cad(TP.dividend / 1e6, dec: 1) M dividend
-    @tpa-2025-annual-report #g("A"). On the City's books public parking makes money, #cad(
-      -TP.net_cash_per_space,
-    ) per space a year counting the dividend and the property tax. Leaving out property tax, which
-    is a payment to the City and not a cost, a Green P space costs #cad(TP.resource_per_space) a
-    year to run against #cad(TP.fee_per_space) in fees, so the City gains about #cad(
-      -TP.net_resource_per_space,
-    ) per space either way. Its books charge nothing for the City land under the lots or the road
-    space under the meters. Land is left out here for every corridor. Counted at VTPI's urban rate
-    (about #cad(TP.land_per_space) a space-year #g("D")), it would turn the City's gain into a cost
-    of about #cad(TP.net_resource_with_land) per space.
+    about #fmt(TP.spaces / 1000) k spaces @toronto-2026-budget-tpa. In 2025 a space took in #cad(
+      TP.fee_per_space,
+    ) in fees against #cad(TP.resource_per_space) to run, leaving out the property tax it pays the
+    City, so the City gains about #cad(-TP.net_resource_per_space) per space
+    @tpa-2025-annual-report #g("A"). Its books charge nothing for the City land under the lots or
+    the road space under the meters. Counted at VTPI's urban rate (about #cad(TP.land_per_space) a
+    space-year #g("D")), land would turn the gain into a cost of about #cad(
+      TP.net_resource_with_land,
+    ) per space.
 
-  #figure(
-    {
-      let W = 300pt
-      charttitle([Who pays for parking at one end], [2026 \$ per one-way trip, cost without land;
-        the City's part is after the fees it collects])
-      let parts(X) = {
-        let b = X.parking.by_ry
-        let t = X.parking.ry
-        // drivers' fees net of any City surplus (fees above the cost of City-run spaces)
-        let drv = X.parking.at("driver_covers_ry", default: b.driver)
-        (
-          (v: drv / t, fill: c-rider, name: "Driver", val: ptrip(drv)),
-          (
-            v: b.bundled / t,
-            fill: c-park,
-            name: "Employers, landlords, shops",
-            val: ptrip(b.bundled),
-          ),
-          (v: calc.max(b.city, 0) / t, fill: c-city, name: "City / TTC", val: ptrip(b.city)),
-        ).filter(p => p.v > 0)
-      }
-      set align(left)
-      v(14pt)
-      grid(
-        columns: (78pt, auto, 1fr),
-        row-gutter: 18pt,
-        column-gutter: 6pt,
-        align: (right + horizon, left + horizon, left + horizon),
-        barlabel[#cname(hwy)[401]], bar(parts(H), W), endlabel[#ptrip(H.parking.ry)],
-        barlabel[#cname(gdc)[Gardiner–DVP]], bar(parts(G), W), endlabel[#ptrip(G.parking.ry)],
-        barlabel[#cname(ttc)[Subways]], bar(parts(L), W), endlabel[#ptrip(L.parking.ry)],
-      )
-    },
-    caption: [Shares of the cost of one trip's parking at one end, without land, by who pays. For
-      drivers this is a space at the destination, of which #pct(H.parking.public_share) (401) and
-      #pct(G.parking.public_share) (Gardiner–DVP) are assumed to be City-run #g("D"). For subway
-      riders it is the TTC's commuter lots, spread over all subway trips. Green P's fees more than
-      cover its spaces, so the City has no share of the drivers' bars. Part of what drivers pay is a
-      City surplus of #ptrip(H.parking.city_surplus_ry) (401) and #ptrip(G.parking.city_surplus_ry)
-      (Gardiner–DVP) per trip, which is not shown. The TTC's lots lose #ptrip(
-        L.parking.city_cash_ry,
-      ) per trip.
-
-      Sources: parking costs @vtpi-tca-parking-costs @altus-cost-guide @colliers-parking-2012; who
-      pays @delucchi-social-cost-summary @shoup-2005; the Toronto Parking Authority (Green P)
-      @tpa-2025-annual-report @toronto-2026-budget-tpa; the TTC's commuter lots
-      @ttc-255188-commuter-parking-2025.],
-  ) <fig-park-pay>
-
-  The fees the City collects more than cover its parking costs, and the City's share is small either
-  way. For a 401 commuter the City gains about #ptrip(H.parking.city_surplus_ry) per trip (#ptrip(
-    -H.parking.city_cash_ry,
-  ) on its own cash books), against #ptrip(H.parking.ry) for the space as a whole. Most destination
-  parking is private and "free". Employers, landlords, and shops pay for it, and so does everyone
-  who pays their rents and prices, drivers or not. This is the expressways' outside money, and it
-  appears only in the all-in cost.
+  The City's share is small either way. For a 401 commuter it gains about #ptrip(
+    H.parking.city_surplus_ry,
+  ) per trip, against #ptrip(H.parking.ry) for the space as a whole, and the TTC's commuter lots
+  lose #ptrip(L.parking.city_cash_ry) per subway trip (@commuter-lots). Most destination parking is
+  private and "free". Employers, landlords, and shops pay for it, and so does everyone who pays
+  their rents and prices, drivers or not. This is the expressways' outside money.
 
 ]
 

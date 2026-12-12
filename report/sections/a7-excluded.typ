@@ -58,10 +58,12 @@ quantified in this report or because they are not caused by the commute.
   [About #fmt(CL.h401.killed) (401) and #fmt(CL.gdvp.killed, dec: 1) (Gardiner–DVP) people killed
     and #sig(CL.h401.injured + CL.gdvp.injured) injured a year. Their public health care is in the
     totals (Other), but the accident benefits auto insurers pay, about #fmt(
-      CL.gdvp.per_trip.insurers.at(1) * 100,
-    )–#fmt(
       CL.h401.per_trip.insurers.at(1) * 100,
-    )¢ per trip, are inside the insurance premium, counted with owning a car (@collisions).
+      dec: 1,
+    )¢ (401) and #fmt(
+      CL.gdvp.per_trip.insurers.at(1) * 100,
+      dec: 1,
+    )¢ (Gardiner–DVP) per trip, are inside the insurance premium, counted with owning a car (@collisions).
     Property damage and lost work are not costed],
 
   [Emissions, noise, air quality],

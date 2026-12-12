@@ -49,8 +49,8 @@ How much of each corridor's total cost rests on published data differs widely be
   },
   caption: [Share of each corridor's annual cost (historical basis) by the transparency grade of its
     least transparent input. For the subways, only original construction, Line 2’s new trains, and
-    Line 1’s signalling are published line by line, and Line 1’s trains are priced from the
-    contracts for 420 of its 456 cars. No cost component is published for the 401 segment. For the
+    Line 1’s signalling are published line by line, and Line 1’s trains are priced at the
+    cost per car of Line 2's order. No cost component is published for the 401 segment. For the
     Gardiner–DVP, the City's published capital plan covers the largest cost. See @grades for the
     grades.
 
@@ -71,14 +71,14 @@ How much of each corridor's total cost rests on published data differs widely be
   [#g("A")],
   [Weekday boardings by line (TTC) and traffic by segment (MTO, 2–5 years late, and City counts).
     This row grades what is published. This report's rounded average for the whole 401 stretch,
-    built from those counts, is #g("B") (@h401-usage)],
+    built from those counts, is #g("B") (@road-usage)],
 
   [Trip length / occupancy],
   [#g("D")],
   [#g("D")],
   [#g("D")],
   [#g("D")],
-  [No one publishes passenger-km by line or origin–destination data by road segment. The City's ramp
+  [No published dataset gives passenger-km by line or origin–destination data by road segment. The City's ramp
     counts give the DVP's average trip, and a 1998 study of MTO's 1992 loop counts the 401's
     (@bt-findings), but not the Gardiner's or the whole corridor's],
 
@@ -89,15 +89,15 @@ How much of each corridor's total cost rests on published data differs widely be
   [#g("B")],
   [Subway sections and both City expressways are on record (the 1966 subway project is split by
     length). The 401’s 1960s widening is known only section by section, from the Department of
-    Highways' figures as newspapers reported them (@h401)],
+    Highways' figures as newspapers reported them (@road-cost)],
 
   [Replacement cost],
   [#g("C")],
   [#g("C")],
   [#g("D")],
   [#g("D")],
-  [Comparable subway projects publish budgets. MTO publishes no unit costs and has not released a
-    cost for Highway 413, which outside estimates put at \$6–10 B or more
+  [Budgets are published for comparable subway projects. MTO publishes no unit costs and has not
+    released a cost for Highway 413, which is estimated elsewhere at \$6–10 B or more
     @eunomia-freight-escape-2023. No rebuild estimate exists for the Gardiner–DVP as a whole],
 
   [Renewal],

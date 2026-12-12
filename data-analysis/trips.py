@@ -3,8 +3,9 @@
 Writes data-analysis/output/trips.json, which the report reads (section "Trips and Traffic", @fig-hourly-total and
 @fig-hourly, and the peak trips per hour of @fig-glance-pair and @fig-glance).
 
-Subways: each line's trips a day, (in + out) ÷ 2 at its stations (the TTC's 2019 weekday station usage; transfers
-count at the platforms, so a trip that changes lines counts on each), spread over the day by the two-way shape of the
+Subways: each line's trips a day, (in + out) ÷ 2 at its stations (the TTC's 2019 weekday station usage, scaled to the
+usage year by its subway passengers ÷ 2019's, as model.py; transfers count at the platforms, so a trip that changes
+lines counts on each), spread over the day by the two-way shape of the
 2016 cordon count at the line's screenlines, counted by the hour from 6 a.m. to 8 p.m. (hourly.py; Line 1: the
 Central Area cordon north, both branches; Line 2: the cordon east at the Don and west at Bathurst, averaged). After
 8 p.m. the hours to closing are hourly.py's estimate (8-9 p.m. from the 1998 count's fall at the same screenline,
@@ -105,8 +106,13 @@ CHECK = {"modelled": two_way * max(PROF["north"]["in"][6:9]), "ttc": M["l1"]["pe
 CHECK["ratio"] = CHECK["modelled"] / CHECK["ttc"]
 
 # ---------------------------------------------------------------- each line's trips by hour
+# the usage year's subway passengers ÷ 2019's (model.py): the 2019 station usage scaled to the usage year
+_series = M["usage_year"]["series"]
+SUB_YEAR = _series[str(M["usage_year"]["year"])]["subway"] / _series["2019"]["subway"]
+
+
 def subway(key, line, profs):
-    trips = sum(u for _, u in usage[line]) / 2
+    trips = sum(u for _, u in usage[line]) / 2 * SUB_YEAR
     rate = {d: [trips * sum(p[d][h] for p in profs) / len(profs) for h in HOURS] for d in ("in", "out")}
     dirs = list(HR[key]["dirs"])  # (inbound, outbound) names
     counted = {name: [rate[d][h] if HR[key]["dirs"][name][h] is not None else None for h in HOURS]

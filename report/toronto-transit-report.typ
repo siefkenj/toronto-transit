@@ -26,6 +26,7 @@
 #import "sections/a7-excluded.typ": body as excluded
 #import "sections/a8-collisions.typ": body as collisions
 #import "sections/a9-capital.typ": body as capital
+#import "sections/a10-test-cases.typ": body as test_cases
 
 #show: report-layout.with(meta)
 #title-page(meta)
@@ -50,6 +51,7 @@
 #excluded
 #collisions
 #capital
+#test_cases
 
 #heading(numbering: none)[References] <references>
 

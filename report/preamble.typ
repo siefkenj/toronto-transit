@@ -11,7 +11,9 @@
 
 
 // ---------- shared definitions (used by several sections) ----------
-#import "graphics/glance-charts.typ": co2r, glance-pair-chart, glance-pay-chart, glance-time-chart, glance-use-chart
+#import "graphics/glance-charts.typ": (
+  co2r, glance-pair-chart, glance-pay-chart, glance-table, glance-time-chart, glance-use-chart,
+)
 #import "graphics/gta-flows-chart.typ": gta-flows-chart, gta-flows-table
 
 // ---------- the report's title, names and date: written once here, used by the PDF and the web page ----------
@@ -43,14 +45,15 @@
     L1.route_km + L.route_km,
   ) km of subway), though the average expressway trip is longer (#fmt(exp-trip-km, dec: 1) km,
   against #fmt(sub-trip-km, dec: 1) km on the subway). When excluding the cost of owning a car
-  (purchase, financing, and insurance), commuting by expressway has a similar all-in cost compared
-  with commuting by subway: #cad(
+  (purchase and insurance), commuting by expressway costs somewhat less all in than
+  commuting by subway: #cad(
     EXP.allin / RY,
     dec: 2,
   ) per trip compared with the subway's #cad(
     SUB.allin / RY,
     dec: 2,
-  ). However, the expressway substantially shifts the cost burden towards the individual (#cad(
+  ), a difference smaller than the uncertainty of either estimate. However, the expressway
+  substantially shifts the cost burden towards the individual (#cad(
     EXP.direct / RY,
     dec: 2,
   ) per trip for expressway, #cad(

@@ -5,7 +5,7 @@
 #let d = output("model")
 // The usage year (2024 costs carry one year's riders and traffic; see "Which year's riders and traffic").
 #let UY = d.usage_year
-#let usage-adj = if UY.default [pre-pandemic] else [#UY.year]
+#let usage-adj = [#UY.year]
 #let road-basis = (
   counted: [the roads' pre-pandemic counts (2015–2019)],
   scaled: [road traffic scaled to the 2022 cordon count],

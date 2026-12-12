@@ -32,8 +32,8 @@
     - Construction
     - Renewal
     - Operations
-    - Other (policing, fire calls, public health care costs related expressway/subway injuries, and
-      other minor costs.)
+    - Other (policing, fire calls, public health care costs related to expressway/subway injuries, and
+      other minor costs)
 
     Construction costs are based on inflation-adjusted figures from when infrastructure was built,
     and will usually under-estimate what it would cost to rebuild.
@@ -95,13 +95,16 @@
 
   An average subway trip has an all-in cost of #ptrip(SUB.allin), which is calculated assuming a
   #fmt(sub-trip-km, dec: 1) km trip length and about #pct(LJ.subways.factor.at(1) - 1) of trips
-  transferring between lines. While a subway fare is \$3.30, commuter passes, weekly maximums, and
-  senior discounts bring that down to #cad(FA.per_journey, dec: 2) for an average trip. After
+  transferring between lines. While a subway fare is \$3.30, monthly passes, discounted
+  fares, and free rides for children bring that down to #cad(FA.per_journey, dec: 2) for an average trip. After
   accounting for transfers, #ptrip(SUB.direct-parts.first().at(1)) is counted towards a subway
-  journey.
+  journey. The average trip costs more than a trip on either line alone (#ptrip(
+    fund("l1").allin,
+  ) and #ptrip(fund("l2").allin)), since a trip that uses both lines is counted once and carries the
+  costs of both (@journeys).
 
-  Taxes pay for most of a subway trip, and fares a little over a third (@fig-trip-funding), with the
-  TTC's non-fare revenue (advertising, station rents, and the like) contribute #pct(
+  Taxes pay for most of a subway trip, and fares a little under a third (@fig-trip-funding), with the
+  TTC's non-fare revenue (advertising, station rents, and the like) contributing #pct(
     SUB.ext / SUB.allin,
   ).
 
@@ -163,7 +166,7 @@
   #H.occupancy people per car and a trip length of #fmt(exp-trip-km, dec: 1) km. The cost of buying
   and insuring a car would add another #cad(EXP.own / RY, dec: 2) a trip.
 
-  // REVIEW on re-run: "about half" and "a little over a third" (EXP.direct and EXP.ext over EXP.allin; 49% and 38% as
+  // REVIEW on re-run: "about half" and "a little over a third" (EXP.direct and EXP.ext over EXP.allin; 48% and 38% as
   // of this writing).
   Drivers pay for about half of an expressway trip themselves, and outside money a little over a
   third (@fig-trip-funding-road), with taxes contributing #pct(EXP.tax / EXP.allin). Outside money
@@ -221,13 +224,15 @@
         ),
       )
 
-      // REVIEW on re-run: "about as much as" (EXP.allin over SUB.allin; 4% more as of this writing).
-      All in, a trip on the expressways costs about as much as one on the subways. However, with the
-      cost of cost of owning a car included, a car journey costs significantly more than one by
+      // REVIEW on re-run: "somewhat less than" (EXP.allin over SUB.allin; 13% less as of this writing), and the
+      // two ranges overlap (the subways' ±29% against the expressways' $4.48–$7.36).
+      All in, a trip on the expressways costs somewhat less than one on the subways, though the
+      difference is smaller than the uncertainty of either estimate. However, with the
+      cost of owning a car included, a car journey costs significantly more than one by
       subway.
 
       A big difference between expressway and subway journeys is the portion directly paid by the
-      rider. Taxes pay #pct(SUB.tax / SUB.allin) of a subway trip, about #fmt(
+      rider. Taxes pay #ptrip(SUB.tax) of a subway trip (#pct(SUB.tax / SUB.allin)), about #fmt(
         SUB.tax / EXP.tax,
         dec: 1,
       ) times as much as for an expressway trip, while drivers + employers/landlords/shops pay for

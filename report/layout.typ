@@ -24,7 +24,7 @@
     fill: grade-colors.at(letter),
     inset: (x: 3.5pt, y: 1.5pt),
     radius: 2pt,
-    baseline: 1.5pt,
+    baseline: 0pt, // the letter on the text's baseline (the pill reaches below it)
     text(font: "Fira Sans", size: 7.5pt, weight: "bold", fill: white, letter),
   )
 }
@@ -86,7 +86,7 @@
     scaled: [roads estimated from the 2022 cordon count],
     held: [roads estimated (held at 2022)],
   ).at(U.road_basis)
-  if U.default [Default, pre-pandemic: subways 2019; #roads.] else [Subways #U.year\; #roads.]
+  if U.default [Default, #U.year: subways as counted; #roads.] else [Subways #U.year\; #roads.]
 }
 #let year-control(U) = {
   let S = U.slider
@@ -338,9 +338,12 @@
     inset: (x: 5pt, y: 4pt),
   )
   show table.cell.where(y: 0): set text(weight: "semibold")
-  // Figures stay whole, except toggle displays (lib.typ), whose two views may go on separate pages in the PDF.
+  // Figures stay whole, except toggle displays (lib.typ), whose two views may go on separate pages in the PDF, and
+  // the at-a-glance figures, which fill a page: their captions may run on to the next, so that the section's
+  // heading shares their page instead of standing alone on the page before.
   show figure: it => {
-    set block(breakable: is-toggle(it.body))
+    let glance = it.has("label") and str(it.label).starts-with("fig-glance")
+    set block(breakable: is-toggle(it.body) or glance)
     it
   }
   show figure.caption: set text(font: "Fira Sans", size: 8.6pt)

@@ -8,25 +8,26 @@
   = Government Funding <gta-flows>
 
   Figures in this section are computed using the median funding levels from the last ten years (2015
-  to 2024). Since several major transit projects have been ongoing in the GTA, the government has
+  to 2024), except those for the four corridors, which are 2024 spending on operations and renewal
+  less fares and the TTC's other revenue. Since several major transit projects have been ongoing in the GTA, the government has
   been spending more money on transit than on road projects (#bn(GM.gta_transit) for transit to #bn(
     GM.gta_roads,
-  )). Comparing just subways to expressways is similar, with the government spending about #fmt(
+  )). Comparing just subways to expressways gives a larger gap, with the government spending about #fmt(
     (GM.corridors.l1 + GM.corridors.l2) / (GM.corridors.h401 + GM.corridors.gdvp),
     dec: 1,
   ) times as much on Lines 1 and 2 (#mn(GM.corridors.l1 + GM.corridors.l2)) as on the 401 and the
   Gardiner–DVP (#mn(GM.corridors.h401 + GM.corridors.gdvp)).
 
   @fig-gta-flows shows a breakdown of government spending on transportation in the GTA with Federal
-  (Ottawa) and Provincial (Ontario) and Municipal (Toronto) funding.
+  (Ottawa) and Provincial (Ontario) and Municipal (GTA governments) funding.
 
   #let gta-fig = [#figure(
     gta-flows-chart(),
     caption: [
       Breakdown of government spending on transportation in the GTA with Federal (Ottawa) and
-      Provincial (Ontario) and Municipal (Toronto) funding. Splits are given for
+      Provincial (Ontario) and Municipal (GTA governments) funding. Splits are given for
       Subway/Expressway/Other road funding. Funding levels are the median of the last ten years
-      (2015 to 2024).
+      (2015 to 2024), except for the four corridors, which use 2024 spending.
 
       Sources: Municipal spending from Ontario's Financial Information Returns @fir-2015-2024, Open
       Government Licence – Ontario. Provincial and federal spending from the Ontario budgets
@@ -38,6 +39,8 @@
   #gta-fig
 
   #gta-flows-table()
+
+  See @gta-data for details about how these figures are calculated.
 
 ]
 

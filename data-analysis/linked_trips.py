@@ -9,7 +9,8 @@ two corridors of a mode are added together: trips.py, gta_flows.py and the repor
 
 Subways: the weekday Line 1 - Line 2 transfers (subway_trips.py: the TTS 2016's share of line trips that change between
 the lines, applied to 2019; at most the smaller of the two platform counts at Bloor-Yonge, St George and Spadina) out
-of the two lines' trips a weekday (half their stations' usage, transfers included).
+of the two lines' trips a weekday (half their stations' usage, transfers included), both scaled from 2019 to the usage
+year by its subway passengers ÷ 2019's (model.py).
 Expressways: people moving between the 401 and the DVP at their interchange, and between the Gardiner and the 401 by
 way of Hwy 427, out of the two corridors' weekday trips (model.py).
   - DVP to the 401: the City's counts of both ramps from the northbound DVP onto the 401 (2000), scaled to 2016 by
@@ -19,6 +20,8 @@ way of Hwy 427, out of the two corridors' weekday trips (model.py).
     corridors. No count splits the Gardiner-427 ramps (the City's 2001 and 2005 counts, one each way) by where their
     traffic goes on the 427; 5% of them (0-10%) is assumed to come from or go to the 401 eastward.
   - Vehicles to people: cars only (the Gardiner-DVP's truck share), at the corridors' car occupancy.
+Each pair's transfers are also given by the corridor changed to (transfers_to): the subways' in the TTS's proportions,
+the expressways' from the ramps that lead onto each corridor.
 """
 import csv
 
@@ -31,26 +34,41 @@ ST = read_output("subway_trips")
 OFF_RAMPS = (0.85, 1.0, 1.15)  # 401 -> DVP ramps as a share of the counted DVP -> 401 ramps (ASSUMPTION)
 VIA_427 = (0.0, 0.05, 0.10)  # share of the Gardiner-427 ramps' traffic to or from the 401 east (ASSUMPTION)
 GARDINER_427 = ("371728", "578786")  # Gardiner W -> 427 N (2001), 427 S -> Gardiner E (2005): count_id
+TO_401_427 = "371728"  # the Gardiner-427 ramp whose traffic, where it uses the 401, goes on to it
 
 
 def main():
     # ---- subways
-    line_trips = sum(ST[k]["weekday_trips"] for k in ("l1", "l2"))
-    sub_transfers = ST["transfers"]["weekday"]  # low, central, high
+    # 2019's station usage scaled to the usage year (model.py's subway passengers)
+    series = M["usage_year"]["series"]
+    k_year = series[str(M["usage_year"]["year"])]["subway"] / series["2019"]["subway"]
+    line_trips = sum(ST[k]["weekday_trips"] for k in ("l1", "l2")) * k_year
+    sub_transfers = [x * k_year for x in ST["transfers"]["weekday"]]  # low, central, high
     # ---- expressways
     dvp_on = sum(r["day_2016"] for r in FL["ramps"] if r["ic"] == "Hwy 404" and r["kind"] == "on")
-    g427 = 0.0
+    g427, g427_to_401 = 0.0, 0.0
     for r in csv.DictReader(open("sources/hourly/toronto-svc-summary-expressways.csv", encoding="utf-8")):
         if r["count_id"] in GARDINER_427:
             g427 += float(r["avg_weekday_daily_vol"])
+            if r["count_id"] == TO_401_427:
+                g427_to_401 += float(r["avg_weekday_daily_vol"])
     G = M["gdvp"]
     people = G["occupancy"] * (1 - G["truck_share"])
     veh = [dvp_on * (1 + o) + g427 * v for o, v in zip(OFF_RAMPS, VIA_427)]
     exp_transfers = [x * people for x in veh]
     exp_trips = M["h401"]["weekday_trips"] + M["gdvp"]["weekday_trips"]
+    # by the corridor changed to: onto the 401, the counted DVP ramps and the Gardiner's ramp to the 427 north; onto
+    # the Gardiner-DVP, the assumed reverse ramps and the 427's ramp to the Gardiner east (low, central, high)
+    exp_to = {"h401": [(dvp_on + g427_to_401 * v) * people for v in VIA_427],
+              "gdvp": [(dvp_on * o + (g427 - g427_to_401) * v) * people for o, v in zip(OFF_RAMPS, VIA_427)]}
 
-    out = {"subways": {"weekday_trips": line_trips, "transfers": sub_transfers},
+    out = {"subways": {"weekday_trips": line_trips, "transfers": sub_transfers,
+                       "weekday_trips_by": {k: ST[k]["weekday_trips"] * k_year for k in ("l1", "l2")},
+                       "transfers_to": {k: [x * k_year for x in v] for k, v in ST["transfers"]["weekday_to"].items()},
+                       "year_vs_2019": k_year},
            "expressways": {"weekday_trips": exp_trips, "transfers": exp_transfers, "dvp_on_2016": dvp_on,
+                           "weekday_trips_by": {k: M[k]["weekday_trips"] for k in ("h401", "gdvp")},
+                           "transfers_to": exp_to,
                            "gardiner_427": g427, "people_per_vehicle": people,
                            "off_ramps_assumed": list(OFF_RAMPS), "via_427_assumed": list(VIA_427)}}
     for mode, keys, trips_key in (("subways", ("l1", "l2"), "boardings_M"), ("expressways", ("h401", "gdvp"), "car_trips_M")):

@@ -314,6 +314,7 @@
   "script": "data-analysis/gta_flows.py",
   "description": "Who pays for transportation in Ontario, how much of it is spent in the GTA, and on what: the money stream of the",
   "reads": [
+   "construction_prices",
    "model",
    "linked_trips",
    "sources/funding/",
@@ -323,6 +324,7 @@
   "keys": [
    "M",
    "parts",
+   "years",
    "pop",
    "per_person",
    "people_per_M",
