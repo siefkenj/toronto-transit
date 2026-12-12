@@ -544,12 +544,10 @@ mc["allin_trip"] = allin
 # The breakdowns of the report's trip-funding charts and tables (trip-funding-charts.typ fund()), draw by draw, $ per
 # rider-year. Drawn: the subway's fares, commuter lot fees, advertising and rents (ttc_f, as in the net public costs),
 # the transfers' share of the fare with the fares (the same revenue); the budget by part (as simulated above); parking and the car's costs (as in the all-in
-# cost above, so the all-in ranges are the same); the drivers' fuel taxes with the car's costs (the rates are
-# published, the fuel a trip burns is not); and the roads' parking fees, from the same parking draw (park_draw()): the
+# cost above, so the all-in ranges are the same); and the roads' parking fees, from the same parking draw (park_draw()): the
 # City's fees move with its share of the spaces, the private fees with the private spaces' cost and the shares drivers
 # pay. Taxes are what is left of the public costs after the money that goes back into
-# the corridor (model.py trip_funding); the drivers' fuel taxes and Green P's surplus go to general revenue ("gen"); the
-# roads' "free" parking is what is left of the private spaces' cost after their fees. The pairs (Lines 1 + 2, the 401 + the
+# the corridor (model.py trip_funding); the roads' "free" parking is what is left of the private spaces' cost after their fees. The pairs (Lines 1 + 2, the 401 + the
 # Gardiner-DVP) are each draw's rider-year-weighted average, a road journey's parking counted once (fund-avg()); the
 # journeys factor itself is held at its central value (its own range is in the report's @journeys table).
 LJ = read_output("linked_trips")
@@ -577,14 +575,13 @@ def breakdown(key, i):
     gc = own_f[key]["car"][i] if i is not None else 1.0
     pf = own_f[key]["park"][i] if i is not None else PARK_CENTRAL
     run = R["running"] * gc
-    fuel_tax = R["fuel_taxes"] * gc
     pub = R["park_from_pub"] * pf["pub"]
     fees_pub = R["park_fees_pub"] * pf["pub"]
     priv = (R["park_fees_priv"] + R["park_free"]) * pf["priv"]  # the private spaces' cost
     fees_priv = min(priv, R["park_fees_priv"] * pf["fees"])  # (a share of it: never more, but kept safe)
     fuel_share = X["fuel_per_km"] / X["running_per_km"]
-    # the public parking fees pay for the public spaces; their surplus, and the fuel taxes, go to general revenue
-    # (model.py trip_funding: not spent on the corridor, so not counted against it)
+    # the public parking fees pay for the public spaces; their surplus is not spent on the corridor, so not counted
+    # against it (model.py trip_funding)
     fee_park = min(fees_pub, pub)
     b.update({
         "tax": corridor + pub - fee_park,
@@ -594,9 +591,8 @@ def breakdown(key, i):
         "own": (X["private_ry"]["full"] - X["private_ry"]["marginal"]) * gc,
         # the all-in with the rest of owning a car (the report's cost charts: the dashed extension's range)
         "allin_own": corridor + pub + run + priv + (X["private_ry"]["full"] - X["private_ry"]["marginal"]) * gc,
-        "gen": fuel_tax + fees_pub - fee_park,
         # (for the pairs' averages)
-        "_short": pub - fee_park, "_surplus": fees_pub - fee_park,
+        "_short": pub - fee_park,
     })
     return b
 
@@ -624,9 +620,8 @@ for pair, keys in (("subways", ("l1", "l2")), ("expressways", ("h401", "gdvp")))
             x = b[q]
             if road and q in ("park", "ext", "fees"):
                 x /= fj
-            if road and q in ("tax", "allin", "allin_own", "direct", "gen"):
-                x -= (1 - 1 / fj) * {"tax": b["_short"], "direct": b["fees"], "allin": b["park"], "allin_own": b["park"],
-                                     "gen": b["_surplus"]}[q]
+            if road and q in ("tax", "allin", "allin_own", "direct"):
+                x -= (1 - 1 / fj) * {"tax": b["_short"], "direct": b["fees"], "allin": b["park"], "allin_own": b["park"]}[q]
             return x
         return sum(wk * v(bk) for wk, bk in zip(w, bs)) / sum(w) * fj
     c = [breakdown(k, None) for k in keys]

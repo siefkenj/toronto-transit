@@ -47,10 +47,9 @@
   }
   let X = d.at(k)
   let road = k in ("h401", "gdvp")
-  // Fees at public parking pay for the public spaces; anything left over is the City's (general revenue, as are
-  // the drivers' fuel taxes: not spent on the corridor, so not in the totals), and any shortfall is paid from taxes.
+  // Fees at public parking pay for the public spaces; anything left over is the City's (not spent on the corridor, so
+  // not in the totals), and any shortfall is paid from taxes.
   let fee-park = calc.min(R.park_fees_pub, R.park_from_pub)
-  let fee-surplus = R.park_fees_pub - fee-park
   let tax-park = R.park_from_pub - fee-park
   (
     direct: R.fares + fee-park + R.running + R.park_fees_priv,
@@ -63,11 +62,6 @@
     budget-direct: if road { 0 } else { R.fares + R.park_fees_pub },
     budget-tax: if road { R.taxpayers - tax-park } else { R.taxpayers },
     budget-ext: R.ads_rents,
-    // what drivers pay that goes into general revenue, not their corridor: fuel taxes and the City's surplus on its
-    // parking (a dashed add-on, not in the totals: funding-panels(front: true))
-    fuel-tax: R.fuel_taxes,
-    fee-surplus: fee-surplus,
-    gen-rev: R.fuel_taxes + fee-surplus,
     // running the car: fuel before tax, and maintenance and tires, in the road's ratio (its fuel use depends on its
     // speeds: model.py CAR_L_PER_KM)
     fuel-pre: if road { R.running * X.fuel_per_km / X.running_per_km } else { 0 },
@@ -287,14 +281,6 @@
         row([Owning a car], F => F.own, light, ink: light-ink, q: "own", bold: true),
         row([Purchase cost (depreciation)], F => F.own-dep, luma(115), q: "own"),
         row([Insurance], F => F.own-ins, luma(115), q: "own"),
-        row(
-          [General revenue (fuel taxes, Green P's surplus)],
-          F => F.gen-rev,
-          light,
-          ink: light-ink,
-          q: "gen",
-          bold: true,
-        ),
       )
     } else {
       (row([Transfers], F => F.transfers, light, ink: light-ink, q: "transfers", bold: true),)
@@ -676,29 +662,13 @@
           lab-whole: true, // its name is the whole bar's
           mark: false, // solid: what you pay, all of it
           shares-all: true, // its split into what you pay is labelled, dashed streams and all
-          val: if road { F.direct + side + F.gen-rev } else { fare + side },
+          val: if road { F.direct + side } else { fare + side },
           lines: 2,
           ..jlab(
-            if road [Fuel/Maintenance/Parking + Owning a car + Fuel taxes] else [Average fare],
-            if road { F.direct + side + F.gen-rev } else { fare + side },
+            if road [Fuel/Maintenance/Parking + Owning a car] else [Average fare],
+            if road { F.direct + side } else { fare + side },
           ),
         ),
-        ..if road {
-          (
-            // what drivers pay into general revenue (fuel taxes, Green P's surplus): not spent on their corridor, so
-            // a dashed stream that ends here, like the subway's transfers
-            (
-              id: "gen",
-              lab-ink: c-direct.darken(18%),
-              col: 1,
-              fill: c-direct,
-              dashed: true,
-              detached: true,
-              val: F.gen-rev,
-              ..jlab([General revenue], F.gen-rev),
-            ),
-          )
-        },
         ..if not road {
           (
             // the commuter lots' fees: a direct cost too, but not part of the fare (unlabelled: too thin to name)
@@ -725,7 +695,7 @@
       )
       let order = (
         (if narrow and not road { ("pay", "ext", "tax") } else { ("pay", "tax", "ext") })
-          + ("direct", "lots", "transfers", "own-src", "gen", "budget", "park", "car", "own-car")
+          + ("direct", "lots", "transfers", "own-src", "budget", "park", "car", "own-car")
           + F.parts.enumerate().map(((i, _)) => "p" + str(i))
           + ("space", "run", "own-dep", "own-ins")
       )
@@ -736,7 +706,6 @@
         } else { l })
         links.push((from: "lots", to: "budget", val: lots, fill: band(c-direct)))
       }
-      if road { links.push((from: "pay", to: "gen", val: F.gen-rev, fill: tert, dashed: true)) }
       links += (
         (from: "pay", to: "direct", val: if road { F.direct } else { fare }, fill: band(c-direct)),
         (
@@ -748,7 +717,7 @@
         ),
       )
       // narrow, on the roads: your direct cost by what it is, each its own bar, so that the chart says what pays for
-      // the parking and the car (fuel before its taxes: they go to general revenue)
+      // the parking and the car (fuel before its taxes)
       if narrow and road {
         let part(id, name, v, ..more) = (
           id: id,
@@ -763,7 +732,7 @@
             + (
               // (unlabelled where too narrow for its name, as on the 401: a name below it would sit among the streams)
               part("fees", [Parking fees], F.park-direct, lab-hide: true),
-              // fuel before its taxes (they go to general revenue, a stream of their own)
+              // fuel before its taxes
               part("fuel", [Fuel], F.fuel-pre),
               // (named from its left edge, rightward, in a darker brown)
               part(
@@ -851,7 +820,6 @@
           "pay>fuel",
           "pay>upkeep",
           "pay>own-src",
-          "pay>gen",
           "pay>transfers",
         )
           + if narrow {

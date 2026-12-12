@@ -1,7 +1,8 @@
 // The web page's script. The page is Typst's HTML export of the report (see build.sh);
 // this adds what a static export cannot: tables that scroll sideways on a phone, charts
-// that open full screen when tapped, the current section highlighted in the contents, and
-// the usage-year slider, which swaps in another year's version of the text.
+// that open full screen when tapped, the current section highlighted in the contents, a
+// citation's sources in a pop-up, and the usage-year slider, which swaps in another year's
+// version of the text.
 import "./style.css";
 
 /** Wrap each table in a box that scrolls sideways, so a wide table never widens the page. */
@@ -310,6 +311,154 @@ function revealLinkTargets(): void {
   reveal(decodeURIComponent(location.hash.slice(1)));
 }
 
+/** A citation shows its works' entries from the reference list in a pop-up beside it: on hover or keyboard focus,
+ * or on a tap (a tap no longer jumps to the reference list; the pop-up's numbers do). A citation on words
+ * (`cited` in report/layout.typ, a span.cited) shows every work it cites: the first is its link, the rest are
+ * in a hidden span after it, with the supplement ("ch. 12"). Returns the function that closes the pop-up. */
+function setUpCitations(): () => void {
+  const pop = document.createElement("div");
+  pop.className = "cite-pop";
+  pop.id = "cite-pop";
+  pop.setAttribute("role", "dialog");
+  pop.setAttribute("aria-label", "Sources");
+  pop.hidden = true;
+  document.body.append(pop);
+
+  const REF = "a[role='doc-biblioref']";
+  let anchor: HTMLAnchorElement | null = null; // the link the pop-up is showing
+  let touch = false; // the last pointer was a finger or a pen
+  let showTimer = 0;
+  let hideTimer = 0;
+
+  const refOf = (t: EventTarget | null) => (t instanceof Element ? t.closest<HTMLAnchorElement>(REF) : null);
+  const entryFor = (a: HTMLAnchorElement, supplement: string) => {
+    const li = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+    if (!li) return null;
+    const entry = document.createElement("div");
+    entry.className = "cite-pop-entry";
+    entry.append(...[...li.childNodes].map((n) => n.cloneNode(true)));
+    // The entry's number links to it in the reference list, where its own link went back to the text.
+    const back = entry.querySelector<HTMLAnchorElement>(".prefix a");
+    if (back) {
+      back.href = `#${li.id}`;
+      back.removeAttribute("role");
+    }
+    if (supplement) {
+      const s = document.createElement("span");
+      s.className = "cite-pop-supplement";
+      s.textContent = supplement;
+      entry.append(" ", s);
+    }
+    return entry;
+  };
+
+  const show = (a: HTMLAnchorElement) => {
+    clearTimeout(hideTimer);
+    if (anchor === a && !pop.hidden) return;
+    const group = a.closest<HTMLElement>(".cited");
+    const links = group ? [...group.querySelectorAll<HTMLAnchorElement>(REF)] : [a];
+    const supplement = group?.querySelector(".cited-supplement")?.textContent?.trim() ?? "";
+    const seen = new Set<string>();
+    const entries = links.flatMap((l, i) => {
+      if (seen.has(l.hash)) return [];
+      seen.add(l.hash);
+      return entryFor(l, i === 0 ? supplement : "") ?? [];
+    });
+    if (entries.length === 0) return;
+    pop.replaceChildren(...entries);
+    anchor = a;
+    a.setAttribute("aria-describedby", pop.id);
+    pop.hidden = false;
+    place(a);
+  };
+  const hide = () => {
+    clearTimeout(showTimer);
+    clearTimeout(hideTimer);
+    anchor?.removeAttribute("aria-describedby");
+    anchor = null;
+    pop.hidden = true;
+  };
+  // Below the link, or above it where there is more room there; inside the page's width.
+  const place = (a: HTMLAnchorElement) => {
+    // A link broken over two lines has a box on each: the pop-up goes under the last or over the first.
+    const rects = a.getClientRects();
+    const first = rects[0] ?? a.getBoundingClientRect();
+    const last = rects[rects.length - 1] ?? first;
+    const gap = 6;
+    const margin = 8;
+    const bar = document.querySelector<HTMLElement>(".topbar")?.offsetHeight ?? 0;
+    const below = window.innerHeight - last.bottom - gap - margin;
+    const above = first.top - bar - gap - margin;
+    pop.style.maxHeight = "";
+    const up = below < pop.offsetHeight && above > below;
+    pop.style.maxHeight = `min(22rem, 60vh, ${Math.max(up ? above : below, 120)}px)`; // it scrolls inside
+    const h = pop.offsetHeight;
+    const left = Math.max(
+      margin,
+      Math.min(last.left, document.documentElement.clientWidth - pop.offsetWidth - margin),
+    );
+    const top = up ? first.top - h - gap : last.bottom + gap;
+    pop.style.left = `${left + window.scrollX}px`;
+    pop.style.top = `${top + window.scrollY}px`;
+  };
+
+  document.addEventListener("pointerdown", (e) => {
+    touch = e.pointerType !== "mouse";
+    if (!pop.hidden && !pop.contains(e.target as Node) && !refOf(e.target)) hide();
+  });
+  document.addEventListener("pointerover", (e) => {
+    if (e.pointerType !== "mouse") return;
+    const a = refOf(e.target);
+    if (a) {
+      clearTimeout(hideTimer);
+      clearTimeout(showTimer);
+      showTimer = window.setTimeout(() => show(a), 150);
+    } else if (pop.contains(e.target as Node)) {
+      clearTimeout(hideTimer);
+    }
+  });
+  document.addEventListener("pointerout", (e) => {
+    if (e.pointerType !== "mouse") return;
+    const to = e.relatedTarget as Node | null;
+    const from = e.target as Node;
+    if (!(refOf(from) || pop.contains(from))) return;
+    if (to && (pop.contains(to) || (anchor && refOf(to) === anchor))) return;
+    clearTimeout(showTimer);
+    hideTimer = window.setTimeout(hide, 250);
+  });
+  document.addEventListener("click", (e) => {
+    const a = refOf(e.target);
+    if (!a || pop.contains(a)) return;
+    if (!touch) return hide(); // a click jumps to the reference list
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    if (anchor === a && !pop.hidden) hide();
+    else show(a);
+  }, true);
+  document.addEventListener("focusin", (e) => {
+    const a = refOf(e.target);
+    // Only keyboard focus: a tap focuses the link too, and the tap itself opens the pop-up.
+    if (a && !pop.contains(a) && a.matches(":focus-visible")) show(a);
+  });
+  document.addEventListener("focusout", (e) => {
+    const to = e.relatedTarget as Node | null;
+    if (pop.hidden || (to && (pop.contains(to) || to === anchor))) return;
+    if (refOf(e.target) || pop.contains(e.target as Node)) hide();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || pop.hidden) return;
+    const a = anchor;
+    hide();
+    if (a && pop.contains(document.activeElement)) a.focus();
+  });
+  window.addEventListener("resize", hide);
+  // A jump to the reference list from the pop-up closes it.
+  pop.addEventListener("click", (e) => {
+    if ((e.target as Element).closest("a[href^='#']")) hide();
+  });
+  return hide;
+}
+
 // ---------- the usage-year slider ----------
 
 /** The elements the reader's place is measured against when the text is swapped. */
@@ -504,11 +653,13 @@ function setUpYearSlider(refresh: (root: HTMLElement) => void): void {
 
 const bindZoom = setUpZoom();
 const followHeadings = setUpContents();
+const hideCitation = setUpCitations();
 const refresh = (root: HTMLElement) => {
   wrapTables(root);
   addChartHints(root);
   bindZoom(root);
   followHeadings();
+  hideCitation();
 };
 refresh(document.querySelector<HTMLElement>("main") ?? document.body);
 trackTopBar();

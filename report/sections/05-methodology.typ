@@ -26,8 +26,8 @@
     dec: 1,
   ) million people use at least one of the four corridors, a number equal to about #pct(
     (GP.people.subs + GP.people.hwys) / 3213230,
-  ) of the 3.2 million people in the Greater Toronto and Hamilton Area who commuted to work in 2016
-  @toronto-2016-census-journey-to-work.
+  ) of #cited(<toronto-2016-census-journey-to-work>)[the 3.2 million people in the Greater Toronto and
+    Hamilton Area who commuted to work in 2016].
 
   == Annualized Costs <totals>
 
@@ -290,9 +290,9 @@
 
   The quality of the data for subway transfers is grade #g("C") (see @grades). Riders change between
   Line 1 and Line 2 at Bloor–Yonge, St George, and Spadina. No dataset counts these changes
-  directly, so they are estimated from the 2016 Transportation Tomorrow Survey, which records each
-  subway trip from the station where the rider got on to the station where they got off
-  @dmg-tts-2016. In the survey, #pct(ST.transfers.tts_share) of the trips on Lines 1 and 2 end in a
+  directly, so they are estimated from #cited(<dmg-tts-2016>)[the 2016 Transportation Tomorrow
+    Survey], which records each subway trip from the station where the rider got on to the station
+  where they got off. In the survey, #pct(ST.transfers.tts_share) of the trips on Lines 1 and 2 end in a
   transfer. Applied to #UY.year's weekday trips, that is about #fmt(
     calc.round(LJ.subways.transfers.at(1) / 1000) * 1000,
   ) changes a day. They are split almost evenly by direction, about #fmt(
@@ -309,8 +309,8 @@
   ) transfers a day.
 
   An upper-bound estimate for transfers is computed from the station counts. A rider changing lines
-  is counted on both lines' platforms at the interchange station @ttc-subway-ridership-2019, so the
-  transfers at a station cannot exceed the smaller of its two platform counts. Added over the three
+  is #cited(<ttc-subway-ridership-2019>)[counted on both lines' platforms at the interchange
+    station], so the transfers at a station cannot exceed the smaller of its two platform counts. Added over the three
   interchange stations, this gives about #fmt(calc.round(ST.transfers.bound / 1000) * 1000) transfers
   a day in 2019#if UY.year != 2019 [, or about #fmt(calc.round(LJ.subways.transfers.at(2) / 1000) * 1000)
     at #UY.year's ridership].
@@ -321,8 +321,9 @@
   between the 401 and the Gardiner–DVP in two places.
 
   + *Where the DVP meets the 401.* The City of Toronto's traffic counts of 2000 include both ramps
-    from the northbound DVP onto the 401, about #fmt(calc.round(LJ.expressways.dvp_on_2016 / 100) * 100)
-    vehicles a weekday at 2016 levels @toronto-traffic-volumes (@hourly). The ramps from the 401 down
+    from the northbound DVP onto the 401, #cited(<toronto-traffic-volumes>)[about #fmt(
+        calc.round(LJ.expressways.dvp_on_2016 / 100) * 100,
+      ) vehicles a weekday at 2016 levels] (@hourly). The ramps from the 401 down
     the DVP were not counted, so they are assumed to carry as many over a day.
   + *By way of Highway 427.* A driver can go between the Gardiner and the 401 east of Highway 427.
     The City's counts of the Gardiner–427 ramps (2001 and 2005) give about #fmt(
@@ -370,8 +371,8 @@
   / Other: Costs each corridor causes outside its own operating budget, counted alike for all four:
     police and fire response (@policing) and the public health care of the people hurt on it
     (@collisions). The roads also carry the overhead of the government that runs them, taken as
-    #pct(H.overhead_rate) of their renewal and operations @mto-estimates-2024-25
-    @ontario-budget-2025-ch3 #g("D"). Together these come to #fmt(
+    #cited(<mto-estimates-2024-25>, <ontario-budget-2025-ch3>)[#pct(H.overhead_rate) of their
+      renewal and operations] #g("D"). Together these come to #fmt(
       calc.min(..(L1, L, H, G).map(X => X.ry.other)) / RY * 100,
     )–#fmt(
       calc.max(..(L1, L, H, G).map(X => X.ry.other)) / RY * 100,
@@ -391,26 +392,35 @@
     and #road-basis. The default, used in the PDF, is 2024.]
 
   By default all four corridors use 2024 usage, the same year as the costs. The subways use the
-  TTC's 2024 ridership as counted, about #fmt(d.ridership_2019.subway_2024 / 1e6) million subway
-  passengers, against #fmt(d.ridership_2019.subway_2019 / 1e6) million in 2019 before the pandemic
-  @ttc-2024-conventional @ttc-2019-conventional#footnote[The TTC's _subway passengers_ count each
+  TTC's 2024 ridership as counted, #cited(<ttc-2024-conventional>, <ttc-2019-conventional>)[about
+    #fmt(d.ridership_2019.subway_2024 / 1e6) million subway passengers, against #fmt(
+      d.ridership_2019.subway_2019 / 1e6,
+    ) million in 2019 before the pandemic]#footnote[The TTC's _subway passengers_ count each
     journey once, under the one mode the TTC assigns it to, so they are fewer than the subway's
     boardings.]. The expressways have no count after 2019, since MTO publishes counts a few years
   late and no 2024 count exists for these stretches. Their 2024 traffic is therefore the 2015–2019
-  counts scaled by how much expressway traffic and car occupancy fell between the 2016 and 2022
-  cordon counts @dmg-cordon-2022-trends, and held at 2022's level since #g("D").
+  counts scaled by how much expressway traffic and car occupancy fell between
+  #cited(<dmg-cordon-2022-trends>)[the 2016 and 2022 cordon counts], and held at 2022's level since #g("D").
 
   The web page's year slider shows the same 2024 costs with other years' usage (table below), not
   each year's own costs.
 
-  / Subways: Boardings are 2024’s scaled by the ratio of that year's subway passengers to 2024’s
-    @ttc-2016-conventional @ttc-2017-conventional @ttc-2018-conventional @ttc-2019-conventional
-    @ttc-2020-conventional @ttc-2021-conventional @ttc-2022-conventional @ttc-2023-conventional
-    @ttc-2024-conventional @ttc-2025-conventional, keeping 2024’s split between the lines and its
+  / Subways: Boardings are 2024’s scaled by #cited(
+      <ttc-2016-conventional>,
+      <ttc-2017-conventional>,
+      <ttc-2018-conventional>,
+      <ttc-2019-conventional>,
+      <ttc-2020-conventional>,
+      <ttc-2021-conventional>,
+      <ttc-2022-conventional>,
+      <ttc-2023-conventional>,
+      <ttc-2024-conventional>,
+      <ttc-2025-conventional>,
+    )[the ratio of that year's subway passengers to 2024’s], keeping 2024’s split between the lines and its
     fare per trip.
   / Expressways: Years through 2019 use the pre-pandemic counts. For 2022 they are scaled by the
-    cordon count, in which expressway auto trips fell 9–10% from 2016 and expressway occupancy fell
-    from 1.15–1.16 to 1.08–1.09 @dmg-cordon-2022-trends. Years 2023–2025 have no count and are held
+    cordon count, in which #cited(<dmg-cordon-2022-trends>)[expressway auto trips fell 9–10% from
+      2016 and expressway occupancy fell from 1.15–1.16 to 1.08–1.09]. Years 2023–2025 have no count and are held
     at 2022’s level #g("D").
   / 2020 and 2021: Left out. Subway ridership fell to a third of normal, and expressway traffic was
     not counted in a usable way.
@@ -468,25 +478,25 @@
   ]
   #if UY.road_basis == "counted" [
     - *The expressways have no comparable 2024 figures.* Car occupancy on GTHA expressways had
-      fallen to 1.08–1.09 by 2022 @dmg-cordon-2022-trends, and at that rate every expressway figure
+      #cited(<dmg-cordon-2022-trends>)[fallen to 1.08–1.09 by 2022], and at that rate every expressway figure
       per person would be about 6% higher (@bt-findings).
   ]
 
   == Normalization to 2026 Dollars <norm>
 
   Every dollar figure is in 2026 Canadian dollars. Most inputs are 2024 budget or actual figures,
-  the latest full year of accounts, and are raised by the CPI's #fmt(
-    (d.dollars.from_2024 - 1) * 100,
-    dec: 1,
-  )% rise from 2024 to 2026 @statcan-18100005-cpi-annual @cpi-monthly-boc. The 2026 index is the
+  the latest full year of accounts, and are raised by the CPI's #cited(
+    <statcan-18100005-cpi-annual>,
+    <cpi-monthly-boc>,
+  )[#fmt((d.dollars.from_2024 - 1) * 100, dec: 1)% rise from 2024 to 2026]. The 2026 index is the
   average of the #d.dollars.cpi_months months published so far.
 
   Construction prices have risen faster than prices in general, so past construction spending is
   brought to 2024 prices with Ontario's construction price index rather than the CPI, from the year
   each section opened, and then raised by the CPI to 2026. The index joins Statistics Canada's
-  highway construction price index for Ontario, from 1956 to 1993 @statcan-18100096-highway-prices,
-  to the price of Ontario's investment in roads, bridges, tunnels, and railway lines from 1981
-  @statcan-36100608-infrastructure. The two agree within #pct(calc.max(
+  #cited(<statcan-18100096-highway-prices>)[highway construction price index for Ontario, from 1956
+    to 1993], to the price of #cited(<statcan-36100608-infrastructure>)[Ontario's investment in
+    roads, bridges, tunnels, and railway lines from 1981]. The two agree within #pct(calc.max(
     ..CP.splice_agreement.map(a => calc.abs(a - 1)),
   )) over the #CP.splice_years.at(0)–#CP.splice_years.at(1) years both cover. Line 1's 1954 section,
   before the index begins, takes the CPI back from 1956. Against the CPI, construction prices rose
@@ -596,10 +606,11 @@
     [#tot[401 total original construction]], [], [], [], [#tot[#cad(H.hist_cost_M) M]],
   )
 
-  The \$200 M recorded for 1966 paid for the whole 10-mile Bloor–Danforth–University project
-  @ttc-1966-annual-report. The 2-mile University section (Union–St George) is allocated to Line 1
+  The \$200 M recorded for 1966 paid for #cited(<ttc-1966-annual-report>)[the whole 10-mile
+    Bloor–Danforth–University project]. The 2-mile University section (Union–St George) is allocated to Line 1
   and the other 8 miles to Line 2. The Gardiner's 10-lane, 4.5 km section west of the Humber was
-  built by the province as part of the QEW and transferred to Metro in 1997 @wiki-gardiner. Its
+  #cited(<wiki-gardiner>)[built by the province as part of the QEW and transferred to Metro in
+    1997]. Its
   original cost is not published, but since it carries the corridor's heaviest traffic it is
   included as an estimate at the DVP's cost per lane-km #g("D") and counted as provincial money.
 
@@ -643,8 +654,11 @@
     ..(("l1", "A"), ("l2", "B"), ("h401", "C"), ("g427", "C")).map(((k, gr)) => [#fmt(
         calc.round(HR.at(k).capacity_both / 100) * 100,
       ) #g(gr)]),
-    [Subways: both tracks, each at the line's published capacity @ttc-2019-line1-capacity
-      @ttc-service-summary-2016 @ttc-line2-modernization-2024. Expressways: twice what the busier
+    [Subways: both tracks, each at #cited(
+        <ttc-2019-line1-capacity>,
+        <ttc-service-summary-2016>,
+        <ttc-line2-modernization-2024>,
+      )[the line's published capacity]. Expressways: twice what the busier
       direction passes in its peak hour, when it is queued. The Gardiner–DVP's is the Gardiner's
       east of Highway 427 (@road-capacity)],
 
@@ -669,12 +683,12 @@
     [≈#sig(L.co2_t) t (#co2r("l2")) #g("C")],
     [≈#sig(H.co2_cars_t) t cars (#co2r("h401")) + ≈#sig(H.co2_trucks_t) t trucks #g("B")],
     [≈#sig(G.co2_cars_t) t cars (#co2r("gdvp")) + ≈#sig(G.co2_trucks_t) t trucks #g("B")],
-    [Subways: the line's share of the TTC's subway car-km @ttc-2024-conventional × about #fmt(
+    [Subways: #cited(<ttc-2024-conventional>)[the line's share of the TTC's subway car-km] × about #fmt(
         d.subway_kwh.per_car_km,
         dec: 1,
-      ) kWh/car-km (@bt-findings), + 25% for stations, at Ontario's 2024 grid average of #sig(
-        d.grid_g_per_kwh,
-      ) g/kWh @taf-ontario-emissions-factors-2025. Expressways: car-km × each road's fuel use
+      ) kWh/car-km (@bt-findings), + 25% for stations, at #cited(
+        <taf-ontario-emissions-factors-2025>,
+      )[Ontario's 2024 grid average of #sig(d.grid_g_per_kwh) g/kWh]. Expressways: car-km × each road's fuel use
       (@road-fuel), plus truck-km × 35 L/100 km, at 2.31 kg/L for gasoline and 2.68 kg/L for diesel,
       tailpipe only. Ranges are 80% intervals (@bt-totals)],
 
@@ -708,12 +722,13 @@
       trucks as the road's costs are (@totals), over its car occupants' passenger-km],
   )
 
-  Highways are not parcels on the City's parcel map @toronto-property-boundaries, so an expressway's
-  land is the unparcelled land nearest its own carriageways and ramps in the City's street
-  centreline file @toronto-centreline, within 100 m of them (30–200 m in the range). Where the
+  Highways are #cited(<toronto-property-boundaries>)[not parcels on the City's parcel map], so an
+  expressway's land is the unparcelled land nearest its own carriageways and ramps in
+  #cited(<toronto-centreline>)[the City's street centreline file], within 100 m of them (30–200 m in the range). Where the
   Gardiner is elevated over Lake Shore Blvd, the strip is split between the two roads by distance.
 
-  The subways' land is measured on the same parcel map and from OpenStreetMap @osm. It is their
+  The subways' land is measured on the same parcel map and from #cited(<osm>)[OpenStreetMap]. It is
+  their
   yards (Line 1: #yard-names(LD.subways.l1.yards) #fmt(LD.subways.l1.yards_ha) ha; Line 2:
   #yard-names(LD.subways.l2.yards) #fmt(LD.subways.l2.yards_ha) ha), the bus terminals at their
   stations, and the track outside yards and tunnels (#fmt(LD.subways.l1.open_route_km, dec: 1) km
@@ -737,32 +752,34 @@
   so the real peaks are likely somewhat lower and the off-peak hours fuller than shown.
 
   - *Subways.* Each line's trips a day are half its stations' usage on a 2019 weekday (riders
-    entering and leaving, transfers included), scaled to #UY.year's ridership, #fmt(calc.round(TR.l1.day / 100) * 100) on Line 1 and
-    #fmt(
-      calc.round(TR.l2.day / 100) * 100,
-    ) on Line 2 @ttc-subway-ridership-2019 #g("A"). A trip that changes lines counts on each. The
+    entering and leaving, transfers included), scaled to #UY.year's ridership,
+    #cited(<ttc-subway-ridership-2019>)[#fmt(calc.round(TR.l1.day / 100) * 100) on Line 1 and #fmt(
+        calc.round(TR.l2.day / 100) * 100,
+      ) on Line 2] #g("A"). A trip that changes lines counts on each. The
     two lines together count it once: their trips added, × #fmt(LJ.subways.share.at(1), dec: 2), the
-    share of the 2016 Transportation Tomorrow Survey's trips on Lines 1 and 2 that are not the
-    second half of a change between them #g("B") @dmg-tts-2016 (@journeys). They are spread over the day by the 2016 cordon counts of subway
-    riders entering and leaving downtown, counted by the hour from 6 a.m. to 8 p.m. with both
-    directions added @dmg-ccdrs #g("B"). Line 1 uses its count entering downtown (both branches),
+    #cited(<dmg-tts-2016>)[share of the 2016 Transportation Tomorrow Survey's trips on Lines 1 and 2
+      that are not the second half of a change between them] #g("B") (@journeys). They are spread
+    over the day by the 2016 cordon counts of subway riders entering and leaving downtown,
+    #cited(<dmg-ccdrs>)[counted by the hour from 6 a.m. to 8 p.m. with both directions added]
+    #g("B"). Line 1 uses its count entering downtown (both branches),
     and Line 2 the average of its counts crossing the Don and at Bathurst.
   - *Subways after 8 p.m.*@ontario-cordon-2016.
   - *Subways after 8 p.m.* The 2016 count ends at 8 p.m., so the later hours, until the subway
     closes at about 1:30 a.m., are estimated #g("C"). From 8 to 9 p.m., each direction falls from
-    the hour before as much as it did in 1998, the most recent count to go past 8 p.m. @dmg-ccdrs.
+    the hour before as much as it did #cited(<dmg-ccdrs>)[in 1998, the most recent count to go past
+      8 p.m.].
     Line 2 at the Don takes the fall at Bathurst, as 1998 has no subway count at the Don. After 9
     p.m., the hours fall like the subway trips starting in each hour in the 2016 Transportation
-    Tomorrow Survey (TTS), a survey of the region's households @dmg-tts-2016.
+    Tomorrow Survey (TTS), #cited(<dmg-tts-2016>)[a survey of the region's households].
   - *The average subway trip.* Neither line's average trip is published, so it is estimated from the
     cordon counts in two ways and the two are averaged #g("C"). First, a model of the trips between
-    each line's stations is built from their usage and the distances between them
-    @ttc-subway-ridership-2019 @osm. The longer the trips, the more of them cross the middle of the
+    each line's stations is built from #cited(<ttc-subway-ridership-2019>, <osm>)[their usage and
+      the distances between them]. The longer the trips, the more of them cross the middle of the
     line, so the average trip is set where the model has as many riders crossing the cordon as were
-    counted on a weekday in 2016 @dmg-ccdrs. This gives #fmt(ST.l1.fit_km, dec: 1) km on Line 1 and
+    #cited(<dmg-ccdrs>)[counted on a weekday in 2016]. This gives #fmt(ST.l1.fit_km, dec: 1) km on Line 1 and
     #fmt(ST.l2.fit_km, dec: 1) km on Line 2, from its counts at the Don and at Bathurst. Second, the
-    2016 Transportation Tomorrow Survey records each subway trip's boarding and alighting stations
-    @dmg-tts-2016. Its trips have #pct(1 / ST.tts_scaled.l1.weights.at("0600-0859") - 1) more riders
+    2016 Transportation Tomorrow Survey #cited(<dmg-tts-2016>)[records each subway trip's boarding
+      and alighting stations]. Its trips have #pct(1 / ST.tts_scaled.l1.weights.at("0600-0859") - 1) more riders
     crossing the cordon north of downtown than were counted in the a.m. peak, and #pct(
       1 - 1 / ST.tts_scaled.l1.weights.at("0900-1459"),
     ) fewer at midday, so each period's trips are scaled to its count. The scaled survey still
@@ -776,8 +793,10 @@
     gives about #k1000(ST.peaks.l1_bloor_yonge_sb.modelled) riders an hour on Line 1 south of
     Bloor–Yonge at the a.m. peak, against the TTC's counted #fmt(L1.peak_riders), and about #k1000(
       ST.peaks.l2_into_yonge_wb.modelled,
-    ) on Line 2 westbound into Bloor–Yonge, against about #fmt(ST.peaks.l2_into_yonge_wb.counted)
-    @ttc-2018-crowding @ttc-2019-line1-capacity. Eastbound into St George it gives only #k1000(
+    ) on Line 2 westbound into Bloor–Yonge, against #cited(
+      <ttc-2018-crowding>,
+      <ttc-2019-line1-capacity>,
+    )[about #fmt(ST.peaks.l2_into_yonge_wb.counted)]. Eastbound into St George it gives only #k1000(
       ST.peaks.l2_into_st_george_eb.modelled,
     ) against #fmt(ST.peaks.l2_into_st_george_eb.counted), since it leaves out the riders heading
     there to change to Line 1.
@@ -790,19 +809,19 @@
       dec: 2,
     ), from the counts of the ramps between the DVP and the 401 (@journeys). They are spread over
     the day like the corridor's passenger-km, so a trip is taken to be the same length at every
-    hour. Occupancy by hour, 1.13–1.18 people per car, is from the 2016 GTHA cordon counts on
-    expressways @ontario-cordon-2016.
+    hour. Occupancy by hour, 1.13–1.18 people per car, is from #cited(<ontario-cordon-2016>)[the 2016
+      GTHA cordon counts on expressways].
   - *401.* A flow model follows each direction section by section between interchanges. Each section
-    carries MTO's 2016 daily volume @mto-traffic-volumes #g("A"). The hours at the two ends come
-    from MTO's modelled 2012 weekday counts at the nearest 401 stations with data, Milton to the
-    west and Whitby to the east @mto-cvs-traffic-counts. In between, the traffic changes at each
-    interchange by the City's counts of #FL.n_ramps ramps (1990–2004, scaled to 2016 by MTO's growth
-    there) @toronto-traffic-volumes. The ramps that were not counted, such as those to Highways 427,
+    carries #cited(<mto-traffic-volumes>)[MTO's 2016 daily volume] #g("A"). The hours at the two
+    ends come from #cited(<mto-cvs-traffic-counts>)[MTO's modelled 2012 weekday counts] at the
+    nearest 401 stations with data, Milton to the west and Whitby to the east. In between, the
+    traffic changes at each interchange by #cited(<toronto-traffic-volumes>)[the City's counts of
+      #FL.n_ramps ramps (1990–2004, scaled to 2016 by MTO's growth there)]. The ramps that were not counted, such as those to Highways 427,
     400, and 404, carry the rest of MTO's change across the interchange in the highway's own hourly
     pattern there #g("C"). Each direction is run from both ends and the two runs are blended by
     distance.
-  - *Gardiner–DVP.* The City's 2001 counts of the Gardiner's main lanes at Islington Avenue, a week
-    each way @toronto-traffic-volumes #g("C"). The DVP has no usable count before 2020, so it takes
+  - *Gardiner–DVP.* The City's 2001 counts of #cited(<toronto-traffic-volumes>)[the Gardiner's main
+      lanes at Islington Avenue, a week each way] #g("C"). The DVP has no usable count before 2020, so it takes
     the Gardiner's pattern, with southbound as the inbound commute.
 
   Each curve is drawn smooth, with its area over every hour equal to that hour's trips. Its highest
@@ -812,11 +831,11 @@
   The maximum capacities in @fig-glance-pair and @fig-glance, and the peaks against capacity in
   @road-capacity, use the people per hour passing each expressway's busiest points instead.
 
-  - *401, Weston Road to Highway 400*, the busiest stretch in Canada: #fmt(416500) vehicles a day in
-    2016 by MTO's count @wiki-401, about #fmt(calc.round(HR.h401.daily_vehicles / 1000) * 1000) on a
+  - *401, Weston Road to Highway 400*, the busiest stretch in Canada: #cited(<wiki-401>)[#fmt(416500)
+      vehicles a day in 2016 by MTO's count], about #fmt(calc.round(HR.h401.daily_vehicles / 1000) * 1000) on a
     weekday, hour by hour from the flow model above #g("C").
-  - *Gardiner–DVP at three points*, from the City's 2015 tolling study
-    @toronto-83671-road-pricing-2015 #g("A"), split half each way. The Gardiner east of Highway 427
+  - *Gardiner–DVP at three points*, from #cited(<toronto-83671-road-pricing-2015>)[the City's 2015
+      tolling study] #g("A"), split half each way. The Gardiner east of Highway 427
     is the corridor's busiest point, with #fmt(
       HR.g427.daily_vehicles,
     ) vehicles a weekday on #HR.g427.lanes lanes each way. The Gardiner west of Spadina, the
@@ -825,10 +844,10 @@
     ) on #HR.gspa.lanes lanes each way, and the DVP north of Bloor #fmt(HR.dvp.daily_vehicles) on
     #HR.dvp.lanes lanes each way. All three take the Gardiner's 2001 pattern at Islington #g("C").
 
-  On the subways, the TTC counts the busiest stretches directly. Line 1 carried 28,000 to 30,000
-  passengers an hour southbound below Bloor–Yonge in the morning rush, and Line 2 about 22,200
-  westbound into Yonge and 22,500 eastbound into St George in 2016 @ttc-2018-crowding
-  @ttc-2019-line1-capacity.
+  On the subways, the TTC #cited(<ttc-2018-crowding>, <ttc-2019-line1-capacity>)[counts the busiest
+    stretches directly]. Line 1 carried 28,000 to 30,000 passengers an hour southbound below
+  Bloor–Yonge in the morning rush, and Line 2 about 22,200 westbound into Yonge and 22,500 eastbound
+  into St George in 2016.
 
   == Subways <subway-methods>
 
@@ -836,11 +855,10 @@
 
   A subway trip in this report is one boarding, one rider entering the subway. The TTC, however,
   sells journeys, and one fare covers a whole journey with free transfers between buses, streetcars,
-  and the subway. In 2024 riders made #fmt(FA.n_journeys_M) million journeys with #fmt(
-    FA.n_boardings_M,
-  ) million boardings, about #fmt(FA.n_boardings_per_journey, dec: 1) boardings per journey, and
-  paid #cad(FA.revenue_M) million in fares (2026 dollars) @ttc-2024-conventional @ttc-2024-boardings
-  @ttc-2024-yearend-254429. That is #cad(FA.per_journey, dec: 2) per journey, well under the adult
+  and the subway. In 2024 riders made #cited(<ttc-2024-conventional>)[#fmt(FA.n_journeys_M) million
+    journeys] with #cited(<ttc-2024-boardings>)[#fmt(FA.n_boardings_M) million boardings], about
+  #fmt(FA.n_boardings_per_journey, dec: 1) boardings per journey, and paid
+  #cited(<ttc-2024-yearend-254429>)[#cad(FA.revenue_M) million in fares] (2026 dollars). That is #cad(FA.per_journey, dec: 2) per journey, well under the adult
   fare, because monthly passes, senior, student, and Fair Pass fares, and free rides for children
   lower the average. Spread over the boardings, it is #cad(FA.per_boarding, dec: 2) per boarding.
 
@@ -848,9 +866,9 @@
   per subway trip. This covers #pct(L1.fare_per_trip / L1.per_trip_hist) of Line 1's total cost per
   trip and #pct(L.fare_per_trip / L.per_trip_hist) of Line 2's. No split is exact, because a flat
   fare does not pay for any one leg of a journey. Splitting by boardings is one of the ways the TTC
-  itself has divided fare revenue between routes. With about two boardings per journey, it gives a
-  one-seat journey half a fare and a three-seat journey one and a half fares
-  @munro-allocating-costs. The split is tested against US agencies in @bt-rules.
+  itself has divided fare revenue between routes. With about two boardings per journey, it gives
+  #cited(<munro-allocating-costs>)[a one-seat journey half a fare and a three-seat journey one and a
+    half fares]. The split is tested against US agencies in @bt-rules.
 
   Counting fares per journey instead, with each journey the TTC assigns to the subway bringing it
   the average fare, gives #cad(FA.by_journey, dec: 2) per subway trip and changes little. Crediting
@@ -863,8 +881,10 @@
 
   Some subway riders park at one end, in the TTC's commuter lots. In 2024 the TTC had 12,043 spaces
   at 17 stations, used by about #fmt(6040) cars a weekday, and only about 2% of subway customers
-  park there. The lots cost #cad(L.parking.lots_cash_M, dec: 1) M to run, mostly Hydro One licence
-  fees @ttc-255188-commuter-parking-2025 #g("A"). The City-owned land under them is left out, like
+  park there. The lots cost #cited(<ttc-255188-commuter-parking-2025>)[#cad(
+      L.parking.lots_cash_M,
+      dec: 1,
+    ) M to run, mostly Hydro One licence fees] #g("A"). The City-owned land under them is left out, like
   all land (@excluded). Parkers paid #cad(
     L.parking.lots_revenue_M,
     dec: 1,
@@ -880,8 +900,8 @@
 
   #let FS = d.fuel_speed
   A car burns more fuel per km in stop-and-go traffic, and more again at high speed. The shape of
-  this curve is taken from the UK Department for Transport's fuel curve for petrol cars
-  @tag-data-book-2026[table A1.3.8]. It is fitted to real driving at each _average_ speed, so a low
+  this curve is taken from #cited(<tag-data-book-2026>, supplement: [table A1.3.8])[the UK
+    Department for Transport's fuel curve for petrol cars]. It is fitted to real driving at each _average_ speed, so a low
   average speed includes its stops and starts. Fuel use is lowest at about 80 km/h. It is about
   #fmt(
     FS.curve_L_per_100km.at("30") / FS.curve_L_per_100km.at("80"),
@@ -898,8 +918,8 @@
 
   Each expressway's fuel use is then the curve at each hour's speed, weighted by that hour's traffic
   in both directions (MTO's hourly pattern at Milton and Whitby, @hourly). Speeds on the 401 are
-  MTO's GPS speeds by hour @mto-car-speeds-2016, and on the Gardiner and DVP the City's Bluetooth
-  travel times by 15 minutes @toronto-bluetooth-2016. The result is #fmt(H.car_L_per_100km, dec: 1)
+  #cited(<mto-car-speeds-2016>)[MTO's GPS speeds by hour], and on the Gardiner and DVP
+  #cited(<toronto-bluetooth-2016>)[the City's Bluetooth travel times by 15 minutes]. The result is #fmt(H.car_L_per_100km, dec: 1)
   L/100 km on the 401 and #fmt(
     G.car_L_per_100km,
     dec: 1,
@@ -923,18 +943,21 @@
   an hour in each direction and Line 2’s #fmt(L.capacity), 25.5 trains an hour of 1,000 passengers
   each, with both directions added (@glance-methods).
 
-  Per lane, the Highway Capacity Manual (HCM) gives the highest flow a freeway lane sustains while
-  traffic is not queued @hcm-7[ch. 12] @hcm-freeway-summary, about #fmt(RC.h401.veh_lane) vehicles
+  Per lane, the Highway Capacity Manual (HCM) gives #cited(
+    <hcm-7>,
+    <hcm-freeway-summary>,
+    supplement: [ch. 12],
+  )[the highest flow a freeway lane sustains while traffic is not queued], about #fmt(RC.h401.veh_lane) vehicles
   per lane per hour on the 401 and #fmt(RC.g427.veh_lane) on the Gardiner and DVP, assuming
   free-flow speeds 10 km/h over the limit. That flow is reached while traffic is still moving at
-  about 80% of its free-flow speed. If more cars arrive, a queue forms at the narrowest point and
-  fewer cars get through each hour @hall-agyemang-duah-1991. A traffic count therefore never shows
+  about 80% of its free-flow speed. If more cars arrive, #cited(<hall-agyemang-duah-1991>)[a queue
+    forms at the narrowest point and fewer cars get through each hour]. A traffic count therefore never shows
   a road above its HCM capacity. A full road shows up as low speed with flow below that capacity.
 
   The shaded hours in @fig-hourly are the hours when a corridor's busiest point is _queued_, meaning
   slower in at least one direction than 80% of its own free-flow speed (its median speed from 10
-  p.m. to 5 a.m.). They are based on 2016 speeds on the stretch that contains each point
-  @toronto-bluetooth-2016 @mto-car-speeds-2016.
+  p.m. to 5 a.m.). They are based on #cited(<toronto-bluetooth-2016>, <mto-car-speeds-2016>)[2016
+    speeds on the stretch that contains each point].
   Along the whole corridors:
 
   - *Gardiner, Islington to Don Roadway* (#fmt(CR.gardiner_eb.km, dec: 1) km): a median of #fmt(
@@ -998,8 +1021,10 @@
     [#cad(H.fuel_per_km, dec: 3)/km (401)],
     [#fmt(H.car_L_per_100km, dec: 1) L/100 km on the 401 and #fmt(G.car_L_per_100km, dec: 1) on the
       Gardiner–DVP, at their speeds through the day (@road-fuel), at Toronto's 2026 average pump
-      price before tax of #fmt(IP.nominal.fuel_pretax_2026 * 100, dec: 1)¢/L over the first
-      #IP.nominal.fuel_2026_months months @ontario-fuel-prices, up #pct(IP.rise.fuel - 1) from #fmt(
+      price before tax of #cited(<ontario-fuel-prices>)[#fmt(
+          IP.nominal.fuel_pretax_2026 * 100,
+          dec: 1,
+        )¢/L over the first #IP.nominal.fuel_2026_months months], up #pct(IP.rise.fuel - 1) from #fmt(
         IP.nominal.fuel_pretax_2024 * 100,
         dec: 1,
       )¢ in 2024. The on-road fleet average over all driving is #fmt(
@@ -1069,7 +1094,8 @@
   ) in an urban surface lot, #cad(PK.space_year.urban_structure) in an urban structure and #cad(
     PK.space_year.cbd_underground,
   ) downtown underground. These are lower than market prices, which also pay for land, financing,
-  and profit. Downtown monthly parking was around \$316 in 2012 @colliers-parking-2012, about
+  and profit. Downtown monthly parking was #cited(<colliers-parking-2012>)[around \$316 in 2012],
+  about
   \$5,200 a year in 2026 dollars.
 
   #table(
@@ -1125,8 +1151,9 @@
   ==== Who Pays for Parking <park-pay>
 
   #let TP = PK.tpa
-  Studies of the full cost of driving count a parking space at what it costs, whoever pays, and
-  treat fees as payments rather than costs @delucchi-social-cost-summary @vtpi-tca-parking-costs.
+  #cited(<delucchi-social-cost-summary>, <vtpi-tca-parking-costs>)[Studies of the full cost of
+    driving] count a parking space at what it costs, whoever pays, and treat fees as payments rather
+  than costs.
   #cite(<shoup-2005>, form: "prose") defines the parking subsidy as the cost of a space minus what
   its user pays. This report follows that split.
 
@@ -1134,11 +1161,12 @@
   - *Employers, landlords, and shops* pay for the "free" parking at workplaces, malls, and apartment
     buildings.
   - *The City* runs Toronto's public parking through the Toronto Parking Authority (Green P), with
-    about #fmt(TP.spaces / 1000) k spaces @toronto-2026-budget-tpa. In 2025 a space took in #cad(
+    #cited(<toronto-2026-budget-tpa>)[about #fmt(TP.spaces / 1000) k spaces]. In 2025 a space took in #cad(
       TP.fee_per_space,
     ) in fees against #cad(TP.resource_per_space) to run, leaving out the property tax it pays the
-    City, so the City gains about #cad(-TP.net_resource_per_space) per space
-    @tpa-2025-annual-report #g("A"). Its books charge nothing for the City land under the lots or
+    City, so #cited(<tpa-2025-annual-report>)[the City gains about #cad(
+        -TP.net_resource_per_space,
+      ) per space] #g("A"). Its books charge nothing for the City land under the lots or
     the road space under the meters. Counted at VTPI's urban rate (about #cad(TP.land_per_space) a
     space-year #g("D")), land would turn the gain into a cost of about #cad(
       TP.net_resource_with_land,

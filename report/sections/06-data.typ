@@ -95,42 +95,44 @@ citations of the original reports rather than from the reports themselves @wiki-
   [#fmt(L.annual_M.amort_hist) #g("B")],
   [#ptrip(L.ry.amort_hist)],
   [#cad(L1.hist_cost_M) M and #cad(L.hist_cost_M) M (2026 \$) over 100 years (@norm). Line 1’s 2017
-    extension to Vaughan is #cad(L1.segments.last().real_M) M of its total @wiki-tysse. Line 2’s
-    1966 section is 80% of the \$200 M Bloor–Danforth–University project @ttc-1966-annual-report],
+    extension to Vaughan is #cited(<wiki-tysse>)[#cad(L1.segments.last().real_M) M of its total]. Line
+    2’s 1966 section is #cited(<ttc-1966-annual-report>)[80% of the \$200 M Bloor–Danforth–University
+      project]],
 
   [Renewal: trains],
   [#fmt(L1.annual_M.trains) #g("B")],
   [],
   [#fmt(L.annual_M.trains) #g("A")],
   [],
-  [Line 2: ≈\$2.27 B for 55 new trains (\$758 M each from Ottawa, Ontario and the City) over a
-    40-year life @cbc-line2-trains. Line 1: its 456 Toronto Rocket cars at the same cost per car
+  [Line 2: #cited(<cbc-line2-trains>)[≈\$2.27 B for 55 new trains (\$758 M each from Ottawa, Ontario
+      and the City) over a 40-year life]. Line 1: its 456 Toronto Rocket cars at the same cost per car
     (#cad(d.trains_per_car_M, dec: 1) M in 2026 \$), ≈#cad(L1.trains_cost_M) M, so both lines' trains
-    are priced alike. The original Bombardier contracts came to less than half as much a car in
-    today's dollars, but left out the TTC's own project costs @metro-magazine-bombardier-2006
-    @metro-magazine-bombardier-2010],
+    are priced alike. #cited(
+      <metro-magazine-bombardier-2006>,
+      <metro-magazine-bombardier-2010>,
+    )[The original Bombardier contracts] came to less than half as much a car in today's dollars, but
+    left out the TTC's own project costs],
 
   [Renewal: signalling (ATC)],
   [#fmt(L1.annual_M.atc) #g("A")],
   [],
   [#fmt(L.annual_M.atc) #g("C")],
   [],
-  [Line 1: \$562.3 M installed 2017–22 (≈#cad(L1.atc_cost_M) M in 2026 \$) @wiki-line1. Line 2:
-    the Hitachi contract of \$407.7 M, awarded in 2026, with the whole project assumed at ≈\$0.8 B
-    @ttc-line2-atc-contract @munro-2026-07-hitachi. Both over 25 years],
+  [Line 1: #cited(<wiki-line1>)[\$562.3 M installed 2017–22 (≈#cad(L1.atc_cost_M) M in 2026 \$)].
+    Line 2: the #cited(<ttc-line2-atc-contract>, <munro-2026-07-hitachi>)[Hitachi contract of \$407.7
+      M, awarded in 2026, with the whole project assumed at ≈\$0.8 B]. Both over 25 years],
 
   [Renewal: track, power, structures, stations, escalators],
   [#fmt(L1.annual_M.other_sogr) #g("C")],
   [],
   [#fmt(L.annual_M.other_sogr) #g("C")],
   [],
-  [Not reported by line. The TTC's 2024 actual capital spending on subway items (#cad(
-      d.subway_sogr.total_M,
-    ) M in 2026 \$) × each line's share (#pct(L1.opex_share) and #pct(L.opex_share)). New trains,
+  [Not reported by line. #cited(<ttc-2024-yearend-254429>)[The TTC's 2024 actual capital spending
+      on subway items (#cad(d.subway_sogr.total_M) M in 2026 \$)] × each line's share (#pct(L1.opex_share) and #pct(L.opex_share)). New trains,
     resignalling, capacity projects, and Easier Access (#cad(
       d.subway_sogr.excluded_M.at("Easier Access"),
     ) M, a program that ends when the last stations are accessible) are left out. One year stands
-    in for the long-run average @ttc-2024-yearend-254429],
+    in for the long-run average],
 
   [#indent renewal subtotal],
   [#fmt(L1.annual_M.renewal)],
@@ -144,8 +146,8 @@ citations of the original reports rather than from the reports themselves @wiki-
   [#ptrip(L1.ry.opex)],
   [#fmt(L.annual_M.opex) #g("C")],
   [#ptrip(L.ry.opex)],
-  [2024 actual TTC conventional spending \$2,336 M × subway share 36% (our estimate) × each line's
-    share (56% and 37%, by route-km and boardings) @ttc-2024-yearend-254429 × #fmt(
+  [#cited(<ttc-2024-yearend-254429>)[2024 actual TTC conventional spending \$2,336 M] × subway
+    share 36% (our estimate) × each line's share (56% and 37%, by route-km and boardings) × #fmt(
       d.dollars.from_2024,
       dec: 3,
     ) to 2026 \$, less the Special Constables' work on the line (#cad(
@@ -182,10 +184,12 @@ citations of the original reports rather than from the reports themselves @wiki-
   [#fmt(L.annual_M.amort_repl) #g("C")],
   [#ptrip(L.ry.amort_repl)],
   [≈#cad(D(44), dec: 1) B and ≈#cad(D(30), dec: 1) B, at ≈#cad(D(1.15), dec: 2) B/km, over 100
-    years. For comparison, the Yonge North extension (≈8 km) was estimated at \$5.6 B in 2021
-    @wiki-yonge-north, and the Scarborough Subway Extension's estimate rose from \$5.5 B (2020) to
-    \$10.2 B (2025) for 7.8 km, #cad(d.optimal.bench.subway_per_km.sse / 1e9, dec: 2) B/km in 2026
-    \$ @wiki-scarborough-ext],
+    years. For comparison, the Yonge North extension (≈8 km) was #cited(<wiki-yonge-north>)[estimated
+      at \$5.6 B in 2021], and the Scarborough Subway Extension's estimate
+    #cited(<wiki-scarborough-ext>)[rose from \$5.5 B (2020) to \$10.2 B (2025) for 7.8 km], #cad(
+      d.optimal.bench.subway_per_km.sse / 1e9,
+      dec: 2,
+    ) B/km in 2026 \$],
 
   [#tot[Total, replacement basis]],
   [#tot[#fmt(L1.total_repl_M)]],
@@ -206,18 +210,19 @@ On a historical basis, Line 1 costs *#cad(L1.per_trip_hist, dec: 2) per boarding
   leg of a trip (@fare-allocation). An adult paying full fare pays more than this per trip.
 - *The operating subsidy* (#cad(L1.annual_M.opex - L1.annual_M.fares) M and #cad(
     L.annual_M.opex - L.annual_M.fares,
-  ) M) is split using the TTC's 2024 actual non-fare funding @ttc-2024-yearend-254429. The TTC's own
+  ) M) is split using #cited(<ttc-2024-yearend-254429>)[the TTC's 2024 actual non-fare funding]. The
+  TTC's own
   non-fare revenue (advertising, station concessions, and cost recoveries, less the commuter lots',
   which are counted separately) is allocated by boardings, as fares are. Of the rest, the City pays
   #pct(L1.op_share.city), the provincial gas tax #pct(L1.op_share.prov_pgt), the provincial "New
   Deal" #pct(L1.op_share.prov_new_deal) and TTC reserves #pct(L1.op_share.reserve).
-- *Renewal* is split by the TTC's 2024–2033 capital funding table, with the City paying 64.8%,
-  Canada 21.2%, Ontario 11.6%, and others 2.4% @ttc-2024-budget-capital-plan. Line 1’s trains are
-  split as the 2010 Toronto Rocket order was (Canada #fmt(92.3 / 236.7 * 100)%, Ontario #fmt(
-    83.7 / 236.7 * 100,
-  )%, City #fmt(60.7 / 236.7 * 100)%) @canada-toronto-rocket-2010, and Line 2’s equally between the
-  three governments @cbc-line2-trains. Metrolinx (provincial) paid \$424 M of Line 1’s \$562 M
-  signalling cost @wiki-line1.
+- *Renewal* is split by #cited(<ttc-2024-budget-capital-plan>)[the TTC's 2024–2033 capital funding
+    table], with the City paying 64.8%, Canada 21.2%, Ontario 11.6%, and others 2.4%. Line 1’s trains
+  are split #cited(<canada-toronto-rocket-2010>)[as the 2010 Toronto Rocket order was (Canada #fmt(
+      92.3 / 236.7 * 100,
+    )%, Ontario #fmt(83.7 / 236.7 * 100)%, City #fmt(60.7 / 236.7 * 100)%)], and Line 2’s
+  #cited(<cbc-line2-trains>)[equally between the three governments]. Metrolinx (provincial) paid
+  #cited(<wiki-line1>)[\$424 M of Line 1’s \$562 M signalling cost].
 - *Original construction* is split by who paid for each section. On Line 1, riders paid #fmt(
     L1.hist_payers_share.riders,
   )%, municipalities #fmt(L1.hist_payers_share.city)%, Ontario #fmt(L1.hist_payers_share.prov)%, and
@@ -237,16 +242,16 @@ On a historical basis, Line 1 costs *#cad(L1.per_trip_hist, dec: 2) per boarding
   [#ptrip(L1.annual_M.fares / L1.boardings_M * RY)],
   [#fmt(L.annual_M.fares) #g("B")],
   [#ptrip(L.annual_M.fares / L.boardings_M * RY)],
-  [PRESTO, passes and cash. \$1,019 M systemwide in 2024, × #fmt(UY.all_vs_2024, dec: 2) for
-    #UY.year ridership @ttc-2024-yearend-254429, allocated by each line's share of all TTC
+  [PRESTO, passes and cash. #cited(<ttc-2024-yearend-254429>)[\$1,019 M systemwide in 2024], ×
+    #fmt(UY.all_vs_2024, dec: 2) for #UY.year ridership, allocated by each line's share of all TTC
     boardings (#pct(L1.share_of_all_boardings) and #pct(L.share_of_all_boardings))],
   [Original construction (1954 Yonge line)],
   [#fmt(L1.pay_detail_M.hist_riders, dec: 1) #g("B")],
   [#ptrip(L1.pay_detail_ry.hist_riders)],
   [—],
   [—],
-  [The first subway (\$67 M) was paid for from TTC revenue (past riders' fares) after a promised 20%
-    federal share fell through @canadian-encyclopedia-toronto-subway],
+  [The first subway (\$67 M) was paid for from TTC revenue (past riders' fares) after
+    #cited(<canadian-encyclopedia-toronto-subway>)[a promised 20% federal share fell through]],
   table.cell(colspan: 6, fill: c-city.lighten(85%))[*City of Toronto (and York Region, for Line 1):
     #ptrip(L1.pay_ry.city) and #ptrip(L.pay_ry.city) per trip*],
   [Operating subsidy],
@@ -254,24 +259,26 @@ On a historical basis, Line 1 costs *#cad(L1.per_trip_hist, dec: 2) per boarding
   [#ptrip(L1.pay_detail_ry.op_city)],
   [#fmt(L.pay_detail_M.op_city) #g("B")],
   [#ptrip(L.pay_detail_ry.op_city)],
-  [Property tax and general revenue. Net City funding to TTC Conventional was \$1,073 M in 2024,
-    including the \$91.6 M provincial gas-tax pass-through @ttc-2024-yearend-254429],
+  [Property tax and general revenue. Net City funding to TTC Conventional was
+    #cited(<ttc-2024-yearend-254429>)[\$1,073 M in 2024, including the \$91.6 M provincial gas-tax
+      pass-through]],
   [Renewal],
   [#fmt(L1.pay_detail_M.cap_city) #g("B")],
   [#ptrip(L1.pay_detail_ry.cap_city)],
   [#fmt(L.pay_detail_M.cap_city) #g("B")],
   [#ptrip(L.pay_detail_ry.cap_city)],
-  [City Building Fund (a dedicated property-tax levy, 42% of the 10-year plan), development charges
-    and debt @ttc-2024-budget-capital-plan, plus 26% of Line 1’s trains, ≈25% of its signalling, and
+  [#cited(<ttc-2024-budget-capital-plan>)[City Building Fund (a dedicated property-tax levy, 42% of
+      the 10-year plan), development charges and debt], plus 26% of Line 1’s trains, ≈25% of its signalling, and
     one-third of Line 2’s trains],
   [Original construction],
   [#fmt(L1.pay_detail_M.hist_city) #g("C")],
   [#ptrip(L1.pay_detail_ry.hist_city)],
   [#fmt(L.pay_detail_M.hist_city) #g("C")],
   [#ptrip(L.pay_detail_ry.hist_city)],
-  [Line 1: Metro Toronto for the 1963–96 sections, and Toronto and York Region for half of the
-    Vaughan extension, with shares before 2006 our estimates @wiki-tysse. Line 2: Metro Toronto
-    property tax and debentures, including the land and right-of-way costs @ttc-1966-annual-report],
+  [Line 1: Metro Toronto for the 1963–96 sections, and Toronto and York Region for
+    #cited(<wiki-tysse>)[half of the Vaughan extension], with shares before 2006 our estimates. Line
+    2: #cited(<ttc-1966-annual-report>)[Metro Toronto property tax and debentures, including the land
+      and right-of-way costs]],
   [Policing and fire (Other)],
   [#fmt(L1.other_pay_M.city, dec: 1) #g("C")],
   [#ptrip(L1.other_pay_ry.city)],
@@ -287,33 +294,33 @@ On a historical basis, Line 1 costs *#cad(L1.per_trip_hist, dec: 2) per boarding
   [#fmt(L.pay_detail_M.op_pgt) #g("B")],
   [#ptrip(L.pay_detail_ry.op_pgt)],
   [Dedicated Gas Tax Funds for Public Transportation, 2¢/L of provincial gasoline tax allocated by
-    ridership (70%) and population (30%). Toronto received \$185.5 M in 2022–23, of which \$91.6 M
-    went to operations @toronto-243004-gas-tax],
+    ridership (70%) and population (30%). Toronto received #cited(<toronto-243004-gas-tax>)[\$185.5 M
+      in 2022–23, of which \$91.6 M went to operations]],
   [Operating: "New Deal"],
   [#fmt(L1.pay_detail_M.op_new_deal) #g("A")],
   [#ptrip(L1.pay_detail_ry.op_new_deal)],
   [#fmt(L.pay_detail_M.op_new_deal) #g("A")],
   [#ptrip(L.pay_detail_ry.op_new_deal)],
-  [2023 Ontario–Toronto New Deal, from the Ontario Consolidated Revenue Fund (CRF). \$108.0 M in
-    2024 against a budget of \$175.3 M @ttc-2024-yearend-254429],
+  [2023 Ontario–Toronto New Deal, from the Ontario Consolidated Revenue Fund (CRF).
+    #cited(<ttc-2024-yearend-254429>)[\$108.0 M in 2024 against a budget of \$175.3 M]],
   [Renewal],
   [#fmt(L1.pay_detail_M.cap_prov) #g("A")],
   [#ptrip(L1.pay_detail_ry.cap_prov)],
   [#fmt(L.pay_detail_M.cap_prov) #g("B")],
   [#ptrip(L.pay_detail_ry.cap_prov)],
-  [The capital portion of the gas tax (≈\$94 M/yr) and matching for the federal Public Transit
-    Infrastructure Fund (PTIF) @ttc-2024-budget-capital-plan, plus Metrolinx's \$424 M for Line 1’s
+  [#cited(<ttc-2024-budget-capital-plan>)[The capital portion of the gas tax (≈\$94 M/yr) and
+      matching for the federal Public Transit Infrastructure Fund (PTIF)], plus Metrolinx's \$424 M for Line 1’s
     signalling, 35% of its trains, and one-third of Line 2’s trains (via the New Deal)],
   [Original construction],
   [#fmt(L1.pay_detail_M.hist_prov) #g("C")],
   [#ptrip(L1.pay_detail_ry.hist_prov)],
   [#fmt(L.pay_detail_M.hist_prov) #g("D")],
   [#ptrip(L.pay_detail_ry.hist_prov)],
-  [Line 1: ≈45–75% of the 1974–96 extensions (our estimates from contemporary reports) and \$870 M
-    for the Vaughan extension through the Move Ontario Trust @wiki-yonge-ext-1974 @wiki-spadina-line
-    @wiki-tysse. Line 2: a \$60 M loan (1962), contributions to right-of-way costs from April 1964
-    and a \$10 M grant for the extensions (1965), overall ≈#fmt(L.hist_payers_share.prov)% (our
-    estimate) @transittoronto-5104],
+  [Line 1: #cited(<wiki-yonge-ext-1974>, <wiki-spadina-line>, <wiki-tysse>)[≈45–75% of the 1974–96
+      extensions (our estimates from contemporary reports) and \$870 M for the Vaughan extension
+      through the Move Ontario Trust]. Line 2: #cited(<transittoronto-5104>)[a \$60 M loan (1962),
+      contributions to right-of-way costs from April 1964 and a \$10 M grant for the extensions
+      (1965)], overall ≈#fmt(L.hist_payers_share.prov)% (our estimate)],
   [Health care and policing (Other)],
   [#fmt(L1.other_pay_M.prov, dec: 1) #g("C")],
   [#ptrip(L1.other_pay_ry.prov)],
@@ -328,7 +335,8 @@ On a historical basis, Line 1 costs *#cad(L1.per_trip_hist, dec: 2) per boarding
   [#ptrip(L1.pay_detail_ry.cap_fed)],
   [#fmt(L.pay_detail_M.cap_fed) #g("B")],
   [#ptrip(L.pay_detail_ry.cap_fed)],
-  [Canada Community-Building Fund (\$181.7 M/yr to the TTC) and PTIF @toronto-ccbf, 39% of Line 1’s
+  [#cited(<toronto-ccbf>)[Canada Community-Building Fund (\$181.7 M/yr to the TTC) and PTIF], 39%
+    of Line 1’s
     trains, and one-third of Line 2’s from the Canada Public Transit Fund. There was no federal
     operating funding in 2024],
   [Original construction],
@@ -336,7 +344,7 @@ On a historical basis, Line 1 costs *#cad(L1.per_trip_hist, dec: 2) per boarding
   [#ptrip(L1.pay_detail_ry.hist_fed)],
   [0 #g("B")],
   [\$0],
-  [\$697 M for Line 1’s Vaughan extension (2017) @wiki-tysse. None found for earlier sections or for
+  [#cited(<wiki-tysse>)[\$697 M for Line 1’s Vaughan extension (2017)]. None found for earlier sections or for
     Line 2],
   table.cell(colspan: 6, fill: c-other.lighten(75%))[*Other*],
   [TTC non-fare revenue and reserves],
@@ -372,20 +380,20 @@ hypothetical rebuild is unknown, so that amount is left unallocated.
   [≈140,000 (Gardiner) #g("A") and ≈#fmt(calc.round(G.weekday.dvp / 1000) * 1000) (DVP) #g("B") a
     weekday],
   [401: MTO's 2016 count on each of the 16 sections from Hwy 427 to Kennedy Rd, averaged by length,
-    ≈#fmt(calc.round(H.aadt.used / 1000) * 1000) a day. The sections range from 275,000 at Dixon Rd
-    to 416,500 at Weston Rd–Hwy 400 @mto-traffic-volumes.#if UY.road_basis != "counted" [
+    ≈#fmt(calc.round(H.aadt.used / 1000) * 1000) a day. The sections #cited(<mto-traffic-volumes>)[range from
+      275,000 at Dixon Rd to 416,500 at Weston Rd–Hwy 400].#if UY.road_basis != "counted" [
       For #UY.year: × #fmt(UY.road_vkm_factor, dec: 3), the cordon count's 2016–2022 change in
       expressway auto trips (@usage-year).]
     Gardiner: the City's weekday average for the whole road @toronto-about-gardiner. DVP: the
-    average along its 15 km, from the 2015 count of 110,000 north of Bloor
-    @toronto-83671-road-pricing-2015 and the City's counts of its ramps (@bt-findings)
-    @toronto-traffic-volumes],
+    average along its 15 km, from #cited(<toronto-83671-road-pricing-2015>)[the 2015 count of 110,000
+      north of Bloor] and the City's #cited(<toronto-traffic-volumes>)[counts of its ramps]
+    (@bt-findings)],
 
   [Truck share],
   [#pct(H.truck_share) #g("C")],
   [#pct(G.truck_share) #g("C")],
-  [401: published figures range from ≈5% to ≈10%, depending on what counts as a truck
-    @tac-sureshan-401 @dmg-cordon-2022-trends. Gardiner–DVP: our estimate, lower than the 401’s
+  [401: #cited(<tac-sureshan-401>, <dmg-cordon-2022-trends>)[published figures range from ≈5% to
+      ≈10%, depending on what counts as a truck]. Gardiner–DVP: our estimate, lower than the 401’s
     (plausible range 3–8%)],
 
   [Vehicle-km per year],
@@ -406,10 +414,10 @@ hypothetical rebuild is unknown, so that amount is left unallocated.
   [#fmt(G.trip_km, dec: 1) km #g("C")],
   [Not published. Fitted to the two Toronto expressways whose trips have been measured: the 401
     from Highway 427 to Morningside Avenue (#fmt(RMP.road_trip.cases.h401_1992.trip_km, dec: 1) km
-    on its 35 km, on a 1992 weekday morning @hellinga-1998-401-od) and the DVP (#fmt(
+    on its 35 km, #cited(<hellinga-1998-401-od>)[on a 1992 weekday morning]) and the DVP (#fmt(
       RMP.trip_km,
       dec: 1,
-    ) km, from the City's counts of its ramps @toronto-traffic-volumes) (@bt-findings)],
+    ) km, from the City's #cited(<toronto-traffic-volumes>)[counts of its ramps]) (@bt-findings)],
 
   [Car-occupant passenger-km per year],
   [#fmt(H.car_pkm_B, dec: 2) B #g("C")],
@@ -438,12 +446,13 @@ hypothetical rebuild is unknown, so that amount is left unallocated.
   [#ptrip(G.ry.amort_hist)],
   [401: the bypass (#cad(H.bypass_M) M) plus the 1960s collector–express widening (#cad(
       H.hist_cost_M - H.bypass_M,
-    ) M), from the Department of Highways' figures as reported at the time @globe-1967-11-17-401
-    @globe-1963-05-24-401. Later interchange rebuilds are counted in renewal. Gardiner–DVP: the
-    Gardiner (#cad(G.hist_items.at(0).real_M) M), the DVP (#cad(G.hist_items.at(1).real_M) M), and
-    the section west of the Humber, built by the province as the QEW (≈#cad(
+    ) M), from the Department of Highways' figures
+    #cited(<globe-1967-11-17-401>, <globe-1963-05-24-401>)[as reported at the time]. Later interchange
+    rebuilds are counted in renewal. Gardiner–DVP: #cited(<wiki-gardiner>, <wiki-dvp>)[the Gardiner
+      (#cad(G.hist_items.at(0).real_M) M), the DVP (#cad(G.hist_items.at(1).real_M) M)], and the
+    section west of the Humber, built by the province as the QEW (≈#cad(
       G.hist_items.at(2).real_M,
-    ) M, estimated) @wiki-gardiner @wiki-dvp. Both over 75 years (@norm)],
+    ) M, estimated). Both over 75 years (@norm)],
 
   [Renewal (pavement, bridges, barriers, lighting)],
   [#fmt(H.annual_M.rehab) #g("C")],
@@ -451,20 +460,22 @@ hypothetical rebuild is unknown, so that amount is left unallocated.
   [#fmt(G.annual_M.rehab) #g("A")],
   [#ptrip(G.ry.rehab)],
   [401: ≈\$35 M per km per direction on a 25–30-year cycle, inferred from tenders such as MTO's
-    \$250–500 M contract for ≈9 km of eastbound lanes from Victoria Park to Neilson
-    @mto-tenders-2025-q4 @mto-central-region-2023. Gardiner–DVP: ≈\$189 M a year, from the \$1,888 M
-    for the two roads in the City's 2024–2033 capital plan, most of it rebuilding the elevated
-    Gardiner in stages to 2030. Renewal should fall once that is done @toronto-243004-gas-tax
-    @toronto-news-gardiner-acceleration],
+    #cited(<mto-tenders-2025-q4>, <mto-central-region-2023>)[\$250–500 M contract for ≈9 km of
+      eastbound lanes from Victoria Park to Neilson]. Gardiner–DVP: ≈\$189 M a year, from the
+    #cited(<toronto-243004-gas-tax>, <toronto-news-gardiner-acceleration>)[\$1,888 M for the two
+      roads in the City's 2024–2033 capital plan, most of it rebuilding the elevated Gardiner in
+      stages to 2030]. Renewal should fall once that is done],
 
   [Operations],
   [#fmt(H.annual_M.om) #g("C")],
   [#ptrip(H.ry.om)],
   [#fmt(G.annual_M.om, dec: 1) #g("C")],
   [#ptrip(G.ry.om)],
-  [401: MTO's 2024–25 highway operations and maintenance estimate of ≈\$635 M for ≈40,700 lane-km
-    (#cad(H.om_per_lane_km_k, dec: 1) k per lane-km), doubled for an urban freeway, × ≈#H.lane_km
-    lane-km @mto-estimates-2024-25. Gardiner–DVP: Gardiner maintenance of \$12 M a year (2011) in
+  [401: MTO's 2024–25 highway operations and maintenance estimate of
+    #cited(<mto-estimates-2024-25>)[≈\$635 M for ≈40,700 lane-km (#cad(
+        H.om_per_lane_km_k,
+        dec: 1,
+      ) k per lane-km)], doubled for an urban freeway, × ≈#H.lane_km lane-km. Gardiner–DVP: Gardiner maintenance of \$12 M a year (2011) in
     2026 \$, plus the DVP at the 401’s rate],
 
   [Other: overhead, police, fire and health care],
@@ -534,7 +545,7 @@ As a cross-check, the 401’s construction and renewal come to about #cad(
   (H.annual_M.amort_hist + H.annual_M.rehab) * 1e3 / H.lane_km,
 ) k per lane-km a year, about #fmt(
   (H.annual_M.amort_hist + H.annual_M.rehab) * 1e6 / H.lane_km / D(32e3),
-) times MTO's provincewide average @mto-estimates-2024-25, which is plausible for the busiest and
+) times #cited(<mto-estimates-2024-25>)[MTO's provincewide average], which is plausible for the busiest and
 most structure-heavy stretch of highway in the province.
 
 === Who Pays, and From Which Pool of Money <road-pay>
@@ -558,22 +569,24 @@ per-person figure. Neither fuel tax is earmarked for roads. Both go into general
   [#ptrip(H.tax_ry.car_prov)],
   [#fmt(G.tax_M.car_prov, dec: 1) #g("C")],
   [#ptrip(G.tax_ry.car_prov)],
-  [Into the Ontario CRF. The rate was cut from 14.7¢ in July 2022, and the cut was made permanent in
-    2025 @ontario-budget-2025-ch1b],
+  [Into the Ontario CRF. The rate was cut from 14.7¢ in July 2022, and
+    #cited(<ontario-budget-2025-ch1b>)[the cut was made permanent in 2025]],
   [Federal gasoline excise, 10¢/L],
   [#fmt(H.tax_M.car_fed, dec: 1) #g("C")],
   [#ptrip(H.tax_ry.car_fed)],
   [#fmt(G.tax_M.car_fed, dec: 1) #g("C")],
   [#ptrip(G.tax_ry.car_fed)],
-  [Into the federal Consolidated Revenue Fund. Suspended from April 2026 to January 2027
-    @cra-excise-rates @finance-canada-excise-2026],
+  [Into the federal Consolidated Revenue Fund. #cited(
+      <cra-excise-rates>,
+      <finance-canada-excise-2026>,
+    )[Suspended from April 2026 to January 2027]],
   [Tolls and licence-plate renewal],
   [0 #g("A")],
   [\$0],
   [0 #g("A")],
   [\$0],
-  [No tolls. Ontario rejected the City's 2016 request to toll the Gardiner and the DVP
-    @wiki-gardiner. Plate-renewal fees were abolished for passenger vehicles in 2022],
+  [No tolls. Ontario #cited(<wiki-gardiner>)[rejected the City's 2016 request to toll the Gardiner
+      and the DVP]. Plate-renewal fees were abolished for passenger vehicles in 2022],
   [#tot[Subtotal, car-specific taxes]],
   [#tot[#fmt(H.tax_M.car_prov + H.tax_M.car_fed, dec: 1)]],
   [#tot[#ptrip(H.tax_ry.car_prov + H.tax_ry.car_fed)]],
@@ -587,9 +600,10 @@ per-person figure. Neither fuel tax is earmarked for roads. Both go into general
   [#fmt(G.pay_M.prov) #g("A")],
   [#ptrip(G.pay_ry.prov)],
   [401: all of construction, renewal and operations, and under Other MTO's overhead, the OPP's
-    patrols and public health care, from the Ontario CRF @ontario-budget-2025-ch3. Gardiner–DVP:
-    under the 2023 New Deal, Ontario paid the City \$204.4 M in 2024 for the roads' operating and
-    capital costs @toronto-288630-gardiner-dvp-transfer-2026. It is also counted for half of their
+    patrols and public health care, #cited(<ontario-budget-2025-ch3>)[from the Ontario CRF].
+    Gardiner–DVP: under the 2023 New Deal, Ontario paid the City
+    #cited(<toronto-288630-gardiner-dvp-transfer-2026>)[\$204.4 M in 2024 for the roads' operating
+      and capital costs]. It is also counted for half of their
     original construction (our estimate #g("D")), all of the section west of the Humber, and its
     share of Other],
   [City of Toronto],
@@ -613,8 +627,8 @@ per-person figure. Neither fuel tax is earmarked for roads. Both go into general
   [#ptrip(H.tax_ry.car_carbon)],
   [#fmt(G.tax_M.car_carbon, dec: 1) #g("B")],
   [#ptrip(G.tax_ry.car_carbon)],
-  [About 90% was returned to households as the Canada Carbon Rebate. Set to zero from April 1, 2025
-    @cra-fuel-charge-rates],
+  [About 90% was returned to households as the Canada Carbon Rebate.
+    #cited(<cra-fuel-charge-rates>)[Set to zero from April 1, 2025]],
   [HST on fuel (13%)],
   [#fmt(H.tax_M.car_hst, dec: 1) #g("C")],
   [#ptrip(H.tax_ry.car_hst)],
@@ -623,8 +637,8 @@ per-person figure. Neither fuel tax is earmarked for roads. Both go into general
   [A general sales tax (5% federal GST, 8% Ontario), not car-specific. Businesses recover it],
 )
 
-The Province is due to take over the Gardiner and the DVP from the City in fall 2027
-@toronto-288630-gardiner-dvp-transfer-2026, after which it will pay for them from its general
+The Province is due to #cited(<toronto-288630-gardiner-dvp-transfer-2026>)[take over the Gardiner
+  and the DVP from the City in fall 2027], after which it will pay for them from its general
 revenue, like the 401.
 
 == GTA Transportation Money <gta-data>
@@ -652,13 +666,12 @@ to go to roads (#g("D")).
 - *Provincial highways* #g("A"): #bn(GF.parts.highways_total) a year in 2026 \$, capital from the
   budgets' infrastructure tables @ontario-budgets and operations and maintenance from the Public
   Accounts @ontario-public-accounts. The GTA's share, #pct(GF.parts.hwy_gta_share), is our estimate
-  (#g("D")). MTO's Central Region, which takes in the GTA and more, has 14% of provincial highway
-  lane-km @auditor-general-2022-highways, but the GTA has much of the expansion and the costliest
+  (#g("D")). MTO's Central Region, which takes in the GTA and more, has
+  #cited(<auditor-general-2022-highways>)[14% of provincial highway lane-km], but the GTA has much of the expansion and the costliest
   maintenance, and no public source splits MTO's spending by region.
-- *Federal money passing through the Province* #g("D"): Ontario received #bn(
-    GF.parts.fed_infra_to_ontario,
-  ) a year in 2026 \$ from federal infrastructure programs, across all sectors
-  @ontario-public-accounts. Transit is taken as 70% of this, its share of Ontario's Investing in
+- *Federal money passing through the Province* #g("D"): Ontario received
+  #cited(<ontario-public-accounts>)[#bn(GF.parts.fed_infra_to_ontario) a year in 2026 \$ from
+    federal infrastructure programs, across all sectors]. Transit is taken as 70% of this, its share of Ontario's Investing in
   Canada allocation. After what reached municipalities, #mn(
     GF.parts.fed_via_ontario_to_metrolinx,
   ) is counted as Canada's share of Metrolinx's capital.
@@ -681,9 +694,10 @@ Most numbers graded #g("B"), #g("C") or #g("D") come from an estimating rule (e.
 systemwide cost by vehicle-km, assuming 1.15 people per car, pricing a road per lane-km). Each rule
 is tested by running it on cases where the answer is published and comparing the two. The cases come
 from Toronto and the rest of Canada where possible. Where neither has a published answer, the cases
-come from 2024 data from US transit agencies @ntd-2024 and US highways @fhwa-vm1-2024, German,
-Austrian, and Swiss motorway accounts, and a world sample of cost overruns on 258 projects
-@flyvbjerg-2013-policy-planning.
+come from 2024 data from #cited(<ntd-2024>)[US transit agencies] and #cited(<fhwa-vm1-2024>)[US
+  highways], German, Austrian, and Swiss motorway accounts, and #cited(
+  <flyvbjerg-2013-policy-planning>,
+)[a world sample of cost overruns on 258 projects].
 
 #block(breakable: false, callout([How to Read the Tests], color: luma(70))[
   Each test case gives a ratio of the rule's prediction to the published value. A ratio of 1 is a
@@ -871,8 +885,8 @@ Replacement costs scatter by #miss(tk("repl_sub").sigma) for subways and #miss(
 *Forecasts drift upward.* Toronto's recent rail projects grew #(
   tk("overrun").cases.map(c => c.note.split(" ").at(0)).join(", ")
 ) beyond construction-price inflation between early estimate and later figure. The world sample of
-258 projects shows the same, with rail up #BT.flyvbjerg.rail.at(0)% on average and roads up
-#BT.flyvbjerg.roads.at(0)% @flyvbjerg-2013-policy-planning. For the subway replacement cost, this
+258 projects shows the same, with #cited(<flyvbjerg-2013-policy-planning>)[rail up
+  #BT.flyvbjerg.rail.at(0)% on average and roads up #BT.flyvbjerg.roads.at(0)%]. For the subway replacement cost, this
 and the replacement-cost test pull in opposite directions. The cost is priced at today's estimates
 for the costliest current projects, so it sits above most comparables, at about #fmt(
   tk("repl_sub").bias,
@@ -890,17 +904,16 @@ The first two findings are applied to the figures in this report. The others are
 way the evidence leans.
 
 - *Road trips are shorter than the 407's suggest, and are now set from Toronto's own counts.*
-  Earlier versions of this report took the expressways' trips from the 407's, which average #fmt(
-    BT.xcheck.trip_407,
-    dec: 1,
-  ) km @etr407-2024-results and would drive about #fmt(BT.xcheck.h401_window, dec: 1) km inside the
+  Earlier versions of this report took the expressways' trips from the 407's, which
+  #cited(<etr407-2024-results>)[average #fmt(BT.xcheck.trip_407, dec: 1) km] and would drive about #fmt(BT.xcheck.h401_window, dec: 1) km inside the
   401's 27 km. Two Toronto expressways have had their trips measured from counts of their ramps. The
   City's counts of almost every DVP ramp (#RMP.n_counted counted, #RMP.n_imputed imputed, 2005–2019)
   give #fmt(RMP.trip_km, dec: 1) km on its #RMP.length_km km (80% range #fmt(RMP.p10, dec: 1)–#fmt(
     RMP.p90,
     dec: 1,
   )) @toronto-traffic-volumes. MTO's loop counts on the 401 from Highway 427 to Morningside Avenue
-  gave 9.7–9.9 km on its 35 km, eastbound on a 1992 weekday morning @hellinga-1998-401-od. The 407's
+  gave #cited(<hellinga-1998-401-od>)[9.7–9.9 km on its 35 km], eastbound on a 1992 weekday morning.
+  The 407's
   trips would give #fmt(rcase("dvp").rule_407_km, dec: 1) and #fmt(
     rcase("h401_1992").rule_407_km,
     dec: 1,
@@ -925,19 +938,20 @@ way the evidence leans.
 - *The subway's electricity comes from the City's emissions inventory.* The City's 2023 inventory
   gives the emissions of the electricity that moves TTC subway trains and streetcars as #fmt(
     d.subway_kwh.ttc_rail_t_2023 / 1000,
-  ) kt CO#sub[2]e @toronto-sbei-2023, about #fmt(d.subway_kwh.traction_gwh_2023) GWh at Ontario's
-  2023 grid average of #d.subway_kwh.grid_2023 g/kWh @taf-ontario-emissions-factors-2025. Taking out
-  the streetcars, at the #fmt(d.subway_kwh.streetcar_kwh_km.at(1), dec: 1)–#fmt(
-    d.subway_kwh.streetcar_kwh_km.at(2),
-    dec: 1,
-  ) kWh per car-km of US streetcar and light-rail systems @ntd-2024, and the Scarborough RT leaves
+  ) kt CO#sub[2]e @toronto-sbei-2023, about #fmt(d.subway_kwh.traction_gwh_2023) GWh at
+  #cited(<taf-ontario-emissions-factors-2025>)[Ontario's 2023 grid average of
+    #d.subway_kwh.grid_2023 g/kWh]. Taking out the streetcars, at the #cited(<ntd-2024>)[#fmt(
+      d.subway_kwh.streetcar_kwh_km.at(1),
+      dec: 1,
+    )–#fmt(d.subway_kwh.streetcar_kwh_km.at(2), dec: 1) kWh per car-km of US streetcar and
+    light-rail systems], and the Scarborough RT leaves
   about #fmt(d.subway_kwh.per_car_km, dec: 1) kWh per subway car-km (#fmt(
     d.subway_kwh.range.at(0),
     dec: 1,
-  )–#fmt(d.subway_kwh.range.at(1), dec: 1)). US heavy-rail systems use #fmt(
-    calc.min(..tk("kwh").cases.map(c => c.act)),
-    dec: 1,
-  )–#fmt(calc.max(..tk("kwh").cases.map(c => c.act)), dec: 1) kWh per car-km @ntd-2024, so Toronto's
+  )–#fmt(d.subway_kwh.range.at(1), dec: 1)). US heavy-rail systems use #cited(<ntd-2024>)[#fmt(
+      calc.min(..tk("kwh").cases.map(c => c.act)),
+      dec: 1,
+    )–#fmt(calc.max(..tk("kwh").cases.map(c => c.act)), dec: 1) kWh per car-km], so Toronto's
   subway is at the efficient end. The TTC's own 2022 figure for all of its electricity, 12,500 t
   @ttc-ghg-inventory, is below the City's figure for subway and streetcar traction alone that year,
   so it must use a lower grid factor and is not used.
@@ -951,12 +965,12 @@ way the evidence leans.
     BT.hints.fleet_bias,
     dec: 1,
   ) times its contract values, though the contracts leave out the TTC's own project costs.
-- *Car occupancy has fallen since 2016.* It was 1.08–1.09 on GTHA expressways in 2022, down from
-  1.15–1.16 in 2016 @dmg-cordon-2022-trends. #if UY.road_basis == "counted" [The usage figures are
+- *Car occupancy has fallen since 2016.* It was #cited(<dmg-cordon-2022-trends>)[1.08–1.09 on GTHA
+    expressways in 2022, down from 1.15–1.16 in 2016]. #if UY.road_basis == "counted" [The usage figures are
     pre-pandemic (@usage-year), so 1.15 is kept. At 2022's rate every road figure per trip would be
     about 6% higher.] else [This version, for #UY.year, uses 2022's rate of 1.085 (@usage-year).]
-- *Subway trips are shorter than on US subways.* On single-line US subways the average trip is about
-  #pct(BT.hints.trip_ratio_us) of the line's length @ntd-2024, which would give Line 1 about #fmt(
+- *Subway trips are shorter than on US subways.* On single-line US subways the average trip is
+  #cited(<ntd-2024>)[about #pct(BT.hints.trip_ratio_us) of the line's length], which would give Line 1 about #fmt(
     BT.hints.trip_implied.l1,
   ) km and Line 2 about #fmt(BT.hints.trip_implied.l2) km. Toronto's cordon counts give #fmt(
     L1.trip_km,

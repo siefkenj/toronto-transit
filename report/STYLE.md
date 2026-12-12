@@ -75,8 +75,13 @@ Matching figures (totals vs. per corridor) get matching captions, word for word 
 
 ## Citations and cross-references
 
-- **Cite inline right after the claim**, several keys stacked if needed:
-  "… the maximum capacity of the expressways @ttc-2019-line1-capacity @hcm-7, it is …".
+- **In body text, cite on the words the source backs** with `#cited(<key>, …)[words]`, several keys in
+  one call if needed: "the subway has about #cited(<ttc-2019-line1-capacity>, <hcm-7>)[1.8 times the
+  maximum capacity of the expressways], it carries …". On the web page the words are the link; in the
+  PDF the citation follows them, so end the words where a citation reads naturally (the end of a
+  clause or a noun phrase), and link the number or the claim, not a whole sentence.
+- **Spell the citation out with `@key`** where the source itself must be named: a figure's "Sources:"
+  paragraph (licences and attribution), and text that names the source ("the TTC reports …").
 - Cross-references to report sections in parentheses at the end of the clause: "(@usage-year)",
   "(@road-capacity)", "(@fig-hourly-total)".
 

@@ -149,8 +149,8 @@ pay for each road in full.
     table.header[Lever][Optimal value][Basis][Grade],
     [Subway construction],
     [#cad(O.best.subway_construction_per_km / 1e6) M per km],
-    [Typical cost of mostly tunnelled metros in the cheapest countries, not the single cheapest
-      project, in 2023 international dollars @uoft-transit-costs-canada-2025. Seoul's Shinbundang
+    [#cited(<uoft-transit-costs-canada-2025>)[Typical cost of mostly tunnelled metros in the cheapest
+        countries], not the single cheapest project, in 2023 international dollars. Seoul's Shinbundang
       Line cost INT\$149 M/km, Helsinki's Länsimetro and Istanbul's M5 about INT\$130–150 M/km and
       Milan's automated M5 INT\$108 M/km. Rebuilding Line 1 would cost #cad(O.l1.construction_M) M
       and Line 2 #cad(
@@ -163,8 +163,8 @@ pay for each road in full.
 
     [Subway trains],
     [#cad(O.best.train_per_m / 1e3) k per metre],
-    [About US\$100,000 per metre (2017 PPP) for European and Chinese metro trains
-      @levy-rolling-stock-2024, against about #cad(O.bench.train_per_m.toronto / 1e3) k per metre
+    [#cited(<levy-rolling-stock-2024>)[About US\$100,000 per metre (2017 PPP) for European and
+        Chinese metro trains], against about #cad(O.bench.train_per_m.toronto / 1e3) k per metre
       for Toronto's Line 2 order. Line 2’s 55 trains would cost #cad(O.l2.trains_M) M, not #cad(
         L.trains_cost_M,
       ) M. Line 1’s 76 trains are priced at the same order (@sub-cost), and would cost #cad(
@@ -174,8 +174,8 @@ pay for each road in full.
 
     [Subway operations],
     [#cad(O.best.opex_per_car_km, dec: 2) per car-km],
-    [London \$6.2, Berlin \$6–7, Paris about \$6 per car-km (2024 PPP US\$)
-      @levy-subway-operating-costs-2026, against about #cad(O.bench.opex_per_car_km.line2, dec: 2)
+    [#cited(<levy-subway-operating-costs-2026>)[London \$6.2, Berlin \$6–7, Paris about \$6 per
+        car-km (2024 PPP US\$)], against about #cad(O.bench.opex_per_car_km.line2, dec: 2)
       on Line 2. Same service as today],
     [#g("C")],
 
@@ -187,8 +187,8 @@ pay for each road in full.
 
     [Road construction],
     [#cad(O.best.road_construction_per_lane_km / 1e6, dec: 1) M per lane-km],
-    [FHWA "normal cost" for adding a lane in a major urbanized area (US\$15.4 M per lane-mile, 2014)
-      @sustainablehighways-cost-per-mile, which assumes the land is already owned, as it is for both
+    [#cited(<sustainablehighways-cost-per-mile>)[FHWA "normal cost" for adding a lane in a major
+        urbanized area (US\$15.4 M per lane-mile, 2014)], which assumes the land is already owned, as it is for both
       corridors. Elevated Gardiner lanes are counted twice. The 401 would cost #cad(
         O.h401.construction_M / 1000,
         dec: 1,
@@ -201,15 +201,15 @@ pay for each road in full.
 
     [Road renewal],
     [#cad(O.best.road_renewal_per_lane_km / 1e3) k per lane-km per year],
-    [German federal motorways' "investive maintenance" (€83,826 per km, 2005) per lane, times 1.5
-      for urban roads @eu-road-infrastructure-costs-2008. Renewal is assumed to stay on schedule,
+    [#cited(<eu-road-infrastructure-costs-2008>)[German federal motorways' "investive maintenance"
+        (€83,826 per km, 2005) per lane, times 1.5 for urban roads]. Renewal is assumed to stay on schedule,
       with no catch-up like the Gardiner rebuild],
     [#g("C")],
 
     [Road operations],
     [#cad(O.best.road_om_per_lane_km / 1e3) k per lane-km per year],
-    [German federal motorways' routine maintenance and operation (€39,383 per km, 2005) per lane,
-      times 1.5 for urban roads @eu-road-infrastructure-costs-2008],
+    [#cited(<eu-road-infrastructure-costs-2008>)[German federal motorways' routine maintenance and
+        operation (€39,383 per km, 2005) per lane, times 1.5 for urban roads]],
     [#g("C")],
 
     [Road usage],
@@ -229,9 +229,9 @@ pay for each road in full.
 ]
 
 The low-cost examples are real, but they depend on conditions Toronto does not currently meet.
-Low-cost metro builders have in-house engineering staff, standardized shallow stations,
-design-bid-build contracts with itemized prices, and fast approvals @transitcosts-final-report
-@uoft-transit-costs-canada-2025. The low road upkeep assumes maintenance is never deferred, and
+#cited(<transitcosts-final-report>, <uoft-transit-costs-canada-2025>)[Low-cost metro builders] have
+in-house engineering staff, standardized shallow stations, design-bid-build contracts with itemized
+prices, and fast approvals. The low road upkeep assumes maintenance is never deferred, and
 congestion pricing needs provincial permission that was refused in 2017. Some levers are within
 reach. Line 1 already has automatic train control, Line 2 is getting it, and the 407 shows that
 priced roads flow freely.

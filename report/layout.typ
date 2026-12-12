@@ -50,6 +50,36 @@
 
 #let tot(body) = text(weight: "bold", body)
 
+// ---------- citations on the words they back ----------
+// #cited(<key>, <key2>, supplement: [ch. 12])[6.7 million]: in the PDF, the words and then the citation,
+// "6.7 million (Statistics Canada, 2022 [95])"; on the web page, the words themselves are the link to the first work's
+// entry in the reference list, and the rest of the works (and the supplement) are in a hidden span after it, which
+// the page's pop-up reads (site/main.ts). Where a citation must be spelled out (a figure's "Sources:"), use @key.
+// The web page takes Typst's own citation of the first work, so the reference list and its back-links still work,
+// and puts the words in its link in place of "Author" (form "author" has no parentheses around the link).
+#let cited(..args, body) = context {
+  let keys = args.pos()
+  let supplement = args.named().at("supplement", default: none)
+  if target() == "html" {
+    html.elem("span", attrs: (class: "cited"), {
+      {
+        show link: it => if it.body == body { it } else { link(it.dest, body) }
+        cite(keys.first(), form: "author")
+      }
+      if keys.len() > 1 or supplement != none {
+        html.elem("span", attrs: (hidden: ""), {
+          if supplement != none { html.elem("span", attrs: (class: "cited-supplement"), supplement) }
+          for k in keys.slice(1) { cite(k) }
+        })
+      }
+    })
+  } else {
+    [#body ]
+    cite(keys.first(), supplement: supplement)
+    for k in keys.slice(1) { cite(k) }
+  }
+}
+
 
 
 // ---------- "optimal conditions" (fantasy) styling ----------
@@ -250,10 +280,11 @@
           outline(title: none, depth: 2)
         })
         // On a phone the contents start closed (main.ts keeps them in step with the width). Done here, right after
-        // them, so they are closed before the page is first drawn.
+        // them, so they are closed before the page is first drawn. Double quotes only: the text's show rule turns
+        // ' into ’, which would break the script.
         html.elem(
           "script",
-          "if (matchMedia('(max-width: 69.99rem)').matches) document.currentScript.previousElementSibling.open = false;",
+          "if (matchMedia(\"(max-width: 69.99rem)\").matches) document.currentScript.previousElementSibling.open = false;",
         )
         html.elem("main", attrs: (id: "top"), {
           // footnotes (see "footnotes on the web page" above): each section's notes before the next one's heading

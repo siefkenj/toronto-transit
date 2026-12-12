@@ -8,7 +8,11 @@
 = Usage <usage>
 
 Transit usage is benchmarked against #UY.year#if UY.year == 2024 [, the same year as the costs], using the TTC's subway
-ridership in that year and #road-basis (@usage-year), and a _rider-year_ is defined as #RY
+ridership in that year and #road-basis#if UY.road_basis != "counted" [#footnote[A _cordon count_
+    tallies the vehicles and the people in them, on roads, subways, and commuter rail, crossing
+    imaginary lines drawn along municipal boundaries and features such as rivers and highways. The
+    counts are taken every few years over 12–13 hours of a working weekday @dmg-cordon-2022-trends.]]
+(@usage-year), and a _rider-year_ is defined as #RY
 one-way trips (commuting twice a day for #WD workdays).
 
 == Subways vs. Expressways <usage-agg>
@@ -55,26 +59,39 @@ one-way trips (commuting twice a day for #WD workdays).
       ),
     )
 
-    While the subway has about #fmt(
-      (HR.l1.capacity_both + HR.l2.capacity_both) / (HR.h401.capacity_both + HR.g427.capacity_both),
-      dec: 1,
-    ) times the maximum capacity of the expressways @ttc-2019-line1-capacity
-    @ttc-service-summary-2016 @ttc-line2-modernization-2024 @hcm-7, it carries about half of its riders
-    during rush hour, while the expressways stay busy all day and so carry more trips overall
-    (@fig-hourly-total). There is little room to increase the maximum capacity of the expressways
-    @globalnews-401-bottleneck-2025, with ramps and merging slowdowns due to changing numbers of
-    lanes limiting capacity @hcm-7 (@road-capacity). Subway capacity can be increased by advanced
-    signalling and additional trains to serve higher frequencies @wiki-line1 @ttc-line2-atc-contract
-    @ttc-2024-budget-capital-plan. Plans are in the works to increase Line 2's capacity from about
-    #fmt(L.capacity) to about 33,000 people an hour in each direction @ttc-line2-modernization-2024,
-    once new trains arrive in 2030 @cbc-line2-trains and its new signalling is finished in 2037
-    @ttc-line2-atc-contract.
+    While the subway has about #cited(
+      <ttc-2019-line1-capacity>,
+      <ttc-service-summary-2016>,
+      <ttc-line2-modernization-2024>,
+      <hcm-7>,
+    )[#fmt(
+        (HR.l1.capacity_both + HR.l2.capacity_both) / (HR.h401.capacity_both + HR.g427.capacity_both),
+        dec: 1,
+      ) times the maximum capacity of the expressways], it carries about half of its riders during rush
+    hour, while the expressways stay busy all day and so carry more trips overall (@fig-hourly-total).
+    There is #cited(<globalnews-401-bottleneck-2025>)[little room to increase the maximum capacity of
+      the expressways], with #cited(<hcm-7>)[ramps and merging slowdowns] due to changing numbers of lanes
+    limiting capacity (@road-capacity). Subway capacity can be increased by #cited(
+      <wiki-line1>,
+      <ttc-line2-atc-contract>,
+      <ttc-2024-budget-capital-plan>,
+    )[advanced signalling and additional trains] to serve higher frequencies. Plans are in the works to
+    increase Line 2's capacity from about #fmt(L.capacity) to
+    #cited(<ttc-line2-modernization-2024>)[about 33,000 people an hour] in each direction, once
+    #cited(<cbc-line2-trains>)[new trains arrive in 2030] and its
+    #cited(<ttc-line2-atc-contract>)[new signalling is finished in 2037].
 
-    The subway uses far less land and emits far less. In all, it uses around #fmt(
-      calc.round(sub-land / exp-land * 10) * 10,
-    )% of the expressways' land @toronto-property-boundaries @toronto-centreline @osm and produces
-    around #fmt(sub-co2 / exp-co2 * 100)% of their greenhouse gas emissions @ttc-ghg-inventory
-    @taf-ontario-emissions-factors-2025 @mto-cvs-traffic-counts @tag-data-book-2026. Since an
+    The subway uses far less land and emits far less. In all, it uses #cited(
+      <toronto-property-boundaries>,
+      <toronto-centreline>,
+      <osm>,
+    )[around #fmt(calc.round(sub-land / exp-land * 10) * 10)% of the expressways' land] and produces
+    #cited(
+      <ttc-ghg-inventory>,
+      <taf-ontario-emissions-factors-2025>,
+      <mto-cvs-traffic-counts>,
+      <tag-data-book-2026>,
+    )[around #fmt(sub-co2 / exp-co2 * 100)% of their greenhouse gas emissions]. Since an
     expressway trip is longer, the gap per passenger-km is smaller, at around #fmt(
       calc.round(
         (sub-land / sub-pkm)

@@ -122,6 +122,62 @@ section[role="doc-bibliography"] .prefix a {
   text-decoration: none;
 }
 
+/* ---------- citations: words that carry a citation (`cited` in report/layout.typ) are underlined dotted, apart from
+   links that go somewhere in the report; a citation's works show in a pop-up (main.ts) ---------- */
+.cited > a {
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+.cited > a:hover,
+.cited > a:focus-visible {
+  text-decoration-style: solid;
+}
+.cite-pop {
+  position: absolute;
+  z-index: 20;
+  width: max-content;
+  max-width: min(30rem, calc(100vw - 16px));
+  max-height: min(22rem, 60vh);
+  overflow-y: auto;
+  padding: 0.55rem 0.75rem;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.14);
+  font-size: 0.86rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.cite-pop[hidden] {
+  display: none;
+}
+.cite-pop-entry {
+  padding-left: 2.2em;
+  text-indent: -2.2em;
+}
+.cite-pop-entry + .cite-pop-entry {
+  margin-top: 0.45em;
+}
+.cite-pop-entry .prefix {
+  display: inline-block;
+  min-width: 2.2em;
+  text-indent: 0;
+}
+.cite-pop-entry .prefix a {
+  color: var(--muted);
+}
+.cite-pop-supplement {
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.92em;
+}
+@media print {
+  .cite-pop {
+    display: none;
+  }
+}
+
 /* ---------- tables: scroll sideways on a phone (main.ts wraps each in .table-scroll) ---------- */
 .table-scroll {
   overflow-x: auto;

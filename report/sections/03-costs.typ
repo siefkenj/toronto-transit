@@ -24,9 +24,7 @@
 
       Parking fees include Green P and private lots. The cost of buying and insuring a car is shown
       as a separate category, but left out of the totals---many people own a car for reasons other
-      than their daily commute. Fuel taxes, and what the City makes on Green P parking beyond the
-      cost of its spaces, go into general revenue rather than back into the expressways, so they are
-      also shown separately and left out of the totals.
+      than their daily commute.
   / #text(fill: c-tax)[Indirect cost (taxes)]: Taxes you paid that the government contributes
     towards your trip.
     - Construction
@@ -142,8 +140,7 @@
     ),
     caption: [A breakdown of costs for one trip by expressway, per car occupant. Fuel, maintenance,
       and parking fees are combined with indirect costs and outside money to give the total cost of
-      a trip. The full cost of owning a car, and the fuel taxes and Green P surplus that go to
-      general revenue, are left out of the totals. A breakdown of how that money is spent is shown
+      a trip. The full cost of owning a car is left out of the totals. A breakdown of how that money is spent is shown
       at the bottom of each graphic.
 
       Sources: the Ministry of Transportation's estimates and tenders @mto-estimates-2024-25
@@ -171,9 +168,6 @@
   Drivers pay for about half of an expressway trip themselves, and outside money a little over a
   third (@fig-trip-funding-road), with taxes contributing #pct(EXP.tax / EXP.allin). Outside money
   includes the parking space at the destination, which employers, landlords, and shops pay for.
-  Drivers also pay #ptrip(EXP.gen-rev) a trip in fuel taxes and in Green P fees beyond what the
-  City's spaces cost, but that money goes into general revenue, not the expressways, so it does not
-  reduce what taxes pay for them.
 
   The road budget is a small share of the all-in cost, but differs substantially between the two
   expressways, from #ptrip(FH.budget) per trip on the 401 to #ptrip(FG.budget) on the Gardiner–DVP.

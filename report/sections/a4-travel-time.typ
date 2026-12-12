@@ -211,12 +211,12 @@
 
 *Where these numbers come from.* The road speeds are pre-pandemic (2016) measurements, the latest
   available, and the same for every usage year.
-- *Lines 1 and 2* #g("A"): The TTC's scheduled weekday speeds and train intervals for
-  October–November 2024 @ttc-service-summary-2024-10-06, with round trips of 76.78 km (Line 1) and
+- *Lines 1 and 2* #g("A"): #cited(<ttc-service-summary-2024-10-06>)[The TTC's scheduled weekday speeds
+    and train intervals for October–November 2024], with round trips of 76.78 km (Line 1) and
   52.46 km (Line 2). Waiting time is half the interval between trains. Real trips are slower when
   there are delays, but the TTC does not publish actual average speeds by line.
-- *401* #g("B"): MTO's 2016 average weekday car speeds by hour, from the GPS traces of a
-  traveller-information app @mto-car-speeds-2016, for Highway 427 to Kennedy Road with express and
+- *401* #g("B"): #cited(<mto-car-speeds-2016>)[MTO's 2016 average weekday car speeds by hour, from the
+    GPS traces of a traveller-information app], for Highway 427 to Kennedy Road with express and
   collector lanes combined (@road-capacity). The 401 has no single inbound direction, so its peak
   direction is taken as the slower of its two commutes, westbound in the a.m. peak and eastbound // REVIEW on re-run: the slower 401 commute is westbound then eastbound (TM.h401_commute == "wb_eb").
   back in the p.m., matching the Gardiner–DVP's inbound-then-outbound commuter. Midday and late
@@ -227,8 +227,8 @@
   eastbound a.m.-peak trip from Highway 427 to Highway 404, the most congested part, at 56 km/h in
   2016 and 47 km/h in 2024, with MTO modelling projecting 26 km/h by 2051
   @globalnews-401-bottleneck-2025.
-- *Gardiner–DVP* #g("A"): The City's 2016 median weekday Bluetooth travel times
-  @toronto-bluetooth-2016, for Islington Avenue to Don Roadway on the Gardiner and Don Roadway to
+- *Gardiner–DVP* #g("A"): #cited(<toronto-bluetooth-2016>)[The City's 2016 median weekday Bluetooth
+    travel times], for Islington Avenue to Don Roadway on the Gardiner and Don Roadway to
   York Mills Road on the DVP. Trips are inbound in the a.m. peak (Gardiner eastbound, DVP
   southbound), outbound in the p.m. peak and in both directions otherwise. The two roads are
   combined by length (18 and 15 km). For comparison, Geotab's 2024 data for Highway 427 to Cherry

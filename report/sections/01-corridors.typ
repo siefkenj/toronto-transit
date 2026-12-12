@@ -34,8 +34,8 @@
 ) <fig-map>
 
 Toronto is Canada's largest city, home to #fmt(GP.toronto / 1e6, dec: 1) million people in 2021, at
-the centre of a Greater Toronto Area (GTA) of #fmt(GP.gta / 1e6, dec: 1) million
-@statcan-census-2021. The main subways, Toronto Transit Commission's (TTC) Line 1 and Line 2, and
+the centre of a Greater Toronto Area (GTA) of #cited(<statcan-census-2021>)[#fmt(GP.gta / 1e6, dec: 1)
+  million]. The main subways, Toronto Transit Commission's (TTC) Line 1 and Line 2, and
 expressways, Highway 401 and the Gardiner--Don Valley Parkway, are shown in @fig-map.
 
 This report compares ridership and costs-per-trip of the TTC's Line 1 and Line 2 with ridership and

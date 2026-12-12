@@ -57,9 +57,8 @@
 + *The Gardiner–DVP costs the public about #fmt(calc.round(G.ry.total_hist / H.ry.total_hist)) times
   as much per trip as the 401* (#cad(G.per_trip_hist, dec: 2) a trip), mainly because the City is
   rebuilding the 60-year-old elevated Gardiner at about #cad(G.annual_M.rehab) M a year. The City's
-  own 2015 study found that a toll of about 10¢/km (about #fmt(
-    G.toll_break_even_per_km_2024 * 100,
-  )¢ today) would have paid for both roads in full @toronto-83671-road-pricing-2015. That is about
+  own #cited(<toronto-83671-road-pricing-2015>)[2015 study] found that a toll of about 10¢/km (about
+  #fmt(G.toll_break_even_per_km_2024 * 100)¢ today) would have paid for both roads in full. That is about
   #ptrip(G.toll_break_even_ry) per trip, against #ptrip(G.tax_ry.car_prov + G.tax_ry.car_fed) in
   fuel taxes. Ontario refused to allow tolls and is now taking the roads over.
 + *Under optimal conditions, a subway trip could cost about half as much, but a trip by car would

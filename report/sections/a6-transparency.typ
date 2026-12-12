@@ -97,8 +97,8 @@ How much of each corridor's total cost rests on published data differs widely be
   [#g("D")],
   [#g("D")],
   [Budgets are published for comparable subway projects. MTO publishes no unit costs and has not
-    released a cost for Highway 413, which is estimated elsewhere at \$6–10 B or more
-    @eunomia-freight-escape-2023. No rebuild estimate exists for the Gardiner–DVP as a whole],
+    released a cost for Highway 413, which is estimated elsewhere at
+    #cited(<eunomia-freight-escape-2023>)[\$6–10 B or more]. No rebuild estimate exists for the Gardiner–DVP as a whole],
 
   [Renewal],
   [#g("C")],

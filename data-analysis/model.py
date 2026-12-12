@@ -1030,8 +1030,8 @@ out["parking"] = {"space_year": SPACE_YEAR, "space_build": SPACE_BUILD, "life_ye
 # subway), and the fees at City-run (Green P) parking up to what those spaces cost. What is left of the public
 # spending is paid by taxpayers. Drivers' fuel taxes go into Ontario's and Ottawa's general revenue (Ontario's
 # dedicated share and Ottawa's gas-tax transfer to the City go to transit, not roads), and Green P's surplus over
-# its spaces' cost into the City's: paid by these drivers, but not spent on their corridor, so not in the totals
-# (general_revenue). Roads: car occupants only (trucks' share of the road and their diesel taxes are left out).
+# its spaces' cost into the City's: paid by these drivers, but not spent on their corridor, so not in the totals.
+# Roads: car occupants only (trucks' share of the road and their diesel taxes are left out).
 FUND = {}
 for key in ("l1", "l2", "h401", "gdvp"):
     X = out[key]
@@ -1039,12 +1039,11 @@ for key in ("l1", "l2", "h401", "gdvp"):
     if key in LINES:
         fares = X["pay_ry"]["riders"]  # incl. Line 1's 1950s construction, paid from TTC fares
         ads = X["pay_detail_ry"]["op_ancillary"]
-        fuel, vehicle = 0.0, 0.0
+        vehicle = 0.0
         park_fees_pub, park_cost_pub = P_["by_ry"]["driver"], P_["ry"]
         park_fees_priv, park_free = 0.0, 0.0
     else:
         fares, ads = 0.0, 0.0
-        fuel = X["tax_ry"]["car_prov"] + X["tax_ry"]["car_fed"]
         vehicle = X["private_ry"]["marginal"]
         park_fees_pub, park_cost_pub = P_["fees_city_ry"], P_["city_cost_ry"]
         park_fees_priv, park_free = P_["fees_private_ry"], P_["by_ry"]["bundled"]
@@ -1054,12 +1053,10 @@ for key in ("l1", "l2", "h401", "gdvp"):
     taxpayers = corridor + park_cost_pub - via_pub
     F_ = {
         # who pays → how
-        "taxpayers": taxpayers, "fares": fares, "park_fees_pub": park_fees_pub, "fuel_taxes": fuel, "ads_rents": ads,
+        "taxpayers": taxpayers, "fares": fares, "park_fees_pub": park_fees_pub, "ads_rents": ads,
         "running": vehicle, "park_fees_priv": park_fees_priv, "park_free": park_free,
         # what it buys, and from which pool
         "corridor": corridor, "park_from_pub": park_cost_pub, "park_direct": park_fees_priv + park_free, "vehicle": vehicle,
-        # paid by these travellers but not spent on their corridor: fuel taxes and Green P's surplus (not in the totals)
-        "general_revenue": fuel + park_fees_pub - fee_park,
     }
     F_["pub_funds"] = corridor + park_cost_pub
     F_["direct"] = vehicle + park_fees_priv + park_free
