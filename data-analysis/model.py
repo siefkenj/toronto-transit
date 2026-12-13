@@ -189,7 +189,7 @@ L2_TRAINS_COST = 3 * 758e6  # cbc-line2-trains: $758M each from Ottawa, Ontario 
 LINES = {
     "l2": dict(
         name="Line 2", length_km=26.2, stations=31,
-        trip_km=None,  # fitted to the 2016 cordon counts (subway_trips.py)
+        trip_km=None,  # estimated from the 2016 counts of riders crossing into downtown (subway_trips.py)
         opex_share=0.37,  # of subway opex: route-km 26.2/70.1 = 37.4%; boardings 38.2%
         segments=[
             # ttc-1966-annual-report: $200M for the 10-mile Bloor-Danforth-University project;
@@ -218,7 +218,7 @@ LINES = {
     ),
     "l1": dict(
         name="Line 1", length_km=38.4, stations=38,
-        trip_km=None,  # fitted to the 2016 cordon counts (subway_trips.py)
+        trip_km=None,  # estimated from the 2016 counts of riders crossing into downtown (subway_trips.py)
         opex_share=0.56,  # of subway opex: route-km 38.4/70.1 = 54.8%; boardings 58.3%
         segments=[
             # wiki-line1 / Canadian Encyclopedia: final cost $67M; financed from TTC revenue (1946 referendum)
@@ -255,8 +255,8 @@ LINES = {
         grades={"amort": "A", "trains": "B", "atc": "A"},
     ),
 }
-# Each line's average trip: fitted so a model of trips between its stations puts as many riders across the Central Area
-# cordon as the TTC counted there in 2016 (subway_trips.py).
+# Each line's average trip: estimated on 2016's stations and station usage, so that as many riders cross into downtown
+# as were counted there in 2016, and carried to today's stations (subway_trips.py).
 _ST = read_output("subway_trips")
 for _k, _P in LINES.items():
     assert abs(_ST["length_km"][_k] - _P["length_km"]) < 1e-9, _k
@@ -540,9 +540,12 @@ def _bt_speeds(route):
     return [r["km"] / (b["p50"] / 60) for b in r["by_bin"]]
 
 # The 401's traffic: MTO's AADT on each of its sections from Hwy 427 to Kennedy Rd (flow401.py's corridor), weighted
-# by length (sources/road-volumes/mto-traffic-volumes-1988-2024.csv), in 2016, the last year counted before the
-# pandemic (MTO's figures for 2017-2019 are its trend estimates, about 3% higher). The sections vary from 275,000
-# (Dixon Rd) to 416,500 (Weston Rd - Hwy 400), the busiest.
+# by length (sources/road-volumes/mto-traffic-volumes-1988-2024.csv), in 2016. None of the 16 figures is a count of
+# that year: MTO marks each one as carried forward from earlier counts along its trend (Count Code 1 or 2; the last
+# real counts on these sections, Count Code 4, were taken in 2008-2010), and its figures for 2017-2024 are carried
+# forward the same way (about 3% higher by 2019 and 5% by 2024). 2016 is kept as the base year of the other 2016
+# measurements (speeds, occupancy, the counts into downtown); backtest.py tests how far MTO's carried-forward figures
+# were from its next real counts. The sections vary from 275,000 (Dixon Rd) to 416,500 (Weston Rd - Hwy 400), the busiest.
 H401_SECTIONS = ("47667", "47663", "47661", "47660", "47656", "47654", "47652", "47650", "47647", "47643", "47642",
                  "47640", "47635", "47633", "47631", "47629")  # Dixon Rd ... Kennedy Rd (each runs west from it)
 def _mto_401(year="2016"):
@@ -679,11 +682,22 @@ ROADS = {
 # Prices are each item's own 2026 price where a series exists (fuel, insurance, CAA's current figures), not 2024
 # prices raised by the CPI. Internally the model works in 2024 $ and multiplies every money figure by F on output,
 # so a 2026 price enters here divided by F.
-#  - Maintenance (oil, tires, brakes, repairs) and depreciation: CAA Driving Costs Calculator, Ontario results for four
-#    of Canada's best-selling cars (2025 Corolla, Civic, RAV4, CR-V), at CAA's default 12,500 km a year; the middle of
-#    each range, averaged over the four (sources/cars/caa-ontario-*.html). The calculator works by province, so there
-#    is no GTA figure. Its prices are current (late 2026), converted to 2024 $ with the CPI. CAA does not state the
-#    period its depreciation is spread over; it is the yearly loss of value at that mileage.
+#  - Maintenance, repairs and tires: AAA's Your Driving Costs 2025 (sources/cars/aaa-your-driving-costs-2025.pdf and
+#    its fact sheet), the small sedan and compact SUV categories (the classes of the four cars below), 10.23 and 11.64
+#    US cents a mile: "retail parts & labor for routine maintenance specified by the vehicle manufacturer, a
+#    comprehensive extended warranty, repairs to wear-and-tear items that require service during 5 years of operation
+#    & one set of replacement tires", averaged over five years and 75,000 miles. Converted at purchasing-power parity
+#    (USD_PPP) and from 2025 to 2024 $ with the CPI. CAA's Ontario calculator, used before, gives $175-$548 a year for
+#    the same cars when new (2.7 cents a km at the middle), a third of AAA's figure: it is routine maintenance alone,
+#    without tires or repairs. It is given beside the figure used (CAR["maintenance_caa_per_km"]) and is not in the
+#    range. AAA's figure is a US one, covers only a car's first five years too, and includes the
+#    price of an extended warranty. car_maintenance.py checks it against what Ontario households spend on
+#    maintenance, repairs, tires and parts for cars of every age (Statistics Canada), which comes to about the same.
+#  - Depreciation: CAA Driving Costs Calculator, Ontario results for four of Canada's best-selling cars (2025 Corolla,
+#    Civic, RAV4, CR-V), at CAA's default 12,500 km a year; the middle of each range, averaged over the four
+#    (sources/cars/caa-ontario-*.html). The calculator works by province, so there is no GTA figure. Its prices are
+#    current (late 2026), converted to 2024 $ with the CPI. CAA does not state the period its depreciation is spread
+#    over; it is the yearly loss of value at that mileage.
 #  - Insurance: FSRA, average annual private passenger premium in the Greater Toronto Area over the 12 months to
 #    June 2026, $2,868 (sources/cars/fsra-your-average-premium.txt; copied from the page in a browser, as fsrao.ca
 #    refuses automated downloads): the item's own 2026 price, like fuel (the 12 months to October 2024 were $2,638).
@@ -709,10 +723,16 @@ FUEL_2024, _ = toronto_pretax(2024)
 FUEL_2026, FUEL_2026_MONTHS = toronto_pretax(DOLLAR_YEAR)
 # FSRA, GTA average premium (sources/cars/fsra-your-average-premium.txt): 12 months to October 2024 and to June 2026
 INSURANCE_2024, INSURANCE_2026 = 2638.0, 2868.0
+USD_PPP = 1.22  # C$ per US$ at purchasing-power parity (OECD-type PPP, ASSUMPTION, grade C)
+AAA_MAINTENANCE_2025 = {"small_sedan": 10.23, "compact_suv": 11.64}  # US cents a mile: maintenance, repairs and tires
+MAINTENANCE_AAA = (sum(AAA_MAINTENANCE_2025.values()) / len(AAA_MAINTENANCE_2025) / 100 / 1.609344 * USD_PPP
+                   * CPI[2024] / CPI[2025])
+MAINTENANCE_CAA = sum(c["maintenance"] for c in CAA_CARS.values()) / len(CAA_CARS) / F / CAR_KM_YEAR
 CAR = {
     "fuel_price_pretax": FUEL_2026 / F,
     "fuel_per_km": GAS_L_PER_KM * FUEL_2026 / F,
-    "maintenance_per_km": sum(c["maintenance"] for c in CAA_CARS.values()) / len(CAA_CARS) / F / CAR_KM_YEAR,
+    "maintenance_per_km": MAINTENANCE_AAA,
+    "maintenance_caa_per_km": MAINTENANCE_CAA,  # new cars' routine maintenance only (given for comparison)
     "depreciation_year": sum(c["depreciation"] for c in CAA_CARS.values()) / len(CAA_CARS) / F,
     "insurance_year": INSURANCE_2026 / F,
     "km_year": CAR_KM_YEAR,
@@ -877,7 +897,8 @@ for key, P in ROADS.items():
 h = out["h401"]
 g = out["gdvp"]
 h["bypass_M"] = h["hist_items"][0]["real_M"]
-h["aadt"] = {"used": H401_AADT, "year": 2016, "mto_km": H401_MTO_KM, "aadt_2019": H401_AADT_2019}
+h["aadt"] = {"used": H401_AADT, "year": 2016, "mto_km": H401_MTO_KM, "aadt_2019": H401_AADT_2019,
+             "aadt_2024": _mto_401("2024")[0], "last_counted": [2008, 2010]}
 g["weekday"] = {"gardiner": GARDINER_WEEKDAY, "dvp": DVP_WEEKDAY}
 for key in ROADS:
     out[key]["route_km"] = sum(out[key]["segments_km"].values())
@@ -889,17 +910,20 @@ for key in ("l1", "l2", "h401", "gdvp"):
 
 out["grades_M"] = {
     "l1": out["l1"]["grades_M"], "l2": out["l2"]["grades_M"],
-    # "other": health care and fire partly estimated (C), police (scaled from the 407) and overhead estimated (D)
+    # "other": fire partly estimated (C); police (scaled from the 407), overhead, and health care (Ontario's totals
+    # scaled to these roads' less severe collisions by an assumption, collisions.py) estimated (D)
     # 401: the bypass and the widening's sections as reported (B); the widening's two ends estimated (D)
     "h401": {"A": 0, "B": h["annual_M"]["amort_hist"] - h["hist_items"][-1]["real_M"] / ROADS["h401"]["life"],
-             "C": (h["annual_M"]["rehab"] + h["annual_M"]["om"] + h["other_M"]["health"] + h["other_M"]["fire"]),
-             "D": h["hist_items"][-1]["real_M"] / ROADS["h401"]["life"] + h["other_M"]["police"] + h["other_M"]["overhead"]},
+             "C": (h["annual_M"]["rehab"] + h["annual_M"]["om"] + h["other_M"]["fire"]),
+             "D": (h["hist_items"][-1]["real_M"] / ROADS["h401"]["life"] + h["other_M"]["police"] + h["other_M"]["overhead"]
+                   + h["other_M"]["health"])},
     # Gardiner-DVP: renewal from the City's published capital plan (A); O&M partly estimated (C);
     # construction costs published but funding split and lane-km assumed (B)
     # (the section west of the Humber, built as the QEW, is our estimate: D)
     "gdvp": {"A": g["annual_M"]["rehab"], "B": g["annual_M"]["amort_hist"] - g["hist_items"][2]["real_M"] / ROADS["gdvp"]["life"],
-             "C": g["annual_M"]["om"] + g["other_M"]["health"] + g["other_M"]["fire"],
-             "D": g["hist_items"][2]["real_M"] / ROADS["gdvp"]["life"] + g["other_M"]["police"] + g["other_M"]["overhead"]},
+             "C": g["annual_M"]["om"] + g["other_M"]["fire"],
+             "D": (g["hist_items"][2]["real_M"] / ROADS["gdvp"]["life"] + g["other_M"]["police"] + g["other_M"]["overhead"]
+                   + g["other_M"]["health"])},
 }
 out["grid_g_per_kwh"] = grid_g_per_kwh
 out["subway_kwh"] = {"per_car_km": SUBWAY_KWH_CAR_KM, "range": SUBWAY_KWH_RANGE, "stations": STATIONS,
@@ -959,8 +983,9 @@ PARK_PAID = {"suburban_surface": 0.05, "urban_surface": 0.10, "urban_structure":
 # the road space under the meters, so the full resource cost adds land at the VTPI urban rate (≈C$950-4,400 a year
 # per space from suburban to downtown; C$1,500 assumed for Green P's mix, grade D). Property tax is a payment to the
 # City, not a resource cost, so it is left out of the resource cost and counted as City income on the cash basis.
-TPA = {"spaces": 61_000, "revenue": 157.7e6, "costs": 144.3e6 - 17.1e6, "property_tax": 21.2e6,
-       "dividend": 32.807e6, "land_per_space": 1_500}
+_y25 = CPI[2024] / CPI[2025]  # Green P's figures are 2025's: to 2024 $, like every other input
+TPA = {"spaces": 61_000, "revenue": 157.7e6 * _y25, "costs": (144.3e6 - 17.1e6) * _y25, "property_tax": 21.2e6 * _y25,
+       "dividend": 32.807e6 * _y25, "land_per_space": 1_500}
 TPA["fee_per_space"] = TPA["revenue"] / TPA["spaces"]
 TPA["resource_per_space"] = (TPA["costs"] - TPA["property_tax"]) / TPA["spaces"]  # without land, like every other cost
 TPA["net_resource_per_space"] = TPA["resource_per_space"] - TPA["fee_per_space"]  # negative: fees exceed the cost
@@ -1204,8 +1229,8 @@ g["sens"] = {
 
 # ---------------------------------------------------------------- "optimal conditions" scenario
 # A thought experiment: rebuild and run each corridor at the cheapest well-documented costs.
-# Currency: PPP conversions use ~C$1.22 per US$/INT$ (OECD-type PPP, ASSUMPTION, grade C).
-PPP = 1.22
+# Currency: PPP conversions use ~C$1.22 per US$/INT$ (USD_PPP, above).
+PPP = USD_PPP
 BEST = {
     # uoft-transit-costs-canada-2025 (2023 INT$): Seoul Shinbundang 149, Helsinki/Istanbul ~130-150, Milan M5 108 M/km
     "subway_construction_per_km": 150e6 * PPP * CPI[2024] / CPI[2023],

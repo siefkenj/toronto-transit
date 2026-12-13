@@ -146,7 +146,7 @@
       Sources: the Ministry of Transportation's estimates and tenders @mto-estimates-2024-25
       @mto-central-region-2023 @mto-tenders-2025-q4 and the Ontario budget @ontario-budget-2025-ch3;
       the City of Toronto (Gardiner–DVP) @toronto-243004-gas-tax
-      @toronto-news-gardiner-acceleration; car running costs and insurance @caa-driving-costs-2025
+      @toronto-news-gardiner-acceleration; car running costs and insurance @aaa-driving-costs-2025 @caa-driving-costs-2025
       @fsra-average-premium and fuel prices and taxes @ontario-fuel-prices @ontario-budget-2025-ch1b
       @cra-excise-rates; parking @tpa-2025-annual-report @toronto-2026-budget-tpa
       @vtpi-tca-parking-costs @altus-cost-guide @colliers-parking-2012; policing, fire, and injury
@@ -163,11 +163,14 @@
   #H.occupancy people per car and a trip length of #fmt(exp-trip-km, dec: 1) km. The cost of buying
   and insuring a car would add another #cad(EXP.own / RY, dec: 2) a trip.
 
-  // REVIEW on re-run: "about half" and "a little over a third" (EXP.direct and EXP.ext over EXP.allin; 48% and 38% as
+  // REVIEW on re-run: "about half" and "a little over a third" (EXP.direct and EXP.ext over EXP.allin; 53% and 34% as
   // of this writing).
   Drivers pay for about half of an expressway trip themselves, and outside money a little over a
   third (@fig-trip-funding-road), with taxes contributing #pct(EXP.tax / EXP.allin). Outside money
   includes the parking space at the destination, which employers, landlords, and shops pay for.
+  Parking at the destination is the largest part of an expressway trip, about #pct(
+    EXP.park / EXP.allin,
+  ) of its all-in cost, and the least certain (@parking).
 
   The road budget is a small share of the all-in cost, but differs substantially between the two
   expressways, from #ptrip(FH.budget) per trip on the 401 to #ptrip(FG.budget) on the Gardiner–DVP.
@@ -197,7 +200,7 @@
           tenders @mto-estimates-2024-25 @mto-central-region-2023 @mto-tenders-2025-q4 and the
           Ontario budget @ontario-budget-2025-ch3; the City of Toronto (Gardiner–DVP)
           @toronto-243004-gas-tax @toronto-news-gardiner-acceleration; car running costs and
-          insurance @caa-driving-costs-2025 @fsra-average-premium and fuel prices and taxes
+          insurance @aaa-driving-costs-2025 @caa-driving-costs-2025 @fsra-average-premium and fuel prices and taxes
           @ontario-fuel-prices @ontario-budget-2025-ch1b @cra-excise-rates; parking
           @tpa-2025-annual-report @toronto-2026-budget-tpa @vtpi-tca-parking-costs @altus-cost-guide
           @colliers-parking-2012; policing, fire, and injury costs
@@ -218,8 +221,8 @@
         ),
       )
 
-      // REVIEW on re-run: "somewhat less than" (EXP.allin over SUB.allin; 13% less as of this writing), and the
-      // two ranges overlap (the subways' ±29% against the expressways' $4.48–$7.36).
+      // REVIEW on re-run: "somewhat less than" (EXP.allin over SUB.allin; 6% less as of this writing), and the
+      // two ranges overlap (the subways' $4.67–$8.45 against the expressways' $4.73–$7.68).
       All in, a trip on the expressways costs somewhat less than one on the subways, though the
       difference is smaller than the uncertainty of either estimate. However, with the
       cost of owning a car included, a car journey costs significantly more than one by
@@ -249,7 +252,7 @@
           tenders @mto-estimates-2024-25 @mto-central-region-2023 @mto-tenders-2025-q4 and the
           Ontario budget @ontario-budget-2025-ch3; the City of Toronto (Gardiner–DVP)
           @toronto-243004-gas-tax @toronto-news-gardiner-acceleration; car running costs and
-          insurance @caa-driving-costs-2025 @fsra-average-premium and fuel prices and taxes
+          insurance @aaa-driving-costs-2025 @caa-driving-costs-2025 @fsra-average-premium and fuel prices and taxes
           @ontario-fuel-prices @ontario-budget-2025-ch1b @cra-excise-rates; parking
           @tpa-2025-annual-report @toronto-2026-budget-tpa @vtpi-tca-parking-costs @altus-cost-guide
           @colliers-parking-2012; policing, fire, and injury costs

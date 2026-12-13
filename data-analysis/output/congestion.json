@@ -16510,6 +16510,132 @@
    false
   ]
  },
+ "slow_hours_sure": {
+  "h401": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   true,
+   false,
+   false,
+   false,
+   true,
+   false,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   false,
+   false,
+   false
+  ],
+  "g427": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   true,
+   true,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   true,
+   true,
+   true,
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "gspa": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   false,
+   false,
+   false
+  ],
+  "dvp": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   true,
+   true,
+   false,
+   false,
+   false,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ "gps_check": {
+  "sure_share": 0.49410610648652964,
+  "sure_kmh_h401": 54.35167171351826,
+  "pairs": 57,
+  "unsure_share": [
+   0.49688086377377066,
+   0.6206265277861897
+  ],
+  "unsure_pairs": 20,
+  "unsure_pairs_queued": 10,
+  "pairs_gps_under_80pct": 54,
+  "pairs_gps_under_80pct_queued": 38,
+  "gps_below_bluetooth_when_moving": [
+   -9.63017933804204,
+   24.033938920105157,
+   40.2680198866974
+  ],
+  "hours_h401": 14,
+  "hours_h401_sure": 8
+ },
  "point_speeds": {
   "h401": {
    "eastbound": [
@@ -16736,8 +16862,8 @@
  },
  "point_ffs": {
   "h401": {
-   "eastbound": 89.45179107885838,
-   "westbound": 91.73069001872015
+   "eastbound": 110,
+   "westbound": 110
   },
   "g427": {
    "eastbound (inbound)": 100,

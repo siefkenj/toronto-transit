@@ -56,7 +56,7 @@ quantified in this report or because they are not caused by the commute.
     ) people injured. Their public health care is in the totals (Other); the rider's own health plan
     or pocket pays a little more (@collisions)],
   [About #fmt(CL.h401.killed) (401) and #fmt(CL.gdvp.killed, dec: 1) (Gardiner–DVP) people killed
-    and #sig(CL.h401.injured + CL.gdvp.injured) injured a year. Their public health care is in the
+    and #sig(CL.h401.injured + CL.gdvp.injured) reported injured a year. Their public health care is in the
     totals (Other), but the accident benefits auto insurers pay, about #fmt(
       CL.h401.per_trip.insurers.at(1) * 100,
       dec: 1,

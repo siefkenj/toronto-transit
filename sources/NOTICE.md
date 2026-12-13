@@ -53,6 +53,11 @@ Wayback Machine (2024–2026), with scripts removed. `disruptions/closures.csv` 
 repository. `disruptions/blogto-articles.jsonl` holds the text (headline, date and paragraphs only) of blogTO articles
 announcing subway closures, 2015–2026, under blogTO's copyright.
 
+`cars/aaa-your-driving-costs-2025.pdf` and `cars/aaa-your-driving-costs-fact-sheet-2025.pdf` are the American Automobile
+Association's 2025 _Your Driving Costs_ brochure and fact sheet, from newsroom.aaa.com, under AAA's copyright.
+`backtest/ntd-metrics-rail-bus-extra-2024.json` holds further rows of the U.S. National Transit Database's 2024 metrics
+(public domain); the `.txt` beside it gives the address it came from.
+
 The `text/` subfolder holds plain-text extractions of the same documents, made only to search
 them; they carry the same terms as the originals.
 

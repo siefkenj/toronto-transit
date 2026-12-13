@@ -69,8 +69,8 @@ How much of each corridor's total cost rests on published data differs widely be
   [#g("A")],
   [#g("A")],
   [#g("A")],
-  [Weekday boardings by line (TTC) and traffic by segment (MTO, 2–5 years late, and City counts).
-    This row grades what is published. This report's rounded average for the whole 401 stretch,
+  [Weekday boardings by line (TTC) and traffic by segment (MTO, whose figures for the 401 are
+    carried forward from counts in 2008–2010, and City counts). This row grades what is published. This report's rounded average for the whole 401 stretch,
     built from those counts, is #g("B") (@road-usage)],
 
   [Trip length / occupancy],

@@ -1,0 +1,8 @@
+ntd-metrics-rail-bus-extra-2024.json
+US National Transit Database, "2022 - 2024 NTD Annual Data - Metrics" (data.transportation.gov dataset ekg5-frzt),
+report year 2024, every mode of the four other US agencies that run a subway (heavy rail) and buses and are not in
+ntd-metrics-2023-2024.json: Maryland Transit Administration (Baltimore, 30034), Alternativa de Transporte Integrado
+(San Juan, 40094), Greater Cleveland Regional Transit Authority (50015), City and County of Honolulu (90002).
+Downloaded 2026-12-12 from:
+https://data.transportation.gov/resource/ekg5-frzt.json?$where=ntd_id in('30034','50015','90002','40094') AND report_year='2024'&$order=ntd_id,mode,type_of_service&$limit=500
+Used by data-analysis/backtest.py (tests mode_share and fare_split).

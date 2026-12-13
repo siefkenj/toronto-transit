@@ -9,11 +9,12 @@
 
 A trip of each corridor's average length can also be made by ride-hail (Uber or Lyft), which needs
 no car or parking space of the rider's own. The City of Toronto #cited(<toronto-ptc-trips>)[publishes
-  the fare of every Uber and Lyft trip in the city by ward and hour], including City fees and HST but
+  the average fare and distance of Uber and Lyft trips in the city by pick-up ward, drop-off ward,
+  and hour], including City fees and HST but
 not tips or promotions. Of the #fmt(
   RH.weekday_trips / 1e6,
-) M weekday trips in 2024, those within #RH.half_width_km km of each corridor's average trip length
-cost the following.
+) M weekday trips in 2024, those in groups averaging within #RH.half_width_km km of each corridor's
+average trip length cost the following, with the fare adjusted to that exact length.
 
 #table(
   columns: (1.6fr, 1fr, 1fr, 1fr, 1fr),

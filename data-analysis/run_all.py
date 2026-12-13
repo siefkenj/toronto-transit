@@ -23,15 +23,16 @@ SCRIPTS = [
     "ramps",  # DVP average trip and the roads' trips       -> read by model, backtest
     "subway_delays",  # delay per subway trip (2019 log)    -> read by the report
     "model",  # the cost model                              -> read by linked_trips, backtest, gta_flows
+    "car_maintenance",  # a car's maintenance cost from Ontario household spending -> read by backtest
     "ridehail",  # the same trips by Uber or Lyft (2024 fares)
     "flow401",  # the 401 hour by hour through its ramps    -> read by hourly, trips
     "linked_trips",  # a trip on both lines or both expressways counted once -> read by backtest, trips, gta_flows
+    "collisions",  # people killed and injured, health care and who pays -> read by policing, backtest
+    "policing",  # police and fire response on each corridor -> read by backtest
     "backtest",  # back-tests and error bars
     "hourly",  # people per hour at key points, capacity    -> read by trips
     "trips",  # trips per hour on each corridor
     "gta_flows",  # transportation money and population streams
-    "collisions",  # people killed and injured, health care and who pays
-    "policing",  # police and fire response on each corridor
     "disruptions",  # subway closures and slow zones (report/disruptions-chart.typ)
     "map",  # the corridors on a map (report/graphics/corridor-map.typ)
 ]

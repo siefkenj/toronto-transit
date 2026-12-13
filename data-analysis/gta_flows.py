@@ -15,6 +15,9 @@ Sources (sources/funding/, text in sources/text/):
 - Municipal Financial Information Returns (FIR) 2015-2024, Ontario Ministry of Municipal Affairs and Housing, open data:
   fir2015-2024-transport.csv, extracted from schedules 40 (expenses), 51 (capital assets), 12 (grants and user fees by
   function) and 10 (gas tax and Canada Community-Building Fund) for every municipality, transportation lines only.
+  Two things in them are counted once (muni_year): the provincial gas tax, which some municipalities report both on
+  schedule 10 and among schedule 12's grants, and Metrolinx's payments to York Region for the bus rapidways York
+  builds for it, which are in Metrolinx's capital already.
 - metrolinx-provincial-funding-2005-2025.csv: the Province's operating contribution and capital contributions
   (including its grants for land) to Metrolinx, and its municipal and federal capital contributions, from Metrolinx's
   audited financial statements (metrolinx-annual-reports; 2024-25: metrolinx-fs-2024-25).
@@ -60,21 +63,41 @@ for r in csv.DictReader(open("sources/funding/fir2015-2024-transport.csv")):
 # (ASSUMPTION, grade D).
 CCBF_TRANSPORT = {"toronto": ("transit", 1.0), "gta_other": ("roads", 0.5), "rest": ("roads", 0.5)}
 
+# The provincial gas tax (schedule 10: line 4018 used for transit operations, line 4019 for transit capital) is also in
+# schedule 12's Ontario grants for transit (column 01 operating, column 05 capital) in some municipalities' returns
+# and not in others': Toronto's column 05 equals its line 4019 to the dollar in 2022 and 2023 ($114,470,039 and
+# $116,431,065) and its column 01 its line 4018 in 2019, 2022 and 2023 ($91.6 M), while both columns are empty or
+# smaller in its other years, and most municipalities leave them empty. So each line is added only where the
+# municipality's column does not already cover it (to within 5%). Where the column is larger, the gas tax is taken to
+# be inside it (ASSUMPTION, grade C: it may hold other grants instead, as Toronto's column 05 may in 2015-2017).
+GAS_TAX = {"4018": "12 xxxx 01", "4019": "12 xxxx 05"}
+# York Region's Ontario grants under "other transportation" (line 698: $270 M in 2015 falling to $16 M in 2022, none
+# after, against $12 M to $146 M of its own spending on the line) are Metrolinx's payments for the bus rapidways that
+# York Region and its Rapid Transit Corporation built on Metrolinx's behalf (Master Agreement of 2011; metrolinx-fs
+# note 10). That money is the Province's capital contribution to Metrolinx, counted there, so here it is neither an
+# Ontario grant to a municipality's roads nor, up to the line's spending in the year, York's own spending
+# (ASSUMPTION that these grants are those payments, grade C: no return names their source).
+YORK_RAPIDWAY = ("York R", "698")
+
 def muni_year(rows):
-    """One year's FIR: per (group, mode) gross spending, its public part, and who paid it; with the CCBF and the
-    provincial gas tax for transit capital by group."""
+    """One year's FIR: per (group, mode) gross spending, its public part, and who paid it; with the CCBF, the
+    provincial gas tax added to schedule 12's grants (operating, capital) and York's rapidway grants left out, by
+    group."""
     v = defaultdict(float)  # (group, mode, item) -> $
     ccbf = defaultdict(float)  # group -> CCBF recognized in the year
-    pgt_cap = defaultdict(float)  # group -> provincial gas tax used for transit capital
+    gas = defaultdict(lambda: defaultdict(float))  # municipality -> gas tax lines and the transit grant columns
+    york = defaultdict(float)  # York Region's line 698, by column
+    groups = {}
     # the CCBF recognized in the year (line 4299, from 2024); before, the Canada gas tax line 4099
     ccbf_line = "4299" if any(r["schedule"] == "10" and r["line"] == "4299" for r in rows) else "4099"
     for r in rows:
         g, line, col, x = group(r), r["line"], r["column"], float(r["value"])
+        groups[r["municipality"]] = g
         if r["schedule"] == "10":
             if line == ccbf_line:
                 ccbf[g] += x
-            elif line == "4019":
-                pgt_cap[g] += x
+            elif line in GAS_TAX:
+                gas[r["municipality"]][line] += x
             continue
         mode = "roads" if line in ROADS else "transit" if line in TRANSIT else None
         if mode is None:
@@ -83,18 +106,33 @@ def muni_year(rows):
                 "12 xxxx 01": "ont", "12 xxxx 05": "ont", "12 xxxx 02": "can", "12 xxxx 06": "can",
                 "12 xxxx 03": "other_munis", "12 xxxx 04": "user_fees", "12 xxxx 07": "other_munis"}[col]
         v[(g, mode, item)] += x
+        if mode == "transit" and col in GAS_TAX.values():
+            gas[r["municipality"]][col] += x
+        if (r["municipality"], line) == YORK_RAPIDWAY:
+            york[col] += x
+    # the gas tax that schedule 12's columns do not already hold
+    pgt_op, pgt_cap = defaultdict(float), defaultdict(float)
+    for mun, d in gas.items():
+        for line, added in (("4018", pgt_op), ("4019", pgt_cap)):
+            if d[GAS_TAX[line]] < 0.95 * d[line]:
+                added[groups[mun]] += d[line]
+    # Metrolinx's payments to York Region, and the spending they paid for
+    york_grant = york["12 xxxx 01"] + york["12 xxxx 05"]
+    york_spent = min(york_grant, max(york["40 xxxx 11"] - york["40 xxxx 16"] + york["51 xxxx 03"], 0.0))
+    v[("gta_other", "roads", "ont")] -= york_grant
+    v[("gta_other", "roads", "expenses")] -= york_spent
     muni = {}
     for g in GROUPS:
         for mode in ("roads", "transit"):
             gross = v[(g, mode, "expenses")] - v[(g, mode, "amortization")] + v[(g, mode, "capital_additions")]
             public = gross - v[(g, mode, "user_fees")] - v[(g, mode, "other_munis")]
-            ont = v[(g, mode, "ont")] + (pgt_cap[g] if mode == "transit" else 0.0)
+            ont = v[(g, mode, "ont")] + (pgt_op[g] + pgt_cap[g] if mode == "transit" else 0.0)
             cm, share = CCBF_TRANSPORT[g]
             can = v[(g, mode, "can")] + (ccbf[g] * share if mode == cm else 0.0)
             own = max(public - ont - can, 0.0)
             muni[(g, mode)] = {"gross": gross, "public": ont + can + own, "ont": ont, "can": can, "own": own,
                                "user_fees": v[(g, mode, "user_fees")]}
-    return muni, ccbf, pgt_cap
+    return muni, ccbf, pgt_cap, pgt_op, {"grant": york_grant, "spent": york_spent}
 
 # ---------------------------------------------------------------- the Province, Metrolinx and Ottawa, year by year
 def fiscal(path):
@@ -105,12 +143,14 @@ FED = fiscal("ontario-federal-infrastructure-transfers-2005-2025.csv")
 
 def year_inputs(y):
     k = to_2024(y)
-    muni, ccbf, pgt_cap = muni_year(fir[y])
+    muni, ccbf, pgt_cap, pgt_op, york = muni_year(fir[y])
     m, h = MX[y], HWYS[y]
     return {
         "muni": {gm: {key: x * k for key, x in d.items()} for gm, d in muni.items()},
         "ccbf": {g: x * k for g, x in ccbf.items()},
         "pgt_cap": {g: x * k for g, x in pgt_cap.items()},
+        "pgt_op": {g: x * k for g, x in pgt_op.items()},
+        "york_rapidway": {key: x * k for key, x in york.items()},
         # Metrolinx (GO Transit and UP Express, and the provincial subway, LRT and GO projects): the Province's
         # contribution to its operations, and its capital contributions with its grants for land (as the Public
         # Accounts' transfers to Metrolinx); its capital contributions from municipalities and from Canada.
@@ -136,11 +176,12 @@ for y in YEARS:  # every year has the same groups, so the medians line up
     for g in GROUPS:
         per_year[y]["ccbf"].setdefault(g, 0.0)
         per_year[y]["pgt_cap"].setdefault(g, 0.0)
+        per_year[y]["pgt_op"].setdefault(g, 0.0)
 med = median_of([{**i, "muni": {f"{g}|{mo}": d for (g, mo), d in i["muni"].items()}} for i in per_year.values()])
 muni = {tuple(gm.split("|")): d for gm, d in med["muni"].items()}
 for d in muni.values():  # medians taken one by one: the public part is again the sum of who paid it
     d["public"] = d["ont"] + d["can"] + d["own"]
-ccbf, pgt_cap = defaultdict(float, med["ccbf"]), defaultdict(float, med["pgt_cap"])
+ccbf, pgt_cap, pgt_op = defaultdict(float, med["ccbf"]), defaultdict(float, med["pgt_cap"]), defaultdict(float, med["pgt_op"])
 
 # ---------------------------------------------------------------- the Province's own spending
 MX_PROV_OPER, MX_PROV_CAP = med["mx_oper"], med["mx_cap"]
@@ -165,16 +206,18 @@ HWY_GTA = 0.30
 # GTA. (2024-25 only, as it does not reach the GTA's streams.)
 ONTC = (73.848 + 266.600) * M
 
-# ---------------------------------------------------------------- the corridors (2024 public spending)
-# Operations + renewal, less fares and the TTC's own revenue, at 2024 ridership for the subways (money actually spent in
-# 2024); for the roads, rehabilitation + operations. Original construction is not 2024 spending and is left out.
+# ---------------------------------------------------------------- the corridors (public spending, 2024 costs)
+# Operations + renewal, less fares and the TTC's own revenue, at 2024 ridership for the subways; for the roads,
+# rehabilitation + operations. Operations, fares and the TTC's revenue are 2024's; renewal is the model's steady
+# annual average (trains and signals over their lives, the capital plans' yearly averages), not what was spent in
+# 2024. Original construction is left out.
 d = read_output("model")
 def line_public(key):
     L = d[key]
     a = L["annual_M"]
     fares_2024 = L["y2024"]["fare_per_trip"] * L["y2024"]["boardings_M"]
-    # the TTC's own revenue is a fixed share of the operating subsidy (opex - fares); recompute it at 2024 fares
-    anc_2024 = (a["opex"] - fares_2024) * L["pay_detail_M"]["op_ancillary"] / (a["opex"] - a["fares"])
+    # the TTC's own revenue follows the line's boardings, as its fares do (model.py): at 2024's boardings
+    anc_2024 = L["pay_detail_M"]["op_ancillary"] * L["y2024"]["boardings_M"] / L["boardings_M"]
     # (+ the Special Constables, TTC spending that model.py counts with policing instead of operations)
     return (a["opex"] + L["special_constables_M"] + a["renewal"] - fares_2024 - anc_2024) * M / F  # report $ -> 2024 $
 corr = {
@@ -222,6 +265,10 @@ out = {
         "ontario": ont_gta + ont_rest, "canada": can_gta + can_rest,
         "ont_gta": ont_gta, "ont_rest": ont_rest, "can_gta": can_gta, "can_rest": can_rest, "mun_gta": mun_gta,
         "gta": gta_total, "rest": ont_rest + can_rest,
+        # the rest of Ontario's municipalities' own money, which the streams leave out, and the rest with it: on the
+        # same footing as the GTA's total, which has its municipalities' own money
+        "mun_rest": rest_m["roads"]["own"] + rest_m["transit"]["own"],
+        "rest_with_municipal": ont_rest + can_rest + rest_m["roads"]["own"] + rest_m["transit"]["own"],
         "gta_roads": gta_roads, "gta_transit": gta_transit,
         "corridors": corr,
         "other_roads": gta_roads - corr["h401"] - corr["gdvp"], "other_transit": gta_transit - corr["l1"] - corr["l2"],
@@ -231,6 +278,7 @@ out = {
         "highways_total": HWY, "highways_gta": HWY * HWY_GTA, "hwy_gta_share": HWY_GTA,
         "fed_via_ontario_to_metrolinx": fed_via_ontario_to_mx, "fed_infra_to_ontario": FED_INFRA_TO_ONTARIO,
         "muni": {f"{g}_{m}": x for (g, m), x in muni.items()}, "ccbf": dict(ccbf), "pgt_cap": dict(pgt_cap),
+        "pgt_op": dict(pgt_op), "york_rapidway": med["york_rapidway"],
     },
     "years": {"first": YEARS[0], "last": YEARS[-1]},  # the years whose median is taken
     "pop": {**POP, "rest": POP["ontario"] - POP["gta"], "users": users, "people": people,
@@ -291,7 +339,7 @@ out["population_topology_in_money"] = {"links": {f"{a}>{b}": x for (a, b), x in 
 # 2024 spending, expressed in report dollars. People are not money; people per $1 M scale the other way.
 def _money(p):
     top = p.split(".")[0]
-    return top not in ("pop", "money_topology_in_people", "people_per_M") and not p.endswith("_share")
+    return top not in ("pop", "money_topology_in_people", "people_per_M", "years") and not p.endswith("_share")
 out = to_dollar_year(out, money=_money)
 out["people_per_M"] = {k: v / F for k, v in out["people_per_M"].items()}
 out["dollars"] = {"year": DOLLAR_YEAR, "from_2024": F}

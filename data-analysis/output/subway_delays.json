@@ -10,13 +10,20 @@
  "l1": {
   "incidents": 9275,
   "delay_min": 23198.0,
-  "extra_wait_min_per_trip": 0.5007693771221259
+  "extra_wait_min_per_trip": 0.45601334738320615,
+  "longest_gap_min": 460.0,
+  "share_from_20_longest": 0.6657340152664761,
+  "extra_wait_min_per_trip_capped_30": 0.14953254888186396
  },
  "l2": {
   "incidents": 8200,
   "delay_min": 17340.0,
-  "extra_wait_min_per_trip": 0.30577391406159177
+  "extra_wait_min_per_trip": 0.2721651445966471,
+  "longest_gap_min": 185.0,
+  "share_from_20_longest": 0.5620423197913677,
+  "extra_wait_min_per_trip_capped_30": 0.11365179721344104
  },
  "interval_min": 3.5,
- "service_min_per_dir": 427050.0
+ "service_min_per_dir": 427050.0,
+ "gap_cap_min": 30
 }

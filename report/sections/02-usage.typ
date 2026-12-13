@@ -201,7 +201,7 @@ one-way trips (commuting twice a day for #WD workdays).
 // each mode's share of its day in the six counted rush hours (6-9 a.m., 3-6 p.m.)
 #let rush-share(k) = (6, 7, 8, 15, 16, 17).map(h => TR.at(k).trips.at(h)).sum() / TR.at(k).day
 // REVIEW on re-run: the expressways carry more trips than the subways (TR.expressways.day > TR.subways.day;
-// 1.45 times as many as of this writing, so not "slightly" more).
+// 1.63 times as many as of this writing, so not "slightly" more).
 On an average weekday, the expressways carry more trips than the subways, about #fmt(TR.expressways.day / 1e6, dec: 1)
 million against #fmt(TR.subways.day / 1e6, dec: 1) million. The subways' trips are concentrated in the rush hours,
 with about #pct(rush-share("subways")) of the day's trips in the six hours from 6 to 9 a.m. and 3 to

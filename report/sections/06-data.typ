@@ -379,8 +379,10 @@ hypothetical rebuild is unknown, so that amount is left unallocated.
   [≈#fmt(calc.round(H.aadt.used * UY.road_vkm_factor / 1000) * 1000) a day #g("A")],
   [≈140,000 (Gardiner) #g("A") and ≈#fmt(calc.round(G.weekday.dvp / 1000) * 1000) (DVP) #g("B") a
     weekday],
-  [401: MTO's 2016 count on each of the 16 sections from Hwy 427 to Kennedy Rd, averaged by length,
-    ≈#fmt(calc.round(H.aadt.used / 1000) * 1000) a day. The sections #cited(<mto-traffic-volumes>)[range from
+  [401: MTO's 2016 figure for each of the 16 sections from Hwy 427 to Kennedy Rd, averaged by
+    length, ≈#fmt(calc.round(H.aadt.used / 1000) * 1000) a day. None of the 16 was counted that
+    year. MTO last counted these sections in #H.aadt.last_counted.at(0)–#H.aadt.last_counted.at(1)
+    and has carried each figure forward along its trend since (@bt-findings). The sections #cited(<mto-traffic-volumes>)[range from
       275,000 at Dixon Rd to 416,500 at Weston Rd–Hwy 400].#if UY.road_basis != "counted" [
       For #UY.year: × #fmt(UY.road_vkm_factor, dec: 3), the cordon count's 2016–2022 change in
       expressway auto trips (@usage-year).]
@@ -654,7 +656,12 @@ spending has grown each year with its projects.
 The municipal figures come from the Financial Information Returns that municipalities file with the
 Province (schedules 40, 51, 12, and 10) @fir-2015-2024. They are operating spending (expenses less
 amortization) plus new capital assets, for roads and transit, less user fees and grants from other
-municipalities, and split by the grants received from Ontario and Canada. The GTA is the City of
+municipalities, and split by the grants received from Ontario and Canada. The provincial gas tax is
+added to those grants where a municipality's return does not already count it among them. York
+Region's provincial grants for #cited(<metrolinx-fs-2024-25>)[the bus rapidways it built on
+  Metrolinx's behalf] are left out, since that money is counted with Metrolinx (#g("C")). The figure
+counts municipalities' own money for the GTA only. The rest of Ontario's municipalities spend
+another #bn(GM.mun_rest) a year of their own. The GTA is the City of
 Toronto and the regions of Durham, Halton, Peel, and York with their lower-tier municipalities.
 Toronto puts all of its Canada Community-Building Fund money into the TTC. Elsewhere, half is assumed
 to go to roads (#g("D")).
@@ -675,7 +682,7 @@ to go to roads (#g("D")).
   Canada allocation. After what reached municipalities, #mn(
     GF.parts.fed_via_ontario_to_metrolinx,
   ) is counted as Canada's share of Metrolinx's capital.
-- *The corridors*: 2024 operations and renewal from this report's model (@subways-data, @roads-data), less 2024 fares and the TTC's own revenue.
+- *The corridors*: 2024 operations and the steady yearly renewal of this report's model (@subways-data, @roads-data), less 2024 fares and the TTC's own revenue.
 - *People* #g("A"): the 2021 Census @statcan-census-2021. Corridor users are each pair's one-way
   trips on an average weekday at #usage-adj usage (@usage-year) ÷ 2. A trip that uses both subway
   lines, or both expressways, is counted once (@journeys). Money per trip divides by each corridor's
@@ -691,7 +698,8 @@ assumptions to the ends of their plausible ranges.
 === Back-Testing the Estimating Rules <bt-rules>
 
 Most numbers graded #g("B"), #g("C") or #g("D") come from an estimating rule (e.g., splitting a
-systemwide cost by vehicle-km, assuming 1.15 people per car, pricing a road per lane-km). Each rule
+systemwide cost by vehicle-km, holding the last count of people per car, pricing a road per
+lane-km). Each rule
 is tested by running it on cases where the answer is published and comparing the two. The cases come
 from Toronto and the rest of Canada where possible. Where neither has a published answer, the cases
 come from 2024 data from #cited(<ntd-2024>)[US transit agencies] and #cited(<fhwa-vm1-2024>)[US
@@ -702,11 +710,15 @@ come from 2024 data from #cited(<ntd-2024>)[US transit agencies] and #cited(<fhw
 #block(breakable: false, callout([How to Read the Tests], color: luma(70))[
   Each test case gives a ratio of the rule's prediction to the published value. A ratio of 1 is a
   perfect hit, 2 means the rule would have doubled the true value and 0.5 means it would have halved
-  it. A test's _typical miss_ is the root-mean-square of the log-ratios (σ). It works like a
-  percentage error, so ±25% means the rule usually lands within about a quarter of the true value.
-  The tests are then pooled by grade, and each grade's typical miss is the root-mean-square over its
-  tests, each weighted equally. Inputs with a test of their own use that test's miss, and the others
-  use their grade's.
+  it. A test's _typical miss_ sums up how far its cases land from a perfect hit, with a doubling and
+  a halving counted as equally wrong. It works like a percentage error, so ±25% means the rule
+  usually lands within about a quarter of the true value.
+  It is measured from a perfect hit, not from the cases' average, so a rule that is always off the
+  same way counts as off, and the ranges built from it include the rules' average bias. The tests
+  are then pooled by grade. Each grade's typical miss combines its tests' typical misses, with each
+  test counted equally and a large miss counted for more than a small one (the root-mean-square).
+  Inputs with a test of their own use that test's miss, and the others use their grade's. The
+  exceptions are listed in @bt-totals.
 ])
 
 #let lnr(r) = calc.ln(r)
@@ -717,7 +729,12 @@ come from 2024 data from #cited(<ntd-2024>)[US transit agencies] and #cited(<fhw
   "×/÷ " + fmt(calc.exp(s), dec: 1)
 }
 #let where-fill = (toronto: rgb("#202020"), canada: rgb("#6b6b6b"), other: white)
-#let dot(c) = circle(radius: 2.3pt, fill: where-fill.at(c.where), stroke: 0.7pt + rgb("#202020"))
+// a case that is shown but not used in its test's typical miss: smaller, with a grey outline
+#let dot(c) = circle(
+  radius: if c.used { 2.3pt } else { 1.5pt },
+  fill: where-fill.at(c.where),
+  stroke: 0.7pt + if c.used { rgb("#202020") } else { luma(140) },
+)
 
 #figure(
   {
@@ -768,7 +785,7 @@ come from 2024 data from #cited(<ntd-2024>)[US transit agencies] and #cited(<fhw
     for gr in ("A", "B", "C", "D") {
       for t in BT.tests.filter(t => t.grade == gr) {
         rows.push((
-          [#g(gr) #h(2pt) #t.title#if t.key == "overrun" [ #super[†]]],
+          [#g(gr) #h(2pt) #t.title#if not t.pooled [ #super[†]]],
           plotrow(t.cases, t.sigma, gr),
           text(weight: "semibold", miss(t.sigma)),
         ))
@@ -794,7 +811,8 @@ come from 2024 data from #cited(<ntd-2024>)[US transit agencies] and #cited(<fhw
         radius: 2.3pt,
         fill: white,
         stroke: 0.7pt + black,
-      )) other countries (mostly US) #h(8pt) † forecasting test, not pooled
+      )) other countries (mostly US) #h(8pt) † forecasting test, not pooled #h(8pt) small dot = shown,
+      not used
     ]
   },
   caption: [Back-tests of every estimating rule that could be tested (#BT.tests.map(t => t.n).sum()
@@ -802,40 +820,54 @@ come from 2024 data from #cited(<ntd-2024>)[US transit agencies] and #cited(<fhw
     beyond ÷8 or ×8 are drawn at the edge. See @bt-cases for the cases.
 
     Sources: each case's published outcome (@bt-cases), including the US National Transit Database
-    @ntd-2024, US highway statistics @fhwa-vm1-2024, and the TTC's capital spending
-    @ttc-2024-yearend-254429.],
+    @ntd-2024, US highway statistics @fhwa-vm1-2024, MTO's traffic figures @mto-traffic-volumes, and
+    the TTC's capital spending @ttc-2024-yearend-254429.],
 ) <fig-backtest>
 
 Pooled by grade, the typical miss is #miss(BT.pool.A) for #g("A") inputs, #miss(BT.pool.B) for
 #g("B"), #miss(BT.pool.C) for #g("C"), and #miss(BT.pool.D) for #g("D"). #g("A") items have a floor
-of ±10% and are tested against budget execution. The pooled #g("C") value is pulled up by one very
-poor rule, road upkeep per lane-km. Without it, #g("C") rules are off by #miss(BT.pool_c_ex_om).
+of ±10%. Few tests stand behind some grades. #g("D") rests on #BT.pool_tests.D.tests tests with
+#BT.pool_tests.D.cases cases between them, both of road building costs. #g("A") rests on
+#BT.pool_tests.A.tests tests and #g("B") on #BT.pool_tests.B.tests.
+
+The pooled #g("C") value is pulled up by one very poor rule, road upkeep per lane-km. Without it,
+#g("C") rules are off by #miss(BT.pool_c_ex_om). It is kept in the pool. The inputs that take
+#g("C")'s pooled miss are dollar amounts (e.g., subway renewal, the 401's rehabilitation, what a
+car and a parking space cost), and the tests of dollar amounts are the ones with large misses.
+
+Every test in @fig-backtest counts toward its grade's pooled miss except the forecasting test marked
+†, as in earlier versions of this report. That includes three comparisons whose own miss the
+simulation does not use for the input they are about: US subways' energy use, the subway trip
+estimates, and the two measured road trips (@bt-findings).
 
 === What the Tests Show
 
 // Each test's bias, as found. REVIEW on re-run: each test's BT.tests bias is still on the stated side (above 1.05 =
-// too high, below 0.95 = too low, otherwise no clear bias). Mode share (1.052) and road times (1.058) were close to
-// the 1.05 line, and trip length (0.926) to the 0.95 line, as of this writing.
+// too high, below 0.95 = too low, otherwise no clear bias). Road times (1.058) and occupancy (1.069) were close to
+// the 1.05 line, and the subway's share of operating cost (0.925, all twelve agencies) and MTO's carried-forward
+// traffic figures (0.974) to the 0.95 line, as of this writing.
 #let too-high(k) = [too high by a factor of #fmt(tk(k).bias, dec: 2)]
 #let too-low(k) = [too low by a factor of #fmt(1 / tk(k).bias, dec: 2)]
 #let bias-text = (
-  mode_share: too-high("mode_share"),
+  mode_share: too-low("mode_share"),
   fare_split: too-low("fare_split"),
   kwh: too-low("kwh"),
-  trip_len: too-low("trip_len"),
+  trip_len: [no clear bias],
   trip_len_road: [no clear bias],
   road_time: too-high("road_time"),
-  occupancy: [no clear bias],
+  occupancy: too-high("occupancy"),
   trucks: too-low("trucks"),
   weekday: [no clear bias],
   fuel: [no clear bias],
   om_rule: too-low("om_rule"),
   fleet: too-high("fleet"),
   hist_road: [no clear bias],
-  repl_road: too-low("repl_road"),
+  repl_road: too-high("repl_road"),
   repl_sub: too-high("repl_sub"),
   overrun: too-low("overrun"),
   budget: too-high("budget"),
+  mto_trend: [no clear bias],
+  gdvp_plan: too-high("gdvp_plan"),
 )
 
 #table(
@@ -846,45 +878,71 @@ poor rule, road upkeep per lane-km. Without it, #g("C") rules are off by #miss(B
     .tests
     .map(t => (
       g(t.grade),
-      [#t.title (#t.n)],
+      [#t.title#if not t.pooled [ #super[†]] (#t.n)],
       [#t.method],
       [*#miss(t.sigma)*],
       bias-text.at(t.key),
       [#t.used_for],
     ))
     .flatten(),
+  table.cell(colspan: 6, stroke: (x: none, bottom: none), text(size: 0.85em, fill: luma(110))[†
+    A comparison of early estimates with later ones, not a test of a rule. It is left out of its
+    grade's pooled miss.]),
 )
 
-*Rules that test well.* Car occupancy (#miss(tk("occupancy").sigma)), the weekday-to-average-day
-traffic factor (#miss(tk("weekday").sigma)) and fuel use (#miss(tk("fuel").sigma)) are close to
-measured values in Toronto and the US. Splitting an agency's operating cost between subway and bus
-by vehicle-km, the rule behind the 36% subway share, is off by #miss(tk("mode_share").sigma) across
-eight US agencies. This is wider than the ±4 points used in the stress test (@stress), so the subway
-lines' uncertainty ranges include it. Splitting fares by boardings is off by #miss(
+*Rules that test well.* The weekday-to-average-day traffic factor (#miss(tk("weekday").sigma)),
+people per car (#miss(tk("occupancy").sigma)), and fuel use (#miss(tk("fuel").sigma)) are close to
+measured values in Toronto and the US. People per car is tested by holding 2016's count until the
+next one, in 2022, which is how the model uses a count. MTO's traffic figures for sections it did
+not count that year are also close (#miss(tk("mto_trend").sigma), @bt-findings).
+
+*Splitting operating cost by vehicle-km is a rough rule.* Splitting an agency's
+operating cost between subway and bus by vehicle-km, the rule behind the 36% subway share, is off by
+#miss(tk("mode_share").sigma) across all #tk("mode_share").n US agencies with a subway and buses.
+The largest misses are Los Angeles and Honolulu, where a small subway costs far more than its share
+of vehicle-km, but no agency is set aside. The simulation uses
+this figure, which is wider than the ±4 points used in the stress test (@stress). The split of
+the subway's cost between the two lines has no test, since no line's cost is published. The shares
+used differ from the lines' shares of route length and of boardings by up to #pct(
+  BT.line_share_sigma,
+). The split's error is that spread or the stress test's 4 points either way, whichever is wider,
+which is an assumption. Splitting fares by
+boardings is off by #miss(
   tk("fare_split").sigma,
 ), mainly where rail fares are higher than bus fares, which is not the case with the TTC's flat
 fare.
 
 *Road travel times are a weak check.* They are tested only on the Gardiner, against Geotab's 2024
 times @geotab-gardiner-follow-up, so the error mixes measurement error with eight years of change.
-The Gardiner was slower in 2024 at midday and faster in the p.m. peak. The 401's times come from a
+The Gardiner was faster in 2024 at midday and slower in the p.m. peak. The 401's times come from a
 different source, MTO's GPS sample, so the borrowed test is an even weaker check for them.
 
 *Rules that test badly sit mostly in the road estimates.* Pricing road operations and maintenance
 per lane-km from MTO's provincewide average is off by #miss(tk("om_rule").sigma). The City's own
-figures are about #fmt(1 / tk("om_rule").cases.at(0).ratio) times the rule's value for the elevated
-Gardiner but only about #pct(1 / tk("om_rule").cases.at(1).ratio) of it for the DVP. Inferring a
-road's unpublished construction cost from other 1950s–60s Toronto expressways is off by #miss(
+figures are about #fmt(1 / tk("om_rule").cases.at(0).ratio) times the rule's value for the partly
+elevated Gardiner but only about #pct(1 / tk("om_rule").cases.at(1).ratio) of it for the DVP.
+Inferring a road's unpublished construction cost from other 1950s–60s Toronto expressways is off by
+#miss(
   tk("hist_road").sigma,
-). The elevated Gardiner cost about 9 times as much per lane-km as the 1956 bypass. The 401's
-widening is therefore taken from the costs the Department of Highways reported at the time (@road-cost).
+). The elevated Gardiner cost about #fmt(BT.hints.gardiner_vs_bypass_per_lane_km) times as much per
+lane-km as the 1956 bypass. The 401's widening is therefore taken from the costs the Department of
+Highways reported at the time (@road-cost). One item is still priced this way, the Gardiner west of
+the Humber, and it carries this miss.
 Replacement costs scatter by #miss(tk("repl_sub").sigma) for subways and #miss(
   tk("repl_road").sigma,
 ) for roads around comparable projects.
 
+Two cases are shown in @fig-backtest but not counted in their tests' misses. The City's plan to
+rehabilitate the Gardiner is not counted in the road rebuild test, since a rehabilitation costs less
+than a rebuild. MTO's truck share for the 401's sections is not counted in the truck test, since it
+was not counted that year.
+
 *Forecasts drift upward.* Toronto's recent rail projects grew #(
   tk("overrun").cases.map(c => c.note.split(" ").at(0)).join(", ")
-) beyond construction-price inflation between early estimate and later figure. The world sample of
+) beyond construction-price inflation between early estimate and later figure for the same work.
+The Ontario Line is left out of this comparison and of the subway rebuild test. Its 2019 figure was
+for construction alone, while its 2026 figure also covers financing and 30 years of operation, and
+the sources used here give no current figure for construction alone. The world sample of
 258 projects shows the same, with #cited(<flyvbjerg-2013-policy-planning>)[rail up
   #BT.flyvbjerg.rail.at(0)% on average and roads up #BT.flyvbjerg.roads.at(0)%]. For the subway replacement cost, this
 and the replacement-cost test pull in opposite directions. The cost is priced at today's estimates
@@ -900,8 +958,8 @@ finished. Since it is unclear which effect is larger, the replacement costs carr
 #let RT = RMP.road_trip
 #let rcase(k) = RT.cases.at(k)
 
-The first two findings are applied to the figures in this report. The others are not, and show which
-way the evidence leans.
+The first two findings are applied to the figures in this report. The others are not. They show
+which way the evidence leans, and several set the range an input is given (@bt-totals).
 
 - *Road trips are shorter than the 407's suggest, and are now set from Toronto's own counts.*
   Earlier versions of this report took the expressways' trips from the 407's, which
@@ -917,7 +975,7 @@ way the evidence leans.
   trips would give #fmt(rcase("dvp").rule_407_km, dec: 1) and #fmt(
     rcase("h401_1992").rule_407_km,
     dec: 1,
-  ) km, about a third too long on both roads.
+  ) km, a third to two-fifths too long.
 
   Trips averaging about #fmt(RT.mean_km, dec: 1) km on a long road fit both measured cases, and each
   case predicts the other within about #pct(calc.max(..RT
@@ -931,10 +989,54 @@ way the evidence leans.
   ) km inside the Gardiner–DVP's 33 km, against #fmt(BT.xcheck.h401_window, dec: 1) and #fmt(
     BT.xcheck.gdvp_window,
     dec: 1,
-  ) km from the 407's. The error used for road trips is at least ±10%, since there are only two
-  cases and the 401's covers one morning in one direction. The DVP's measured range lies mostly
+  ) km from the 407's. The DVP's measured range lies mostly
   above #fmt(RMP.trip_km, dec: 1) km because the only other count of its own traffic, from 1997, is
   higher than the City's 2015 figure used here.
+
+  The two cases cannot give the error of a trip on this report's corridors. They miss each other by
+  about #pct(tk("trip_len_road").sigma), and the DVP's own counts add up to #pct(
+    BT.ranges.trip_road_data.at(1),
+  ) more. But the 401's case is one morning in one direction in 1992, and the Gardiner has none.
+  Nothing measures that gap, so the range used for road trips is the stress test's (@stress), from
+  25% shorter to what the 407's trips would give, read as an 80% range. The two
+  cases' miss still counts toward #g("C")'s pooled miss.
+- *The 401's traffic figures were not counted in 2016, but such figures have held up.* Between real
+  counts, MTO carries each section's traffic forward @mto-traffic-volumes. On busy freeway sections
+  around Toronto, a figure carried forward five to nine years was off from the next real count by a
+  typical #miss(tk("mto_trend").sigma) (#tk("mto_trend").n cases, @bt-cases). That is no worse than
+  a figure carried forward a year or two (#miss(BT.mto_trend.by_age.at(0).sigma)). This is the error
+  used for the 401's traffic. Counts taken in 2020–2022 are left out, since the pandemic's drop is
+  not an error of carrying forward. With them the miss is #miss(BT.mto_trend.with_2020_22.sigma).
+  Of the corridor's #BT.mto_trend.h401_sections sections, #BT.mto_trend.h401_never_counted have no
+  real count in MTO's file, which starts in 1988.
+#if UY.road_basis != "counted" [
+  - *Traffic since 2016 may be higher than assumed.* This version, for #UY.year, takes 2016's
+    traffic times #fmt(UY.road_vkm_factor, dec: 3), from counts of traffic crossing lines around the
+    region in 2022 (@usage-year). MTO's own carried-forward figure for the 401's sections is
+    #fmt((BT.ranges.mto_vs_2016 - 1) * 100)% above 2016. The truth is taken to lie between the two,
+    so the range for both expressways' traffic runs from about the figure used up to MTO's.
+]
+- *The Gardiner may carry more traffic than assumed.* The City's figure for the whole road, about
+  140,000 vehicles a weekday @toronto-about-gardiner, is below both of its own counts at single
+  points, 164,000 west of Spadina Avenue and 228,000 east of Highway 427
+  @toronto-83671-road-pricing-2015. Weighted by the length of road each stands for, the two give
+  about #fmt(calc.round(BT.ranges.gardiner_points / 1000) * 1000). The range for the Gardiner's
+  traffic reaches that figure at its top.
+// REVIEW on re-run: the first case's ratio is still below 1 and BT.hints.gdvp_paid_ex_accel and the second case's
+// ratio above 1 (0.972, 1.170 and 1.232 as of this writing).
+- *The Gardiner–DVP's yearly cost is close to, or above, what the Province has paid for it.* A tenth
+  of the City's ten-year capital plan plus yearly upkeep is #fmt(
+    (1 - tk("gdvp_plan").cases.at(0).ratio) * 100,
+  )% below what the Province paid the City for the two roads in 2024 and 2025, counting the \$73 M it
+  paid to speed up the Gardiner's repairs. Without that payment it is #fmt(
+    (BT.hints.gdvp_paid_ex_accel - 1) * 100,
+  )% above. It is also #fmt(
+    (tk("gdvp_plan").cases.at(1).ratio - 1) * 100,
+  )% above the most the Province has agreed to pay for 2026 and 2027
+  @toronto-288630-gardiner-dvp-transfer-2026 @toronto-news-gardiner-dvp-transfer. That figure is a
+  ceiling, not yet a payment, so the gap for those years can only be larger. Renewal may settle
+  lower once the Gardiner's rebuild is done,
+  so the low side of its range is the stress test's (@stress).
 - *The subway's electricity comes from the City's emissions inventory.* The City's 2023 inventory
   gives the emissions of the electricity that moves TTC subway trains and streetcars as #fmt(
     d.subway_kwh.ttc_rail_t_2023 / 1000,
@@ -952,31 +1054,48 @@ way the evidence leans.
       calc.min(..tk("kwh").cases.map(c => c.act)),
       dec: 1,
     )–#fmt(calc.max(..tk("kwh").cases.map(c => c.act)), dec: 1) kWh per car-km], so Toronto's
-  subway is at the efficient end. The TTC's own 2022 figure for all of its electricity, 12,500 t
+  subway is at the efficient end. Those systems do not test a Toronto measurement, so the
+  subway's electricity keeps the inventory's range. The comparison still counts toward #g("C")'s
+  pooled miss. The TTC's own 2022 figure for all of its electricity, 12,500 t
   @ttc-ghg-inventory, is below the City's figure for subway and streetcar traction alone that year,
   so it must use a lower grid factor and is not used.
-- *The subway's share of TTC operating cost may be slightly high.* The vehicle-km rule overstated
-  the subway's share by about #fmt((BT.hints.subway_share_bias - 1) * 100)% on average in US
-  agencies, which would put the TTC's share near #pct(BT.hints.subway_share_if_corrected) rather
-  than 36%.
-- *Line 1's train cost may be somewhat high.* The trains are priced at the cost per car of Line 2's
-  order, which is the whole project's cost (@sub-cost). Pricing the Toronto Rocket fleet from the
-  2010 funding announcement in the same way gives about #fmt(
+// REVIEW on re-run: BT.hints.mode_share.bias_all is still below 1 and bias_similar above 1 (0.925 and 1.098 as of
+// this writing).
+- *The tests do not show which way the subway's share of TTC operating cost leans.* Across all
+  #BT.hints.mode_share.n_all US agencies, the vehicle-km rule understated the subway's share by
+  about #fmt((1 - BT.hints.mode_share.bias_all) * 100)% on average. Among the
+  #BT.hints.mode_share.n_similar whose subway runs between a fifth and a half of the agency's
+  vehicle-km, as the TTC's does at #pct(BT.hints.mode_share.ttc_carkm_share), it overstated the
+  share by about #fmt((BT.hints.mode_share.bias_similar - 1) * 100)%. The two point opposite ways,
+  so the 36% is not adjusted.
+- *Line 1's trains are priced at today's cost, well above what they cost.* The trains are priced at
+  the cost per car of Line 2's order, which is the whole project's cost (@sub-cost). That is about
+  #fmt(
     BT.hints.fleet_bias,
     dec: 1,
-  ) times its contract values, though the contracts leave out the TTC's own project costs.
+  ) times what the Toronto Rocket cars cost in today's dollars, going by the 2010 funding
+  announcement for 78 of them @canada-toronto-rocket-2010. A reader's tally of Canadian orders per
+  metre of train points the same way, but it is a comment under a blog post
+  @levy-rolling-stock-2024 and a weak source. Trains have become dearer, so the figure may be right for
+  replacing the fleet today, which no order yet shows. The range for Line 1's trains allows for the
+  difference.
 - *Car occupancy has fallen since 2016.* It was #cited(<dmg-cordon-2022-trends>)[1.08–1.09 on GTHA
     expressways in 2022, down from 1.15–1.16 in 2016]. #if UY.road_basis == "counted" [The usage figures are
     pre-pandemic (@usage-year), so 1.15 is kept. At 2022's rate every road figure per trip would be
     about 6% higher.] else [This version, for #UY.year, uses 2022's rate of 1.085 (@usage-year).]
+  Holding 2016's count until 2022 would have missed by about #pct(tk("occupancy").sigma), over six
+  years with the pandemic in them, and that is the error used for people per car.
 - *Subway trips are shorter than on US subways.* On single-line US subways the average trip is
   #cited(<ntd-2024>)[about #pct(BT.hints.trip_ratio_us) of the line's length], which would give Line 1 about #fmt(
     BT.hints.trip_implied.l1,
-  ) km and Line 2 about #fmt(BT.hints.trip_implied.l2) km. Toronto's cordon counts give #fmt(
+  ) km and Line 2 about #fmt(BT.hints.trip_implied.l2) km. Toronto's counts of riders crossing a
+  line around downtown give #fmt(
     L1.trip_km,
     dec: 1,
-  ) and #fmt(L.trip_km, dec: 1) km (@hourly), from two estimates that differ by up to a tenth. The
-  TTC's count into St George suggests some longer trips on Line 2 than either finds. Trip length
+  ) and #fmt(L.trip_km, dec: 1) km (@hourly), from two estimates that differ by up to a tenth. No
+  trip length is published for either line, so the trip test in @fig-backtest shows how far the
+  estimates disagree, not how far they are from a known answer. It still counts toward
+  #g("C")'s pooled miss. Trip length
   changes only the per-passenger-km and CO#sub[2]-per-km figures, not the cost per trip.
 - *DVP maintenance makes little difference.* The City's 2015 tolling study put it at about \$#fmt(
     BT.hints.dvp_om_city_2024,
@@ -989,8 +1108,34 @@ way the evidence leans.
 === Uncertainty Ranges for the Totals <bt-totals>
 
 Running every input's tested error through the model at once gives a likely range for every total.
-This is done with a _Monte Carlo simulation_ of #fmt(BT.N) runs, in which each input is drawn
-independently from a log-normal error centred on its estimate.
+This is done with a simulation of #fmt(BT.N) runs. In each run every input is drawn at random around
+its estimate, as likely to be too high by a given ratio as too low by it, and all four corridors are
+worked out from the same
+draws. An input that two corridors share is drawn once for both. For the subway lines these are the
+TTC's subway share, fare revenue, renewal spending, and Line 2's train order, which prices both
+fleets. For the expressways they are people per car, the
+traffic since 2016, fuel use, and what a car costs. An input that is one corridor's own, such as a
+line's construction cost or a road's traffic figure, is drawn for it alone. Each road's trip length
+and upkeep rate are also drawn for it alone. How far the trip-length rule is from a corridor's
+trips today is that corridor's own, and the upkeep rule missed the Gardiner and the DVP in opposite
+directions.
+
+Some inputs do not use a tested miss that is the same on both sides.
+
+- *Inputs in the stress tests.* Where a stress test (@stress) gives an input a wider range than its
+  test or grade does, the simulation uses the stress test's range on that side, read as an 80%
+  range, the range this report's charts and tables show. The stress-tested inputs are the subway's
+  share of operating cost, the split between the lines, subway renewal, the 401's construction, the
+  401's rehabilitation and upkeep, the Gardiner–DVP's renewal and upkeep, each road's rebuild cost,
+  and each road's trip length. The analysis checks on every run that none of them has a simulated
+  80% range narrower than its stress test.
+- *Inputs with a range of their own.* The traffic since 2016, the Gardiner's and the DVP's weekday
+  traffic, each subway line's trip length, a car's maintenance, and police, fire, and health care
+  costs each have a low and a high figure (@bt-findings, @whiskers), which are often not the same
+  distance from the estimate. These are read as 80% ranges too.
+- *The subway's electricity* takes the range of the City's inventory (@bt-findings).
+- *Fares.* The TTC's fare revenue is published. Each line's share of it is drawn with the miss of the
+  fare-split test.
 
 @fig-mc also shows each subway line's _net public cost_, the part of its total left for government
 to pay once the fares its riders pay and its share of the TTC's other revenue (e.g., advertising,
@@ -1066,10 +1211,11 @@ cost beyond their fees.
     )
   },
   caption: [Likely range of each corridor's total cost per trip. The roads' net public cost equals
-    their total, so it is not shown separately. The ranges are lopsided upward because errors
+    their total, so it is not shown separately. Most ranges are lopsided upward because errors
     multiply. A rule that can miss by a factor of 3 adds more when it is too low than it removes
     when it is too high. This is also why the 401's median (#ptrip(MC.h401.hist.p50)) is above its
-    estimate (#ptrip(MC.h401.hist.central)).
+    estimate (#ptrip(MC.h401.hist.central)). The Gardiner–DVP's range leans the other way, since its
+    renewal may settle lower and its traffic may be higher than assumed (@bt-findings).
 
     Sources: the cost estimates in @fig-trip-funding and @fig-trip-funding-road and the back-tests in
     @fig-backtest.],
@@ -1078,7 +1224,7 @@ cost beyond their fees.
 *Counted figures are narrow and figures that need a trip length are wide.* The same input errors
 give the uncertainty ranges in @fig-glance. The subways count boardings, so their trips are tight
 (Line 1 #fmt(MC.usage.l1.trips_M.p10)–#fmt(MC.usage.l1.trips_M.p90) M), but their passenger-km need
-a trip length. The roads are the other way around. Traffic counts times occupancy give their
+a trip length. The roads are the other way around. Traffic figures times people per car give their
 passenger-km directly (401 #fmt(MC.usage.h401.pkm_B.p10, dec: 2)–#fmt(
   MC.usage.h401.pkm_B.p90,
   dec: 2,
@@ -1093,25 +1239,31 @@ the 401's #fmt(H.car_trips_M) M trips range from #fmt(MC.usage.h401.trips_M.p10)
 
 *Line 2's corridor costs more per trip than the 401's, but the multiple is uncertain.* Counting
 only the corridors' own costs, without drivers' cars and parking, Line 2 costs more per trip than
-the 401 in #fmt(MC.p_l2_gt_h401_hist * 100, dec: 1)% of runs. The 80% range of the ratio is
+the 401 in #if MC.n_l2_le_h401_hist == 0 [every one] else [all but #MC.n_l2_le_h401_hist] of the
+#fmt(BT.N) runs. The 80% range of the ratio is
 #fmt(MC.ratios.l2_h401_hist.p10) to #fmt(MC.ratios.l2_h401_hist.p90) times, around an estimate of
 #fmt(MC.ratios.l2_h401_hist.central) times. Counting only public money, it is #fmt(
   MC.ratios.l2_h401_net.p10,
 ) to #fmt(MC.ratios.l2_h401_net.p90) times (#fmt(MC.ratios.l2_h401_net.central) times). The
-Gardiner–DVP costs more per trip than the 401 in #fmt(MC.p_gdvp_gt_h401_hist * 100)% of runs. So
+Gardiner–DVP costs more per trip than the 401 in #if MC.n_gdvp_le_h401_hist == 0 [every run] else [all but #MC.n_gdvp_le_h401_hist of the runs]. So
 "the subway costs #fmt(MC.ratios.l2_h401_hist.central) times the 401" should be read as "roughly
 #fmt(
   MC.ratios.l2_h401_hist.p10,
 ) to #fmt(MC.ratios.l2_h401_hist.p90) times".
 
 *The check has limits.* The tests compare the rules with similar cases, not with the item being
-estimated, and most tests have only a handful of cases, one of them only one. Errors are assumed to
-be independent, including where one rule is used for two corridors (such as car occupancy or the
-subways' trip length), so the ranges for the subways together and the expressways together are
-narrower than they should be. The simulation does not correct the central estimates for the biases
-listed above (@bt-findings), and it cannot test the costs left out of every corridor (@excluded).
+estimated, and most tests have only a handful of cases. Inputs that corridors share are drawn
+together, but the errors of different inputs are assumed to be independent of each other. Some
+ranges rest on an assumption, not a test: the split of the subway's costs between the lines, the
+step from weekday to yearly boardings (±5%), the low side of the traffic since 2016 (2%), the
+top of a car's maintenance (@whiskers), and the reading of every low and high figure set by hand,
+the stress tests' among them, as an 80% range. The simulation does not correct the central estimates for
+the biases listed above (@bt-findings), so an estimate is not always the middle of its range. It
+also cannot test the costs left out of every corridor (@excluded).
 
 === How the Uncertainty Ranges Are Built <whiskers>
+
+#let SD = output("subway_delays")
 
 The uncertainty ranges (whiskers) in @fig-glance, @fig-cost, and @fig-trip-time are built as follows.
 
@@ -1122,19 +1274,35 @@ The uncertainty ranges (whiskers) in @fig-glance, @fig-cost, and @fig-trip-time 
   what each type of space costs, the share of that cost drivers pay, and the share of spaces that
   are the City's (@parking), each with the error of its grade. The shares are drawn so that they
   stay between 0 and 100%.
+/ A car's costs: Fuel takes the miss of the fuel-use test, since the pump price is published.
+  Maintenance runs from the lowest figure that Ontario households' spending gives in Statistics
+  Canada's last three surveys (@own-costs), at the bottom, to 20% above the figure used at the
+  top, since cars older than five years cost more to keep running. The top is an assumption. Depreciation and insurance take the miss of their grade.
+  All three scale with the trip's length and the people per car.
 / Land: The measurement's own range (@glance-methods).
 / Travel times: Road times use the one travel-time test, 2016 Bluetooth times against Geotab's 2024
   Gardiner times @geotab-gardiner-follow-up, applied to both roads (@bt-cases). Subway times run
   from the schedule to the schedule plus the average unplanned delay per trip in the TTC's 2019
-  delay log @toronto-ttc-subway-delay.
-/ Peak trips per hour: Both directions are added. The range covers the highest point under the other
-  hourly patterns (@hourly). For the subways, the TTS's subway trips by starting hour replace the
-  cordon counts, and Line 2's counts at the Don and at Bathurst are also each taken alone. For the
+  delay log @toronto-ttc-subway-delay. Most of that delay comes from a few very long gaps between
+  trains. The 20 longest of the year make up #pct(SD.l1.share_from_20_longest) of Line 1's figure
+  and #pct(SD.l2.share_from_20_longest) of Line 2's, and riders facing such a gap take a shuttle bus
+  or another route. With every gap capped at #SD.gap_cap_min minutes, the delay is #fmt(
+    SD.l1.extra_wait_min_per_trip_capped_30,
+    dec: 2,
+  ) minutes a trip on Line 1 and #fmt(SD.l2.extra_wait_min_per_trip_capped_30, dec: 2) on Line 2,
+  against the #fmt(SD.l1.extra_wait_min_per_trip, dec: 2) and #fmt(
+    SD.l2.extra_wait_min_per_trip,
+    dec: 2,
+  ) used.
+/ Peak trips per hour: Both directions are added, for the busiest clock hour. The range covers the
+  busiest hour under the other hourly patterns (@hourly). For the subways, the TTS's subway trips by
+  starting hour replace the counts of riders crossing a line around downtown, and Line 2's count at
+  Bathurst is taken alone and averaged with the Don's. For the
   401, the flow model is run from either end alone. For the Gardiner–DVP, the 401’s pattern at
   Milton replaces its own.
 / Maximum capacity (tables): Both directions are added. For the subways it is two tracks, each at
-  the line's capacity. Line 2's range runs from what its 2024 trains carry at Line 1's load per
-  train to its published figure, and Line 1's scheduled figure has no range. For the roads it is
+  the line's capacity. Each line's range runs from what its 2024 trains carry to its published
+  figure. For the roads it is
   twice what the busier direction passes at its peak, when it is queued, and the range covers that
   peak under the other hourly patterns above. The Gardiner's three-lane bottleneck at Spadina runs
   #pct(HR.gspa.peak_share_of_capacity) full at its peak (@road-capacity).
@@ -1188,10 +1356,9 @@ Even with every assumption pushed against them, the subway lines' total cost per
 about #ptrip(calc.min(L1.sens.range_hist.at(0), L.sens.range_hist.at(0))), and the 401's stays below
 about #ptrip(S.h_worst).
 
-The back-tested ranges (@fig-mc) are wider than these for the subways and the 401, because they also
-allow for the size of error the estimating rules showed on published cases. The Gardiner–DVP's is
-narrower at the low end, since its renewal comes from the City's published capital plan, while the
-stress test cuts it by 40%.
+The back-tested ranges (@fig-mc) also allow for the size of error the estimating rules showed on
+published cases, which the stress tests do not. The simulation gives no input an 80% range narrower
+than its stress test (@bt-totals), while the stress tests push every assumption one way at once.
 
 ]
 

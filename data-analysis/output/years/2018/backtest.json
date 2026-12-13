@@ -7,12 +7,16 @@
    "model",
    "subway_trips",
    "ramps",
-   "sources/backtest/"
+   "linked_trips",
+   "collisions",
+   "policing",
+   "sources/backtest/",
+   "sources/road-volumes/"
   ]
  },
  "factors": {
   "road_time": 1.2882761238549576,
-  "occupancy": 1.0546310400364678,
+  "occupancy": 1.091278083941503,
   "queue_discharge": 0.9
  },
  "tests": [
@@ -28,7 +32,8 @@
      "act": 0.2878211022065932,
      "where": "other",
      "note": "car-km rule 39%, actual 29%",
-     "ratio": 1.3386266812890235
+     "ratio": 1.3386266812890235,
+     "used": true
     },
     {
      "label": "New York",
@@ -36,7 +41,8 @@
      "act": 0.6242424568638277,
      "where": "other",
      "note": "car-km rule 78%, actual 62%",
-     "ratio": 1.2569815097703472
+     "ratio": 1.2569815097703472,
+     "used": true
     },
     {
      "label": "Philadelphia",
@@ -44,7 +50,8 @@
      "act": 0.24980534934877288,
      "where": "other",
      "note": "car-km rule 27%, actual 25%",
-     "ratio": 1.0749429108952007
+     "ratio": 1.0749429108952007,
+     "used": true
     },
     {
      "label": "Washington",
@@ -52,7 +59,8 @@
      "act": 0.6193957765470629,
      "where": "other",
      "note": "car-km rule 72%, actual 62%",
-     "ratio": 1.1605063686847814
+     "ratio": 1.1605063686847814,
+     "used": true
     },
     {
      "label": "Atlanta",
@@ -60,7 +68,8 @@
      "act": 0.46651067506413324,
      "where": "other",
      "note": "car-km rule 44%, actual 47%",
-     "ratio": 0.9429611860670646
+     "ratio": 0.9429611860670646,
+     "used": true
     },
     {
      "label": "Miami",
@@ -68,7 +77,8 @@
      "act": 0.21142115793287822,
      "where": "other",
      "note": "car-km rule 23%, actual 21%",
-     "ratio": 1.0707720554411166
+     "ratio": 1.0707720554411166,
+     "used": true
     },
     {
      "label": "Chicago",
@@ -76,7 +86,8 @@
      "act": 0.43547527433292127,
      "where": "other",
      "note": "car-km rule 58%, actual 44%",
-     "ratio": 1.340853827909704
+     "ratio": 1.340853827909704,
+     "used": true
     },
     {
      "label": "Los Angeles",
@@ -84,13 +95,52 @@
      "act": 0.10341874194422856,
      "where": "other",
      "note": "car-km rule 5%, actual 10%",
-     "ratio": 0.529093567359296
+     "ratio": 0.529093567359296,
+     "used": true
+    },
+    {
+     "label": "Baltimore",
+     "est": 0.13811171581267445,
+     "act": 0.1423509111131394,
+     "where": "other",
+     "note": "car-km rule 14%, actual 14%",
+     "ratio": 0.9702201041966237,
+     "used": true
+    },
+    {
+     "label": "San Juan",
+     "est": 0.6145664287451607,
+     "act": 0.8617831020589523,
+     "where": "other",
+     "note": "car-km rule 61%, actual 86%",
+     "ratio": 0.7131335335734162,
+     "used": true
+    },
+    {
+     "label": "Cleveland",
+     "est": 0.14016445950433398,
+     "act": 0.1658376994431664,
+     "where": "other",
+     "note": "car-km rule 14%, actual 17%",
+     "ratio": 0.8451905687003889,
+     "used": true
+    },
+    {
+     "label": "Honolulu",
+     "est": 0.11346558222404594,
+     "act": 0.2529842103228518,
+     "where": "other",
+     "note": "car-km rule 11%, actual 25%",
+     "ratio": 0.44850855347550805,
+     "used": true
     }
    ],
    "used_for": "Subway operating cost (both lines)",
-   "sigma": 0.2881292125855703,
-   "bias": 1.0523028755840278,
-   "n": 8,
+   "sigma": 0.34768045680524623,
+   "bias": 0.9253891002031197,
+   "n": 12,
+   "n_all": 12,
+   "pooled": true,
    "note": ""
   },
   {
@@ -105,7 +155,8 @@
      "act": 0.5049028717525413,
      "where": "other",
      "note": "boardings rule 38%, actual 50%",
-     "ratio": 0.7624158622930859
+     "ratio": 0.7624158622930859,
+     "used": true
     },
     {
      "label": "New York",
@@ -113,7 +164,8 @@
      "act": 0.8209826241951691,
      "where": "other",
      "note": "boardings rule 76%, actual 82%",
-     "ratio": 0.9273521562880698
+     "ratio": 0.9273521562880698,
+     "used": true
     },
     {
      "label": "Philadelphia",
@@ -121,7 +173,8 @@
      "act": 0.2593395558562194,
      "where": "other",
      "note": "boardings rule 31%, actual 26%",
-     "ratio": 1.1933197211006914
+     "ratio": 1.1933197211006914,
+     "used": true
     },
     {
      "label": "Washington",
@@ -129,7 +182,8 @@
      "act": 0.8574641900830039,
      "where": "other",
      "note": "boardings rule 55%, actual 86%",
-     "ratio": 0.6411810314529838
+     "ratio": 0.6411810314529838,
+     "used": true
     },
     {
      "label": "Atlanta",
@@ -137,7 +191,8 @@
      "act": 0.5677789680973623,
      "where": "other",
      "note": "boardings rule 48%, actual 57%",
-     "ratio": 0.8456528882379601
+     "ratio": 0.8456528882379601,
+     "used": true
     },
     {
      "label": "Miami",
@@ -145,7 +200,8 @@
      "act": 0.207891878985674,
      "where": "other",
      "note": "boardings rule 18%, actual 21%",
-     "ratio": 0.8838508278901566
+     "ratio": 0.8838508278901566,
+     "used": true
     },
     {
      "label": "Chicago",
@@ -153,7 +209,8 @@
      "act": 0.4619950134545076,
      "where": "other",
      "note": "boardings rule 41%, actual 46%",
-     "ratio": 0.8923041923032503
+     "ratio": 0.8923041923032503,
+     "used": true
     },
     {
      "label": "Los Angeles",
@@ -161,13 +218,52 @@
      "act": 0.08546884802821086,
      "where": "other",
      "note": "boardings rule 8%, actual 9%",
-     "ratio": 0.8900857257675175
+     "ratio": 0.8900857257675175,
+     "used": true
+    },
+    {
+     "label": "Baltimore",
+     "est": 0.06366408389688558,
+     "act": 0.05418360518348028,
+     "where": "other",
+     "note": "boardings rule 6%, actual 5%",
+     "ratio": 1.1749695074977355,
+     "used": true
+    },
+    {
+     "label": "San Juan",
+     "est": 0.7108015217004694,
+     "act": 0.9064775288567714,
+     "where": "other",
+     "note": "boardings rule 71%, actual 91%",
+     "ratio": 0.7841358434962155,
+     "used": true
+    },
+    {
+     "label": "Cleveland",
+     "est": 0.13008269108142298,
+     "act": 0.13505032019655644,
+     "where": "other",
+     "note": "boardings rule 13%, actual 14%",
+     "ratio": 0.9632164580735283,
+     "used": true
+    },
+    {
+     "label": "Honolulu",
+     "est": 0.027430230464530067,
+     "act": 0.031138546716966867,
+     "where": "other",
+     "note": "boardings rule 3%, actual 3%",
+     "ratio": 0.8809091417739094,
+     "used": true
     }
    ],
    "used_for": "Fares paid by each line's riders",
-   "sigma": 0.2173505474112967,
-   "bias": 0.8676333690612852,
-   "n": 8,
+   "sigma": 0.20011355397387984,
+   "bias": 0.8912103890583765,
+   "n": 12,
+   "n_all": 12,
+   "pooled": true,
    "note": "US systems mostly charge more for rail; the TTC's flat fare makes this rule safer in Toronto"
   },
   {
@@ -182,7 +278,8 @@
      "act": 4.963985010702496,
      "where": "other",
      "note": "4.96 kWh/car-km",
-     "ratio": 0.6057199432340759
+     "ratio": 0.6057199432340759,
+     "used": true
     },
     {
      "label": "New York (MTA subway)",
@@ -190,7 +287,8 @@
      "act": 2.7319834770351146,
      "where": "other",
      "note": "2.73 kWh/car-km",
-     "ratio": 1.1005867144411257
+     "ratio": 1.1005867144411257,
+     "used": true
     },
     {
      "label": "Philadelphia\u2013NJ (PATCO)",
@@ -198,7 +296,8 @@
      "act": 5.169341095021645,
      "where": "other",
      "note": "5.17 kWh/car-km",
-     "ratio": 0.5816572486952382
+     "ratio": 0.5816572486952382,
+     "used": true
     },
     {
      "label": "New York\u2013NJ (PATH)",
@@ -206,7 +305,8 @@
      "act": 4.756354249949002,
      "where": "other",
      "note": "4.76 kWh/car-km",
-     "ratio": 0.6321616433279247
+     "ratio": 0.6321616433279247,
+     "used": true
     },
     {
      "label": "Philadelphia (SEPTA)",
@@ -214,7 +314,8 @@
      "act": 4.945102028011971,
      "where": "other",
      "note": "4.95 kWh/car-km",
-     "ratio": 0.6080328983841626
+     "ratio": 0.6080328983841626,
+     "used": true
     },
     {
      "label": "Washington (Metro)",
@@ -222,7 +323,8 @@
      "act": 3.890826451786345,
      "where": "other",
      "note": "3.89 kWh/car-km",
-     "ratio": 0.7727881868174956
+     "ratio": 0.7727881868174956,
+     "used": true
     },
     {
      "label": "Baltimore",
@@ -230,7 +332,8 @@
      "act": 5.7453488169928715,
      "where": "other",
      "note": "5.75 kWh/car-km",
-     "ratio": 0.5233424139548202
+     "ratio": 0.5233424139548202,
+     "used": true
     },
     {
      "label": "Atlanta (MARTA)",
@@ -238,7 +341,8 @@
      "act": 2.534894646365059,
      "where": "other",
      "note": "2.53 kWh/car-km",
-     "ratio": 1.1861576666348375
+     "ratio": 1.1861576666348375,
+     "used": true
     },
     {
      "label": "Miami",
@@ -246,7 +350,8 @@
      "act": 4.8411810629258,
      "where": "other",
      "note": "4.84 kWh/car-km",
-     "ratio": 0.621084954232294
+     "ratio": 0.621084954232294,
+     "used": true
     },
     {
      "label": "Chicago (CTA)",
@@ -254,7 +359,8 @@
      "act": 3.2210693998993585,
      "where": "other",
      "note": "3.22 kWh/car-km",
-     "ratio": 0.9334740564706447
+     "ratio": 0.9334740564706447,
+     "used": true
     },
     {
      "label": "San Francisco (BART)",
@@ -262,7 +368,8 @@
      "act": 2.4737439038155897,
      "where": "other",
      "note": "2.47 kWh/car-km",
-     "ratio": 1.2154793850162697
+     "ratio": 1.2154793850162697,
+     "used": true
     },
     {
      "label": "Los Angeles",
@@ -270,66 +377,67 @@
      "act": 6.909875935206631,
      "where": "other",
      "note": "6.91 kWh/car-km",
-     "ratio": 0.435143083188744
+     "ratio": 0.435143083188744,
+     "used": true
     }
    ],
-   "used_for": "Cross-check of the subway CO2 (its range comes from the inventory)",
+   "used_for": "Grade C's pooled miss only: a comparison with US subways. The subway CO2's range comes from the inventory",
    "sigma": 0.45542064658310966,
    "bias": 0.7273526456085272,
    "n": 12,
+   "n_all": 12,
+   "pooled": true,
    "note": ""
   },
   {
    "key": "trip_len",
    "grade": "C",
-   "title": "Subway trip fitted to the cordon count",
-   "method": "The average of two estimates that put as many riders across the Central Area cordon as were counted in 2016: a model of trips between the line's stations (their usage and distances), and the TTS 2016's trips scaled to the counts",
+   "title": "Subway trip: how far the estimates disagree",
+   "method": "The average of two estimates that put as many riders across the counting line around downtown as were counted in 2016: a model of trips between the line's stations (their usage and distances), and the TTS 2016's trips scaled to the counts. No trip length is published, so each case sets the trip used against another estimate; the estimates rest on the TTC's 2016 station table, which is 11% below its 2019 table while annual subway passengers rose 4.6%",
    "cases": [
     {
-     "label": "Line 1 southbound below Bloor-Yonge",
-     "est": 5.754163098078655,
-     "act": 6.288190582489109,
+     "label": "Line 1 southbound below Bloor-Yonge: the trip that matches the TTC's count of its busiest hour",
+     "est": 6.733555773100974,
+     "act": 7.698838718864157,
      "where": "toronto",
-     "note": "TTC count 29,000 an hour; the model gives 27,526 at the fitted trip",
-     "ratio": 0.915074538946454
+     "note": "TTC count 29,000 an hour; the model gives 25,863 at the trip used",
+     "ratio": 0.8746196691459469,
+     "used": true
     },
     {
-     "label": "Line 2 westbound into Bloor-Yonge",
-     "est": 6.577950482335984,
-     "act": 6.203596558448372,
+     "label": "Line 2 westbound into Bloor-Yonge: the trip that matches the TTC's count of its busiest hour",
+     "est": 7.136808006150071,
+     "act": 6.981796506564033,
      "where": "toronto",
-     "note": "TTC count 22,200 an hour; the model gives 23,635 at the fitted trip",
-     "ratio": 1.060344659805093
-    },
-    {
-     "label": "Line 2 eastbound into St George",
-     "est": 6.577950482335984,
-     "act": 9.15353269343572,
-     "where": "toronto",
-     "note": "TTC count 22,500 an hour; the model gives 14,372 at the fitted trip",
-     "ratio": 0.7186242407866457
+     "note": "TTC count 22,200 an hour; the model gives 22,753 at the trip used",
+     "ratio": 1.0222022368369377,
+     "used": true
     },
     {
      "label": "Line 1, the model of trips between stations against the TTS 2016's trips scaled to the counts",
-     "est": 5.948652495832703,
-     "act": 5.559673700324607,
+     "est": 7.060839611702525,
+     "act": 6.406271934499424,
      "where": "toronto",
      "note": "the two count-based estimates whose average is used, one against the other",
-     "ratio": 1.0699643210149878
+     "ratio": 1.1021760680620012,
+     "used": true
     },
     {
      "label": "Line 2, the model of trips between stations against the TTS 2016's trips scaled to the counts",
-     "est": 6.279884394168804,
-     "act": 6.876016570503165,
+     "est": 7.097416616523852,
+     "act": 7.176199395776289,
      "where": "toronto",
      "note": "the two count-based estimates whose average is used, one against the other",
-     "ratio": 0.9133026847416778
+     "ratio": 0.9890216568816628,
+     "used": true
     }
    ],
-   "used_for": "Subway trip length (per passenger-km figures only)",
-   "sigma": 0.16326814424287564,
-   "bias": 0.9261426483012769,
-   "n": 5,
+   "used_for": "Grade C's pooled miss only: a comparison of estimates. Each line's trip takes its own range (see the text)",
+   "sigma": 0.08368939693800656,
+   "bias": 0.9935808473957692,
+   "n": 4,
+   "n_all": 4,
+   "pooled": true,
    "note": ""
   },
   {
@@ -344,7 +452,8 @@
      "act": 6.886511535671007,
      "where": "toronto",
      "note": "15 km road; the 407's trips would give 9.1 km",
-     "ratio": 1.0419398571578793
+     "ratio": 1.0419398571578793,
+     "used": true
     },
     {
      "label": "401 eastbound, Hwy 427 to Morningside Ave (MTO loop counts, a.m. 1992)",
@@ -352,13 +461,16 @@
      "act": 9.8,
      "where": "toronto",
      "note": "35 km road; the 407's trips would give 13.9 km",
-     "ratio": 0.9468710725556695
+     "ratio": 0.9468710725556695,
+     "used": true
     }
    ],
-   "used_for": "Road trips and everything per rider-year",
+   "used_for": "Grade C's pooled miss only: two cases set against each other. Road trips take the stress test's range (see the text)",
    "sigma": 0.048312714465791086,
    "bias": 0.9932686998418818,
    "n": 2,
+   "n_all": 2,
+   "pooled": true,
    "note": ""
   },
   {
@@ -373,7 +485,8 @@
      "act": 23.0,
      "where": "toronto",
      "note": "Geotab 2024: 23 min",
-     "ratio": 1.063741701885409
+     "ratio": 1.063741701885409,
+     "used": true
     },
     {
      "label": "Gardiner, Hwy 427 \u2192 Cherry St, pm",
@@ -381,7 +494,8 @@
      "act": 25.0,
      "where": "toronto",
      "note": "Geotab 2024: 25 min",
-     "ratio": 0.8367972288835598
+     "ratio": 0.8367972288835598,
+     "used": true
     },
     {
      "label": "Gardiner, Hwy 427 \u2192 Cherry St, midday",
@@ -389,58 +503,85 @@
      "act": 11.0,
      "where": "toronto",
      "note": "Geotab 2024: 11 min",
-     "ratio": 1.3307047068366904
+     "ratio": 1.3307047068366904,
+     "used": true
     }
    ],
    "used_for": "Road travel times (time tiles)",
    "sigma": 0.19764746143930917,
    "bias": 1.0580658657904383,
    "n": 3,
+   "n_all": 3,
+   "pooled": true,
    "note": ""
   },
   {
    "key": "occupancy",
    "grade": "C",
-   "title": "Car occupancy on GTHA expressways",
-   "method": "1.15 people per car",
+   "title": "People per car on GTHA expressways",
+   "method": "The last count's people per car, held until the next count (the model's 1.15 for 2018 is the 2016 count's)",
    "cases": [
     {
-     "label": "GTHA expressways 2016, peak direction",
-     "est": 1.15,
-     "act": 1.15,
+     "label": "GTHA expressways, a.m. (6\u201310), peak direction: 2016's count held to 2022",
+     "est": 1.12,
+     "act": 1.07,
      "where": "toronto",
-     "note": "measured 1.15",
-     "ratio": 1.0
+     "note": "counted 1.12 in 2016, 1.07 in 2022",
+     "ratio": 1.046728971962617,
+     "used": true
     },
     {
-     "label": "GTHA expressways 2016, counter-peak",
-     "est": 1.15,
-     "act": 1.16,
-     "where": "toronto",
-     "note": "measured 1.16",
-     "ratio": 0.9913793103448276
-    },
-    {
-     "label": "GTHA expressways 2022, peak direction",
-     "est": 1.15,
+     "label": "GTHA expressways, midday (10\u201315), peak direction: 2016's count held to 2022",
+     "est": 1.17,
      "act": 1.09,
      "where": "toronto",
-     "note": "measured 1.09",
-     "ratio": 1.055045871559633
+     "note": "counted 1.17 in 2016, 1.09 in 2022",
+     "ratio": 1.0733944954128438,
+     "used": true
     },
     {
-     "label": "GTHA expressways 2022, counter-peak",
-     "est": 1.15,
+     "label": "GTHA expressways, p.m. (15\u201319), peak direction: 2016's count held to 2022",
+     "est": 1.17,
+     "act": 1.1,
+     "where": "toronto",
+     "note": "counted 1.17 in 2016, 1.10 in 2022",
+     "ratio": 1.0636363636363635,
+     "used": true
+    },
+    {
+     "label": "GTHA expressways, a.m. (6\u201310), counter-peak: 2016's count held to 2022",
+     "est": 1.14,
+     "act": 1.07,
+     "where": "toronto",
+     "note": "counted 1.14 in 2016, 1.07 in 2022",
+     "ratio": 1.0654205607476634,
+     "used": true
+    },
+    {
+     "label": "GTHA expressways, midday (10\u201315), counter-peak: 2016's count held to 2022",
+     "est": 1.18,
      "act": 1.08,
      "where": "toronto",
-     "note": "measured 1.08",
-     "ratio": 1.0648148148148147
+     "note": "counted 1.18 in 2016, 1.08 in 2022",
+     "ratio": 1.0925925925925926,
+     "used": true
+    },
+    {
+     "label": "GTHA expressways, p.m. (15\u201319), counter-peak: 2016's count held to 2022",
+     "est": 1.16,
+     "act": 1.08,
+     "where": "toronto",
+     "note": "counted 1.16 in 2016, 1.08 in 2022",
+     "ratio": 1.074074074074074,
+     "used": true
     }
    ],
    "used_for": "All road per-rider-year figures",
-   "sigma": 0.04150357418541992,
-   "bias": 1.0272977090387247,
-   "n": 4,
+   "sigma": 0.06815665060174729,
+   "bias": 1.0692191392019172,
+   "n": 6,
+   "n_all": 6,
+   "pooled": true,
    "note": ""
   },
   {
@@ -450,12 +591,22 @@
    "method": "8% of vehicles are medium or heavy trucks",
    "cases": [
     {
-     "label": "Toronto\u2013Peel screenline 2022 (crosses 401, 427, 409, QEW)",
+     "label": "401, Hwy 427 to Kennedy Rd: MTO's own estimate for its sections, 2016",
+     "est": 0.08,
+     "act": 0.08556890495286285,
+     "where": "toronto",
+     "used": false,
+     "note": "8.6% (8% or 10% on each section). Not used: not counted that year",
+     "ratio": 0.9349190578524924
+    },
+    {
+     "label": "Toronto\u2013Peel screenline 2022 (all roads crossing it: 401, 427, 409, QEW and arterials)",
      "est": 0.08,
      "act": 0.07632494494936536,
      "where": "toronto",
      "note": "13-hour count, both directions",
-     "ratio": 1.0481501172791243
+     "ratio": 1.0481501172791243,
+     "used": true
     },
     {
      "label": "Toronto\u2013Peel screenline 2016",
@@ -463,7 +614,8 @@
      "act": 0.07976242462244351,
      "where": "toronto",
      "note": "13-hour count, both directions",
-     "ratio": 1.0029785375592712
+     "ratio": 1.0029785375592712,
+     "used": true
     },
     {
      "label": "401 at its busiest point (MTO: up to 40,000 trucks/day)",
@@ -471,7 +623,8 @@
      "act": 0.09302325581395349,
      "where": "toronto",
      "note": "\u2248430,000 vehicles/day there",
-     "ratio": 0.86
+     "ratio": 0.86,
+     "used": true
     },
     {
      "label": "US urban Interstates 2024 (FHWA VM-1)",
@@ -479,13 +632,16 @@
      "act": 0.1228468585376404,
      "where": "other",
      "note": "single-unit + combination trucks",
-     "ratio": 0.6512173038229376
+     "ratio": 0.6512173038229376,
+     "used": true
     }
    ],
    "used_for": "Road cost shared by cars; car trips",
    "sigma": 0.22854612358471693,
    "bias": 0.8759612154845583,
    "n": 4,
+   "n_all": 5,
+   "pooled": true,
    "note": ""
   },
   {
@@ -499,22 +655,35 @@
      "est": 0.9,
      "act": 0.8673182538648947,
      "where": "toronto",
-     "note": "114.7 M trips; 361,270 per workday",
-     "ratio": 1.0376813770371727
+     "note": "114.7 M trips; 361,270 per workday. 2023 gives the same",
+     "ratio": 1.0376813770371727,
+     "used": true
     },
     {
-     "label": "407 ETR 2023",
+     "label": "Gardiner at Islington Ave, eastbound, one week of April 2001",
      "est": 0.9,
-     "act": 0.8658155074193704,
+     "act": 0.9686972876612897,
      "where": "toronto",
-     "note": "110.8 M trips; 350,747 per workday",
-     "ratio": 1.0394824212406626
+     "note": "75,104 a weekday; 72,753 a day over the whole week",
+     "ratio": 0.929082812002969,
+     "used": true
+    },
+    {
+     "label": "Gardiner at Islington Ave, westbound collectors, one week of April 2001",
+     "est": 0.9,
+     "act": 0.8840610358423444,
+     "where": "toronto",
+     "note": "30,399 a weekday; 26,875 a day over the whole week",
+     "ratio": 1.0180292576094236,
+     "used": true
     }
    ],
-   "used_for": "Gardiner\u2013DVP traffic",
-   "sigma": 0.037865776826022275,
-   "bias": 1.0385815087314743,
-   "n": 2,
+   "used_for": "Gardiner\u2013DVP traffic; both roads' weekday trips",
+   "sigma": 0.04864206091946974,
+   "bias": 0.9937860648350827,
+   "n": 3,
+   "n_all": 3,
+   "pooled": true,
    "note": ""
   },
   {
@@ -529,7 +698,8 @@
      "act": 10.051923076923078,
      "where": "other",
      "note": "10.1 L/100 km",
-     "ratio": 0.8953510617945283
+     "ratio": 0.8953510617945283,
+     "used": true
     },
     {
      "label": "US short-wheelbase cars & SUVs 2024",
@@ -537,7 +707,8 @@
      "act": 9.1880859375,
      "where": "other",
      "note": "9.2 L/100 km",
-     "ratio": 0.9795293667495695
+     "ratio": 0.9795293667495695,
+     "used": true
     },
     {
      "label": "Canadian light vehicles 2009 (NRCan vehicle survey)",
@@ -545,7 +716,8 @@
      "act": 10.65,
      "where": "canada",
      "note": "10.6\u201310.7 L/100 km",
-     "ratio": 0.8450704225352113
+     "ratio": 0.8450704225352113,
+     "used": true
     },
     {
      "label": "US combination trucks 2024",
@@ -553,7 +725,8 @@
      "act": 33.12887323943662,
      "where": "other",
      "note": "33.1 L/100 km",
-     "ratio": 1.056480241481198
+     "ratio": 1.056480241481198,
+     "used": true
     },
     {
      "label": "US single-unit trucks 2024",
@@ -561,13 +734,16 @@
      "act": 29.03888888888889,
      "where": "other",
      "note": "29.0 L/100 km",
-     "ratio": 1.2052802754926344
+     "ratio": 1.2052802754926344,
+     "used": true
     }
    ],
-   "used_for": "Fuel taxes and CO2 (not the public cost)",
+   "used_for": "Fuel taxes, CO2 and the fuel a driver buys",
    "sigma": 0.12558953953231738,
    "bias": 0.988486241413313,
    "n": 5,
+   "n_all": 5,
+   "pooled": true,
    "note": ""
   },
   {
@@ -578,11 +754,12 @@
    "cases": [
     {
      "label": "Gardiner (City of Toronto, 2011: $12 M/yr)",
-     "est": 3273810.0672082584,
+     "est": 4745686.527942216,
      "act": 16864053.377814844,
      "where": "toronto",
-     "note": "elevated structure",
-     "ratio": 0.1941294891485016
+     "note": "partly elevated; the whole road, Hwy 427 to the DVP",
+     "ratio": 0.28140841478747364,
+     "used": true
     },
     {
      "label": "DVP (City of Toronto, 2015: \u2248$0.4 M/yr)",
@@ -590,7 +767,8 @@
      "act": 532385.4660347551,
      "where": "toronto",
      "note": "probably excludes winter work",
-     "ratio": 5.529363796110359
+     "ratio": 5.529363796110359,
+     "used": true
     },
     {
      "label": "German federal motorways (2005)",
@@ -598,7 +776,8 @@
      "act": 19796.749782473587,
      "where": "other",
      "note": "federal spending only",
-     "ratio": 0.8261044402108181
+     "ratio": 0.8261044402108181,
+     "used": true
     },
     {
      "label": "Austrian motorways, ASFINAG (2006)",
@@ -606,7 +785,8 @@
      "act": 54492.71149782474,
      "where": "other",
      "note": "routine maintenance and operation",
-     "ratio": 0.3001168862315983
+     "ratio": 0.3001168862315983,
+     "used": true
     },
     {
      "label": "Swiss national roads (2005)",
@@ -614,34 +794,49 @@
      "act": 89435.48539465507,
      "where": "other",
      "note": "includes management and finance",
-     "ratio": 0.18286011223483953
+     "ratio": 0.18286011223483953,
+     "used": true
     }
    ],
    "used_for": "401 O&M; the DVP part of Gardiner\u2013DVP O&M",
-   "sigma": 1.4130283842581208,
-   "bias": 0.5463138481963472,
+   "sigma": 1.3344560101821954,
+   "bias": 0.5884252803720447,
    "n": 5,
+   "n_all": 5,
+   "pooled": true,
    "note": ""
   },
   {
    "key": "fleet",
    "grade": "B",
-   "title": "Pricing a fleet from one order",
-   "method": "Per-car cost of the 2010 funding announcement (78 cars) \u00d7 fleet size",
+   "title": "Pricing a fleet from another order",
+   "method": "Line 2's current order, $7.2 M a car (2026 $), applied to Line 1's Toronto Rocket cars",
    "cases": [
     {
-     "label": "Toronto Rocket: all 420 contracted cars",
-     "est": 1274538461.5384614,
-     "act": 883082493.1255729,
+     "label": "Toronto Rocket, 2010 funding announcement (78 cars, whole project)",
+     "est": 7216396.406576643,
+     "act": 4389121.8223836245,
      "where": "toronto",
-     "note": "contract value excludes the TTC's own costs",
-     "ratio": 1.4432835793487122
+     "note": "$4.4 M a car in 2026 $",
+     "ratio": 1.644154958236633,
+     "used": true
+    },
+    {
+     "label": "Toronto Rocket orders, per metre of train (a reader's tally of Canadian orders, 2023 $)",
+     "est": 300000.0,
+     "act": 200000.0,
+     "where": "toronto",
+     "note": "\u2248$300,000 against \u2248$200,000 a metre; from a comment under a blog post",
+     "ratio": 1.5,
+     "used": true
     }
    ],
    "used_for": "Line 1's trains (Line 2's current order, per car)",
-   "sigma": 0.36692078116925175,
-   "bias": 1.4432835793487122,
-   "n": 1,
+   "sigma": 0.4536717948861774,
+   "bias": 1.570424285775965,
+   "n": 2,
+   "n_all": 2,
+   "pooled": true,
    "note": ""
   },
   {
@@ -656,7 +851,8 @@
      "act": 1177732812.4766827,
      "where": "toronto",
      "note": "actual $14.5 M per lane-km (2026 $)",
-     "ratio": 0.1759369840249622
+     "ratio": 0.1759369840249622,
+     "used": true
     },
     {
      "label": "Don Valley Parkway (1966)",
@@ -664,7 +860,8 @@
      "act": 418182309.5706028,
      "where": "toronto",
      "note": "actual $4.6 M per lane-km (2026 $)",
-     "ratio": 0.9739015474777408
+     "ratio": 0.9739015474777408,
+     "used": true
     },
     {
      "label": "401 Toronto Bypass (1956)",
@@ -672,13 +869,16 @@
      "act": 208437744.9265974,
      "where": "toronto",
      "note": "actual $1.4 M per lane-km (2026 $)",
-     "ratio": 5.836168217984666
+     "ratio": 5.836168217984666,
+     "used": true
     }
    ],
-   "used_for": "Nothing now (the 401's 1960s widening was priced this way until its reported costs were found)",
+   "used_for": "The Gardiner west of the Humber, priced at the DVP's cost per lane-km (the 401's 1960s widening was priced this way until its reported costs were found)",
    "sigma": 1.4296869040407376,
    "bias": 1.0000000000000004,
    "n": 3,
+   "n_all": 3,
+   "pooled": true,
    "note": ""
   },
   {
@@ -692,6 +892,7 @@
      "est": 23562771.908017404,
      "act": 14052829.46508046,
      "where": "toronto",
+     "used": true,
      "note": "$14.1 M per lane-km. new lanes; contract includes 30 years of maintenance",
      "ratio": 1.6767279476754466
     },
@@ -700,6 +901,7 @@
      "est": 23562771.908017404,
      "act": 9756540.615727853,
      "where": "toronto",
+     "used": true,
      "note": "$9.8 M per lane-km. per added lane-km",
      "ratio": 2.4150744445252927
     },
@@ -708,6 +910,7 @@
      "est": 23562771.908017404,
      "act": 16263724.520362275,
      "where": "other",
+     "used": true,
      "note": "$16.3 M per lane-km. added lane",
      "ratio": 1.4487931026202934
     },
@@ -716,22 +919,26 @@
      "est": 23562771.908017404,
      "act": 67820787.33591849,
      "where": "other",
+     "used": true,
      "note": "$67.8 M per lane-km. added lane",
      "ratio": 0.3474269885914219
     },
     {
-     "label": "Gardiner elevated rehabilitation (City, 2015 estimate)",
+     "label": "Gardiner rehabilitation, whole road (City, 2015 estimate)",
      "est": 23562771.908017404,
-     "act": 88375744.48198588,
+     "act": 25582452.350048546,
      "where": "toronto",
-     "note": "$88.4 M per lane-km. \u22487 km \u00d7 6 lanes",
-     "ratio": 0.2666203498044685
+     "used": false,
+     "note": "$25.6 M per lane-km. a rehabilitation of 18 km, 7 km of it elevated. Not used: a rehabilitation costs less than a rebuild",
+     "ratio": 0.9210521175063457
     }
    ],
    "used_for": "401 and Gardiner\u2013DVP replacement cost",
-   "sigma": 0.8996875528133744,
-   "bias": 0.8851793384917276,
-   "n": 5,
+   "sigma": 0.7582365636765859,
+   "bias": 1.194856531256974,
+   "n": 4,
+   "n_all": 5,
+   "pooled": true,
    "note": ""
   },
   {
@@ -746,7 +953,8 @@
      "act": 522895980.0960172,
      "where": "toronto",
      "note": "$0.52 B per km",
-     "ratio": 2.303172139237523
+     "ratio": 2.303172139237523,
+     "used": true
     },
     {
      "label": "Sheppard subway (built, 2002)",
@@ -754,7 +962,8 @@
      "act": 382159174.48446786,
      "where": "toronto",
      "note": "$0.38 B per km",
-     "ratio": 3.1513555960054345
+     "ratio": 3.1513555960054345,
+     "used": true
     },
     {
      "label": "Vancouver Broadway subway (2018 budget)",
@@ -762,15 +971,17 @@
      "act": 681405618.7585715,
      "where": "canada",
      "note": "$0.68 B per km",
-     "ratio": 1.7674046411160382
+     "ratio": 1.7674046411160382,
+     "used": true
     },
     {
-     "label": "Yonge North extension (2019 estimate)",
+     "label": "Yonge North extension (2021 estimate, 8 km)",
      "est": 1204319453.076445,
-     "act": 936986736.4683803,
+     "act": 846492154.1995251,
      "where": "toronto",
-     "note": "$0.94 B per km",
-     "ratio": 1.2853111001503341
+     "note": "$0.85 B per km",
+     "ratio": 1.422717797325948,
+     "used": true
     },
     {
      "label": "Scarborough extension (2025 estimate)",
@@ -778,21 +989,16 @@
      "act": 1346327979.8791928,
      "where": "toronto",
      "note": "$1.35 B per km",
-     "ratio": 0.8945215958332157
-    },
-    {
-     "label": "Ontario Line (2026 estimate)",
-     "est": 1204319453.076445,
-     "act": 2243879966.465321,
-     "where": "toronto",
-     "note": "$2.24 B per km",
-     "ratio": 0.5367129574999295
+     "ratio": 0.8945215958332157,
+     "used": true
     }
    ],
    "used_for": "Line 1 and Line 2 replacement cost",
-   "sigma": 0.6831999111998851,
-   "bias": 1.411725181715547,
-   "n": 6,
+   "sigma": 0.7035096372188138,
+   "bias": 1.748130616318439,
+   "n": 5,
+   "n_all": 5,
+   "pooled": true,
    "note": ""
   },
   {
@@ -807,7 +1013,8 @@
      "act": 4582332963.567879,
      "where": "toronto",
      "note": "+23% in real terms",
-     "ratio": 0.8159693506402002
+     "ratio": 0.8159693506402002,
+     "used": true
     },
     {
      "label": "Scarborough extension: 2019 \u2192 2025 estimate",
@@ -815,21 +1022,25 @@
      "act": 10501358243.057703,
      "where": "toronto",
      "note": "+43% in real terms",
-     "ratio": 0.7010558513749465
+     "ratio": 0.7010558513749465,
+     "used": true
     },
     {
-     "label": "Ontario Line: 2019 \u2192 2026 estimate",
-     "est": 14590222039.29335,
-     "act": 35004527476.85901,
+     "label": "Yonge North, as first designed: 2017 \u2192 2021 estimate",
+     "est": 7869584500.445058,
+     "act": 11246252905.79369,
      "where": "toronto",
-     "note": "+140% in real terms",
-     "ratio": 0.41680956981746825
+     "note": "+43% in real terms",
+     "ratio": 0.6997516920850066,
+     "used": true
     }
    ],
-   "used_for": "Replacement costs built from current estimates",
-   "sigma": 0.5577789688706641,
-   "bias": 0.6200899825330426,
+   "used_for": "Nothing: a comparison. Replacement costs built from current estimates may rise",
+   "sigma": 0.31356931627960916,
+   "bias": 0.7369818752901547,
    "n": 3,
+   "n_all": 3,
+   "pooled": false,
    "note": "World sample (Flyvbjerg et al., 258 projects): rail +44.7% (sd 38.4), roads +20.4% (sd 29.9), bridges and tunnels +33.8% (sd 62.4)"
   },
   {
@@ -844,7 +1055,8 @@
      "act": 783.2,
      "where": "toronto",
      "note": "90% spent",
-     "ratio": 1.1122318692543411
+     "ratio": 1.1122318692543411,
+     "used": true
     },
     {
      "label": "TTC base capital 2023 (vehicles)",
@@ -852,1259 +1064,2105 @@
      "act": 419.6,
      "where": "toronto",
      "note": "85% spent",
-     "ratio": 1.1699237368922781
+     "ratio": 1.1699237368922781,
+     "used": true
     },
     {
-     "label": "TTC base capital 2023 (total)",
-     "est": 1362.0,
-     "act": 1202.8,
+     "label": "TTC base capital 2024 (all)",
+     "est": 1340.717299578059,
+     "act": 1271.0,
      "where": "toronto",
-     "note": "88% spent",
-     "ratio": 1.1323578317259728
+     "note": "95% spent",
+     "ratio": 1.0548523206751055,
+     "used": true
     }
    ],
-   "used_for": "Gardiner\u2013DVP renewal; Line 2 trains; Line 1 signalling",
-   "sigma": 0.1308880020253723,
-   "bias": 1.1379212086065686,
+   "used_for": "Line 2 trains; Line 1 signalling; other published costs",
+   "sigma": 0.11371844488994051,
+   "bias": 1.1113431664156594,
    "n": 3,
-   "note": "Year-end projection at period 9; underspending is mostly delay, so it moves costs later more than it lowers them"
+   "n_all": 3,
+   "pooled": true,
+   "note": "Underspending is mostly delay, so it moves costs later more than it lowers them"
+  },
+  {
+   "key": "mto_trend",
+   "grade": "A",
+   "title": "MTO's carried-forward traffic figures",
+   "method": "MTO's figure for a section, carried forward five to nine years from its last real count, against the next real count (busy freeway sections around Toronto)",
+   "cases": [
+    {
+     "label": "Hwy 401, Bloor St/Harmony Rd: 2002 figure, 2003 count",
+     "est": 97300.0,
+     "act": 100700.0,
+     "where": "toronto",
+     "note": "100,700 counted; last counted 1993",
+     "ratio": 0.9662363455809335,
+     "used": true
+    },
+    {
+     "label": "Hwy 401, Stevenson Rd: 2009 figure, 2010 count",
+     "est": 117700.0,
+     "act": 122300.0,
+     "where": "toronto",
+     "note": "122,300 counted; last counted 2004",
+     "ratio": 0.9623875715453802,
+     "used": true
+    },
+    {
+     "label": "Hwy 401, Thickson Rd: 1998 figure, 1999 count",
+     "est": 116300.0,
+     "act": 117600.0,
+     "where": "toronto",
+     "note": "117,600 counted; last counted 1993",
+     "ratio": 0.9889455782312925,
+     "used": true
+    },
+    {
+     "label": "Hwy 401, Thickson Rd: 2006 figure, 2007 count",
+     "est": 132300.0,
+     "act": 133000.0,
+     "where": "toronto",
+     "note": "133,000 counted; last counted 1999",
+     "ratio": 0.9947368421052631,
+     "used": true
+    },
+    {
+     "label": "Hwy 401, Brock Rd: 2008 figure, 2009 count",
+     "est": 194300.0,
+     "act": 202300.0,
+     "where": "toronto",
+     "note": "202,300 counted; last counted 2003",
+     "ratio": 0.9604547701433515,
+     "used": true
+    },
+    {
+     "label": "Hwy 401, Meadowvale Rd: 2008 figure, 2009 count",
+     "est": 229500.0,
+     "act": 237100.0,
+     "where": "toronto",
+     "note": "237,100 counted; last counted 2003",
+     "ratio": 0.967946014339941,
+     "used": true
+    },
+    {
+     "label": "Hwy 401, Neilson Rd: 2008 figure, 2009 count",
+     "est": 272300.0,
+     "act": 276700.0,
+     "where": "toronto",
+     "note": "276,700 counted; last counted 1999",
+     "ratio": 0.9840983014094687,
+     "used": true
+    },
+    {
+     "label": "Hwy 401, Bayview Av: 2007 figure, 2008 count",
+     "est": 355800.0,
+     "act": 366500.0,
+     "where": "toronto",
+     "note": "366,500 counted; last counted 2000",
+     "ratio": 0.9708049113233288,
+     "used": true
+    },
+    {
+     "label": "Hwy 401, Dufferin St: 2002 figure, 2003 count",
+     "est": 346800.0,
+     "act": 350000.0,
+     "where": "toronto",
+     "note": "350,000 counted; last counted 1996",
+     "ratio": 0.9908571428571429,
+     "used": true
+    },
+    {
+     "label": "Hwy 401, Dufferin St: 2008 figure, 2009 count",
+     "est": 363600.0,
+     "act": 366600.0,
+     "where": "toronto",
+     "note": "366,600 counted; last counted 2003",
+     "ratio": 0.9918166939443536,
+     "used": true
+    },
+    {
+     "label": "Hwy 401, Weston Rd: 2008 figure, 2009 count",
+     "est": 392700.0,
+     "act": 391000.0,
+     "where": "toronto",
+     "note": "391,000 counted; last counted 2003",
+     "ratio": 1.0043478260869565,
+     "used": true
+    },
+    {
+     "label": "Hwy 401, Renforth Dr: 2008 figure, 2009 count",
+     "est": 345900.0,
+     "act": 385600.0,
+     "where": "toronto",
+     "note": "385,600 counted; last counted 2003",
+     "ratio": 0.8970435684647303,
+     "used": true
+    },
+    {
+     "label": "Hwy 401, Dixie Rd: 2008 figure, 2009 count",
+     "est": 343700.0,
+     "act": 352700.0,
+     "where": "toronto",
+     "note": "352,700 counted; last counted 2003",
+     "ratio": 0.9744825630847745,
+     "used": true
+    },
+    {
+     "label": "Hwy 401, Guelph Line: 2014 figure, 2015 count",
+     "est": 111000.0,
+     "act": 107100.0,
+     "where": "toronto",
+     "note": "107,100 counted; last counted 2007",
+     "ratio": 1.0364145658263306,
+     "used": true
+    },
+    {
+     "label": "QEW, Fruitland Rd: 2013 figure, 2014 count",
+     "est": 112500.0,
+     "act": 117700.0,
+     "where": "toronto",
+     "note": "117,700 counted; last counted 2006",
+     "ratio": 0.9558198810535259,
+     "used": true
+    },
+    {
+     "label": "QEW, Hwy 403-Ford Dr: 2008 figure, 2009 count",
+     "est": 120100.0,
+     "act": 112600.0,
+     "where": "toronto",
+     "note": "112,600 counted; last counted 2003",
+     "ratio": 1.066607460035524,
+     "used": true
+    },
+    {
+     "label": "QEW, Evans Av: 2008 figure, 2009 count",
+     "est": 175700.0,
+     "act": 171300.0,
+     "where": "toronto",
+     "note": "171,300 counted; last counted 2003",
+     "ratio": 1.0256859311150028,
+     "used": true
+    },
+    {
+     "label": "Hwy 400, Langstaff Rd: 2006 figure, 2007 count",
+     "est": 139600.0,
+     "act": 144700.0,
+     "where": "toronto",
+     "note": "144,700 counted; last counted 2000",
+     "ratio": 0.9647546648237734,
+     "used": true
+    },
+    {
+     "label": "Hwy 400, Langstaff Rd: 2018 figure, 2019 count",
+     "est": 200100.0,
+     "act": 207300.0,
+     "where": "toronto",
+     "note": "207,300 counted; last counted 2013",
+     "ratio": 0.9652677279305355,
+     "used": true
+    },
+    {
+     "label": "Hwy 400, 400-Teston Rd: 2023 figure, 2024 count",
+     "est": 135100.0,
+     "act": 137700.0,
+     "where": "toronto",
+     "note": "137,700 counted; last counted 2016",
+     "ratio": 0.981118373275236,
+     "used": true
+    },
+    {
+     "label": "Hwy 400, Simcoe Rd 90-Dunlop St: 2005 figure, 2006 count",
+     "est": 98300.0,
+     "act": 108600.0,
+     "where": "toronto",
+     "note": "108,600 counted; last counted 2000",
+     "ratio": 0.9051565377532228,
+     "used": true
+    },
+    {
+     "label": "Hwy 403, Hurontario St: 1999 figure, 2000 count",
+     "est": 127400.0,
+     "act": 137000.0,
+     "where": "toronto",
+     "note": "137,000 counted; last counted 1992",
+     "ratio": 0.92992700729927,
+     "used": true
+    },
+    {
+     "label": "Hwy 403, Waterdown Rd: 2009 figure, 2010 count",
+     "est": 133800.0,
+     "act": 116900.0,
+     "where": "toronto",
+     "note": "116,900 counted; last counted 2003",
+     "ratio": 1.144568006843456,
+     "used": true
+    },
+    {
+     "label": "Hwy 403, York Blvd: 2022 figure, 2023 count",
+     "est": 116900.0,
+     "act": 118100.0,
+     "where": "toronto",
+     "note": "118,100 counted; last counted 2015",
+     "ratio": 0.9898391193903472,
+     "used": true
+    },
+    {
+     "label": "Hwy 404, Sheppard Av: 2008 figure, 2009 count",
+     "est": 230700.0,
+     "act": 233500.0,
+     "where": "toronto",
+     "note": "233,500 counted; last counted 2002",
+     "ratio": 0.9880085653104925,
+     "used": true
+    },
+    {
+     "label": "Hwy 404, Hwy 7: 2001 figure, 2002 count",
+     "est": 113000.0,
+     "act": 117200.0,
+     "where": "toronto",
+     "note": "117,200 counted; last counted 1995",
+     "ratio": 0.9641638225255973,
+     "used": true
+    },
+    {
+     "label": "Hwy 404, Hwy 7: 2014 figure, 2015 count",
+     "est": 156000.0,
+     "act": 154000.0,
+     "where": "toronto",
+     "note": "154,000 counted; last counted 2009",
+     "ratio": 1.0129870129870129,
+     "used": true
+    },
+    {
+     "label": "Hwy 404, 16th Av: 2001 figure, 2002 count",
+     "est": 98100.0,
+     "act": 102500.0,
+     "where": "toronto",
+     "note": "102,500 counted; last counted 1995",
+     "ratio": 0.9570731707317073,
+     "used": true
+    },
+    {
+     "label": "Hwy 404, Major Mackenzie Dr- York Rd 25: 2023 figure, 2024 count",
+     "est": 122900.0,
+     "act": 123200.0,
+     "where": "toronto",
+     "note": "123,200 counted; last counted 2015",
+     "ratio": 0.997564935064935,
+     "used": true
+    },
+    {
+     "label": "Hwy 410, Courtney Park Dr: 1999 figure, 2000 count",
+     "est": 108500.0,
+     "act": 114100.0,
+     "where": "toronto",
+     "note": "114,100 counted; last counted 1992",
+     "ratio": 0.950920245398773,
+     "used": true
+    },
+    {
+     "label": "Hwy 410, Peel Rd 5-Derry Rd: 1998 figure, 1999 count",
+     "est": 106100.0,
+     "act": 112700.0,
+     "where": "toronto",
+     "note": "112,700 counted; last counted 1992",
+     "ratio": 0.9414374445430346,
+     "used": true
+    },
+    {
+     "label": "Hwy 410, Peel Rd 5-Derry Rd: 2009 figure, 2010 count",
+     "est": 140700.0,
+     "act": 135900.0,
+     "where": "toronto",
+     "note": "135,900 counted; last counted 2003",
+     "ratio": 1.0353200883002207,
+     "used": true
+    },
+    {
+     "label": "Hwy 410, Hwy 407: 2009 figure, 2010 count",
+     "est": 160600.0,
+     "act": 171400.0,
+     "where": "toronto",
+     "note": "171,400 counted; last counted 2003",
+     "ratio": 0.9369894982497082,
+     "used": true
+    },
+    {
+     "label": "Hwy 410, Peel Rd 15-Steeles Av: 1998 figure, 1999 count",
+     "est": 94200.0,
+     "act": 100000.0,
+     "where": "toronto",
+     "note": "100,000 counted; last counted 1992",
+     "ratio": 0.942,
+     "used": true
+    },
+    {
+     "label": "Hwy 410, S Jct Hwy 7: 2009 figure, 2010 count",
+     "est": 161300.0,
+     "act": 174800.0,
+     "where": "toronto",
+     "note": "174,800 counted; last counted 2004",
+     "ratio": 0.9227688787185355,
+     "used": true
+    },
+    {
+     "label": "Hwy 427, Hwy 409: 2010 figure, 2011 count",
+     "est": 104900.0,
+     "act": 125000.0,
+     "where": "toronto",
+     "note": "125,000 counted; last counted 2004",
+     "ratio": 0.8392,
+     "used": true
+    }
+   ],
+   "used_for": "The 401's traffic (MTO's 2016 figures, not counted that year)",
+   "sigma": 0.057684151308484984,
+   "bias": 0.9739285876108467,
+   "n": 36,
+   "n_all": 36,
+   "pooled": true,
+   "note": ""
+  },
+  {
+   "key": "gdvp_plan",
+   "grade": "A",
+   "title": "Gardiner\u2013DVP yearly cost vs. provincial funding",
+   "method": "A tenth of the City's ten-year capital plan for the two roads, plus their upkeep, each year",
+   "cases": [
+    {
+     "label": "2024 and 2025 (paid, with the $73 M to speed up repairs)",
+     "est": 419688941.7836465,
+     "act": 431700000.00000006,
+     "where": "toronto",
+     "note": "$431.7 M paid over the two years, $73 M of it to speed up the Gardiner's repairs",
+     "ratio": 0.9721773031819468,
+     "used": true
+    },
+    {
+     "label": "2026 and 2027 (a ceiling: the most the Province has agreed to pay)",
+     "est": 435051286.9304487,
+     "act": 353080000.0,
+     "where": "toronto",
+     "note": "up to $353.1 M over the two years; not yet paid, so the ratio is at least this",
+     "ratio": 1.2321606631087818,
+     "used": true
+    }
+   ],
+   "used_for": "Gardiner\u2013DVP renewal (with a wider low side: see the text)",
+   "sigma": 0.14896444144384294,
+   "bias": 1.0944764184522089,
+   "n": 2,
+   "n_all": 2,
+   "pooled": true,
+   "note": ""
   }
  ],
  "pool": {
-  "A": 0.1308880020253723,
-  "B": 0.2713771294264665,
-  "C": 0.5342275520727018,
-  "D": 1.1944543390755689
+  "A": 0.11321035116843739,
+  "B": 0.30818179211449526,
+  "C": 0.5184924101513729,
+  "D": 1.1443179912248314
  },
- "pool_c_ex_om": 0.30864246831295084,
+ "pool_tests": {
+  "A": {
+   "tests": 3,
+   "cases": 41,
+   "keys": [
+    "budget",
+    "mto_trend",
+    "gdvp_plan"
+   ]
+  },
+  "B": {
+   "tests": 3,
+   "cases": 17,
+   "keys": [
+    "fare_split",
+    "road_time",
+    "fleet"
+   ]
+  },
+  "C": {
+   "tests": 10,
+   "cases": 58,
+   "keys": [
+    "mode_share",
+    "kwh",
+    "trip_len",
+    "trip_len_road",
+    "occupancy",
+    "trucks",
+    "weekday",
+    "fuel",
+    "om_rule",
+    "repl_sub"
+   ]
+  },
+  "D": {
+   "tests": 2,
+   "cases": 7,
+   "keys": [
+    "hist_road",
+    "repl_road"
+   ]
+  }
+ },
+ "pool_c_ex_om": 0.31755506097095665,
  "sigma_used": {
-  "A": 0.1308880020253723,
-  "B": 0.2713771294264665,
-  "C": 0.5342275520727018,
-  "D": 1.1944543390755689,
-  "mode_share": 0.2881292125855703,
-  "fleet": 0.36692078116925175,
-  "repl_sub": 0.6831999111998851,
-  "repl_road": 0.8996875528133744,
-  "om_rule": 1.4130283842581208,
-  "occupancy": 0.04150357418541992,
+  "A": 0.11321035116843739,
+  "B": 0.30818179211449526,
+  "C": 0.5184924101513729,
+  "D": 1.1443179912248314,
+  "mode_share": 0.34768045680524623,
+  "fleet": 0.4536717948861774,
+  "fare_split": 0.20011355397387984,
+  "repl_sub": 0.7035096372188138,
+  "repl_road": 0.7582365636765859,
+  "om_rule": 1.3344560101821954,
+  "occupancy": 0.06815665060174729,
   "trucks": 0.22854612358471693,
-  "weekday": 0.037865776826022275,
-  "trip_len": 0.16326814424287564,
+  "weekday": 0.04864206091946974,
+  "trip_len": 0.08368939693800656,
   "hist_road": 1.4296869040407376,
-  "trip_len_road": 0.1,
+  "trip_len_road": 0.2899733806131039,
   "road_time": 0.19764746143930917,
   "kwh": 0.45542064658310966,
   "kwh_city": 0.14600445414897611,
-  "fuel": 0.12558953953231738
+  "fuel": 0.12558953953231738,
+  "mto_trend": 0.057684151308484984,
+  "gdvp_plan": 0.14896444144384294
  },
  "use": {
   "l1": {
    "amort_hist": "A",
    "amort_repl": "repl_sub",
-   "trains": "B",
+   "trains": "A x fleet",
    "atc": "A",
-   "other_sogr": "C",
-   "opex": "mode_share",
-   "boardings": null
+   "other_sogr": "ranges.subway_renewal x ranges.line_share",
+   "opex": "mode_share x ranges.line_share",
+   "boardings": null,
+   "fares": "A x fare_split"
   },
   "l2": {
    "amort_hist": "B",
    "amort_repl": "repl_sub",
    "trains": "A",
    "atc": "C",
-   "other_sogr": "C",
-   "opex": "mode_share",
-   "boardings": null
+   "other_sogr": "ranges.subway_renewal x ranges.line_share",
+   "opex": "mode_share x ranges.line_share",
+   "boardings": null,
+   "fares": "A x fare_split"
   },
   "h401": {
-   "amort_hist": "B",
-   "amort_hist_ends": "D",
+   "amort_hist": "ranges.h401_construction",
    "amort_repl": "repl_road",
-   "rehab": "C",
+   "rehab": "ranges.h401_rehab",
    "om": "om_rule",
-   "trip": "trip_len_road",
+   "trip": "ranges.trip_road",
    "occ": "occupancy",
    "trucks": "trucks",
-   "vkm": "A"
+   "vkm": "mto_trend x ranges.since_2016"
   },
   "gdvp": {
    "amort_hist": "B",
+   "amort_hist_ends": "hist_road",
    "amort_repl": "repl_road",
-   "rehab": "A",
-   "om_gardiner": "B",
+   "rehab": "ranges.gdvp_plan",
+   "om_gardiner": "ranges.gardiner_upkeep",
    "om_dvp": "om_rule",
-   "trip": "trip_len_road",
+   "trip": "ranges.trip_road",
    "occ": "occupancy",
    "trucks": "trucks",
-   "vkm": "weekday"
+   "vkm": "ranges.gdvp_volume x weekday x ranges.since_2016"
+  }
+ },
+ "ranges": {
+  "subway_renewal": {
+   "l1": [
+    0.5184924101513729,
+    0.5184924101513729
+   ],
+   "l2": [
+    0.5184924101513729,
+    0.5184924101513729
+   ]
+  },
+  "line_share": {
+   "l1": [
+    0.05955668122293983,
+    0.055331446033551494
+   ],
+   "l2": [
+    0.09200262788542327,
+    0.08228973918692274
+   ]
+  },
+  "h401_rehab": [
+   0.5184924101513729,
+   0.5184924101513729
+  ],
+  "h401_construction": [
+   0.2985056280108736,
+   0.5113865346280239
+  ],
+  "gardiner_upkeep": [
+   0.49511909406348203,
+   0.416205917424425
+  ],
+  "trip_road": {
+   "h401": [
+    0.22447103031505994,
+    0.27061660205465154
+   ],
+   "gdvp": [
+    0.22447103031505994,
+    0.2899733806131039
+   ]
+  },
+  "trip_road_data": [
+   0.048908599333220025,
+   0.09920740793006742
+  ],
+  "gdvp_plan": [
+   0.3985842882069214,
+   0.14896444144384294
+  ],
+  "since_2016": [
+   0.0,
+   0.020421479638906878
+  ],
+  "mto_vs_2016": 1.0265176670673557,
+  "gdvp_volume": {
+   "gardiner": [
+    0.1,
+    0.19609427924540118
+   ],
+   "dvp": [
+    0.0362983892282248,
+    0.18817264108683524
+   ]
+  },
+  "gardiner_points": 180000.0,
+  "maintenance": [
+   0.33840110452761274,
+   0.14226089013261126
+  ],
+  "maintenance_low_per_km": 0.055132184731031625,
+  "maintenance_top": 1.2,
+  "subway_trip": {
+   "l1": [
+    0.06132285871562061,
+    0.1045303924402568
+   ],
+   "l2": [
+    0.08554412692026601,
+    0.03659877859403799
+   ]
+  },
+  "other": {
+   "l1": {
+    "health": [
+     0.4747710872956206,
+     0.5505111455224769
+    ],
+    "fire": [
+     0.0,
+     0.0
+    ],
+    "police": [
+     0.2146050816916529,
+     0.21132202010875312
+    ],
+    "overhead": [
+     1.1443179912248314,
+     1.1443179912248314
+    ]
+   },
+   "l2": {
+    "health": [
+     0.4576468647583029,
+     0.5054770098377737
+    ],
+    "fire": [
+     0.0,
+     0.0
+    ],
+    "police": [
+     0.29072277289273496,
+     0.21132202010875312
+    ],
+    "overhead": [
+     1.1443179912248314,
+     1.1443179912248314
+    ]
+   },
+   "h401": {
+    "health": [
+     0.7842543338552292,
+     0.24356356475470076
+    ],
+    "fire": [
+     0.2549510465931598,
+     0.0
+    ],
+    "police": [
+     1.2228021416836183,
+     0.7149584362313944
+    ],
+    "overhead": [
+     1.1443179912248314,
+     1.1443179912248314
+    ]
+   },
+   "gdvp": {
+    "health": [
+     0.779547614930585,
+     0.24283245479048018
+    ],
+    "fire": [
+     0.2675910979454102,
+     0.0
+    ],
+    "police": [
+     0.3246515170672394,
+     0.7149584362313944
+    ],
+    "overhead": [
+     1.1443179912248314,
+     1.1443179912248314
+    ]
+   }
+  }
+ },
+ "stress_check": [
+  {
+   "corridor": "l1",
+   "input": "subway_share",
+   "stress": [
+    0.8856859656281896,
+    1.1143140343718105
+   ],
+   "simulated": [
+    0.6407692655675039,
+    1.5677356459417116
+   ],
+   "ok": true
+  },
+  {
+   "corridor": "l2",
+   "input": "subway_share",
+   "stress": [
+    0.8856859656281896,
+    1.1143140343718105
+   ],
+   "simulated": [
+    0.6407692655675039,
+    1.5677356459417116
+   ],
+   "ok": true
+  },
+  {
+   "corridor": "l1",
+   "input": "line_share",
+   "stress": [
+    0.9265124064752647,
+    1.0734875935247352
+   ],
+   "simulated": [
+    0.9280745971228825,
+    1.0749321934009863
+   ],
+   "ok": true
+  },
+  {
+   "corridor": "l2",
+   "input": "line_share",
+   "stress": [
+    0.888775534124725,
+    1.111224465875275
+   ],
+   "simulated": [
+    0.8882599364005369,
+    1.1108707059505316
+   ],
+   "ok": true
+  },
+  {
+   "corridor": "l1",
+   "input": "renewal",
+   "stress": [
+    0.75,
+    1.22
+   ],
+   "simulated": [
+    0.6755634786245078,
+    1.6595350207589892
+   ],
+   "ok": true
+  },
+  {
+   "corridor": "l2",
+   "input": "renewal",
+   "stress": [
+    0.75,
+    1.22
+   ],
+   "simulated": [
+    0.7137805938778513,
+    1.5860404747588457
+   ],
+   "ok": true
+  },
+  {
+   "corridor": "h401",
+   "input": "construction",
+   "stress": [
+    0.9562710288122472,
+    1.925899213907957
+   ],
+   "simulated": [
+    0.6821887354405411,
+    1.9333970826961826
+   ],
+   "ok": true
+  },
+  {
+   "corridor": "h401",
+   "input": "rehabilitation and upkeep",
+   "stress": [
+    0.6424769105099661,
+    1.5758867616282188
+   ],
+   "simulated": [
+    0.5854942619489188,
+    2.26495026534284
+   ],
+   "ok": true
+  },
+  {
+   "corridor": "gdvp",
+   "input": "renewal",
+   "stress": [
+    0.6000000000000001,
+    1.2
+   ],
+   "simulated": [
+    0.6012903613241799,
+    1.210027449287918
+   ],
+   "ok": true
+  },
+  {
+   "corridor": "gdvp",
+   "input": "upkeep",
+   "stress": [
+    0.6,
+    1.6
+   ],
+   "simulated": [
+    0.5972674401312829,
+    2.026388377599522
+   ],
+   "ok": true
+  },
+  {
+   "corridor": "h401",
+   "input": "rebuild",
+   "stress": [
+    0.5555555555555556,
+    1.6666666666666665
+   ],
+   "simulated": [
+    0.37967616577317487,
+    2.647770518947485
+   ],
+   "ok": true
+  },
+  {
+   "corridor": "gdvp",
+   "input": "rebuild",
+   "stress": [
+    0.625,
+    1.5
+   ],
+   "simulated": [
+    0.37993862001229767,
+    2.6601826412488667
+   ],
+   "ok": true
+  },
+  {
+   "corridor": "h401",
+   "input": "trip",
+   "stress": [
+    0.75,
+    1.4145652459307856
+   ],
+   "simulated": [
+    0.7512874014378705,
+    1.4195091871951746
+   ],
+   "ok": true
+  },
+  {
+   "corridor": "gdvp",
+   "input": "trip",
+   "stress": [
+    0.75,
+    1.4500961790234965
+   ],
+   "simulated": [
+    0.7508559336030154,
+    1.446889742155586
+   ],
+   "ok": true
+  }
+ ],
+ "mto_trend": {
+  "by_age": [
+   {
+    "age": [
+     1,
+     2
+    ],
+    "n": 156,
+    "sigma": 0.056368971305898186,
+    "bias": 0.9902510381107702
+   },
+   {
+    "age": [
+     3,
+     4
+    ],
+    "n": 44,
+    "sigma": 0.05175202679710405,
+    "bias": 0.9957001207144126
+   },
+   {
+    "age": [
+     5,
+     9
+    ],
+    "n": 36,
+    "sigma": 0.057684151308484984,
+    "bias": 0.9739285876108467
+   }
+  ],
+  "with_2020_22": {
+   "age": [
+    5,
+    9
+   ],
+   "n": 44,
+   "sigma": 0.09039327857059773,
+   "bias": 0.9954669902180805
+  },
+  "min_aadt": 100000.0,
+  "h401_sections": 16,
+  "h401_never_counted": 5
+ },
+ "gardiner_week": [
+  {
+   "count": "346025",
+   "name": "Gardiner Expy E",
+   "dir": "EB",
+   "weekday": 75104.4,
+   "week": 72753.42857142857
+  },
+  {
+   "count": "350742",
+   "name": "Gardiner Expy Collectors W",
+   "dir": "WB",
+   "weekday": 30399.0,
+   "week": 26874.571428571428
+  }
+ ],
+ "line_keys": {
+  "l1": {
+   "used": 0.56,
+   "route_km": 0.5477888730385164,
+   "boardings": 0.5827526132404182
+  },
+  "l2": {
+   "used": 0.37,
+   "route_km": 0.37375178316690444,
+   "boardings": 0.38153310104529614
   }
  },
  "mc": {
   "l1": {
    "hist": {
-    "p05": 1375.393522371483,
-    "p10": 1470.8268828021678,
-    "p50": 1894.872019678774,
-    "p90": 2497.0710984487137,
-    "p95": 2726.307624510454,
-    "central": 1830.3493740459726
+    "p05": 1312.596066008998,
+    "p10": 1423.8405599885007,
+    "p50": 1909.6667389903669,
+    "p90": 2614.538931938829,
+    "p95": 2851.7730619457952,
+    "central": 1829.6744854948645
    },
    "repl": {
-    "p05": 1815.8095105032135,
-    "p10": 1981.3405106259443,
-    "p50": 2780.153901995583,
-    "p90": 4220.751766828209,
-    "p95": 4876.469985245289,
-    "central": 2618.9494584596705
+    "p05": 1778.120531234851,
+    "p10": 1954.589182065744,
+    "p50": 2815.375707575745,
+    "p90": 4363.519012540737,
+    "p95": 5010.704769189403,
+    "central": 2618.274569908562
    },
    "net_hist": {
-    "p05": 616.0006621699673,
-    "p10": 720.2976612730304,
-    "p50": 1159.5221509931794,
-    "p90": 1774.112768446814,
-    "p95": 2003.1842043668053,
-    "central": 1103.025633023231
+    "p05": 509.7257334772532,
+    "p10": 638.2494543656379,
+    "p50": 1166.688608990601,
+    "p90": 1902.565787436098,
+    "p95": 2151.96603172679,
+    "central": 1102.3507444721229
    },
    "net_repl": {
-    "p05": 1065.4396207949676,
-    "p10": 1234.2826486820738,
-    "p50": 2046.0414429511463,
-    "p90": 3497.6463460975374,
-    "p95": 4143.369182108501,
-    "central": 1891.6257174369287
+    "p05": 989.3972543179352,
+    "p10": 1185.641352952301,
+    "p50": 2076.606756893296,
+    "p90": 3613.666321262428,
+    "p95": 4283.990982751529,
+    "central": 1890.9508288858206
    }
   },
   "l2": {
    "hist": {
-    "p05": 1375.923417182545,
-    "p10": 1474.4322176173716,
-    "p50": 1916.0108134305492,
-    "p90": 2541.333987442333,
-    "p95": 2776.315302783548,
-    "central": 1829.4892487676495
+    "p05": 1299.142523912624,
+    "p10": 1410.8483036943749,
+    "p50": 1904.6525095958987,
+    "p90": 2622.399459717064,
+    "p95": 2889.3960756861134,
+    "central": 1828.7241189707415
    },
    "repl": {
-    "p05": 1928.2309008181037,
-    "p10": 2097.1188855609726,
-    "p50": 2927.5580220116963,
-    "p90": 4435.015985449383,
-    "p95": 5092.775868388325,
-    "central": 2732.2310144678886
+    "p05": 1859.86981056704,
+    "p10": 2032.4512076714152,
+    "p50": 2927.2331376617085,
+    "p90": 4524.818938059026,
+    "p95": 5222.453174045462,
+    "central": 2731.4658846709804
    },
    "net_hist": {
-    "p05": 638.3008650126891,
-    "p10": 742.6101168172539,
-    "p50": 1201.0880957719303,
-    "p90": 1837.1580140040219,
-    "p95": 2071.8347945893856,
-    "central": 1119.4640431102932
+    "p05": 525.4159383177774,
+    "p10": 646.4032211143751,
+    "p50": 1180.5492668836139,
+    "p90": 1927.2239152852278,
+    "p95": 2185.6862099941177,
+    "central": 1118.6989133133854
    },
    "net_repl": {
-    "p05": 1199.5373698774276,
-    "p10": 1371.9659449426188,
-    "p50": 2212.65756550146,
-    "p90": 3719.4724108774653,
-    "p95": 4369.663815904734,
-    "central": 2022.2058088105323
+    "p05": 1089.95456243036,
+    "p10": 1292.4230675183417,
+    "p50": 2201.5887808498946,
+    "p90": 3806.1676142391416,
+    "p95": 4509.006134191032,
+    "central": 2021.4406790136243
    }
   },
   "h401": {
    "hist": {
-    "p05": 68.00899258059543,
-    "p10": 78.87321734327482,
-    "p50": 139.91966669129775,
-    "p90": 270.1075235645016,
-    "p95": 338.900765821015,
-    "central": 114.4874065140369
+    "p05": 69.0440953862281,
+    "p10": 80.84707365454148,
+    "p50": 141.05216983267147,
+    "p90": 262.9901557668059,
+    "p95": 324.354952343763,
+    "central": 120.39632696249366
    },
    "repl": {
-    "p05": 114.48309759196361,
-    "p10": 136.36246954156968,
-    "p50": 266.66420905019015,
-    "p90": 578.8439063193999,
-    "p95": 740.2892489867864,
-    "central": 217.31973510820507
+    "p05": 118.09631076727331,
+    "p10": 139.71685987068923,
+    "p50": 261.83836825949993,
+    "p90": 526.4156647250154,
+    "p95": 652.8788318012586,
+    "central": 223.2286555566618
    },
    "net_hist": {
-    "p05": 68.00899258059543,
-    "p10": 78.87321734327482,
-    "p50": 139.91966669129775,
-    "p90": 270.1075235645016,
-    "p95": 338.900765821015,
-    "central": 114.4874065140369
+    "p05": 69.0440953862281,
+    "p10": 80.84707365454148,
+    "p50": 141.05216983267147,
+    "p90": 262.9901557668059,
+    "p95": 324.354952343763,
+    "central": 120.39632696249366
    },
    "net_repl": {
-    "p05": 114.48309759196361,
-    "p10": 136.36246954156968,
-    "p50": 266.66420905019015,
-    "p90": 578.8439063193999,
-    "p95": 740.2892489867864,
-    "central": 217.31973510820507
+    "p05": 118.09631076727331,
+    "p10": 139.71685987068923,
+    "p50": 261.83836825949993,
+    "p90": 526.4156647250154,
+    "p95": 652.8788318012586,
+    "central": 223.2286555566618
    }
   },
   "gdvp": {
    "hist": {
-    "p05": 546.0361776696004,
-    "p10": 580.0637966031978,
-    "p50": 730.0927753833039,
-    "p90": 953.4077179919036,
-    "p95": 1058.3228374513799,
-    "central": 692.0237754448785
+    "p05": 370.68229219647753,
+    "p10": 426.7188904922609,
+    "p50": 681.2327191831139,
+    "p90": 1092.1988184640486,
+    "p95": 1254.7418699782397,
+    "central": 698.1696381420181
    },
    "repl": {
-    "p05": 643.5313128363534,
-    "p10": 701.1543020920572,
-    "p50": 1001.7412498783967,
-    "p90": 1713.0267695245668,
-    "p95": 2100.7170359046618,
-    "central": 926.7422372728138
+    "p05": 488.075932517244,
+    "p10": 560.0474712385248,
+    "p50": 938.4468847550572,
+    "p90": 1661.168638257359,
+    "p95": 1983.245799645759,
+    "central": 932.8880999699534
    },
    "net_hist": {
-    "p05": 546.0361776696004,
-    "p10": 580.0637966031978,
-    "p50": 730.0927753833039,
-    "p90": 953.4077179919036,
-    "p95": 1058.3228374513799,
-    "central": 692.0237754448785
+    "p05": 370.68229219647753,
+    "p10": 426.7188904922609,
+    "p50": 681.2327191831139,
+    "p90": 1092.1988184640486,
+    "p95": 1254.7418699782397,
+    "central": 698.1696381420181
    },
    "net_repl": {
-    "p05": 643.5313128363534,
-    "p10": 701.1543020920572,
-    "p50": 1001.7412498783967,
-    "p90": 1713.0267695245668,
-    "p95": 2100.7170359046618,
-    "central": 926.7422372728138
+    "p05": 488.075932517244,
+    "p10": 560.0474712385248,
+    "p50": 938.4468847550572,
+    "p90": 1661.168638257359,
+    "p95": 1983.245799645759,
+    "central": 932.8880999699534
    }
   },
   "usage": {
    "l1": {
     "trips_M": {
-     "p05": 213.15008043491244,
-     "p10": 217.28871670546414,
-     "p50": 231.3164977211709,
-     "p90": 246.55727061321846,
-     "p95": 251.12386058349975
+     "p05": 212.84847704915754,
+     "p10": 216.8006702177644,
+     "p50": 231.18004415232505,
+     "p90": 246.51083315579862,
+     "p95": 251.00980652751315
     },
     "pkm_B": {
-     "p05": 1.0047083744948997,
-     "p10": 1.0676189166370997,
-     "p50": 1.3299478939333151,
-     "p90": 1.658197247319977,
-     "p95": 1.7602048437487574
+     "p05": 1.3692887846264181,
+     "p10": 1.4077314376671153,
+     "p50": 1.570724570910615,
+     "p90": 1.8066447724489902,
+     "p95": 1.8828451082240254
     },
     "co2_t": {
-     "p05": 9831.948865672493,
-     "p10": 10371.116829004803,
-     "p50": 12507.861319704243,
-     "p90": 15093.26927363193,
-     "p95": 15933.912428843556
+     "p05": 9858.1044991854,
+     "p10": 10411.39717795064,
+     "p50": 12497.195492962981,
+     "p90": 15075.763562518889,
+     "p95": 15912.197029097004
     },
     "co2_kg_ry": {
-     "p05": 20.1125720958639,
-     "p10": 21.2520829286627,
-     "p50": 25.93798724364573,
-     "p90": 31.636097279735107,
-     "p95": 33.508908783467106
+     "p05": 20.211533260679087,
+     "p10": 21.365141086030107,
+     "p50": 25.964487868501223,
+     "p90": 31.664857299711162,
+     "p95": 33.5407203182613
     },
     "trip_km": {
-     "p05": 4.39941524734651,
-     "p10": 4.655267031892959,
-     "p50": 5.744363379279248,
-     "p90": 7.0916500963345435,
-     "p95": 7.52245991219215
+     "p05": 6.087871940969896,
+     "p10": 6.224648879957218,
+     "p50": 6.733618497007257,
+     "p90": 7.70941809161509,
+     "p95": 7.989040426079306
     }
    },
    "l2": {
     "trips_M": {
-     "p05": 139.45205356099973,
-     "p10": 142.04625288090085,
-     "p50": 151.3713907055868,
-     "p90": 161.55805524809344,
-     "p95": 164.48162997283026
+     "p05": 139.35371143128697,
+     "p10": 141.9412459721686,
+     "p50": 151.35554460197065,
+     "p90": 161.392742783617,
+     "p95": 164.33825898213865
     },
     "pkm_B": {
-     "p05": 0.7526365590810956,
-     "p10": 0.7994339794436083,
-     "p50": 0.9951182708857422,
-     "p90": 1.2356150342319125,
-     "p95": 1.3101915283172194
+     "p05": 0.9160697722801789,
+     "p10": 0.9491757257972694,
+     "p50": 1.065995451068726,
+     "p90": 1.1669210462287773,
+     "p95": 1.193767531630929
     },
     "co2_t": {
-     "p05": 6484.585537859471,
-     "p10": 6836.936024887869,
-     "p50": 8254.327971878396,
-     "p90": 9945.027563672706,
-     "p95": 10479.208160755847
+     "p05": 6513.390472676066,
+     "p10": 6878.958849717386,
+     "p50": 8257.075593564827,
+     "p90": 9960.772353807124,
+     "p95": 10513.415894224805
     },
     "co2_kg_ry": {
-     "p05": 20.294680826065864,
-     "p10": 21.45379126405937,
-     "p50": 26.153671206347404,
-     "p90": 31.863104229796654,
-     "p95": 33.654345092133305
+     "p05": 20.396937491910855,
+     "p10": 21.56112758082612,
+     "p50": 26.202665044398678,
+     "p90": 31.955325046467316,
+     "p95": 33.848395712570195
     },
     "trip_km": {
-     "p05": 5.037608875112908,
-     "p10": 5.33015058814283,
-     "p50": 6.562734674140247,
-     "p90": 8.088580815892767,
-     "p95": 8.549173313142035
+     "p05": 6.188485330188303,
+     "p10": 6.3893368535332735,
+     "p50": 7.137936108062352,
+     "p90": 7.48015046431251,
+     "p95": 7.583994762040261
     }
    },
    "h401": {
     "trips_M": {
-     "p05": 316.379640672359,
-     "p10": 335.8754928262366,
-     "p50": 421.42832245775827,
-     "p90": 525.1855022850609,
-     "p95": 559.0680852526361
+     "p05": 265.3821203784248,
+     "p10": 293.97742510920153,
+     "p50": 420.2232268871055,
+     "p90": 578.2305036834468,
+     "p95": 632.14829634467
     },
     "pkm_B": {
-     "p05": 2.944883066879117,
-     "p10": 3.1011775364332768,
-     "p50": 3.7196166380356175,
-     "p90": 4.442559036968646,
-     "p95": 4.668308809450022
+     "p05": 3.209447079901809,
+     "p10": 3.3216143549067962,
+     "p50": 3.738506998133938,
+     "p90": 4.216823948390477,
+     "p95": 4.360126089572673
     },
     "co2_t": {
-     "p05": 451092.9860338056,
-     "p10": 482144.5818756066,
-     "p50": 608559.4087720669,
-     "p90": 773283.6502887685,
-     "p95": 826834.2041174904
+     "p05": 488607.3174655107,
+     "p10": 513684.10721731605,
+     "p50": 614706.5047533985,
+     "p90": 733476.8198876505,
+     "p95": 771676.7488802314
     },
     "co2_kg_ry": {
-     "p05": 528.0787646913536,
-     "p10": 562.3268564739875,
-     "p50": 695.5071812057586,
-     "p90": 858.6471116300842,
-     "p95": 910.8777794015306
+     "p05": 447.62346908256694,
+     "p10": 496.20306004497695,
+     "p50": 703.3072922608997,
+     "p90": 1026.0472807738183,
+     "p95": 1140.0650895357826
     },
     "trip_km": {
-     "p05": 7.4973909682221445,
-     "p10": 7.758888867526578,
-     "p50": 8.825010478245854,
-     "p90": 10.02873110331885,
-     "p95": 10.416685630397764
+     "p05": 6.087669803357231,
+     "p10": 6.625093924781449,
+     "p50": 8.825628716546202,
+     "p90": 12.517688536050771,
+     "p95": 13.767014545959707
     }
    },
    "gdvp": {
     "trips_M": {
-     "p05": 130.70304828510055,
-     "p10": 136.30443587524852,
-     "p50": 158.38965051701507,
-     "p90": 183.44594293039398,
-     "p95": 191.20245908507755
+     "p05": 99.7642178045355,
+     "p10": 111.2137608048195,
+     "p50": 165.58097680817218,
+     "p90": 234.82861389061748,
+     "p95": 259.6558530450003
     },
     "pkm_B": {
-     "p05": 1.3496370215328464,
-     "p10": 1.3778701533411084,
-     "p50": 1.4844444890527622,
-     "p90": 1.5990380417729062,
-     "p95": 1.63114977113107
+     "p05": 1.2764010652745024,
+     "p10": 1.3300220516917765,
+     "p50": 1.562417736610761,
+     "p90": 1.885084730411331,
+     "p95": 1.9951886641208552
     },
     "co2_t": {
-     "p05": 199803.96547755622,
-     "p10": 209655.18995989056,
-     "p50": 248208.61136259104,
-     "p90": 293787.1868736104,
-     "p95": 307863.38101767394
+     "p05": 200256.8840458242,
+     "p10": 212566.68831163022,
+     "p50": 262454.92777673784,
+     "p90": 329897.7004610265,
+     "p95": 352598.06784674426
     },
     "co2_kg_ry": {
-     "p05": 572.1274793052145,
-     "p10": 608.3980976857574,
-     "p50": 752.1013726768946,
-     "p90": 930.1139637334787,
-     "p95": 993.150459440296
+     "p05": 488.84609706704356,
+     "p10": 536.9819150168095,
+     "p50": 762.7522220820529,
+     "p90": 1142.2138648099271,
+     "p95": 1274.3038193799205
     },
     "trip_km": {
-     "p05": 7.952538892463899,
-     "p10": 8.250037153623419,
-     "p50": 9.377340727060794,
-     "p90": 10.670977318934247,
-     "p95": 11.085804964457761
+     "p05": 6.515766466107472,
+     "p10": 7.0461057085293755,
+     "p50": 9.369006011690178,
+     "p90": 13.577755219825207,
+     "p95": 15.08149825852899
     }
    },
    "subways": {
     "trips_M": {
-     "p05": 360.88358511842796,
-     "p10": 365.73504256501735,
-     "p50": 383.18478490845564,
-     "p90": 401.05067453953137,
-     "p95": 406.407717521631
+     "p05": 352.20218848044453,
+     "p10": 358.74191618993297,
+     "p50": 382.5355887542957,
+     "p90": 407.9035759394156,
+     "p95": 415.3480655096518
     },
     "pkm_B": {
-     "p05": 1.9136889683872784,
-     "p10": 2.001639055106602,
-     "p50": 2.341509801284478,
-     "p90": 2.740325540610659,
-     "p95": 2.8681875432831583
+     "p05": 2.3444842454901362,
+     "p10": 2.408430092509518,
+     "p50": 2.63994242782155,
+     "p90": 2.9185342412841555,
+     "p95": 3.006386591421623
     },
     "co2_t": {
-     "p05": 17527.945317517504,
-     "p10": 18222.939658957195,
-     "p50": 20853.04280536747,
-     "p90": 23884.756931444135,
-     "p95": 24859.324926756035
+     "p05": 16371.494971861466,
+     "p10": 17290.356027668025,
+     "p50": 20754.271086527806,
+     "p90": 25036.53591632601,
+     "p95": 26425.61292332181
     },
     "co2_kg_ry": {
-     "p05": 21.7491629259682,
-     "p10": 22.63294426950227,
-     "p50": 26.1404361590475,
-     "p90": 30.180033419206666,
-     "p95": 31.472956901433584
+     "p05": 20.28489103238596,
+     "p10": 21.442685878009023,
+     "p50": 26.05872599229805,
+     "p90": 31.77978491766888,
+     "p95": 33.662456382134195
     },
     "trip_km": {
-     "p05": 5.038603409378006,
-     "p10": 5.261141344903814,
-     "p50": 6.111462338152153,
-     "p90": 7.109156253106419,
-     "p95": 7.402754631179702
+     "p05": 6.349803600184359,
+     "p10": 6.463415608028426,
+     "p50": 6.8823370699734285,
+     "p90": 7.469914152801426,
+     "p95": 7.651049891425503
     }
    },
    "expressways": {
     "trips_M": {
-     "p05": 470.6767143035446,
-     "p10": 491.97351789879997,
-     "p50": 581.1015786565606,
-     "p90": 688.0137876821263,
-     "p95": 721.5164187836468
+     "p05": 413.5242697174341,
+     "p10": 448.9373464517488,
+     "p50": 590.4218192031956,
+     "p90": 766.3030981513978,
+     "p95": 827.1738104348091
     },
     "pkm_B": {
-     "p05": 4.42025331914501,
-     "p10": 4.578807116807051,
-     "p50": 5.205672488115449,
-     "p90": 5.940285866965111,
-     "p95": 6.168150735468251
+     "p05": 4.598869968033715,
+     "p10": 4.747061324883902,
+     "p50": 5.326462121568348,
+     "p90": 5.966042767695334,
+     "p95": 6.167440068983631
     },
     "co2_t": {
-     "p05": 693846.9478140657,
-     "p10": 725962.0179427112,
-     "p50": 859635.1458814023,
-     "p90": 1028228.3640967042,
-     "p95": 1084376.0162105735
+     "p05": 702781.3958712807,
+     "p10": 737769.9783609897,
+     "p50": 879270.1290994843,
+     "p90": 1047730.3861249596,
+     "p95": 1103413.0350050428
     },
     "co2_kg_ry": {
-     "p05": 576.2599108361421,
-     "p10": 602.9532017101046,
-     "p50": 712.160963129733,
-     "p90": 838.6759546145063,
-     "p95": 876.9509964682686
+     "p05": 490.6502647147403,
+     "p10": 531.8999368489195,
+     "p50": 716.3909237767728,
+     "p90": 975.8056014158064,
+     "p95": 1061.6661814060653
     },
     "trip_km": {
-     "p05": 7.8814592611717345,
-     "p10": 8.105482408942313,
-     "p50": 8.965022721635357,
-     "p90": 9.904045472312713,
-     "p95": 10.188522364138002
+     "p05": 6.66210974317322,
+     "p10": 7.1442716642435,
+     "p50": 8.983717975295134,
+     "p90": 11.637273076381742,
+     "p95": 12.491864068005244
     }
    }
   },
   "allin_trip": {
    "l1": {
     "lo": {
-     "p05": 2.903616631248986,
-     "p10": 3.1028733909273023,
-     "p50": 3.986282314350549,
-     "p90": 5.243891675895561,
-     "p95": 5.715387984416051
+     "p05": 2.777470880402188,
+     "p10": 3.0054598044013945,
+     "p50": 4.016444293383222,
+     "p90": 5.485359119437056,
+     "p95": 5.978743288133081
     },
     "hi": {
-     "p05": 2.903616631248986,
-     "p10": 3.1028733909273023,
-     "p50": 3.986282314350549,
-     "p90": 5.243891675895561,
-     "p95": 5.715387984416051
+     "p05": 2.777470880402188,
+     "p10": 3.0054598044013945,
+     "p50": 4.016444293383222,
+     "p90": 5.485359119437056,
+     "p95": 5.978743288133081
     }
    },
    "l2": {
     "lo": {
-     "p05": 2.905247623157169,
-     "p10": 3.1074151224285727,
-     "p50": 4.026481395244462,
-     "p90": 5.333847317437032,
-     "p95": 5.8249851351270046
+     "p05": 2.746928110684468,
+     "p10": 2.9749577879395845,
+     "p50": 4.005943835508806,
+     "p90": 5.500858965510708,
+     "p95": 6.061223174293823
     },
     "hi": {
-     "p05": 2.905247623157169,
-     "p10": 3.1074151224285727,
-     "p50": 4.026481395244462,
-     "p90": 5.333847317437032,
-     "p95": 5.8249851351270046
+     "p05": 2.746928110684468,
+     "p10": 2.9749577879395845,
+     "p50": 4.005943835508806,
+     "p90": 5.500858965510708,
+     "p95": 6.061223174293823
     }
    },
    "h401": {
     "lo": {
-     "p05": 2.753034798064875,
-     "p10": 3.064218704657174,
-     "p50": 4.389434050302286,
-     "p90": 6.353911078368427,
-     "p95": 7.101821356093569
+     "p05": 3.185570145096317,
+     "p10": 3.4824559630727863,
+     "p50": 4.717152896940313,
+     "p90": 6.4593067336943575,
+     "p95": 7.127605024132776
     },
     "hi": {
-     "p05": 4.542515379745378,
-     "p10": 5.116476532406698,
-     "p50": 7.7162337014012365,
-     "p90": 12.286855983733506,
-     "p95": 14.232236796537777
+     "p05": 5.192017733970424,
+     "p10": 5.687457297469708,
+     "p50": 8.216745169325348,
+     "p90": 12.424450819653483,
+     "p95": 14.245565821520785
     }
    },
    "gdvp": {
     "lo": {
-     "p05": 4.917285244289219,
-     "p10": 5.289266090696593,
-     "p50": 6.845956786082664,
-     "p90": 9.15605944879172,
-     "p95": 9.96677435165064
+     "p05": 5.114670645476601,
+     "p10": 5.506596205609897,
+     "p50": 7.173551173223288,
+     "p90": 9.505317720344799,
+     "p95": 10.367116108673887
     },
     "hi": {
-     "p05": 6.896359137914779,
-     "p10": 7.503364276398877,
-     "p50": 10.410584915802236,
-     "p90": 15.4099206563756,
-     "p95": 17.58466496311966
+     "p05": 7.311784028449235,
+     "p10": 7.954454845173097,
+     "p50": 10.92450919859075,
+     "p90": 15.950139015034763,
+     "p95": 18.135916127340224
     }
    }
   },
   "breakdown": {
    "l1": {
     "p0": {
-     "p05": 132.9221268581314,
-     "p10": 140.19885692609853,
-     "p50": 167.91512227765097,
-     "p90": 201.8653867267775,
-     "p95": 212.31606695678087,
+     "p05": 137.35968438761157,
+     "p10": 143.81234016708507,
+     "p50": 168.40546628615272,
+     "p90": 197.64564174562176,
+     "p95": 206.7643534060742,
      "central": 168.1239831928449
     },
     "p1": {
-     "p05": 391.00026396930195,
-     "p10": 432.1669066497411,
-     "p50": 641.4325253962359,
-     "p90": 1034.9639535644474,
-     "p95": 1214.8888557545397,
+     "p05": 378.6630823783516,
+     "p10": 425.7793258328198,
+     "p50": 655.4732586565194,
+     "p90": 1050.521252853434,
+     "p95": 1222.0600630676047,
      "central": 632.0365950074001
     },
     "p2": {
-     "p05": 611.9575791875658,
-     "p10": 679.4699581161778,
-     "p50": 987.3518153810273,
-     "p90": 1437.4261078293741,
-     "p95": 1600.7097978511372,
+     "p05": 551.8534850295612,
+     "p10": 629.0948813140021,
+     "p50": 989.3352495597662,
+     "p90": 1566.1148741697812,
+     "p95": 1778.1898540854786,
      "central": 990.1049605803369
     },
     "p3": {
-     "p05": 39.31730915768597,
-     "p10": 43.29708651158204,
-     "p50": 61.784695933681256,
-     "p90": 99.69758354291753,
-     "p95": 120.03307727562834,
-     "central": 56.04956589471151
+     "p05": 40.66098920333202,
+     "p10": 43.74263241931306,
+     "p50": 57.24861529204157,
+     "p90": 75.86769236143532,
+     "p95": 82.49300121935413,
+     "central": 55.37467734360343
     },
     "fare": {
-     "p05": 530.6973744360232,
-     "p10": 556.738977997127,
-     "p50": 657.4945689547026,
-     "p90": 776.4410901757652,
-     "p95": 814.4337170421151,
+     "p05": 446.56650979612664,
+     "p10": 487.5345105063127,
+     "p50": 655.8613380853199,
+     "p90": 882.2433434539761,
+     "p95": 961.097168645085,
      "central": 657.5964139166932
     },
     "lots": {
-     "p05": 7.8488491409416135,
-     "p10": 8.255677385061926,
-     "p50": 9.753198213667368,
-     "p90": 11.515664236528973,
-     "p95": 12.095395260056204,
+     "p05": 8.106126884148283,
+     "p10": 8.431771090739472,
+     "p50": 9.764960391906186,
+     "p90": 11.291228314549324,
+     "p95": 11.76722206215089,
      "central": 9.756835384585019
     },
     "direct": {
-     "p05": 540.5153944844697,
-     "p10": 566.7570037605711,
-     "p50": 667.3192906735321,
-     "p90": 786.1937850233833,
-     "p95": 824.1214848459207,
+     "p05": 456.5913484289711,
+     "p10": 497.0774679047633,
+     "p50": 665.6573168490984,
+     "p90": 892.2655584440154,
+     "p95": 970.218328029723,
      "central": 667.3532493012782
     },
     "ext": {
-     "p05": 44.54345520211026,
-     "p10": 49.37921242172165,
-     "p50": 69.64318770073673,
-     "p90": 98.33666498884563,
-     "p95": 108.13868169327301,
+     "p05": 42.04141000747611,
+     "p10": 47.120901869885685,
+     "p50": 69.7698534677773,
+     "p90": 103.17593071387847,
+     "p95": 115.34675616070672,
      "central": 69.7273271060484
     },
     "tax": {
-     "p05": 624.0149531193221,
-     "p10": 727.1391302645949,
-     "p50": 1167.8713469266443,
-     "p90": 1781.7852462124868,
-     "p95": 2009.8504688058163,
-     "central": 1109.2345282679667
+     "p05": 518.8142719762449,
+     "p10": 646.8846487981489,
+     "p50": 1175.7034454921145,
+     "p90": 1909.7291649398703,
+     "p95": 2161.0813444639216,
+     "central": 1108.5596397168588
     },
     "budget": {
-     "p05": 1393.7359829995135,
-     "p10": 1489.3792276451047,
-     "p50": 1913.4155108882633,
-     "p90": 2517.0680044298692,
-     "p95": 2743.386232519704,
-     "central": 1846.3151046752935
+     "p05": 1333.1860225930504,
+     "p10": 1442.6207061126697,
+     "p50": 1927.893260823946,
+     "p90": 2632.9723773297865,
+     "p95": 2869.796778303879,
+     "central": 1845.6402161241854
     },
     "allin": {
-     "p05": 1393.7359829995135,
-     "p10": 1489.3792276451047,
-     "p50": 1913.4155108882633,
-     "p90": 2517.0680044298692,
-     "p95": 2743.386232519704,
-     "central": 1846.3151046752935
+     "p05": 1333.1860225930504,
+     "p10": 1442.6207061126697,
+     "p50": 1927.893260823946,
+     "p90": 2632.9723773297865,
+     "p95": 2869.796778303879,
+     "central": 1845.6402161241854
     },
     "transfers": {
-     "p05": 454.15016186335737,
-     "p10": 476.43555282656894,
-     "p50": 562.6582668368818,
-     "p90": 664.4480710978055,
-     "p95": 696.9606827520523,
+     "p05": 301.3101792069344,
+     "p10": 361.5848594140766,
+     "p50": 558.0141574908433,
+     "p90": 739.1900116549457,
+     "p95": 792.764265016301,
      "central": 562.7454217922312
     }
    },
    "l2": {
     "p0": {
-     "p05": 59.63830915743794,
-     "p10": 65.83074781937326,
-     "p50": 93.55325746183223,
-     "p90": 133.06413336794665,
-     "p95": 146.97206050218398,
+     "p05": 56.42245682635385,
+     "p10": 62.80745812302253,
+     "p50": 93.61231248738802,
+     "p90": 140.2276006574189,
+     "p95": 157.04774954661096,
      "central": 93.59758864094634
     },
     "p1": {
-     "p05": 449.3599394115314,
-     "p10": 493.3498916223671,
-     "p50": 717.6660717418257,
-     "p90": 1134.860234105157,
-     "p95": 1316.9532717680572,
+     "p05": 451.45774512171755,
+     "p10": 494.0793540992217,
+     "p50": 714.7629677476914,
+     "p90": 1110.7611041831954,
+     "p95": 1277.48192615904,
      "central": 695.8579848377689
     },
     "p2": {
-     "p05": 614.0419628834288,
-     "p10": 684.7951402848587,
-     "p50": 1000.8086970972176,
-     "p90": 1461.4850674180277,
-     "p95": 1632.033258838975,
+     "p05": 548.8094053367757,
+     "p10": 626.8903361292845,
+     "p50": 996.5481132747864,
+     "p90": 1587.7755045411755,
+     "p95": 1801.308478092591,
      "central": 999.1873813293004
     },
     "p3": {
-     "p05": 40.071387490704794,
-     "p10": 44.18294853523165,
-     "p50": 62.8775030403647,
-     "p90": 101.34978767187555,
-     "p95": 123.21693940021912,
-     "central": 56.81202458895472
+     "p05": 38.748928340211286,
+     "p10": 42.37283631435368,
+     "p50": 57.43302048176304,
+     "p90": 76.4254744967635,
+     "p95": 83.09684457476432,
+     "central": 56.04689479204672
     },
     "fare": {
-     "p05": 516.7370073997732,
-     "p10": 542.0935682954372,
-     "p50": 640.1987126925472,
-     "p90": 756.0162621607427,
-     "p95": 793.0094663028154,
+     "p05": 434.81926422236387,
+     "p10": 474.7095729103059,
+     "p50": 638.6084451078723,
+     "p90": 859.0353128828907,
+     "p95": 935.8148328392132,
      "central": 640.2978785513076
     },
     "lots": {
-     "p05": 7.8488491409416135,
-     "p10": 8.255677385061926,
-     "p50": 9.753198213667368,
-     "p90": 11.515664236528973,
-     "p95": 12.095395260056204,
+     "p05": 8.106126884148283,
+     "p10": 8.431771090739472,
+     "p50": 9.764960391906186,
+     "p90": 11.291228314549324,
+     "p95": 11.76722206215089,
      "central": 9.756835384585019
     },
     "direct": {
-     "p05": 526.5356658302389,
-     "p10": 552.1205885348738,
-     "p50": 650.0176365666875,
-     "p90": 765.7690012940313,
-     "p95": 802.6663836235875,
+     "p05": 444.858592495001,
+     "p10": 484.2382126099381,
+     "p50": 648.4229286155023,
+     "p90": 869.0324196178242,
+     "p95": 944.9931866241584,
      "central": 650.0547139358926
     },
     "ext": {
-     "p05": 44.543455202110245,
-     "p10": 49.37921242172163,
-     "p50": 69.64318770073672,
-     "p90": 98.3366649888456,
-     "p95": 108.13868169327299,
+     "p05": 42.0414100074761,
+     "p10": 47.12090186988567,
+     "p50": 69.76985346777727,
+     "p90": 103.17593071387844,
+     "p95": 115.3467561607067,
      "central": 69.72732710604839
     },
     "tax": {
-     "p05": 647.6456504746832,
-     "p10": 750.4371967540584,
-     "p50": 1209.5240292158323,
-     "p90": 1846.6616431283799,
-     "p95": 2079.684783081025,
-     "central": 1125.6729383550291
+     "p05": 534.128530546611,
+     "p10": 657.3205650715722,
+     "p50": 1188.9765596220625,
+     "p90": 1934.313867374102,
+     "p95": 2193.42527714903,
+     "central": 1124.9078085581214
     },
     "budget": {
-     "p05": 1394.5188591154413,
-     "p10": 1491.559258765715,
-     "p50": 1932.7110697173416,
-     "p90": 2560.2467123697747,
-     "p95": 2795.992864860962,
-     "central": 1845.4549793969702
+     "p05": 1318.5254931285444,
+     "p10": 1427.9797382110007,
+     "p50": 1922.8530410442268,
+     "p90": 2640.41230344514,
+     "p95": 2909.3871236610357,
+     "central": 1844.6898496000622
     },
     "allin": {
-     "p05": 1394.5188591154413,
-     "p10": 1491.559258765715,
-     "p50": 1932.7110697173416,
-     "p90": 2560.2467123697747,
-     "p95": 2795.992864860962,
-     "central": 1845.4549793969702
+     "p05": 1318.5254931285444,
+     "p10": 1427.9797382110007,
+     "p50": 1922.8530410442268,
+     "p90": 2640.41230344514,
+     "p95": 2909.3871236610357,
+     "central": 1844.6898496000622
     },
     "transfers": {
-     "p05": 468.1105288996074,
-     "p10": 491.08096252825874,
-     "p50": 579.9541230990371,
-     "p90": 684.872899112828,
-     "p95": 718.3849334913521,
+     "p05": 324.2053346220592,
+     "p10": 382.62209943972425,
+     "p50": 575.015604634458,
+     "p90": 754.3321320862059,
+     "p95": 807.6681164948671,
      "central": 580.0439571576169
     }
    },
    "h401": {
     "p0": {
-     "p05": 8.957249836468964,
-     "p10": 10.023989208748347,
-     "p50": 15.39858025265388,
-     "p90": 24.144438879745177,
-     "p95": 27.987708331642963,
+     "p05": 7.65779467759255,
+     "p10": 8.810593546626896,
+     "p50": 15.318888170982252,
+     "p90": 30.738744455657997,
+     "p95": 38.1102366670887,
      "central": 14.524788435867258
     },
     "p1": {
-     "p05": 27.159677973865392,
-     "p10": 33.31363283528352,
-     "p50": 68.35703461782245,
-     "p90": 140.7349640103097,
-     "p95": 172.5032993489276,
+     "p05": 26.778527074678184,
+     "p10": 33.054102179783406,
+     "p50": 68.26445516722836,
+     "p90": 145.70576868718902,
+     "p95": 180.71033419788773,
      "central": 68.45831826752065
     },
     "p2": {
-     "p05": 1.2284217216652418,
-     "p10": 2.0108296900909313,
-     "p50": 12.142969136569992,
-     "p90": 75.56398246371097,
-     "p95": 125.2554068374373,
+     "p05": 1.2758701859742347,
+     "p10": 2.104916225174928,
+     "p50": 12.273276739670354,
+     "p90": 72.34906228073412,
+     "p95": 115.12842206462834,
      "central": 12.218085569503463
     },
     "p3": {
-     "p05": 6.042851312128249,
-     "p10": 7.605960060961675,
-     "p50": 20.206624938756015,
-     "p90": 74.45845224884224,
-     "p95": 112.35160725214233,
-     "central": 19.286214241145522
+     "p05": 10.847144451411879,
+     "p10": 13.209104203591389,
+     "p50": 26.687147203359814,
+     "p90": 55.02876267333533,
+     "p95": 69.2824640605696,
+     "central": 25.195134689602288
     },
     "tax": {
-     "p05": 68.00899258059543,
-     "p10": 78.87321734327482,
-     "p50": 139.91966669129775,
-     "p90": 270.1075235645016,
-     "p95": 338.90076582101483,
-     "central": 114.48740651403686
+     "p05": 69.04409538622812,
+     "p10": 80.84707365454146,
+     "p50": 141.05216983267147,
+     "p90": 262.9901557668059,
+     "p95": 324.35495234376293,
+     "central": 120.39632696249363
     },
     "budget": {
-     "p05": 68.00899258059543,
-     "p10": 78.87321734327483,
-     "p50": 139.91966669129775,
-     "p90": 270.1075235645016,
-     "p95": 338.9007658210149,
-     "central": 114.48740651403688
+     "p05": 69.04409538622811,
+     "p10": 80.84707365454148,
+     "p50": 141.05216983267147,
+     "p90": 262.9901557668059,
+     "p95": 324.35495234376293,
+     "central": 120.39632696249365
     },
     "fuel": {
-     "p05": 165.53372819505498,
-     "p10": 201.8969492302136,
-     "p50": 403.62949139517923,
-     "p90": 810.8246459539741,
-     "p95": 989.966473825655,
-     "central": 403.1647009424611
+     "p05": 260.0091648549734,
+     "p10": 288.22738786508665,
+     "p50": 408.52715357388547,
+     "p90": 595.9957754728615,
+     "p95": 662.2248212723435,
+     "central": 403.16470094246114
     },
     "upkeep": {
-     "p05": 40.87903131647432,
-     "p10": 49.859033565396864,
-     "p50": 99.67746633213957,
-     "p90": 200.2354834602939,
-     "p95": 244.47507421624996,
-     "central": 99.56268499011678
+     "p05": 159.14100047601414,
+     "p10": 183.75205937279247,
+     "p50": 300.7497182336914,
+     "p90": 461.1450343724063,
+     "p95": 517.7035969457368,
+     "central": 313.1019813554338
     },
     "fees": {
-     "p05": 134.08301755472496,
-     "p10": 175.36461710432692,
-     "p50": 415.16848828682316,
-     "p90": 906.5061984960599,
-     "p95": 1110.7393482803045,
-     "central": 323.7632733243852
+     "p05": 139.4916481222641,
+     "p10": 177.94944741512782,
+     "p50": 402.77878535954727,
+     "p90": 867.4157044004024,
+     "p95": 1084.0225262560589,
+     "central": 322.1731425510352
     },
     "direct": {
-     "p05": 486.895668331043,
-     "p10": 572.3248752010973,
-     "p50": 985.4713130269568,
-     "p90": 1693.2484272837103,
-     "p95": 1972.0174422562686,
-     "central": 826.4906592569631
+     "p05": 729.212602551378,
+     "p10": 805.2379395664551,
+     "p50": 1156.4491935659453,
+     "p90": 1718.865007650337,
+     "p95": 1936.457890369473,
+     "central": 1038.4398248489301
     },
     "ext": {
-     "p05": 424.02895254255606,
-     "p10": 496.1803763441416,
-     "p50": 877.034217685678,
-     "p90": 1513.397787127654,
-     "p95": 1779.5230325485225,
+     "p05": 434.60309192245495,
+     "p10": 514.6296637859976,
+     "p50": 878.318550971342,
+     "p90": 1473.4552893114792,
+     "p95": 1726.8234481136494,
      "central": 884.5679117859225
     },
     "car": {
-     "p05": 206.4127595115293,
-     "p10": 251.75598279561046,
-     "p50": 503.30695772731883,
-     "p90": 1011.0601294142681,
-     "p95": 1234.441548041905,
-     "central": 502.7273859325779
+     "p05": 449.8122179506393,
+     "p10": 497.71562472382624,
+     "p50": 710.7535421093053,
+     "p90": 1033.309223918365,
+     "p95": 1154.4988101748515,
+     "central": 716.2666822978949
     },
     "park": {
-     "p05": 748.3441687214605,
-     "p10": 859.9852910075998,
-     "p50": 1367.5380236275255,
-     "p90": 2147.232002488766,
-     "p95": 2462.047584916248,
-     "central": 1208.3311851103078
+     "p05": 755.1571174472555,
+     "p10": 860.5267140009427,
+     "p50": 1352.6008272033791,
+     "p90": 2097.586810869053,
+     "p95": 2405.9038703953074,
+     "central": 1206.7410543369579
     },
     "allin": {
-     "p05": 1321.45670307114,
-     "p10": 1470.8249782354433,
-     "p50": 2106.9283441450975,
-     "p90": 3049.877317616845,
-     "p95": 3408.8742509249137,
-     "central": 1825.5459775569225
+     "p05": 1529.0736696462322,
+     "p10": 1671.5788622749374,
+     "p50": 2264.23339053135,
+     "p90": 3100.4672321732914,
+     "p95": 3421.2504115837323,
+     "central": 2043.4040635973463
     },
     "own": {
-     "p05": 637.5466521804439,
-     "p10": 777.5981696944161,
-     "p50": 1554.5631320347388,
-     "p90": 3122.8592756892463,
-     "p95": 3812.8169892646683,
-     "central": 1552.7730098624966
+     "p05": 611.6338542461168,
+     "p10": 754.9023177336884,
+     "p50": 1576.2525089404635,
+     "p90": 3322.5723175933613,
+     "p95": 4115.6645301187455,
+     "central": 1552.7730098624957
     },
     "allin_own": {
-     "p05": 2180.407382277781,
-     "p10": 2455.9087355552147,
-     "p50": 3703.7921766725935,
-     "p90": 5897.690872192084,
-     "p95": 6831.473662338133,
-     "central": 3378.318987419419
+     "p05": 2492.1685123058037,
+     "p10": 2729.9795027854598,
+     "p50": 3944.037681276167,
+     "p90": 5963.736393433672,
+     "p95": 6837.871594329977,
+     "central": 3596.177073459842
     }
    },
    "gdvp": {
     "p0": {
-     "p05": 39.72319640300668,
-     "p10": 44.1672162520776,
-     "p50": 64.41207967398023,
-     "p90": 93.96782384007506,
-     "p95": 104.52460472604749,
+     "p05": 32.91844564101834,
+     "p10": 38.45485612037558,
+     "p50": 67.99644620727393,
+     "p90": 130.5256761642276,
+     "p95": 161.40603586717694,
      "central": 64.45714189413754
     },
     "p1": {
-     "p05": 397.8908170197465,
-     "p10": 422.8596746333246,
-     "p50": 528.2075921470835,
-     "p90": 660.546695995647,
-     "p95": 703.4091472871964,
+     "p05": 227.7098839646806,
+     "p10": 272.5524717256906,
+     "p50": 472.02659348691986,
+     "p90": 764.5977575685675,
+     "p95": 873.9887642414598,
      "central": 529.5408185880691
     },
     "p2": {
-     "p05": 33.44817882034934,
-     "p10": 37.462109939490325,
-     "p50": 57.47319430973518,
-     "p90": 101.80430897850394,
-     "p95": 132.64326849666136,
+     "p05": 22.601323031162053,
+     "p10": 27.552019089809225,
+     "p50": 55.7203638561473,
+     "p90": 116.52504835123545,
+     "p95": 149.48222333134515,
      "central": 53.05055989133044
     },
     "p3": {
-     "p05": 11.703788220285977,
-     "p10": 15.127761583482016,
-     "p50": 46.79706456548278,
-     "p90": 190.85320483362213,
-     "p95": 290.76217115518693,
-     "central": 44.975255071341515
+     "p05": 21.771549498783703,
+     "p10": 25.934820461967476,
+     "p50": 55.1276227643953,
+     "p90": 152.77703936348672,
+     "p95": 216.91275133023885,
+     "central": 51.12111776848106
     },
     "tax": {
-     "p05": 546.0361776696005,
-     "p10": 580.0637966031978,
-     "p50": 730.092775383304,
-     "p90": 953.4077179919036,
-     "p95": 1058.3228374513797,
-     "central": 692.0237754448785
+     "p05": 370.68229219647753,
+     "p10": 426.71889049226087,
+     "p50": 681.2327191831139,
+     "p90": 1092.1988184640488,
+     "p95": 1254.7418699782395,
+     "central": 698.1696381420181
     },
     "budget": {
-     "p05": 546.0361776696005,
-     "p10": 580.0637966031978,
-     "p50": 730.092775383304,
-     "p90": 953.4077179919036,
-     "p95": 1058.3228374513797,
-     "central": 692.0237754448785
+     "p05": 370.6822921964775,
+     "p10": 426.71889049226087,
+     "p50": 681.2327191831139,
+     "p90": 1092.1988184640486,
+     "p95": 1254.7418699782395,
+     "central": 698.1696381420181
     },
     "fuel": {
-     "p05": 180.77623638725908,
-     "p10": 220.79206734807136,
-     "p50": 436.6483733620528,
-     "p90": 879.4143899184329,
-     "p95": 1075.5776977318533,
-     "central": 437.8842495031731
+     "p05": 283.95397967296935,
+     "p10": 311.91443011669054,
+     "p50": 443.05668034186084,
+     "p90": 663.47297134284,
+     "p95": 740.1995085904666,
+     "central": 437.88424950317307
     },
     "upkeep": {
-     "p05": 43.74064875192756,
-     "p10": 53.422885983727554,
-     "p50": 105.65151431970051,
-     "p90": 212.7832546220875,
-     "p95": 260.2469617804904,
-     "central": 105.95054711997318
+     "p05": 170.95141407063488,
+     "p10": 197.76984139031592,
+     "p50": 320.004027822084,
+     "p90": 498.7119697387861,
+     "p95": 564.4215871099175,
+     "central": 333.19035371785
     },
     "fees": {
-     "p05": 421.5383624548935,
-     "p10": 528.3968271507816,
-     "p50": 1072.6464239337643,
-     "p90": 1859.0649645750134,
-     "p95": 2161.1989740085746,
-     "central": 1126.5010864804212
+     "p05": 430.5957371177717,
+     "p10": 538.6295363682864,
+     "p50": 1067.35179507944,
+     "p90": 1869.4145387605122,
+     "p95": 2180.239102718203,
+     "central": 1121.7306941603713
     },
     "direct": {
-     "p05": 868.0125972702405,
-     "p10": 1016.649506789496,
-     "p50": 1688.9124208603935,
-     "p90": 2653.252934363866,
-     "p95": 3018.0783917897884,
-     "central": 1670.3358831035675
+     "p05": 1133.3481925282797,
+     "p10": 1265.600106555744,
+     "p50": 1877.7942276012159,
+     "p90": 2737.292040310038,
+     "p95": 3055.9130073662245,
+     "central": 1892.8052973813944
     },
     "ext": {
-     "p05": 278.49074138122273,
-     "p10": 358.9272309648781,
-     "p50": 769.3065032971913,
-     "p90": 1434.7565270823588,
-     "p95": 1706.7078553394865,
+     "p05": 302.9429419862097,
+     "p10": 385.54058116522395,
+     "p50": 772.9413808334446,
+     "p90": 1418.2250679800904,
+     "p95": 1661.9997128322489,
      "central": 798.6257552548915
     },
     "car": {
-     "p05": 224.51688513918666,
-     "p10": 274.21495333179894,
-     "p50": 542.2998876817533,
-     "p90": 1092.1976445405203,
-     "p95": 1335.8246595123437,
-     "central": 543.8347966231463
+     "p05": 488.778077126936,
+     "p10": 538.1545767981812,
+     "p50": 763.4726319223545,
+     "p90": 1139.5294004283212,
+     "p95": 1273.5951821764106,
+     "central": 771.074603221023
     },
     "park": {
-     "p05": 1192.4451115246627,
-     "p10": 1325.0182689329913,
-     "p50": 1905.6293152303606,
-     "p90": 2804.3043815033657,
-     "p95": 3136.4406768304407,
-     "central": 1925.1268417353126
+     "p05": 1191.3523837675032,
+     "p10": 1331.0351847026309,
+     "p50": 1898.1906894377491,
+     "p90": 2808.029101561466,
+     "p95": 3146.9229633703453,
+     "central": 1920.356449415263
     },
     "allin": {
-     "p05": 2360.296917258825,
-     "p10": 2538.847723534365,
-     "p50": 3286.059257319679,
-     "p90": 4394.908535420023,
-     "p95": 4784.051688792308,
-     "central": 3160.9854138033375
+     "p05": 2455.0419098287684,
+     "p10": 2643.1661786927507,
+     "p50": 3443.304563147178,
+     "p90": 4562.552505765503,
+     "p95": 4976.215732163465,
+     "central": 3389.600690778304
     },
     "own": {
-     "p05": 682.1762472819106,
-     "p10": 833.1797748597096,
-     "p50": 1647.7339869150487,
-     "p90": 3318.5534797567498,
-     "p95": 4058.7942982009417,
+     "p05": 651.7841686301877,
+     "p10": 801.5465337879189,
+     "p50": 1695.6400405708687,
+     "p90": 3546.157940672776,
+     "p95": 4459.0043858526615,
      "central": 1652.3976825694303
     },
     "allin_own": {
-     "p05": 3310.252386199093,
-     "p10": 3601.6148526714605,
-     "p50": 4997.080759585074,
-     "p90": 7396.761915060289,
-     "p95": 8440.639182297436,
-     "central": 4813.383096372768
+     "p05": 3509.656333655633,
+     "p10": 3818.1383256830864,
+     "p50": 5243.76441532356,
+     "p90": 7656.066727216687,
+     "p95": 8705.239741123307,
+     "central": 5041.998373347735
     }
    },
    "subways": {
     "p0": {
-     "p05": 142.13482023113622,
-     "p10": 148.91679349614844,
-     "p50": 175.54547773139618,
-     "p90": 206.8475270644799,
-     "p95": 216.67790069913488,
-     "central": 173.96387361533795
+     "p05": 146.67371825513663,
+     "p10": 153.56118010313676,
+     "p50": 180.39090656563917,
+     "p90": 213.4768328363754,
+     "p95": 224.0027967659858,
+     "central": 178.62093421563625
     },
     "p1": {
-     "p05": 602.834557430907,
-     "p10": 652.1318529730106,
-     "p50": 873.4405201269046,
-     "p90": 1237.5413889425054,
-     "p95": 1374.7095424312215,
-     "central": 824.7783050405683
+     "p05": 541.3571267152194,
+     "p10": 596.2761537603815,
+     "p50": 873.061363566552,
+     "p90": 1372.1315288202672,
+     "p95": 1585.4886223531616,
+     "central": 846.8578464336188
     },
     "p2": {
-     "p05": 901.1119445420971,
-     "p10": 970.5871464998495,
-     "p50": 1269.8557900105375,
-     "p90": 1670.6979594469706,
-     "p95": 1805.1493399836834,
-     "central": 1246.9122841382198
+     "p05": 712.9359237887995,
+     "p10": 815.2070764721444,
+     "p50": 1279.017483488988,
+     "p90": 2019.681704604662,
+     "p95": 2296.2081737305753,
+     "central": 1280.2924679074554
     },
     "p3": {
-     "p05": 57.07176618062648,
-     "p10": 61.40503951360504,
-     "p50": 80.87835480860109,
-     "p90": 118.14413924437342,
-     "p95": 138.36941042875168,
-     "central": 70.71063726983341
+     "p05": 51.43973349705407,
+     "p10": 55.712549477903316,
+     "p50": 73.84070025411401,
+     "p90": 97.9811164360038,
+     "p95": 106.5967553624672,
+     "central": 71.68804336791413
     },
     "fare": {
-     "p05": 658.9982596104898,
-     "p10": 691.3356561210176,
-     "p50": 816.4498215295616,
-     "p90": 964.1527389496893,
-     "p95": 1011.3304266282131,
-     "central": 816.5762884312932
+     "p05": 569.3728648881022,
+     "p10": 621.6071176173219,
+     "p50": 836.2240357107535,
+     "p90": 1124.8613789246701,
+     "p95": 1225.4001057919054,
+     "central": 838.436259590592
     },
     "lots": {
-     "p05": 9.848888718468684,
-     "p10": 10.35938472010164,
-     "p50": 12.238503012436995,
-     "p90": 14.450079692985042,
-     "p95": 15.177537468619985,
-     "central": 12.243067005319865
+     "p05": 10.444025729798193,
+     "p10": 10.863589415514598,
+     "p50": 12.58128561779158,
+     "p90": 14.547746503794038,
+     "p95": 15.161022241791095,
+     "central": 12.570817266292787
     },
     "direct": {
-     "p05": 671.3190348903466,
-     "p10": 703.910935538014,
-     "p50": 828.7717545151002,
-     "p90": 976.3864229315258,
-     "p95": 1023.4758991839682,
-     "central": 828.8193554366129
+     "p05": 582.2960633309758,
+     "p10": 633.8877806242039,
+     "p50": 848.8490999386702,
+     "p90": 1137.7613146475132,
+     "p95": 1237.1810673396008,
+     "central": 851.0070768568847
     },
     "ext": {
-     "p05": 55.89399484483509,
-     "p10": 61.96199715577902,
-     "p50": 87.38962787373634,
-     "p90": 123.39476183438093,
-     "p95": 135.69452323951543,
-     "central": 87.4952076377084
+     "p05": 54.166629033861994,
+     "p10": 60.71110390620176,
+     "p50": 89.89226978505141,
+     "p90": 132.93303824035118,
+     "p95": 148.6140676562771,
+     "central": 89.83747833872461
     },
     "tax": {
-     "p05": 970.9283324112465,
-     "p10": 1081.343425469591,
-     "p50": 1520.8181293930963,
-     "p90": 2074.462740439406,
-     "p95": 2267.0126598487345,
-     "central": 1400.0505369896375
+     "p05": 695.0113067561782,
+     "p10": 854.0636504870802,
+     "p50": 1523.4824987312422,
+     "p90": 2453.4038102081718,
+     "p95": 2776.7424108431665,
+     "central": 1436.614736729015
     },
     "budget": {
-     "p05": 1926.3420724268888,
-     "p10": 2028.2915193137776,
-     "p50": 2444.4917786285196,
-     "p90": 2984.6013657975577,
-     "p95": 3177.7253796934133,
-     "central": 2316.3651000639593
+     "p05": 1729.4713171326875,
+     "p10": 1868.2815075354101,
+     "p50": 2481.31563603398,
+     "p90": 3388.2962199563167,
+     "p95": 3694.1717559817807,
+     "central": 2377.4592919246247
     },
     "allin": {
-     "p05": 1926.3420724268888,
-     "p10": 2028.2915193137776,
-     "p50": 2444.4917786285196,
-     "p90": 2984.6013657975577,
-     "p95": 3177.7253796934133,
-     "central": 2316.3651000639593
+     "p05": 1729.4713171326875,
+     "p10": 1868.2815075354101,
+     "p50": 2481.31563603398,
+     "p90": 3388.2962199563167,
+     "p95": 3694.1717559817807,
+     "central": 2377.4592919246247
     },
     "transfers": {
-     "p05": 325.8492766888908,
-     "p10": 341.83887470267837,
-     "p50": 403.70301426202263,
-     "p90": 476.73642232388136,
-     "p95": 500.06397316595434,
-     "central": 403.7655472776313
+     "p05": 57.16261865791525,
+     "p10": 135.80077752363283,
+     "p50": 378.5409653590824,
+     "p90": 585.8089239207739,
+     "p95": 643.5310694561574,
+     "central": 381.9055761183324
     }
    },
    "expressways": {
     "p0": {
-     "p05": 22.074987612082893,
-     "p10": 23.906678538863833,
-     "p50": 31.958445458585704,
-     "p90": 43.17870535851334,
-     "p95": 47.169280717960994,
-     "central": 30.53782323264398
+     "p05": 19.42970244067651,
+     "p10": 21.874637901617966,
+     "p50": 34.06292454887779,
+     "p90": 56.74353638349382,
+     "p95": 67.27866662112952,
+     "central": 30.293265710215223
     },
     "p1": {
-     "p05": 158.54548224956633,
-     "p10": 169.23757379604467,
-     "p50": 214.97404088913336,
-     "p90": 281.26943535782937,
-     "p95": 307.5851402281865,
-     "central": 210.7447758693632
+     "p05": 111.68769106305099,
+     "p10": 129.03964034246738,
+     "p50": 201.09265504553593,
+     "p90": 305.64623430406425,
+     "p95": 344.6019141525408,
+     "central": 209.05705831795888
     },
     "p2": {
-     "p05": 14.27369711427938,
-     "p10": 16.370853507654527,
-     "p50": 30.03366789855727,
-     "p90": 85.18427998273809,
-     "p95": 125.8215353473028,
-     "central": 25.341761499248147
+     "p05": 11.523558197466224,
+     "p10": 14.162339338358073,
+     "p50": 30.199351952981125,
+     "p90": 82.33949634047741,
+     "p95": 118.34430722260419,
+     "central": 25.138815848570214
     },
     "p3": {
-     "p05": 12.684463459377175,
-     "p10": 15.555027980058473,
-     "p50": 37.033684304301815,
-     "p90": 107.81096441280522,
-     "p95": 148.87777314139666,
-     "central": 28.528452938945726
+     "p05": 16.89649259628196,
+     "p10": 19.94846598202715,
+     "p50": 38.299044558204216,
+     "p90": 84.73109443865496,
+     "p95": 110.33506603996642,
+     "central": 34.729266852576444
     },
     "tax": {
-     "p05": 245.60177022175318,
-     "p10": 261.6656163685065,
-     "p50": 336.4760579781189,
-     "p90": 462.8022261433802,
-     "p95": 523.2476949651357,
-     "central": 295.152813540201
+     "p05": 198.37181391223285,
+     "p10": 221.05514433007178,
+     "p50": 322.3500334867919,
+     "p90": 483.0396024985997,
+     "p95": 548.4253662929777,
+     "central": 299.21840672932075
     },
     "budget": {
-     "p05": 245.60177022175318,
-     "p10": 261.6656163685065,
-     "p50": 336.4760579781189,
-     "p90": 462.8022261433802,
-     "p95": 523.2476949651357,
-     "central": 295.152813540201
+     "p05": 198.37181391223285,
+     "p10": 221.05514433007176,
+     "p50": 322.3500334867919,
+     "p90": 483.0396024985997,
+     "p95": 548.4253662929777,
+     "central": 299.21840672932075
     },
     "fuel": {
-     "p05": 242.49331591159074,
-     "p10": 279.92037486172393,
-     "p50": 472.8205513332226,
-     "p90": 813.2979817749327,
-     "p95": 961.5047308779629,
-     "central": 447.70133328920065
+     "p05": 314.2705961845061,
+     "p10": 340.2044898549759,
+     "p50": 458.0431119538788,
+     "p90": 627.259616070736,
+     "p95": 685.9606575625282,
+     "central": 444.1159851121826
     },
     "upkeep": {
-     "p05": 59.48804680876391,
-     "p10": 68.66751212214221,
-     "p50": 116.0188338499157,
-     "p90": 199.97110240324997,
-     "p95": 236.18749930381605,
-     "central": 109.91406492774522
+     "p05": 184.81843102774886,
+     "p10": 213.83158401248986,
+     "p50": 337.26258207521494,
+     "p90": 485.45472656017773,
+     "p95": 534.5142440865254,
+     "central": 342.88659170528234
     },
     "fees": {
-     "p05": 313.9177335029554,
-     "p10": 366.5600856333824,
-     "p50": 625.0554209034484,
-     "p90": 1033.7560518087214,
-     "p95": 1194.4056498250095,
-     "central": 542.744859149135
+     "p05": 292.6251217919944,
+     "p10": 347.9234415148113,
+     "p50": 605.2245166510711,
+     "p90": 1044.894543631844,
+     "p95": 1215.3174236725765,
+     "central": 540.2871739820338
     },
     "direct": {
-     "p05": 778.0980418290094,
-     "p10": 865.8433686834526,
-     "p50": 1260.8930670902419,
-     "p90": 1848.5084019566123,
-     "p95": 2059.8698167965445,
-     "central": 1100.360257366081
+     "p05": 987.8696280631555,
+     "p10": 1073.142030827809,
+     "p50": 1432.8344265684013,
+     "p90": 1946.6144306323497,
+     "p95": 2141.1483591775423,
+     "central": 1327.2897507994985
     },
     "ext": {
-     "p05": 487.93736567824067,
-     "p10": 558.208258981991,
-     "p50": 874.280427035797,
-     "p90": 1373.7977280996915,
-     "p95": 1563.7420312516833,
+     "p05": 456.8615649567937,
+     "p10": 531.4483124860064,
+     "p50": 864.860535599566,
+     "p90": 1391.8118681716846,
+     "p95": 1610.6579777917173,
      "central": 861.123457796179
     },
     "car": {
-     "p05": 301.9681376060001,
-     "p10": 348.49975747689393,
-     "p50": 588.8782496513429,
-     "p90": 1013.3191920212829,
-     "p95": 1197.4919313284854,
-     "central": 557.6153982169459
+     "p05": 537.7317098108191,
+     "p10": 588.0899619289081,
+     "p50": 794.5475922106293,
+     "p90": 1082.5157172519487,
+     "p95": 1182.6978622831566,
+     "central": 787.0025768174648
     },
     "park": {
-     "p05": 1022.838880688182,
-     "p10": 1120.7424622959038,
-     "p50": 1546.3487411918613,
-     "p90": 2156.352552744099,
-     "p95": 2377.3095122530467,
-     "central": 1403.868316945314
+     "p05": 969.1148053330592,
+     "p10": 1072.8615882129448,
+     "p50": 1520.782175247759,
+     "p90": 2189.95575045685,
+     "p95": 2450.640134094228,
+     "central": 1401.410631778213
     },
     "allin": {
-     "p05": 1862.8401153397988,
-     "p10": 1994.950353324807,
-     "p50": 2542.3267523999293,
-     "p90": 3295.684248225615,
-     "p95": 3585.013819882241,
-     "central": 2256.6365287024605
+     "p05": 1992.4263535678083,
+     "p10": 2125.599580096235,
+     "p50": 2691.8016699621403,
+     "p90": 3449.3888700703033,
+     "p95": 3723.7716398913453,
+     "central": 2487.6316153249977
     },
     "own": {
-     "p05": 927.7716194903226,
-     "p10": 1070.9339496845887,
-     "p50": 1809.422012431198,
-     "p90": 3118.736006316416,
-     "p95": 3683.5645224140785,
-     "central": 1714.2124425533402
+     "p05": 699.3737922500668,
+     "p10": 863.3250746901799,
+     "p50": 1752.2146290518076,
+     "p90": 3584.063019011072,
+     "p95": 4408.665300655698,
+     "central": 1700.4844323846494
     },
     "allin_own": {
-     "p05": 2999.623754651407,
-     "p10": 3241.4353434781005,
-     "p50": 4375.3888851260035,
-     "p90": 6218.061898067661,
-     "p95": 6947.020822418435,
-     "central": 3970.8489712558007
+     "p05": 3057.1659529574563,
+     "p10": 3320.4288742369185,
+     "p50": 4532.434140591402,
+     "p90": 6600.60552470141,
+     "p95": 7449.07245275405,
+     "central": 4188.116047709647
     }
    }
   },
   "ratios": {
    "l2_h401_hist": {
-    "p05": 5.35402631977053,
-    "p10": 6.736832483145827,
-    "p50": 13.728360196807568,
-    "p90": 25.945812251650345,
-    "p95": 30.515980428322976,
-    "central": 15.979829611594374
+    "p05": 5.404776022171461,
+    "p10": 6.695381041492541,
+    "p50": 13.452880405725313,
+    "p90": 25.800499678481046,
+    "p95": 30.77939391508029,
+    "central": 15.18920190597204
    },
    "l2_h401_repl": {
-    "p05": 3.6974812949660243,
-    "p10": 4.766952090234372,
-    "p50": 11.12654620036081,
-    "p90": 24.466248929508687,
-    "p95": 30.306283786641576,
-    "central": 12.572401733820865
+    "p05": 4.014267482034909,
+    "p10": 5.1219835238884,
+    "p50": 11.374031914584362,
+    "p90": 24.12416747763623,
+    "p95": 29.959472582076835,
+    "central": 12.236179436101366
    },
    "l1_h401_hist": {
-    "p05": 5.322006161784346,
-    "p10": 6.703566858249466,
-    "p50": 13.515954324347657,
-    "p90": 25.579390592355843,
-    "p95": 30.52658329548859,
-    "central": 15.987342449071548
+    "p05": 5.430944456561221,
+    "p10": 6.781222128245266,
+    "p50": 13.504599512413346,
+    "p90": 25.703479469806904,
+    "p95": 30.50120522319099,
+    "central": 15.197095556452084
    },
    "gdvp_h401_hist": {
-    "p05": 2.0572032482132916,
-    "p10": 2.5897152227964444,
-    "p50": 5.246301301744309,
-    "p90": 9.93429441197728,
-    "p95": 11.823027914055748,
-    "central": 6.04454058761504
+    "p05": 1.7970009956066686,
+    "p10": 2.262555785558373,
+    "p50": 4.813010479721594,
+    "p90": 9.72207420158042,
+    "p95": 11.806405999675368,
+    "central": 5.798928055002166
    },
    "l2_h401_net": {
-    "p05": 2.877758803058338,
-    "p10": 3.7336801024184214,
-    "p50": 8.44188397207084,
-    "p90": 17.399355964838072,
-    "p95": 20.9635274946775,
-    "central": 9.778053999092377
+    "p05": 2.507589455270282,
+    "p10": 3.4042158459186616,
+    "p50": 8.14448840060761,
+    "p90": 17.45977405621799,
+    "p95": 21.518870969192022,
+    "central": 9.291802678182092
    },
    "l1_h401_net": {
-    "p05": 2.777237489050975,
-    "p10": 3.608609346989478,
-    "p50": 8.09693899892482,
-    "p90": 16.860702871257402,
-    "p95": 20.560715775363203,
-    "central": 9.63447130657111
+    "p05": 2.4975479393509645,
+    "p10": 3.357491554835255,
+    "p50": 8.047456339016984,
+    "p90": 17.245695536163197,
+    "p95": 20.97951015163632,
+    "central": 9.156016402523074
    }
   },
   "p_l2_gt_h401_hist": 0.99975,
-  "p_gdvp_gt_h401_hist": 0.9948
+  "p_gdvp_gt_h401_hist": 0.99295,
+  "n_l2_le_h401_hist": 5,
+  "n_gdvp_le_h401_hist": 141,
+  "central_percentile": {
+   "l1": 0.427,
+   "l2": 0.4343,
+   "h401": 0.3604,
+   "gdvp": 0.52695
+  }
  },
  "N": 20000,
  "xcheck": {
@@ -2114,9 +3172,19 @@
   "fitted_mean": 13.084524018736056
  },
  "hints": {
-  "subway_share_bias": 1.0523028755840278,
-  "subway_share_if_corrected": 0.342106829082074,
-  "fleet_bias": 1.4432835793487122,
+  "mode_share": {
+   "n_all": 12,
+   "bias_all": 0.9253891002031197,
+   "n_similar": 4,
+   "bias_similar": 1.0978902558745902,
+   "similar_band": [
+    0.2,
+    0.5
+   ],
+   "ttc_carkm_share": 0.3503929717275683
+  },
+  "fleet_bias": 1.570424285775965,
+  "gdvp_paid_ex_accel": 1.1700277161517882,
   "occupancy_2022": 1.085,
   "trip_implied": {
    "l1": 15.254042513390281,
@@ -2124,7 +3192,8 @@
   },
   "trip_ratio_us": 0.3972406904528719,
   "dvp_om_city_2024": 0.5323854660347551,
-  "dvp_om_rule_M": 2.943752921467916
+  "dvp_om_rule_M": 2.943752921467916,
+  "gardiner_vs_bypass_per_lane_km": 10.323978835978835
  },
  "flyvbjerg": {
   "rail": [
@@ -2143,6 +3212,6 @@
    167
   ]
  },
- "line_share_sigma": 0.05,
+ "line_share_sigma": 0.03982597850165884,
  "board_sigma": 0.05
 }

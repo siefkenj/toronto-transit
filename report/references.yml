@@ -487,6 +487,24 @@ caa-driving-costs-2025:
   author: {name: "Canadian Automobile Association"}
   date: 2025
   url: {value: "https://carcosts.caa.ca/results/ontario/2025_toyota_corolla", date: 2026-12-01}
+aaa-driving-costs-2025:
+  type: report
+  title: "Your driving costs 2025"
+  author: {name: "American Automobile Association"}
+  date: 2025-09
+  url: {value: "https://newsroom.aaa.com/wp-content/uploads/2025/09/AAA-Brochure-Your-Driving-Cost-9.2025.pdf", date: 2026-12-12}
+statcan-household-spending:
+  type: report
+  title: "Household spending, Canada, regions and provinces (table 11-10-0222-01)"
+  author: {name: "Statistics Canada"}
+  date: 2025
+  url: {value: "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1110022201", date: 2026-12-13}
+statcan-household-consumption:
+  type: report
+  title: "Detailed household final consumption expenditure, provincial and territorial, annual (table 36-10-0225-01)"
+  author: {name: "Statistics Canada"}
+  date: 2026
+  url: {value: "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610022501", date: 2026-12-13}
 fsra-average-premium:
   type: report
   title: "Your average premium"

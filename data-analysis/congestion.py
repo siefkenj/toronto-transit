@@ -184,7 +184,8 @@ for k, R in routes.items():
 
 # Speeds at each counted point of the hourly-flow chart, by direction, matched to its flows: the Bluetooth segment
 # that contains the point (median weekday; hour = harmonic mean of its four 15-minute medians), or for the 401 the MTO
-# segments around Weston Rd - Hwy 400.
+# segments around Weston Rd - Hwy 400. The Gardiner's count east of Hwy 427 lies west of the first Bluetooth reader
+# (Islington Ave, about 3 km east of the 427), so it takes the nearest segment, Islington Ave - Park Lawn Rd.
 def seg_hourly(s):
     return [4 / sum(1 / b["p50"] for b in segments[s]["speed"][h * 4:h * 4 + 4]) for h in range(24)]
 point_speeds = {
@@ -196,23 +197,71 @@ point_speeds = {
 POINT_SEGS = {"h401": "Islington Ave – Keele St", "g427": "Islington Ave – Park Lawn Rd", "gspa": "Strachan Ave – Spadina Ave",
               "dvp": "Bloor St – Don Mills Rd"}
 LIMITS = {"h401": 100, "g427": 90, "gspa": 90, "dvp": 90}
+QUEUED = 0.8  # of free-flow speed
 # Queued hours: speed below 80% of the point's own free-flow speed in either direction. In the HCM, traffic at capacity
 # still moves at about 80% of free-flow speed (c / 45 against FFS: 85 of 110 km/h on the 401), so slower than that
-# means flow has broken down. Free-flow speed = the median of the hourly speeds from 10 p.m. to 5 a.m., at most the
-# limit + 10 km/h (the HCM assumption used for capacity); where night data are thin (the 401), limit + 10 km/h.
-# Using the point's own free-flow speed rather than the limit keeps a stretch whose curves and ramps hold it below the
-# limit even at night (the Gardiner eastbound at Spadina, ≈70-80 km/h around the clock) from reading as queued.
+# means flow has broken down. Free-flow speed = the median of the Bluetooth hourly speeds from 10 p.m. to 5 a.m., at
+# most the limit + 10 km/h (the HCM assumption used for capacity). Using the point's own free-flow speed rather than
+# the limit keeps a stretch whose curves and ramps hold it below the limit even at night (the Gardiner eastbound at
+# Spadina, ≈70-80 km/h around the clock) from reading as queued.
+# The 401 has only the MTO GPS speeds. Its night hours are too thin to give a free-flow speed (44-54 km/h eastbound at
+# 2-4 a.m., with lane closures for roadwork), so it takes the limit + 10 km/h, which is what Bluetooth measures at
+# night on the Gardiner and the DVP.
 # 6 a.m. - 9 p.m. only: overnight the MTO sample is thin (and lane closures for roadwork are common).
 NIGHT = [22, 23, 0, 1, 2, 3, 4]
+BLUETOOTH = ("g427", "gspa", "dvp")
 def ffs(series, limit):
     v = sorted(x for x in (series[h] for h in NIGHT) if x)
-    return min(v[len(v) // 2], limit + 10) if len(v) >= 4 else limit + 10
-point_ffs = {k: {d: ffs(x, LIMITS[k]) for d, x in v.items()} for k, v in point_speeds.items()}
-slow_hours = {k: [6 <= h < 21 and any(x[h] is not None and x[h] < 0.8 * point_ffs[k][d] for d, x in v.items()) for h in range(24)]
-              for k, v in point_speeds.items()}
+    return min(v[len(v) // 2], limit + 10)
+point_ffs = {k: {d: ffs(x, LIMITS[k]) if k in BLUETOOTH else LIMITS[k] + 10 for d, x in v.items()}
+             for k, v in point_speeds.items()}
+def slow(k, threshold):
+    """Hours (6 a.m. - 9 p.m.) when either direction at point k is slower than threshold × its free-flow speed."""
+    return [6 <= h < 21 and any(x[h] is not None and x[h] < threshold * point_ffs[k][d] for d, x in point_speeds[k].items())
+            for h in range(24)]
+
+# How far to trust the GPS speeds: on the Gardiner and the DVP both sources exist. Hour by hour (6 a.m. - 9 p.m.) and
+# direction by direction, the GPS speed of the whole road is set beside its Bluetooth speed. The GPS reads close to
+# Bluetooth when the road is queued and 10-40 km/h below it when traffic is moving, so the 401's GPS speeds may read
+# low between the rush hours. The 401's hours are still counted from its GPS speeds as they stand (slow_hours), since
+# the comparison cannot settle those hours either way: at GPS speeds like the 401's between the rush hours, Bluetooth
+# showed a queue on the other two roads about as often as not (unsure_pairs). slow_hours_sure is the least the 401
+# could be queued: only the hours below the lowest GPS speed in any hour Bluetooth shows moving (as a share of
+# free-flow speed), below which Bluetooth showed a queue every time.
+def gps_pairs():
+    out = []
+    for k, R in routes.items():
+        free = ffs(R["speed_by_hour"], 90)
+        for h in range(6, 21):
+            g = mto_out[k]["speed"][h]
+            if g:
+                out.append({"route": k, "hour": h, "gps": g, "bluetooth": R["speed_by_hour"][h], "free": free,
+                            "queued": R["speed_by_hour"][h] < QUEUED * free})
+    return out
+PAIRS = gps_pairs()
+GPS_SURE = min(p["gps"] / p["free"] for p in PAIRS if not p["queued"])
+slow_hours = {k: slow(k, QUEUED) for k in point_speeds}
+slow_hours_sure = {k: slow(k, QUEUED if k in BLUETOOTH else GPS_SURE) for k in point_speeds}
+moving = [p for p in PAIRS if not p["queued"]]
+# the 401's hours that are queued by its GPS speeds but not surely: the slower direction's speed in each, as a share
+# of free-flow speed, and the Gardiner's and the DVP's hours with GPS speeds in the same band
+_h401_ffs = LIMITS["h401"] + 10
+_unsure = [min(x[h] for x in point_speeds["h401"].values() if x[h] is not None) / _h401_ffs
+           for h in range(24) if slow_hours["h401"][h] and not slow_hours_sure["h401"][h]]
+unsure_pairs = [p for p in PAIRS if min(_unsure) <= p["gps"] / p["free"] <= max(_unsure)]
+gps_check = {"sure_share": GPS_SURE, "sure_kmh_h401": GPS_SURE * _h401_ffs, "pairs": len(PAIRS),
+             "unsure_share": [min(_unsure), max(_unsure)], "unsure_pairs": len(unsure_pairs),
+             "unsure_pairs_queued": sum(p["queued"] for p in unsure_pairs),
+             "pairs_gps_under_80pct": sum(p["gps"] < QUEUED * p["free"] for p in PAIRS),
+             "pairs_gps_under_80pct_queued": sum(p["queued"] for p in PAIRS if p["gps"] < QUEUED * p["free"]),
+             # where Bluetooth shows traffic moving, how far below it the GPS reads (km/h): smallest, median, largest
+             "gps_below_bluetooth_when_moving": [f(p["bluetooth"] - p["gps"] for p in moving)
+                                                 for f in (min, statistics.median, max)],
+             "hours_h401": sum(slow_hours["h401"]), "hours_h401_sure": sum(slow_hours_sure["h401"])}
 
 out = {"year": 2016, "weekdays": len(set.union(*(set(times[s]) for s in SEGS))), "bin_minutes": 5 * QSLOT,
        "names": NAMES, "routes": routes, "segments": segments, "mto": mto_out, "slow_hours": slow_hours,
+       "slow_hours_sure": slow_hours_sure, "gps_check": gps_check,
        "point_speeds": point_speeds, "point_segs": POINT_SEGS, "point_ffs": point_ffs}
 write_output("congestion", out, doc=__doc__, reads=["sources/congestion/"])
 
@@ -233,4 +282,6 @@ for k, R in mto_out.items():
 for k, R in routes.items():
     print(f"BT  {k}:", " ".join(f"{h}:{R['speed_by_hour'][h]:.0f}" for h in range(5, 23)))
 print("slow hours", {k: [h for h, x in enumerate(v) if x] for k, v in slow_hours.items()})
+print("slow hours, certain only", {k: [h for h, x in enumerate(v) if x] for k, v in slow_hours_sure.items()})
+print("GPS against Bluetooth", {k: [round(x, 2) for x in v] if isinstance(v, list) else round(v, 3) for k, v in gps_check.items()})
 print("free-flow", {k: {d: round(x) for d, x in v.items()} for k, v in point_ffs.items()})

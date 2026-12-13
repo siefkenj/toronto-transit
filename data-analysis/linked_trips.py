@@ -17,8 +17,11 @@ way of Hwy 427, out of the two corridors' weekday trips (model.py).
     MTO's growth across the interchange (flow401.py). The two ramps from the 401 down the DVP were not counted; each
     is taken to carry what the reverse movement does over a day (ASSUMPTION; ±15% in the range).
   - Gardiner and the 401 by way of Hwy 427: only drivers between the Gardiner and the 401 east of Hwy 427 use both
-    corridors. No count splits the Gardiner-427 ramps (the City's 2001 and 2005 counts, one each way) by where their
-    traffic goes on the 427; 5% of them (0-10%) is assumed to come from or go to the 401 eastward.
+    corridors. No count splits the Gardiner-427 ramps (the City's 2001 and 2005 counts, one each way, as counted) by
+    where their traffic goes on the 427; 5% of them (0-10%) is assumed to come from or go to the 401 eastward.
+  - The usage year: the ramps' vehicles are pre-pandemic, like the corridors' own counts, so they are scaled to the
+    usage year as the corridors' vehicle-km are (model.py's road_vkm_factor), as the subways' transfers are scaled
+    with their trips.
   - Vehicles to people: cars only (the Gardiner-DVP's truck share), at the corridors' car occupancy.
 Each pair's transfers are also given by the corridor changed to (transfers_to): the subways' in the TTS's proportions,
 the expressways' from the ramps that lead onto each corridor.
@@ -41,6 +44,10 @@ def main():
     # ---- subways
     # 2019's station usage scaled to the usage year (model.py's subway passengers)
     series = M["usage_year"]["series"]
+    # subway_trips.py runs before model.py, so it keeps its own copy of the TTC's annual subway passengers (for one of
+    # its trip-length alternatives): it must be model.py's
+    for y, v in ST["usage_base"]["annual_passengers"].items():
+        assert series[y]["subway"] == v, f"subway_trips.py's annual passengers for {y} are not model.py's"
     k_year = series[str(M["usage_year"]["year"])]["subway"] / series["2019"]["subway"]
     line_trips = sum(ST[k]["weekday_trips"] for k in ("l1", "l2")) * k_year
     sub_transfers = [x * k_year for x in ST["transfers"]["weekday"]]  # low, central, high
@@ -53,7 +60,10 @@ def main():
             if r["count_id"] == TO_401_427:
                 g427_to_401 += float(r["avg_weekday_daily_vol"])
     G = M["gdvp"]
-    people = G["occupancy"] * (1 - G["truck_share"])
+    # people in cars per pre-pandemic vehicle on the ramps, in the usage year: its traffic ÷ pre-pandemic (the factor
+    # on the corridors' vehicle-km, so transfers and trips are of the same year), cars only, at its occupancy
+    road_year = M["usage_year"]["road_vkm_factor"]
+    people = road_year * G["occupancy"] * (1 - G["truck_share"])
     veh = [dvp_on * (1 + o) + g427 * v for o, v in zip(OFF_RAMPS, VIA_427)]
     exp_transfers = [x * people for x in veh]
     exp_trips = M["h401"]["weekday_trips"] + M["gdvp"]["weekday_trips"]
@@ -69,7 +79,8 @@ def main():
            "expressways": {"weekday_trips": exp_trips, "transfers": exp_transfers, "dvp_on_2016": dvp_on,
                            "weekday_trips_by": {k: M[k]["weekday_trips"] for k in ("h401", "gdvp")},
                            "transfers_to": exp_to,
-                           "gardiner_427": g427, "people_per_vehicle": people,
+                           "gardiner_427": g427, "people_per_vehicle": people / road_year,
+                           "year_vs_counts": road_year,
                            "off_ramps_assumed": list(OFF_RAMPS), "via_427_assumed": list(VIA_427)}}
     for mode, keys, trips_key in (("subways", ("l1", "l2"), "boardings_M"), ("expressways", ("h401", "gdvp"), "car_trips_M")):
         o = out[mode]

@@ -422,7 +422,7 @@
     charttitle([Trips and trip time for subways and expressways], none)
     set align(left)
     let trips = hourly-trips(
-      calc.max(TR.subways.peak, TR.expressways.peak),
+      calc.max(TR.subways.curve_peak, TR.expressways.curve_peak),
       40000,
       minor: 20000,
     )
@@ -454,7 +454,7 @@
     charttitle([Trips and trip time for each subway and expressway], none)
     set align(left)
     let trips = hourly-trips(
-      calc.max(..("l1", "l2", "h401", "gdvp").map(k => TR.at(k).peak)),
+      calc.max(..("l1", "l2", "h401", "gdvp").map(k => TR.at(k).curve_peak)),
       25000,
     )
     let P = hour-corridors

@@ -1,0 +1,178 @@
+{
+ "_meta": {
+  "name": "car_maintenance",
+  "script": "data-analysis/car_maintenance.py",
+  "description": "A check on a car's maintenance, repairs and tires per km, from what Ontario households spend on them.",
+  "reads": [
+   "model",
+   "sources/cars/"
+  ]
+ },
+ "fuel_L_per_100km": 9.0,
+ "survey": {
+  "years": [
+   2019,
+   2021,
+   2023
+  ],
+  "by_year": {
+   "2019": {
+    "repairs_household": 793.0,
+    "parts_household": 240.0,
+    "fuel_household": 2453.0,
+    "pump_price": 1.1740833333333334,
+    "km_household": 23214.32796271323,
+    "repairs_per_km": 0.04232315826883648,
+    "with_parts_per_km": 0.055132184731031625
+   },
+   "2021": {
+    "repairs_household": 736.0,
+    "parts_household": 243.0,
+    "fuel_household": 1992.0,
+    "pump_price": 1.3165833333333332,
+    "km_household": 16811.190581682386,
+    "repairs_per_km": 0.05209739338710775,
+    "with_parts_per_km": 0.06929802734507948
+   },
+   "2023": {
+    "repairs_household": 1027.0,
+    "parts_household": 324.0,
+    "fuel_household": 2180.0,
+    "pump_price": 1.5473333333333332,
+    "km_household": 15654.17205227632,
+    "repairs_per_km": 0.07036619394530451,
+    "with_parts_per_km": 0.09256546058432949
+   }
+  },
+  "latest": {
+   "repairs_household": 1027.0,
+   "parts_household": 324.0,
+   "fuel_household": 2180.0,
+   "pump_price": 1.5473333333333332,
+   "km_household": 15654.17205227632,
+   "repairs_per_km": 0.07036619394530451,
+   "with_parts_per_km": 0.09256546058432949
+  },
+  "with_parts_per_km_range": [
+   0.055132184731031625,
+   0.09256546058432949
+  ]
+ },
+ "accounts": {
+  "years": [
+   2018,
+   2025
+  ],
+  "by_year": {
+   "2018": {
+    "repairs_M": 4219.2,
+    "parts_M": 6424.9,
+    "fuel_M": 18985.0,
+    "pump_price": 1.2700833333333332,
+    "repairs_per_km": 0.032087679642138364,
+    "with_parts_per_km": 0.08095005472100991,
+    "light_vehicles": 8356239.0,
+    "with_parts_per_vehicle_year": 1608.9485946371626,
+    "km_per_vehicle_from_fuel": 19875.818493048817
+   },
+   "2019": {
+    "repairs_M": 4437.3,
+    "parts_M": 6750.8,
+    "fuel_M": 18030.2,
+    "pump_price": 1.1740833333333334,
+    "repairs_per_km": 0.03221963950877637,
+    "with_parts_per_km": 0.08123781326215061,
+    "light_vehicles": 8511305.0,
+    "with_parts_per_vehicle_year": 1628.6253210565587,
+    "km_per_vehicle_from_fuel": 20047.626291971465
+   },
+   "2020": {
+    "repairs_M": 4022.7,
+    "parts_M": 6382.7,
+    "fuel_M": 12945.4,
+    "pump_price": 0.9993333333333334,
+    "repairs_per_km": 0.03437434191769385,
+    "with_parts_per_km": 0.08891510114857472,
+    "light_vehicles": 8797979.0,
+    "with_parts_per_vehicle_year": 1454.638898518833,
+    "km_per_vehicle_from_fuel": 16359.863282258106
+   },
+   "2021": {
+    "repairs_M": 4734.8,
+    "parts_M": 7372.8,
+    "fuel_M": 17069.1,
+    "pump_price": 1.3165833333333332,
+    "repairs_per_km": 0.03911276607265542,
+    "with_parts_per_km": 0.10001726081382166,
+    "light_vehicles": 8898759.0,
+    "with_parts_per_vehicle_year": 1619.0686788350072,
+    "km_per_vehicle_from_fuel": 16187.892626342189
+   },
+   "2022": {
+    "repairs_M": 5329.4,
+    "parts_M": 8374.7,
+    "fuel_M": 23730.6,
+    "pump_price": 1.6831666666666667,
+    "repairs_per_km": 0.037912929554303275,
+    "with_parts_per_km": 0.09748988214529355,
+    "light_vehicles": 8333015.0,
+    "with_parts_per_vehicle_year": 1832.7214782144363,
+    "km_per_vehicle_from_fuel": 18799.09420223782
+   },
+   "2023": {
+    "repairs_M": 5387.8,
+    "parts_M": 8432.9,
+    "fuel_M": 22512.1,
+    "pump_price": 1.5473333333333332,
+    "repairs_per_km": 0.0357474911817067,
+    "with_parts_per_km": 0.09169890333253163,
+    "light_vehicles": 8050235.0,
+    "with_parts_per_vehicle_year": 1841.387547381564,
+    "km_per_vehicle_from_fuel": 20080.802282924393
+   },
+   "2024": {
+    "repairs_M": 5565.7,
+    "parts_M": 8521.6,
+    "fuel_M": 22699.3,
+    "pump_price": 1.55775,
+    "repairs_per_km": 0.03599908475064285,
+    "with_parts_per_km": 0.09111700354092585,
+    "light_vehicles": 8806814.0,
+    "with_parts_per_vehicle_year": 1675.146523285838,
+    "km_per_vehicle_from_fuel": 18384.565538675055
+   },
+   "2025": {
+    "repairs_M": 5846.5,
+    "parts_M": 8875.7,
+    "fuel_M": 20796.3,
+    "pump_price": 1.3996666666666666,
+    "repairs_per_km": 0.03634157640887972,
+    "with_parts_per_km": 0.09151252137292554,
+    "light_vehicles": 9356875.0,
+    "with_parts_per_vehicle_year": 1614.6137180684932,
+    "km_per_vehicle_from_fuel": 17643.63710938234
+   }
+  },
+  "latest": {
+   "repairs_M": 5846.5,
+   "parts_M": 8875.7,
+   "fuel_M": 20796.3,
+   "pump_price": 1.3996666666666666,
+   "repairs_per_km": 0.03634157640887972,
+   "with_parts_per_km": 0.09151252137292554,
+   "light_vehicles": 9356875.0,
+   "with_parts_per_vehicle_year": 1614.6137180684932,
+   "km_per_vehicle_from_fuel": 17643.63710938234
+  },
+  "with_parts_per_km_range": [
+   0.08095005472100991,
+   0.10001726081382166
+  ],
+  "repairs_per_km_range": [
+   0.032087679642138364,
+   0.03911276607265542
+  ]
+ },
+ "used_per_km": 0.0850660927485555,
+ "caa_per_km": 0.02705
+}

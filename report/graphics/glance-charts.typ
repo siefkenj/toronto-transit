@@ -986,7 +986,7 @@
             dash2: "dashed",
           )
         }),
-      // REVIEW on re-run: the expressways' all-in is somewhat below the subways' ($5.05 against $5.77 as of this writing).
+      // REVIEW on re-run: the expressways' all-in is somewhat below the subways' ($5.56 against $5.94 as of this writing).
       note: if pair [Expressway trips cost somewhat less than subway trips, all in. Owning a car
         would add another #money(EXP.own / RY) to an expressway trip.],
       f: money,
@@ -996,7 +996,7 @@
       text(fill: c-direct)[Direct cost per trip],
       [Fares, fuel, upkeep, and parking],
       rows("direct"),
-      // REVIEW on re-run: drivers pay more than subway riders ($2.43 against $1.74 as of this writing).
+      // REVIEW on re-run: drivers pay more than subway riders ($2.93 against $1.78 as of this writing).
       note: if pair [Drivers pay #pct(EXP.direct / SUB.direct - 1) more than subway riders do, out
         of their own pocket.],
       f: money,
@@ -1006,7 +1006,7 @@
       text(fill: c-tax)[Indirect cost (taxes) per trip],
       [Taxes covering construction, renewal, and running the corridor],
       rows("tax"),
-      // REVIEW on re-run: taxes pay more for a subway trip ($3.85 against $0.72 as of this writing).
+      // REVIEW on re-run: taxes pay more for a subway trip ($3.97 against $0.72 as of this writing).
       note: if pair [Taxes pay about #fmt(SUB.tax / EXP.tax, dec: 1) times as much for a subway trip
         as for an expressway trip.],
       f: money,
@@ -1016,7 +1016,7 @@
       text(fill: c-ext)[Outside money per trip],
       [Advertising and rents, or "free" parking from employers and shops],
       rows("ext"),
-      // REVIEW on re-run: businesses pay more for an expressway trip ($1.90 against $0.18 as of this writing).
+      // REVIEW on re-run: businesses pay more for an expressway trip ($1.90 against $0.19 as of this writing).
       note: if pair [Businesses pay about #fmt(EXP.ext / SUB.ext, dec: 1) times as much for an
         expressway trip as for a subway trip.],
       f: money,

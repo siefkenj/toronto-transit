@@ -6,30 +6,33 @@ Writes data-analysis/output/trips.json, which the report reads (section "Trips a
 Subways: each line's trips a day, (in + out) ÷ 2 at its stations (the TTC's 2019 weekday station usage, scaled to the
 usage year by its subway passengers ÷ 2019's, as model.py; transfers count at the platforms, so a trip that changes
 lines counts on each), spread over the day by the two-way shape of the
-2016 cordon count at the line's screenlines, counted by the hour from 6 a.m. to 8 p.m. (hourly.py; Line 1: the
-Central Area cordon north, both branches; Line 2: the cordon east at the Don and west at Bathurst, averaged). After
+2016 cordon count at the line's screenline, counted by the hour from 6 a.m. to 8 p.m. (hourly.py; Line 1: the
+Central Area cordon north, both branches; Line 2: the cordon east at the Don. The cordon west at Bathurst is not used
+for the shape: its morning count into downtown conflicts with the TTC's own count there, cordon.py). After
 8 p.m. the hours to closing are hourly.py's estimate (8-9 p.m. from the 1998 count's fall at the same screenline,
 later hours falling like the TTS 2016's subway trips by start hour). Each pair counts a trip on both of its
 corridors once (linked_trips.py): the two lines' trips added × the share that are not the second half of a change
 between them, and the two expressways' × the share that are not the second half of a drive between the DVP and the
 401 (or the Gardiner and the 401 by way of Hwy 427).
-    A check on the shape, the station model: trips between each pair of a line's stations by a doubly constrained
-    gravity model on their usage and distance (OpenStreetMap station positions), its distance decay set so the mean
-    trip is the line's average trip (model.py). Its daily load on Line 1 southbound from Bloor-Yonge to Wellesley,
-    spread by the north cordon's shape, gives that stretch's busiest a.m. hour, compared with the TTC's counted peak
-    hour there (model.py: 29,000).
+    A check on the shape, the station model (subway_trips.py): trips between each pair of a line's 2016 stations by a
+    doubly constrained gravity model on their usage and distance, at the line's 2016 average trip. Its daily load on
+    Line 1 southbound from Bloor-Yonge to Wellesley, spread by the north cordon's shape, gives that stretch's busiest
+    a.m. hour, compared with the TTC's counted peak hour there (model.py: 29,000).
 Expressways: each corridor's weekday trips (model.py's trips a year ÷ 365 ÷ 0.90, an average day being 0.90 of a
 weekday) spread over the day like its person-km, so a trip's length is taken as the same at every hour.
     401 (Hwy 427 - Kennedy Rd): the flow model's person-km by hour (flow401.py).
     Gardiner-DVP: the people passing the Gardiner east of Hwy 427 by hour (hourly.py: the City's 2001 counts at
     Islington; the DVP has the same shape).
 Ranges (the peak's whiskers): subways, the TTS 2016's subway trips by start hour as the shape instead of the cordon's
-(and Line 2, each of its screenlines alone); the 401, the flow model run from either end alone; the Gardiner-DVP, the
-401's shape at Milton.
+(and Line 2, the count at Bathurst as counted, alone and averaged with the Don's); the 401, the flow model run from
+either end alone; the Gardiner-DVP, the 401's shape at Milton.
 
+The peak given here is the trips in the busiest clock hour (peak, and busiest_hour_trips). On the subways no 60
+minutes starting on another quarter-hour are busier: at the north cordon and the Don the busiest 60 minutes of the
+15-minute counts are a clock hour (hourly.py: busiest_60_minutes_both). The roads' shapes are hourly.
 The charts draw each series as a smooth curve whose area over every hour is that hour's trips (the slope of a natural
-cubic spline through the running total; report/toronto-transit-report.typ, hourstack). The peaks given here are that
-curve's highest point, as the charts show it, with the busiest clock hour alongside.
+cubic spline through the running total; report/toronto-transit-report.typ, hourstack). That curve's highest point
+(curve_peak) is an instantaneous rate, up to 6% above the busiest hour, and is given only for the charts' axes.
 """
 import csv
 import json
@@ -58,7 +61,9 @@ def norm(xs):
 
 
 # ================================================================ subways
-from subway_trips import gravity, positions, usage  # noqa: E402
+from subway_trips import usage  # noqa: E402
+
+ST = read_output("subway_trips")
 
 
 # ---------------------------------------------------------------- the cordon's two-way shape at each screenline
@@ -83,24 +88,16 @@ TTS_PROF = profile(*[[v / 2 for v in HR["tts_subway_trips"]]] * 2)
 PROF = {"north": screen("l1"), "don": screen("l2"), "bathurst": screen("l2_west")}
 
 
-# ---------------------------------------------------------------- the station model (the peak-hour factor)
-# subway_trips.py: the station positions and the doubly constrained gravity model
-
-
-# Line 1 southbound, Bloor-Yonge -> Wellesley: its daily load (trips from north of Bloor-Yonge to south of it) × the
-# north cordon's inbound share in its busiest a.m. hour, against the TTC's counted peak hour there.
-names1 = [s for s, _ in usage["1"]]
-T1 = gravity([u / 2 for _, u in usage["1"]], positions("l1"), M["l1"]["trip_km"])
-k = names1.index("Bloor-Yonge")
-n = len(names1)
-two_way = (sum(T1[i][j] for i in range(k + 1) for j in range(k + 1, n))
-           + sum(T1[i][j] for i in range(k + 1, n) for j in range(k + 1)))
-# Each line's average trip is fitted to the cordon's daily count (subway_trips.py), so the model's hour here is a check
-# on the trip length and the hourly shape together, not an independent count. It is not used to adjust the counted
-# hours. For scale: a six-car Toronto Rocket at crush load holds 1,458 (wiki-toronto-rocket), × the 25.5 trains an hour
+# ---------------------------------------------------------------- the station model (a check on the busiest hour)
+# subway_trips.py: Line 1 southbound, Bloor-Yonge -> Wellesley: the model's daily load on the 2016 stations at the
+# line's 2016 trip × the north cordon's inbound share in its busiest a.m. hour, against the TTC's counted peak hour
+# there. Each line's average trip is fitted to the cordon's daily count, so the model's hour here is a check on the
+# trip length and the hourly shape together, not an independent count. It is not used to adjust the counted hours.
+# For scale: a six-car Toronto Rocket at crush load holds 1,458 (wiki-toronto-rocket), × the 25.5 trains an hour
 # Line 1 is scheduled for (model.py).
 CRUSH_TRAIN = 1458
-CHECK = {"modelled": two_way * max(PROF["north"]["in"][6:9]), "ttc": M["l1"]["peak_riders"],
+_PK = ST["peaks"]["l1_bloor_yonge_sb"]
+CHECK = {"modelled": _PK["modelled"], "ttc": M["l1"]["peak_riders"],
          "crush_train": CRUSH_TRAIN, "crush_hour": CRUSH_TRAIN * 25.5,
          "cordon_north_in": max(x for x in HR["l1"]["dirs"]["southbound (inbound)"] if x is not None)}
 CHECK["ratio"] = CHECK["modelled"] / CHECK["ttc"]
@@ -122,9 +119,10 @@ def subway(key, line, profs):
     return {"day": trips, "dirs": counted, "estimated": est}
 
 
-# the cordon's shape (central), and the other shapes for the ranges
+# the cordon's shape (central), and the other shapes for the ranges. Line 2: the Don's; the count at Bathurst as
+# counted (its morning into downtown is set aside, cordon.py) only in the range, alone and averaged with the Don's.
 SUB_PROFS = {"l1": ("1", {"cordon": [PROF["north"]], "tts": [TTS_PROF]}),
-             "l2": ("2", {"cordon": [PROF["don"], PROF["bathurst"]], "tts": [TTS_PROF], "don": [PROF["don"]],
+             "l2": ("2", {"cordon": [PROF["don"]], "tts": [TTS_PROF], "both": [PROF["don"], PROF["bathurst"]],
                           "bathurst": [PROF["bathurst"]]})}
 
 
@@ -133,7 +131,10 @@ def weekday_trips(key):
     return M[key]["car_trips_M"] * 1e6 / 365 / WEEKDAY
 
 
-def ppv(h):  # hourly.py
+# People per car by hour, 2016's (hourly.py's PPV[2016]). hourly.py now uses the usage year's count (2022's from 2022
+# on); here the rates only weight one hour against another in the Gardiner-DVP's shape, where the year makes under
+# 1% of difference to any hour, so 2016's are kept and the peak does not move.
+def ppv(h):
     return 1.13 if 6 <= h < 10 else 1.175 if 10 <= h < 15 else 1.165 if 15 <= h < 19 else 1.17
 
 
@@ -238,7 +239,7 @@ def summary(C):
     people, est = series(C)
     hourly = [p if p is not None else (e if est and e is not None else 0.0) for p, e in zip(people, est or [None] * 24)]
     area = sum(v * (end(h) - h if est else 1) for h, v in enumerate(hourly))
-    return {**C, "trips": people, "est": est, "peak": smooth_peak(people, est),
+    return {**C, "trips": people, "est": est, "peak": max(hourly), "curve_peak": smooth_peak(people, est),
             "busiest_hour": max(HOURS, key=lambda h: hourly[h]), "busiest_hour_trips": max(hourly), "day_check": area}
 
 
@@ -253,7 +254,9 @@ def together(*Cs, k=1.0):
         p, e = plus(p, q), plus(e, r)
     p = [None if v is None else v * k for v in p]
     e = [None if v is None else v * k for v in e] if e else e
-    return {"trips": p, "est": e, "peak": smooth_peak(p, e)}
+    hourly = [v if v is not None else (e[h] if e and e[h] is not None else 0.0) for h, v in enumerate(p)]
+    return {"trips": p, "est": e, "peak": max(hourly), "curve_peak": smooth_peak(p, e),
+            "busiest_hour": max(HOURS, key=lambda h: hourly[h])}
 
 
 # ================================================================ central values and ranges

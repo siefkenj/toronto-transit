@@ -292,7 +292,8 @@
   Line 1 and Line 2 at Bloor–Yonge, St George, and Spadina. No dataset counts these changes
   directly, so they are estimated from #cited(<dmg-tts-2016>)[the 2016 Transportation Tomorrow
     Survey], which records each subway trip from the station where the rider got on to the station
-  where they got off. In the survey, #pct(ST.transfers.tts_share) of the trips on Lines 1 and 2 end in a
+  where they got off. A trip between two Line 1 stations is taken to cut across on Line 2 where
+  that is the shorter ride, since Line 1 is a U. In the survey, #pct(ST.transfers.tts_share) of the trips on Lines 1 and 2 end in a
   transfer. Applied to #UY.year's weekday trips, that is about #fmt(
     calc.round(LJ.subways.transfers.at(1) / 1000) * 1000,
   ) changes a day. They are split almost evenly by direction, about #fmt(
@@ -300,9 +301,18 @@
   ) from Line 2 to Line 1 and #fmt(calc.round(LJ.subways.transfers_to.l2.at(1) / 1000) * 1000) the
   other way, since most riders who change lines on the way in change back on the way home.
 
+  This share depends on an assumption. A trip is taken to cut across on Line 2 only where that
+  saves more than #fmt(ST.tts.change_km, dec: 1) km of riding for each change of trains, about
+  three minutes at the subway's speed. With no trips cutting across, the share is
+  #pct(ST.transfers.share_no_cut). With a change costing only #fmt(
+    ST.transfers.by_change_km.at(0).change_km,
+    dec: 1,
+  ) km, it is #pct(ST.transfers.by_change_km.at(0).share), slightly more than the upper bound below
+  allows. The two bounds below cover the rest of this range.
+
   A lower-bound estimate for transfers is computed by correcting for the 2016 Transportation
-  Tomorrow Survey's bias towards long trips. The survey has up to #pct(calc.max(..ST.transfers.tts_overstates_cordon.values()) - 1) more
-  riders crossing into downtown than the cordon counts (@hourly), and those long trips are the ones
+  Tomorrow Survey's bias towards long trips. Scaled to 2016's station usage, the survey has up to #pct(calc.max(..ST.transfers.tts_overstates_cordon.values()) - 1) more
+  riders crossing into downtown than were counted there that year (@hourly), and those long trips are the ones
   most likely to change lines, so the survey may overstate the transfers too. Dividing the estimate
   by #fmt(calc.max(..ST.transfers.tts_overstates_cordon.values()), dec: 2) gives about #fmt(
     calc.round(LJ.subways.transfers.at(0) / 1000) * 1000,
@@ -332,7 +342,8 @@
       LJ.expressways.via_427_assumed.at(1),
     ) is assumed.
 
-  Counting cars only, at their average occupancy, these come to about #fmt(
+  Scaled to #UY.year's traffic as the corridors' own counts are, and counting cars only at their
+  average occupancy, these come to about #fmt(
     calc.round(LJ.expressways.transfers.at(1) / 1000) * 1000,
   ) people a weekday changing between the two corridors, about half in each direction (#fmt(
     calc.round(LJ.expressways.transfers_to.h401.at(1) / 1000) * 1000,
@@ -397,10 +408,16 @@
       d.ridership_2019.subway_2019 / 1e6,
     ) million in 2019 before the pandemic]#footnote[The TTC's _subway passengers_ count each
     journey once, under the one mode the TTC assigns it to, so they are fewer than the subway's
-    boardings.]. The expressways have no count after 2019, since MTO publishes counts a few years
-  late and no 2024 count exists for these stretches. Their 2024 traffic is therefore the 2015–2019
-  counts scaled by how much expressway traffic and car occupancy fell between
+    boardings.]. The expressways have no count after 2019, and no 2024 count exists for these
+  stretches. MTO last counted these sections of the 401 in
+  #H.aadt.last_counted.at(0)–#H.aadt.last_counted.at(1) and has carried its figures forward along
+  their trend since. Their 2024 traffic is therefore the 2015–2019 figures scaled by how much
+  expressway traffic and car occupancy fell between
   #cited(<dmg-cordon-2022-trends>)[the 2016 and 2022 cordon counts], and held at 2022's level since #g("D").
+  MTO's own carried-forward figure for 2024 is about #pct(H.aadt.aadt_2024 / H.aadt.used - 1) above
+  2016's, so the 401's traffic could be up to about #pct(
+    H.aadt.aadt_2024 / (H.aadt.used * UY.road_vkm_factor) - 1,
+  ) higher than the figure used (@bt-findings).
 
   The web page's year slider shows the same 2024 costs with other years' usage (table below), not
   each year's own costs.
@@ -512,9 +529,8 @@
       - 1,
   ) more since 1956, because road prices fell in the late 1950s. Spending ran over several years
   before each opening, so this slightly understates the older costs. A few inputs from 2025 or 2026,
-  such as the Line 2 signalling contract (\$407.7 M in 2026) and Green P's 2025 accounts, are
-  treated as 2024 figures. This overstates them by 2–5%, which is immaterial at this level of
-  precision. Amounts quoted from sources in the text keep their own year's dollars and say so.
+  such as the Line 2 signalling contract (\$407.7 M in 2026), are treated as 2024 figures. This
+  overstates them by 2–5%, which is immaterial at this level of precision. Amounts quoted from sources in the text keep their own year's dollars and say so.
 
   Items with their own price data use their actual 2026 price instead, because it can move quite
   differently from prices in general.
@@ -536,11 +552,17 @@
     [+#pct(d.item_prices.rise.insurance - 1)],
     [FSRA, 12 months to October 2024 and to June 2026 @fsra-average-premium],
 
-    [Car depreciation and maintenance],
+    [Car depreciation],
     [—],
     [current],
     [—],
     [CAA's calculator gives current prices only @caa-driving-costs-2025],
+
+    [Car maintenance, repairs, and tires],
+    [—],
+    [—],
+    [+#pct(d.dollars.from_2024 - 1)],
+    [AAA's 2025 figures, raised by the CPI @aaa-driving-costs-2025],
 
     [Fuel taxes, per litre],
     [9¢ / 10¢],
@@ -646,7 +668,7 @@
 
     [Peak trips per hour (both directions)],
     ..("l1", "l2", "h401", "gdvp").map(k => [#fmt(calc.round(TR.at(k).peak / 100) * 100) #g("C")]),
-    [The highest point of each corridor's trips per hour through an average weekday, each one-way
+    [The trips in each corridor's busiest hour of an average weekday, each one-way
       trip on the corridor counted once (@fig-hourly). Weekday trips are spread over the day by
       counted and modelled hourly patterns (@hourly)],
 
@@ -658,8 +680,9 @@
         <ttc-2019-line1-capacity>,
         <ttc-service-summary-2016>,
         <ttc-line2-modernization-2024>,
-      )[the line's published capacity]. Expressways: twice what the busier
-      direction passes in its peak hour, when it is queued. The Gardiner–DVP's is the Gardiner's
+      )[the line's published capacity], with a range down to what the trains of its 2024 morning
+      schedule carry. Expressways: twice what the busier
+      direction passes in its peak hour, when it is queued, at #UY.year's people per car. The Gardiner–DVP's is the Gardiner's
       east of Highway 427 (@road-capacity)],
 
     [Distance travelled (passenger-km per year)],
@@ -674,7 +697,7 @@
     ..((L1, "C"), (L, "C"), (H, "C"), (G, "C")).map(((X, gr)) => [#fmt(X.trip_km, dec: 1) km #g(
         gr,
       )]),
-    [Not published for any corridor. Subways: estimated from the 2016 cordon counts of riders
+    [Not published for any corridor. Subways: estimated from the 2016 counts of riders
       crossing into downtown (@hourly). Expressways: fitted to the two Toronto expressways whose
       trips have been measured, the DVP and the 401 (@bt-findings). The ranges are in @fig-glance],
 
@@ -759,11 +782,11 @@
     two lines together count it once: their trips added, × #fmt(LJ.subways.share.at(1), dec: 2), the
     #cited(<dmg-tts-2016>)[share of the 2016 Transportation Tomorrow Survey's trips on Lines 1 and 2
       that are not the second half of a change between them] #g("B") (@journeys). They are spread
-    over the day by the 2016 cordon counts of subway riders entering and leaving downtown,
+    over the day by the 2016 counts of subway riders entering and leaving downtown,
     #cited(<dmg-ccdrs>)[counted by the hour from 6 a.m. to 8 p.m. with both directions added]
     #g("B"). Line 1 uses its count entering downtown (both branches),
-    and Line 2 the average of its counts crossing the Don and at Bathurst.
-  - *Subways after 8 p.m.*@ontario-cordon-2016.
+    and Line 2 its count crossing the Don. Line 2's count at Bathurst is not used for this, for the
+    reason given in the check below.
   - *Subways after 8 p.m.* The 2016 count ends at 8 p.m., so the later hours, until the subway
     closes at about 1:30 a.m., are estimated #g("C"). From 8 to 9 p.m., each direction falls from
     the hour before as much as it did #cited(<dmg-ccdrs>)[in 1998, the most recent count to go past
@@ -771,37 +794,101 @@
     Line 2 at the Don takes the fall at Bathurst, as 1998 has no subway count at the Don. After 9
     p.m., the hours fall like the subway trips starting in each hour in the 2016 Transportation
     Tomorrow Survey (TTS), #cited(<dmg-tts-2016>)[a survey of the region's households].
-  - *The average subway trip.* Neither line's average trip is published, so it is estimated from the
-    cordon counts in two ways and the two are averaged #g("C"). First, a model of the trips between
+  - *The average subway trip.* Neither line's average trip is published, so it is estimated in two
+    ways from the 2016 counts of riders crossing into downtown, and the two are averaged #g("C").
+    The counts were taken before Line 1 was extended to Vaughan, and the TTC's station usage was
+    #pct(ST.l1.usage_2019_vs_2016_same_stations - 1) higher at the same stations by 2019. Both
+    estimates are therefore made with 2016's station usage on the lines as they were in 2016, and
+    then carried to today's lines. First, a model of the trips between
     each line's stations is built from #cited(<ttc-subway-ridership-2019>, <osm>)[their usage and
       the distances between them]. The longer the trips, the more of them cross the middle of the
-    line, so the average trip is set where the model has as many riders crossing the cordon as were
-    #cited(<dmg-ccdrs>)[counted on a weekday in 2016]. This gives #fmt(ST.l1.fit_km, dec: 1) km on Line 1 and
+    line, so the average trip is set where the model has as many riders crossing into downtown as were
+    #cited(<dmg-ccdrs>)[counted on a weekday in 2016]. With riders as willing to travel far as in
+    2016, today's stations give #fmt(ST.l1.fit_km, dec: 1) km on Line 1, where the extension's
+    riders travel farther than most, and
     #fmt(ST.l2.fit_km, dec: 1) km on Line 2, from its counts at the Don and at Bathurst. Second, the
     2016 Transportation Tomorrow Survey #cited(<dmg-tts-2016>)[records each subway trip's boarding
       and alighting stations]. Its trips have #pct(1 / ST.tts_scaled.l1.weights.at("0600-0859") - 1) more riders
-    crossing the cordon north of downtown than were counted in the a.m. peak, and #pct(
+    crossing into downtown from the north than were counted in the a.m. peak, and #pct(
       1 - 1 / ST.tts_scaled.l1.weights.at("0900-1459"),
-    ) fewer at midday, so each period's trips are scaled to its count. The scaled survey still
-    accounts for fewer trips than the station usage. The rest cannot cross the cordon and are taken
-    to be as long as the survey's own trips that do not, which gives #fmt(ST.l1.survey_km, dec: 1)
-    km on Line 1 and #fmt(ST.l2.survey_km, dec: 1) km on Line 2. The averages are #fmt(
+    ) fewer at midday, so each period's trips are scaled to its count. The survey records when a
+    trip starts and the count when it crosses into downtown, so each period is set beside the count
+    a quarter-hour later. The scaled survey accounts for about #pct(
+      ST.tts_scaled.l1.rest / ST.tts_scaled.l1.usage_trips,
+    ) fewer trips than 2016's station usage on Line 1, and for as many on Line 2. The rest cannot
+    cross into downtown and are taken
+    to be as long as the survey's own trips that do not. Lengthened for today's lines as the
+    model's trips are, this gives #fmt(ST.l1.survey_km, dec: 1)
+    km on Line 1 and #fmt(ST.l2.survey_km, dec: 1) km on Line 2. No count since the extension
+    opened tests this lengthening. Worked out at the survey's own shorter trip instead of the
+    model's, it gives #fmt(ST.l1.survey_km_own_factor, dec: 1) km on Line 1. The averages are #fmt(
       L1.trip_km,
       dec: 1,
-    ) and #fmt(L.trip_km, dec: 1) km.
-  - *A check on the fit.* Spread over the day by the cordon counts, the model at these trip lengths
+    ) and #fmt(L.trip_km, dec: 1) km. Made in other defensible ways, such as with either estimate
+    alone, one count alone, or the survey's trips as reported, the estimates run from #fmt(
+      ST.l1.trip_km_range.at(0),
+      dec: 1,
+    ) to #fmt(ST.l1.trip_km_range.at(2), dec: 1) km on Line 1 and from #fmt(
+      ST.l2.trip_km_range.at(0),
+      dec: 1,
+    ) to #fmt(ST.l2.trip_km_range.at(2), dec: 1) km on Line 2. Each end of these ranges is a single
+    case, the most extreme of those tried, not a measured error. Line 1's top and Line 2's bottom
+    are the trips that match the TTC's busiest-hour figures in the check below.
+  - *What the trip length rests on.* Both estimates depend on how the TTC's station usage tables
+    for 2016 and 2019 compare. The 2019 table is #pct(ST.l1.usage_2019_vs_2016_same_stations - 1) higher than the
+    2016 table at the same stations, while #cited(<ttc-2016-conventional>, <ttc-2019-conventional>)[the
+      TTC's annual count of subway passengers] rose only #fmt((ST.usage_base.annual_growth - 1) * 100, dec: 1)%
+    between those years, with the extension's riders included. The difference may be growth, a
+    change in how the stations were counted, or both, and nothing published tells them apart. The
+    fewer riders a line had in 2016, the longer their trips must have been to put the counted
+    number across the edge of downtown. Each 1% more riders in 2016 shortens the estimated trip by
+    about #fmt(-ST.l1.trip_change_per_usage_change, dec: 1)% on Line 1 and #fmt(
+      -ST.l2.trip_change_per_usage_change,
+      dec: 1,
+    )% on Line 2. With 2016's ridership #pct(ST.l2.usage_level_annual - 1) to
+    #pct(ST.l1.usage_level_annual - 1) higher than the 2016
+    table has it, as the annual count implies, the averages would be #fmt(
+      ST.l1.trip_km_annual_level,
+      dec: 1,
+    ) and #fmt(ST.l2.trip_km_annual_level, dec: 1) km instead of #fmt(L1.trip_km, dec: 1) and #fmt(
+      L.trip_km,
+      dec: 1,
+    ) km. The 2016 table is the one used, since it is the TTC's own figure for the year of the
+    count, and the shorter trips are inside the ranges above.
+  - *A check on the fit.* Spread over the day by the hourly counts, the model on the 2016 stations
     gives about #k1000(ST.peaks.l1_bloor_yonge_sb.modelled) riders an hour on Line 1 south of
     Bloor–Yonge at the a.m. peak, against the TTC's counted #fmt(L1.peak_riders), and about #k1000(
       ST.peaks.l2_into_yonge_wb.modelled,
     ) on Line 2 westbound into Bloor–Yonge, against #cited(
       <ttc-2018-crowding>,
       <ttc-2019-line1-capacity>,
-    )[about #fmt(ST.peaks.l2_into_yonge_wb.counted)]. Eastbound into St George it gives only #k1000(
-      ST.peaks.l2_into_st_george_eb.modelled,
-    ) against #fmt(ST.peaks.l2_into_st_george_eb.counted), since it leaves out the riders heading
-    there to change to Line 1.
-    This check, and the gap between the two estimates, give the trip length its error range
-    (@backtest).
+    )[about #fmt(ST.peaks.l2_into_yonge_wb.counted)]. Eastbound into St George the TTC counted about
+    #fmt(ST.peaks.l2_into_st_george_eb.counted) riders an hour, but the count at Bathurst, on the
+    same stretch, has only #k1000(ST.peaks.l2_into_st_george_eb.cordon_hour_at_bathurst) in its
+    busiest morning hour. That count was taken on a single weekday, and
+    #cited(<dmg-ccdrs>)[it records the trains as well as their riders]. Only
+    #fmt(ST.bathurst.trains_8_9.bathurst) trains crossed into downtown at Bathurst in that hour,
+    against #fmt(ST.bathurst.trains_8_9.don) at the Don, so about half the usual service ran that
+    morning. The morning count into downtown at Bathurst is therefore set aside. A day's
+    riders there are taken as twice those counted leaving downtown, and Line 2's trips are spread
+    over the day by its count at the Don. This is the higher of the defensible choices,
+    #pct(ST.bathurst.day_used / ST.bathurst.day_as_counted - 1) above the count as taken. The 1998
+    count at Bathurst, on a morning when trains ran steadily, also has
+    #pct(1 - ST.bathurst.count_1998.bathurst.in_out) fewer riders entering downtown than leaving,
+    where the count north of downtown has #pct(ST.bathurst.count_1998.north.in_out - 1) more. Part
+    of the shortfall may therefore be a lasting feature of the count at Bathurst, not of that
+    morning, so the count as taken is kept in the ranges for the trip length and for Line 2's
+    busiest hour (@whiskers). Spread over the day by the Don's count, the model gives about
+    #k1000(ST.peaks.l2_into_st_george_eb.modelled) riders an hour into St George, above the TTC's
+    figure. It matches the figure
+    if #pct(ST.peaks.l2_into_st_george_eb.needed_share) of the day's riders on that stretch travel
+    in the busiest hour, between the #pct(ST.peaks.l2_into_st_george_eb.share_line_1) counted north
+    of downtown and the #pct(ST.peaks.l2_into_st_george_eb.share_don) counted at the Don. That is a
+    loose check, since a wide range of trip lengths would pass it. With the Don's share, the trip
+    that matches the figure is #fmt(ST.peaks.l2_into_st_george_eb.implied_trip_km, dec: 1) km, the
+    bottom of Line 2's range.
+    The first two checks, and the gap between the two estimates, are the trip length's test in
+    @backtest. Its error range is the range of estimates above.
   - *Expressways.* Each corridor's weekday trips are its trips a year (@road-usage) ÷
     365 ÷ 0.90, since an average day carries about 90% of a weekday's traffic. The two expressways
     together count a trip on both once: their trips added, × #fmt(
@@ -821,15 +908,21 @@
     pattern there #g("C"). Each direction is run from both ends and the two runs are blended by
     distance.
   - *Gardiner–DVP.* The City's 2001 counts of #cited(<toronto-traffic-volumes>)[the Gardiner's main
-      lanes at Islington Avenue, a week each way] #g("C"). The DVP has no usable count before 2020, so it takes
+      lanes at Islington Avenue] #g("C"), over five weekdays eastbound but only one for the westbound
+    express lanes. The DVP has no usable count before 2020, so it takes
     the Gardiner's pattern, with southbound as the inbound commute.
 
-  Each curve is drawn smooth, with its area over every hour equal to that hour's trips. Its highest
-  point is the peak trips per hour in @fig-glance-pair and @fig-glance, and its range is described
+  Each curve is drawn smooth, with its area over every hour equal to that hour's trips. The peak
+  trips per hour in @fig-glance-pair and @fig-glance are the trips in each corridor's busiest hour,
+  which the smooth curve's highest point can exceed by a few percent. On the subways, whose riders
+  were counted every 15 minutes, no other 60 minutes are busier. Each peak's range is described
   in @whiskers.
 
   The maximum capacities in @fig-glance-pair and @fig-glance, and the peaks against capacity in
   @road-capacity, use the people per hour passing each expressway's busiest points instead.
+  Vehicles are turned into people at #UY.year's people per car, which
+  #cited(<dmg-cordon-2022-trends>)[on the region's expressways] is #if HR.ppv_year == 2016 [1.13 to 1.18] else [1.07 to 1.09]
+  depending on the time of day.
 
   - *401, Weston Road to Highway 400*, the busiest stretch in Canada: #cited(<wiki-401>)[#fmt(416500)
       vehicles a day in 2016 by MTO's count], about #fmt(calc.round(HR.h401.daily_vehicles / 1000) * 1000) on a
@@ -938,10 +1031,12 @@
   An expressway's maximum capacity is its peak-hour throughput. Once traffic queues, the flow is
   limited by the narrowest segment, so a congested road has no spare capacity at its peak, even
   where it has more lanes. In @fig-glance an expressway's maximum capacity is therefore twice the
-  peak-hour throughput of its busier direction. For the subways it is the published capacity, which
+  peak-hour throughput of its busier direction, in people at #UY.year's people per car (@hourly). For the subways it is the published capacity, which
   counts standing riders at the TTC's loading standard. This is Line 1’s scheduled #fmt(L1.capacity)
   an hour in each direction and Line 2’s #fmt(L.capacity), 25.5 trains an hour of 1,000 passengers
-  each, with both directions added (@glance-methods).
+  each, with both directions added (@glance-methods). Each line's range runs down to what the
+  trains of its 2024 morning schedule carry, about #k1000(L1.capacity_trains) an hour on Line 1
+  and #k1000(L.capacity_trains) on Line 2.
 
   Per lane, the Highway Capacity Manual (HCM) gives #cited(
     <hcm-7>,
@@ -957,7 +1052,9 @@
   The shaded hours in @fig-hourly are the hours when a corridor's busiest point is _queued_, meaning
   slower in at least one direction than 80% of its own free-flow speed (its median speed from 10
   p.m. to 5 a.m.). They are based on #cited(<toronto-bluetooth-2016>, <mto-car-speeds-2016>)[2016
-    speeds on the stretch that contains each point].
+    speeds on the stretch that contains each point]. The Gardiner east of Highway 427 lies just
+  west of the first measured stretch, from Islington Avenue to Park Lawn Road, and takes its
+  speeds. The 401’s hours are less certain, as described below.
   Along the whole corridors:
 
   - *Gardiner, Islington to Don Roadway* (#fmt(CR.gardiner_eb.km, dec: 1) km): a median of #fmt(
@@ -983,7 +1080,15 @@
       "C",
     ). These come from MTO's GPS sample rather than Bluetooth. On the Gardiner and DVP, that sample
     agrees with the Bluetooth medians within about 10 km/h at the height of the rush hours but reads
-    10–40 km/h lower at midday, so the 401’s midday shading is the least certain part of the chart.
+    10–40 km/h lower at midday, when traffic is moving. The 401’s night speeds are too sparse
+    to measure its free-flow speed, so it is taken as the limit plus 10 km/h, as Bluetooth measures
+    at night on the other two roads. The GPS speeds as they stand give #CG.gps_check.hours_h401
+    queued hours a weekday on the 401, and those are the hours shaded. The rush hours are certain
+    and the hours between them less so. Counting only the hours slow enough that Bluetooth showed a
+    queue every time on the other two roads would give #CG.gps_check.hours_h401_sure. In the
+    #CG.gps_check.unsure_pairs hours when those roads had GPS speeds like the 401’s in its other
+    hours, Bluetooth showed a queue in #CG.gps_check.unsure_pairs_queued, so the comparison does
+    not settle them either way.
     CAA's 2017 study of probe data independently agrees on the peaks @caa-bottlenecks-2017.
 
   How close a point's peak comes to HCM capacity mostly reflects how many vehicles each lane carries
@@ -992,15 +1097,18 @@
   Gardiner east of Highway 427 at #pct(HR.g427.peak_share_of_capacity), and the DVP north of Bloor
   at #pct(HR.dvp.peak_share_of_capacity). The last two are queued in both rush hours all the same,
   since a queue on a wide section can pass only what the narrower section downstream discharges.
+  The 401’s hours are modelled rather than counted, so a peak within a few percent of capacity, on
+  either side, means a full road.
 
   The 401’s hourly pattern starts from MTO stations outside Toronto that rarely queue, and the
-  Gardiner's is a single week's count from 2001, so the peaks show how large each road's volume is
+  Gardiner's is from a few days' counts in 2001, so the peaks show how large each road's volume is
   against its HCM capacity more reliably than in which hours it is queued.
 
   === Drivers' Own Costs <own-costs>
 
   #let CAR = d.car
   #let IP = d.item_prices
+  #let CM = output("car_maintenance") // Ontario households' spending on maintenance, per km
   The TTC's operating budget pays for the subway's vehicles, energy, and drivers, so the comparison
   adds what drivers on the 401 and the Gardiner–DVP pay themselves. _Running costs_ (fuel before
   tax, maintenance, and tires) are #cad(H.running_per_km, dec: 2) per vehicle-km on the 401, or
@@ -1033,17 +1141,33 @@
       ) L/100 km, back-tested in @bt-findings. Fuel taxes are counted separately (@road-pay)],
     [#g("B")],
 
-    [Maintenance and tires],
+    [Maintenance, repairs, and tires],
     [#cad(CAR.maintenance_per_km, dec: 3)/km],
-    [CAA Driving Costs Calculator for Ontario, the average of the 2025 Corolla, Civic, RAV4 and CR-V
-      (middle of each range) at CAA's #fmt(CAR.km_year) km a year. CAA works by province, so there
-      is no GTA figure @caa-driving-costs-2025],
+    [AAA's _Your Driving Costs_ for small sedans and compact SUVs, 10.2 and 11.6 US cents a mile
+      over a car's first five years, converted at purchasing-power parity @aaa-driving-costs-2025.
+      It covers routine maintenance, repairs to parts that wear out, one set of tires, and the
+      price of an extended warranty.
+      What Ontario households spend gives a figure close to AAA's. In Statistics Canada's 2023
+      survey of household spending, maintenance, repairs, tires, and parts come to
+      #cad(CM.survey.latest.with_parts_per_km, dec: 3)/km, when spread over the distance the same
+      households' fuel spending buys at the fuel use above
+      (#cad(CM.survey.with_parts_per_km_range.at(0), dec: 3)–#cad(CM.survey.with_parts_per_km_range.at(1), dec: 3)
+      over the 2019, 2021, and 2023 surveys) @statcan-household-spending. The lowest of the three
+      is the low end of the range. Its accounts of all
+      household spending give
+      #cad(CM.accounts.with_parts_per_km_range.at(0), dec: 3)–#cad(CM.accounts.with_parts_per_km_range.at(1), dec: 3)/km
+      for 2018 to 2025, and they also count accessories and repairs paid for by insurers
+      @statcan-household-consumption. Both cover cars of every age. CAA's Ontario calculator
+      gives #cad(CAR.maintenance_caa_per_km, dec: 3)/km for the same kinds of car when new, for
+      routine maintenance alone, so it is not used @caa-driving-costs-2025],
     [#g("C")],
 
     [Depreciation],
     [#cad(CAR.depreciation_year)/yr],
-    [The same four cars and source. CAA gives the yearly loss of value at #fmt(CAR.km_year) km a
-      year and does not state the period it is spread over @caa-driving-costs-2025],
+    [CAA Driving Costs Calculator for Ontario, the average of the 2025 Corolla, Civic, RAV4 and CR-V
+      (middle of each range). CAA gives the yearly loss of value at #fmt(CAR.km_year) km a year and
+      does not state the period it is spread over. CAA works by province, so there is no GTA figure
+      @caa-driving-costs-2025],
     [#g("C")],
 
     [Insurance],

@@ -20,7 +20,7 @@
   #fmt(
     sub-co2 / exp-co2 * 100,
   )% of their greenhouse gas emissions (@usage-agg).
-// REVIEW on re-run: the expressways' all-in is somewhat below the subways' (EXP.allin < SUB.allin; $5.05 against $5.77
+// REVIEW on re-run: the expressways' all-in is somewhat below the subways' (EXP.allin < SUB.allin; $5.56 against $5.94
 // as of this writing) and the two ranges overlap; with owning a car it is above.
 + *All in, a trip costs about the same on the expressways as on the subways.* An average
   expressway trip costs #ptrip(EXP.allin) per car occupant and an average subway trip #ptrip(
@@ -68,7 +68,7 @@
   Tolls of 3–7¢/km would then pay for each road in full.
 + *Transparency runs in opposite directions.* The TTC publishes detailed finances, including fares,
   subsidies, and every capital funding source, but mostly for the agency as a whole, rarely by line.
-  MTO publishes excellent traffic counts and provincewide budgets, but no cost for this stretch of
+  MTO publishes traffic figures for every section and provincewide budgets, but no cost for this stretch of
   the 401 beyond individual tender notices. The City is the most open of the three, having published
   the Gardiner–DVP's capital budget, rehabilitation contracts, and a full-cost tolling study
   (@transparency).

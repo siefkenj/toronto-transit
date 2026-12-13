@@ -6,6 +6,7 @@
   "reads": [
    "sources/hourly/",
    "sources/station-usage/",
+   "sources/text/",
    "sources/opendata/"
   ]
  },
@@ -16,23 +17,35 @@
  "screens": {
   "north": {
    "line": "l1",
-   "counted": 332122.77383734897,
-   "trip_km": 5.948652495832703
+   "counted": 332122.7738373489,
+   "counted_as_published": 332122.7738373489,
+   "beta": 0.08932538801809642,
+   "trip_km": 7.060839611702525,
+   "trip_km_2016": 6.44554290215248
   },
   "don": {
    "line": "l2",
-   "counted": 175616.56817262326,
-   "trip_km": 6.029284820475084
+   "counted": 175616.5681726233,
+   "counted_as_published": 175616.5681726233,
+   "beta": 0.06415061161578706,
+   "trip_km": 6.715298316843774,
+   "trip_km_2016": 6.730323812969399
   },
   "bathurst_e": {
    "line": "l2",
-   "counted": 206816.86654659105,
-   "trip_km": 6.3321028954921355
+   "counted": 222665.20653545798,
+   "counted_as_published": 206816.86654659105,
+   "beta": 0.02574294404757893,
+   "trip_km": 7.315472393073336,
+   "trip_km_2016": 7.325927483082456
   },
   "bathurst_w": {
    "line": "l2",
-   "counted": 206816.86654659105,
-   "trip_km": 6.728865040232915
+   "counted": 222665.20653545798,
+   "counted_as_published": 206816.86654659105,
+   "beta": 0.0016139366566676472,
+   "trip_km": 7.643597439334525,
+   "trip_km_2016": 7.651204726478684
   }
  },
  "peaks": {
@@ -40,97 +53,246 @@
    "line": "l1",
    "label": "Line 1 southbound below Bloor-Yonge",
    "counted": 29000,
-   "modelled": 27525.73541883915,
-   "implied_trip_km": 6.288190582489109,
+   "modelled": 25862.95264551082,
+   "implied_trip_km": 7.698838718864157,
+   "implied_trip_km_2016": 7.027945398582182,
+   "implied_trip_km_own_factor": 7.928585221808116,
    "reached": true,
-   "peak_share": 0.09036417362543715
+   "peak_share": 0.09036417362543718,
+   "tests_trip": true,
+   "day_load": 286208.03586069087,
+   "needed_share": 0.10132489785896677
   },
   "l2_into_yonge_wb": {
    "line": "l2",
    "label": "Line 2 westbound into Bloor-Yonge",
    "counted": 22200,
-   "modelled": 23634.533852606743,
-   "implied_trip_km": 6.203596558448372,
+   "modelled": 22753.313434249085,
+   "implied_trip_km": 6.981796506564033,
+   "implied_trip_km_2016": 6.993628901806461,
+   "implied_trip_km_own_factor": 6.980529208375708,
    "reached": true,
-   "peak_share": 0.11124235146650277
+   "peak_share": 0.11124235146650274,
+   "tests_trip": true,
+   "day_load": 204538.22788077753,
+   "needed_share": 0.10853716799062163
   },
   "l2_into_st_george_eb": {
    "line": "l2",
    "label": "Line 2 eastbound into St George",
    "counted": 22500,
-   "modelled": 14372.05610148024,
-   "implied_trip_km": 9.15353269343572,
+   "modelled": 25227.61385608563,
+   "implied_trip_km": 6.395740777908452,
+   "implied_trip_km_2016": 6.406579955572994,
+   "implied_trip_km_own_factor": 6.389366253405134,
    "reached": true,
-   "peak_share": 0.062780179473781
+   "peak_share": 0.11124235146650274,
+   "tests_trip": false,
+   "day_load": 226780.65973535413,
+   "needed_share": 0.09921480970315895,
+   "cordon_hour_at_bathurst": 12984.0,
+   "share_line_1": 0.09036417362543718,
+   "share_don": 0.11124235146650274
   }
  },
  "tts_scaled": {
   "l1": {
    "weights": {
-    "0600-0859": 0.6162576405740542,
-    "0900-1459": 1.3168091738396865,
-    "1500-1859": 0.7964065338222588,
-    "1900-2759": 1.0985574725124032
+    "0600-0859": 0.6787498227970546,
+    "0900-1459": 1.2547971060081786,
+    "1500-1859": 0.7936172094510474,
+    "1900-2759": 1.0058388302661982
    },
-   "scaled_trips": 646647.4073159344,
-   "usage_trips": 857693.5,
-   "rest": 211046.09268406557,
-   "scaled_km": 6.471816867998474,
-   "non_crossing_km": 2.764857615478969,
-   "trip_km": 5.559673700324607,
-   "trip_km_low": 5.125408658219761
+   "scaled_trips": 650809.6611564012,
+   "usage_trips": 720340.0,
+   "rest": 69530.33884359885,
+   "scaled_km": 6.182420561429347,
+   "non_crossing_km": 2.7179583815470143,
+   "trip_km": 5.848015656414976,
+   "trip_km_low": 5.6821908675816974,
+   "lag_minutes": 15
   },
   "l2": {
    "weights": {
-    "0600-0859": 0.6692720166609173,
-    "0900-1459": 1.3088536327979052,
-    "1500-1859": 0.8596333469368517,
-    "1900-2759": 1.387442926304877
+    "0600-0859": 0.7694543268026256,
+    "0900-1459": 1.2585408446639526,
+    "1500-1859": 0.8629473309338788,
+    "1900-2759": 1.303996456684047
    },
-   "scaled_trips": 472889.7450588045,
-   "usage_trips": 559017.5,
-   "rest": 86127.75494119548,
-   "scaled_km": 7.468701463349825,
-   "non_crossing_km": 3.621843649476458,
-   "trip_km": 6.876016570503165,
-   "trip_km_low": 6.472069453755945
+   "scaled_trips": 503317.60085811676,
+   "usage_trips": 503055.0,
+   "rest": -262.60085811675526,
+   "scaled_km": 7.186273362135984,
+   "non_crossing_km": 3.186571878456322,
+   "trip_km": 7.188361255193056,
+   "trip_km_low": 7.189502672436929,
+   "lag_minutes": 15
   }
- },
- "l1": {
-  "trip_km": 5.754163098078655,
-  "fit_km": 5.948652495832703,
-  "survey_km": 5.559673700324607,
-  "stations": 38,
-  "weekday_trips": 857693.5
- },
- "l2": {
-  "trip_km": 6.577950482335984,
-  "fit_km": 6.279884394168804,
-  "survey_km": 6.876016570503165,
-  "stations": 31,
-  "weekday_trips": 559017.5
  },
  "tts": {
   "journeys": 1009947.0,
   "line_trips": {
-   "l1": 749025.0,
-   "l2": 497731.0
+   "l1": 757126.0,
+   "l2": 523006.0
   },
-  "changes": 253182.0,
+  "changes": 286558.0,
   "changes_to": {
-   "l1": 126835.0,
-   "l2": 126347.0
+   "l1": 143530.0,
+   "l2": 143028.0
   },
-  "change_share": 0.2030726140479773,
+  "change_share": 0.22385035293235386,
+  "change_share_direct": 0.2030726140479773,
+  "line_1_trips_across_on_line_2": 25275.0,
+  "change_km": 1.5,
   "trip_km": {
-   "l1": 6.537598528906719,
-   "l2": 7.6194778153627745
+   "l1": 6.256920333318387,
+   "l2": 7.318132343034866
   },
   "crossings": {
    "north": 385934.0,
    "don": 199602.0,
    "bathurst_e": 216582.0,
    "bathurst_w": 209790.0
+  }
+ },
+ "l1": {
+  "trip_km": 6.733555773100974,
+  "fit_km": 7.060839611702525,
+  "survey_km": 6.406271934499424,
+  "stations": 38,
+  "weekday_trips": 857693.5,
+  "trip_km_2016": 6.146779279283728,
+  "fit_km_2016": 6.44554290215248,
+  "survey_km_2016": 5.848015656414976,
+  "extension_factor": 1.095460804293858,
+  "stations_2016": 32,
+  "weekday_trips_2016": 720340.0,
+  "usage_2019_vs_2016_same_stations": 1.114407085542938,
+  "usage_level_annual": 1.0658828583828497,
+  "trip_km_annual_level": 6.336751140067934,
+  "trip_change_per_usage_change": -0.8944577667125826,
+  "survey_km_own_factor": 6.228509465202641,
+  "extension_factor_survey": 1.065063746601,
+  "trip_km_own_factor": 6.644674538452582,
+  "trip_km_range": [
+   6.224617377952262,
+   6.733555773100974,
+   7.698838718864157
+  ],
+  "trip_km_range_set_by": [
+   "survey, uncounted trips one stop long",
+   "model matching the TTC's busiest hour, Line 1 southbound below Bloor-Yonge"
+  ],
+  "trip_km_alternatives": {
+   "model of trips between stations": 7.060839611702525,
+   "survey scaled to the counts": 6.406271934499424,
+   "survey, same clock time as the count": 6.408630971858719,
+   "survey, count half an hour on": 6.400332379134151,
+   "survey scaled to the day's count only": 6.435297789037072,
+   "survey, uncounted trips one stop long": 6.224617377952262,
+   "survey as reported, not scaled to the counts": 6.854210980739555,
+   "model, evening estimate lower": 6.853498519879912,
+   "model, evening estimate higher": 7.271443397695308,
+   "both estimates, 2016's line trips at the level of the TTC's annual passenger count": 6.336751140067934,
+   "survey scaled to the counts, carried to today's line at its own trip length": 6.228509465202641,
+   "both estimates, the survey carried to today's line at its own trip length": 6.644674538452582,
+   "model matching the TTC's busiest hour, Line 1 southbound below Bloor-Yonge": 7.698838718864157
+  }
+ },
+ "l2": {
+  "trip_km": 7.136808006150071,
+  "fit_km": 7.097416616523852,
+  "survey_km": 7.176199395776289,
+  "stations": 31,
+  "weekday_trips": 559017.5,
+  "trip_km_2016": 7.14890310703402,
+  "fit_km_2016": 7.109444958874985,
+  "survey_km_2016": 7.188361255193056,
+  "extension_factor": 0.998308117944409,
+  "stations_2016": 31,
+  "weekday_trips_2016": 503055.0,
+  "usage_2019_vs_2016_same_stations": 1.1112452912703383,
+  "usage_level_annual": 1.0628587369817775,
+  "trip_km_annual_level": 6.839650722503599,
+  "trip_change_per_usage_change": -0.6623944968484748,
+  "survey_km_own_factor": 7.176780482844398,
+  "extension_factor_survey": 0.9983889551543766,
+  "trip_km_own_factor": 7.137098549684126,
+  "trip_km_range": [
+   6.395740777908452,
+   7.136808006150071,
+   7.479534916203931
+  ],
+  "trip_km_range_set_by": [
+   "model matching the TTC's busiest hour, Line 2 eastbound into St George, by the Don's hourly pattern",
+   "model, Bathurst's count alone"
+  ],
+  "trip_km_alternatives": {
+   "model of trips between stations": 7.097416616523852,
+   "survey scaled to the counts": 7.176199395776289,
+   "survey, same clock time as the count": 7.19867923263614,
+   "survey, count half an hour on": 7.1428330666200415,
+   "survey scaled to the day's count only": 7.338358763017816,
+   "survey, uncounted trips one stop long": 7.17733888187681,
+   "survey as reported, not scaled to the counts": 7.3057509262432445,
+   "model, evening estimate lower": 6.860971334443044,
+   "model, evening estimate higher": 7.325610236910062,
+   "model, the Don's count alone": 6.715298316843774,
+   "model, Bathurst's count alone": 7.479534916203931,
+   "model, Bathurst as counted": 6.874150830602031,
+   "both estimates, 2016's line trips at the level of the TTC's annual passenger count": 6.839650722503599,
+   "survey scaled to the counts, carried to today's line at its own trip length": 7.176780482844398,
+   "both estimates, the survey carried to today's line at its own trip length": 7.137098549684126,
+   "model matching the TTC's busiest hour, Line 2 westbound into Bloor-Yonge": 6.981796506564033,
+   "model matching the TTC's busiest hour, Line 2 eastbound into St George, by the Don's hourly pattern": 6.395740777908452
+  }
+ },
+ "bathurst": {
+  "in_out": {
+   "inbound": 95484.26327886204,
+   "outbound": 111332.60326772899
+  },
+  "day_as_counted": 206816.86654659105,
+  "day_used": 222665.20653545798,
+  "trains_8_9": {
+   "bathurst": 14.0,
+   "don": 26.0
+  },
+  "in_out_counted": {
+   "north": 1.1536370555615962,
+   "don": 1.2297888419002776,
+   "bathurst": 0.95221707039074
+  },
+  "count_1998": {
+   "bathurst": {
+    "in_out": 0.9131308092212361,
+    "hours": [
+     7,
+     21
+    ],
+    "am_peak_in": 13627.0,
+    "pm_peak_out": 15280.0
+   },
+   "north": {
+    "in_out": 1.096660447761194,
+    "hours": [
+     7,
+     21
+    ],
+    "am_peak_in": 24989.0,
+    "pm_peak_out": 19926.0
+   }
+  }
+ },
+ "usage_base": {
+  "annual_passengers": {
+   "2016": 221620993,
+   "2019": 231710270
+  },
+  "annual_growth": 1.045524915593172,
+  "level": {
+   "l1": 1.0658828583828497,
+   "l2": 1.0628587369817775
   }
  },
  "transfers": {
@@ -140,28 +302,56 @@
    "Spadina": 16731
   },
   "bound": 349632,
-  "tts_share": 0.2030726140479773,
+  "tts_share": 0.22385035293235386,
+  "by_change_km": [
+   {
+    "change_km": 0.5,
+    "share": 0.25216299600255004,
+    "weekday": 357242.09022976866
+   },
+   {
+    "change_km": 1.0,
+    "share": 0.2351839963297724,
+    "weekday": 333187.7546243482
+   },
+   {
+    "change_km": 1.5,
+    "share": 0.22385035293235386,
+    "weekday": 317131.25735314796
+   },
+   {
+    "change_km": 3.0,
+    "share": 0.21301069306930692,
+    "weekday": 301774.59198891086
+   }
+  ],
+  "share_no_cut": 0.2030726140479773,
+  "share_range": [
+   0.2030726140479773,
+   0.25216299600255004
+  ],
+  "bound_share": 0.24679133570643555,
   "tts_overstates_cordon": {
-   "north": 1.330608182622688,
-   "don": 1.2765273247490143,
-   "bathurst_e": 1.176161932539698,
-   "bathurst_w": 1.1392775568953246
+   "north": 1.1055636614826858,
+   "don": 1.0932215931532674,
+   "bathurst_e": 0.9355754102339213,
+   "bathurst_w": 0.9062358151322564
   },
   "weekday": [
-   216213.31499214433,
-   287695.206120524,
+   286850.2904010422,
+   317131.25735314796,
    349632
   ],
   "weekday_to": {
    "l1": [
-    108315.0295322283,
-    144124.8645966011,
-    175152.95210559992
+    143676.40122160816,
+    158843.40820321653,
+    175122.24736353548
    ],
    "l2": [
-    107898.28545991602,
-    143570.34152392286,
-    174479.04789440008
+    143173.88917943405,
+    158287.84914993143,
+    174509.75263646452
    ]
   }
  }
