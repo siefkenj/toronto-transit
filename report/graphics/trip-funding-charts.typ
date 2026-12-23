@@ -275,7 +275,7 @@
       )
     },
     gap,
-    group[Not in the totals],
+    group[Excluded costs],
     ..if road {
       (
         row([Owning a car], F => F.own, light, ink: light-ink, q: "own", bold: true),

@@ -35,9 +35,8 @@
   through the parking they provide (@costs-road). The TTC's costs include the trains, electricity,
   and drivers, while expressway users buy and run their own cars.
 #let share(X, k) = X.pay_ry.at(k) / X.ry.total_hist
-+ *Line 1 and Line 2 cost almost the same per trip* (#ptrip(L1.ry.total_hist) and #ptrip(
-    L.ry.total_hist,
-  )), *and riders pay about #span(share(L1, "riders") * 100, share(L, "riders") * 100)% of it in
++ *Line 1 and Line 2 cost almost the same per trip* (#if ptrip(L1.ry.total_hist) == ptrip(L.ry.total_hist) [#ptrip(L1.ry.total_hist)] else [#ptrip(L1.ry.total_hist) and #ptrip(L.ry.total_hist)]),
+  *and riders pay about #span(share(L1, "riders") * 100, share(L, "riders") * 100)% of it in
   fares.* Line 1 is longer and older and includes the 2017 extension to Vaughan, but it carries
   #fmt((L1.boardings_M / L.boardings_M - 1) * 100)% more riders. The City of Toronto pays #span(
     share(L1, "city") * 100,

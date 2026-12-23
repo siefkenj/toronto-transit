@@ -30,8 +30,8 @@
     - Construction
     - Renewal
     - Operations
-    - Other (policing, fire calls, public health care costs related to expressway/subway injuries, and
-      other minor costs)
+    - Other (policing, fire calls, public health care costs related to expressway/subway injuries,
+      and other minor costs)
 
     Construction costs are based on inflation-adjusted figures from when infrastructure was built,
     and will usually under-estimate what it would cost to rebuild.
@@ -92,17 +92,15 @@
   #funding-table("subway")
 
   An average subway trip has an all-in cost of #ptrip(SUB.allin), which is calculated assuming a
-  #fmt(sub-trip-km, dec: 1) km trip length and about #pct(LJ.subways.factor.at(1) - 1) of trips
-  transferring between lines. While a subway fare is \$3.30, monthly passes, discounted
-  fares, and free rides for children bring that down to #cad(FA.per_journey, dec: 2) for an average trip. After
+  trip length of #fmt(sub-trip-km, dec: 1) km and about #pct(LJ.subways.factor.at(1) - 1) of trips
+  transferring between lines. While a subway fare is \$3.30, monthly passes, discounted fares, and
+  free rides for children bring that down to #cad(FA.per_journey, dec: 2) for an average trip. After
   accounting for transfers, #ptrip(SUB.direct-parts.first().at(1)) is counted towards a subway
-  journey. The average trip costs more than a trip on either line alone (#ptrip(
-    fund("l1").allin,
-  ) and #ptrip(fund("l2").allin)), since a trip that uses both lines is counted once and carries the
-  costs of both (@journeys).
+  journey. The average trip costs more than a trip on either line alone (#if ptrip(fund("l1").allin) == ptrip(fund("l2").allin) [#ptrip(fund("l1").allin)] else [#ptrip(fund("l1").allin) and #ptrip(fund("l2").allin)]),
+  since a trip that uses both lines is counted once and carries the costs of both (@journeys).
 
-  Taxes pay for most of a subway trip, and fares a little under a third (@fig-trip-funding), with the
-  TTC's non-fare revenue (advertising, station rents, and the like) contributing #pct(
+  Taxes pay for most of a subway trip, and fares a little under a third (@fig-trip-funding), with
+  the TTC's non-fare revenue (advertising, station rents, and the like) contributing #pct(
     SUB.ext / SUB.allin,
   ).
 
@@ -140,20 +138,21 @@
     ),
     caption: [A breakdown of costs for one trip by expressway, per car occupant. Fuel, maintenance,
       and parking fees are combined with indirect costs and outside money to give the total cost of
-      a trip. The full cost of owning a car is left out of the totals. A breakdown of how that money is spent is shown
-      at the bottom of each graphic.
+      a trip. The full cost of owning a car is left out of the totals. A breakdown of how that money
+      is spent is shown at the bottom of each graphic.
 
       Sources: the Ministry of Transportation's estimates and tenders @mto-estimates-2024-25
       @mto-central-region-2023 @mto-tenders-2025-q4 and the Ontario budget @ontario-budget-2025-ch3;
       the City of Toronto (Gardiner–DVP) @toronto-243004-gas-tax
-      @toronto-news-gardiner-acceleration; car running costs and insurance @aaa-driving-costs-2025 @caa-driving-costs-2025
-      @fsra-average-premium and fuel prices and taxes @ontario-fuel-prices @ontario-budget-2025-ch1b
-      @cra-excise-rates; parking @tpa-2025-annual-report @toronto-2026-budget-tpa
-      @vtpi-tca-parking-costs @altus-cost-guide @colliers-parking-2012; policing, fire, and injury
-      costs @ttc-254416-special-constable-2024 @toronto-tps-program-summary-2024
-      @toronto-242354-fire-budget-2024 @pho-cost-of-injury-ontario-2024; Statistics Canada price
-      indexes @statcan-18100005-cpi-annual @statcan-18100096-highway-prices
-      @statcan-36100608-infrastructure, Statistics Canada Open Licence.
+      @toronto-news-gardiner-acceleration; car running costs and insurance @aaa-driving-costs-2025
+      @caa-driving-costs-2025 @fsra-average-premium and fuel prices and taxes @ontario-fuel-prices
+      @ontario-budget-2025-ch1b @cra-excise-rates; parking @tpa-2025-annual-report
+      @toronto-2026-budget-tpa @vtpi-tca-parking-costs @altus-cost-guide @colliers-parking-2012;
+      policing, fire, and injury costs @ttc-254416-special-constable-2024
+      @toronto-tps-program-summary-2024 @toronto-242354-fire-budget-2024
+      @pho-cost-of-injury-ontario-2024; Statistics Canada price indexes @statcan-18100005-cpi-annual
+      @statcan-18100096-highway-prices @statcan-36100608-infrastructure, Statistics Canada Open
+      Licence.
     ],
   ) <fig-trip-funding-road>
 
@@ -200,8 +199,8 @@
           tenders @mto-estimates-2024-25 @mto-central-region-2023 @mto-tenders-2025-q4 and the
           Ontario budget @ontario-budget-2025-ch3; the City of Toronto (Gardiner–DVP)
           @toronto-243004-gas-tax @toronto-news-gardiner-acceleration; car running costs and
-          insurance @aaa-driving-costs-2025 @caa-driving-costs-2025 @fsra-average-premium and fuel prices and taxes
-          @ontario-fuel-prices @ontario-budget-2025-ch1b @cra-excise-rates; parking
+          insurance @aaa-driving-costs-2025 @caa-driving-costs-2025 @fsra-average-premium and fuel
+          prices and taxes @ontario-fuel-prices @ontario-budget-2025-ch1b @cra-excise-rates; parking
           @tpa-2025-annual-report @toronto-2026-budget-tpa @vtpi-tca-parking-costs @altus-cost-guide
           @colliers-parking-2012; policing, fire, and injury costs
           @ttc-254416-special-constable-2024 @toronto-tps-program-summary-2024
@@ -224,9 +223,8 @@
       // REVIEW on re-run: "somewhat less than" (EXP.allin over SUB.allin; 6% less as of this writing), and the
       // two ranges overlap (the subways' $4.67–$8.45 against the expressways' $4.73–$7.68).
       All in, a trip on the expressways costs somewhat less than one on the subways, though the
-      difference is smaller than the uncertainty of either estimate. However, with the
-      cost of owning a car included, a car journey costs significantly more than one by
-      subway.
+      difference is smaller than the uncertainty of either estimate. However, with the cost of
+      owning a car included, a car journey costs significantly more than one by subway.
 
       A big difference between expressway and subway journeys is the portion directly paid by the
       rider. Taxes pay #ptrip(SUB.tax) of a subway trip (#pct(SUB.tax / SUB.allin)), about #fmt(
@@ -252,8 +250,8 @@
           tenders @mto-estimates-2024-25 @mto-central-region-2023 @mto-tenders-2025-q4 and the
           Ontario budget @ontario-budget-2025-ch3; the City of Toronto (Gardiner–DVP)
           @toronto-243004-gas-tax @toronto-news-gardiner-acceleration; car running costs and
-          insurance @aaa-driving-costs-2025 @caa-driving-costs-2025 @fsra-average-premium and fuel prices and taxes
-          @ontario-fuel-prices @ontario-budget-2025-ch1b @cra-excise-rates; parking
+          insurance @aaa-driving-costs-2025 @caa-driving-costs-2025 @fsra-average-premium and fuel
+          prices and taxes @ontario-fuel-prices @ontario-budget-2025-ch1b @cra-excise-rates; parking
           @tpa-2025-annual-report @toronto-2026-budget-tpa @vtpi-tca-parking-costs @altus-cost-guide
           @colliers-parking-2012; policing, fire, and injury costs
           @ttc-254416-special-constable-2024 @toronto-tps-program-summary-2024
